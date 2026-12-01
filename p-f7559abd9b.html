@@ -1,0 +1,179 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Français CP · 9raSmart</title><link rel="icon" type="image/png" href="./3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:21px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit;font-weight:700}
+.note{font-size:12.5px;color:#a45a00;background:#fff7ee;border:1px solid #f5dfc0;border-radius:10px;padding:8px 10px;margin-top:10px}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson .lt{padding:13px;background:#fff7ee;color:var(--b);font-weight:700}
+.lesson ul{padding:10px 30px 6px;font-size:16px}.lesson li{margin:8px 0}
+.big{font-size:26px;letter-spacing:2px;list-style:none}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}
+.qt{font-weight:700;margin-bottom:6px;font-size:17px}
+.snd{margin-top:6px;padding:6px 14px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:11px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;color:inherit;align-items:center}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.game{margin-top:14px;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px}
+.gp{font-weight:700;font-size:17px;margin-bottom:8px}
+.gshow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:12px;background:#f8fafd;border-radius:12px;margin-bottom:10px;min-height:52px;align-items:center}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--o);display:inline-block}
+.dot.b{background:var(--b)}
+.cards{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.card{min-width:64px;padding:12px 10px;border:2px solid var(--bd);background:#fff;border-radius:14px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px}
+.card .cl{font-size:13px;font-weight:600;color:#5a6a8a}
+.card:disabled{cursor:default}.card.ok{background:var(--ok);border-color:var(--okb)}.card.no{background:var(--bad);border-color:var(--badb)}
+.shp{width:34px;height:34px;background:var(--b)}
+.shp.circle{border-radius:50%}.shp.triangle{width:0;height:0;background:none;border-left:19px solid transparent;border-right:19px solid transparent;border-bottom:33px solid var(--b)}.shp.rect{width:44px}
+.disc{width:34px;height:34px;border-radius:50%;border:1px solid #999}
+.gmsg{text-align:center;font-weight:700;margin-top:10px;min-height:24px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="./3-owl192.png" alt=""><span>9raSmart</span></a><div class="langs" id="langs" style=""><button data-l="fr" class="on">Français</button><button data-l="ar">العربية</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="acts"><button id="show"></button><button id="reset"></button></div><div class="note" id="mtnote" style=""></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SUBJ={t:{fr:"Français · CP",ar:"اللغة الفرنسية · السنة الأولى ابتدائي"},lessons:[
+{n:["Se présenter et saluer","التعريف بالنفس والتحية"],
+notes:{fr:["Pour saluer le matin on dit « Bonjour », le soir « Bonsoir », et pour quitter « Au revoir ».","Pour se présenter : « Je m'appelle… », « Comment tu t'appelles ? ».","On dit « merci » pour remercier et « s'il te plaît » pour demander."],
+ar:["للتحية صباحا نقول «Bonjour»، ومساء «Bonsoir»، وللوداع «Au revoir».","للتعريف بالنفس: «Je m'appelle…»، وللسؤال: «Comment tu t'appelles ?».","نقول «merci» للشكر و«s'il te plaît» عند الطلب."]},
+qs:[
+{q:["Le matin, pour saluer on dit :","صباحا، للتحية نقول:"],o:[["Bonjour","Bonjour"],["Bonsoir","Bonsoir"],["Au revoir","Au revoir"],["Merci","Merci"]],e:["Bonjour = le matin.","Bonjour للصباح."]},
+{q:["Pour dire ton nom tu dis :","لتقول اسمك تقول:"],o:[["Je m'appelle…","Je m'appelle…"],["Bonsoir","Bonsoir"],["Merci beaucoup","Merci beaucoup"],["Au revoir","Au revoir"]],e:["Je m'appelle = mon nom.","Je m'appelle تعني اسمي هو."]},
+{q:["Pour remercier on dit :","للشكر نقول:"],o:[["Merci","Merci"],["Bonjour","Bonjour"],["Bonsoir","Bonsoir"]],e:["Merci = شكرا.","Merci تعني شكرا."]},
+{q:["En partant, on dit :","عند المغادرة نقول:"],o:[["Au revoir","Au revoir"],["Bonjour","Bonjour"],["Merci","Merci"]],e:["Au revoir = وداعا.","Au revoir للوداع."]},
+{q:["Le soir, pour saluer on dit :","مساء، للتحية نقول:"],o:[["Bonsoir","Bonsoir"],["Bonjour","Bonjour"],["Au revoir","Au revoir"]],e:["Bonsoir = le soir.","Bonsoir للمساء."]}],
+g:{p:["Écoute et touche le bon mot.","استمع والمس الكلمة الصحيحة."],rounds:[
+{opts:[["Bonjour","Bonjour"],["Bonsoir","Bonsoir"],["Merci","Merci"]],ok:0,say:["Bonjour","Bonjour"]},
+{opts:[["Au revoir","Au revoir"],["Merci","Merci"],["Bonsoir","Bonsoir"]],ok:2,say:["Bonsoir","Bonsoir"]},
+{opts:[["Merci","Merci"],["Bonjour","Bonjour"],["Au revoir","Au revoir"]],ok:0,say:["Merci","Merci"]},
+{opts:[["Bonsoir","Bonsoir"],["Au revoir","Au revoir"],["Bonjour","Bonjour"]],ok:1,say:["Au revoir","Au revoir"]}]}},
+{n:["L'alphabet français","الأبجدية الفرنسية"],
+notes:{fr:["L'alphabet français a 26 lettres.","On apprend les lettres dans l'ordre : a, b, c, d, e, f, g…","Chaque lettre a un nom et un son."],
+ar:["الأبجدية الفرنسية فيها 26 حرفا.","نتعلم الحروف بالترتيب: a، b، c، d، e، f، g…","كل حرف له اسم وصوت."]},
+big:{fr:"a b c d e f g h i j k l m n o p q r s t u v w x y z",ar:"a b c d e f g h i j k l m n o p q r s t u v w x y z"},
+qs:[
+{q:["Combien de lettres dans l'alphabet français ?","كم حرفا في الأبجدية الفرنسية؟"],o:[["26","26"],["28","28"],["20","20"],["30","30"]],e:["26 lettres.","26 حرفا."]},
+{q:["Quelle lettre vient après « b » ?","أي حرف يأتي بعد «b»؟"],o:[["c","c"],["a","a"],["d","d"],["e","e"]],e:["a, b, c.","a، b، c."]},
+{q:["La première lettre de l'alphabet est :","أول حرف في الأبجدية هو:"],o:[["a","a"],["z","z"],["b","b"],["m","m"]],e:["a.","a."]},
+{q:["La dernière lettre de l'alphabet est :","آخر حرف في الأبجدية هو:"],o:[["z","z"],["a","a"],["y","y"],["w","w"]],e:["z.","z."]},
+{q:["Quelle lettre vient après « m » ?","أي حرف يأتي بعد «m»؟"],o:[["n","n"],["l","l"],["o","o"],["p","p"]],e:["l, m, n.","l، m، n."]}],
+g:{p:["Écoute la lettre et touche-la.","استمع إلى الحرف والمسه."],rounds:[
+{opts:[["c","c"],["a","a"],["e","e"]],ok:0,say:["la lettre cé","الحرف c"]},
+{opts:[["m","m"],["n","n"],["l","l"]],ok:1,say:["la lettre ène","الحرف n"]},
+{opts:[["s","s"],["r","r"],["t","t"]],ok:0,say:["la lettre èsse","الحرف s"]},
+{opts:[["p","p"],["b","b"],["d","d"]],ok:2,say:["la lettre dé","الحرف d"]}]}},
+{n:["Les voyelles : a, e, i, o, u","حروف العلة: a، e، i، o، u"],
+notes:{fr:["Les voyelles sont : a, e, i, o, u (et y).","Toutes les autres lettres sont des consonnes.","Chaque syllabe a une voyelle."],
+ar:["حروف العلة هي: a، e، i، o، u (وy).","باقي الحروف كلها حروف ساكنة.","كل مقطع فيه حرف علة."]},
+big:{fr:"a · e · i · o · u",ar:"a · e · i · o · u"},
+qs:[
+{q:["Laquelle est une voyelle ?","أيها حرف علة؟"],o:[["i","i"],["b","b"],["s","s"],["t","t"]],e:["i est une voyelle.","i حرف علة."]},
+{q:["Laquelle est une consonne ?","أيها حرف ساكن؟"],o:[["m","m"],["a","a"],["e","e"],["o","o"]],e:["m est une consonne.","m حرف ساكن."]},
+{q:["Combien y a-t-il de voyelles (sans y) ?","كم عدد حروف العلة (بدون y)؟"],o:[["5","5"],["4","4"],["6","6"],["3","3"]],e:["a, e, i, o, u.","a، e، i، o، u."]},
+{q:["Dans « sac », la voyelle est :","في كلمة «sac» حرف العلة هو:"],o:[["a","a"],["s","s"],["c","c"]],e:["s-a-c.","s-a-c."]}],
+g:{p:["Touche la voyelle entendue.","المس حرف العلة الذي تسمعه."],rounds:[
+{opts:[["o","o"],["a","a"],["u","u"]],ok:1,say:["la voyelle a","حرف العلة a"]},
+{opts:[["i","i"],["e","e"],["u","u"]],ok:2,say:["la voyelle u","حرف العلة u"]},
+{opts:[["a","a"],["e","e"],["i","i"]],ok:1,say:["la voyelle e","حرف العلة e"]},
+{opts:[["u","u"],["o","o"],["i","i"]],ok:1,say:["la voyelle o","حرف العلة o"]}]}},
+{n:["Les syllabes simples","المقاطع البسيطة"],
+notes:{fr:["Une consonne + une voyelle = une syllabe : b + a = ba.","On lit : ba, be, bi, bo, bu.","Lire des syllabes aide à lire des mots : bateau = ba-teau."],
+ar:["حرف ساكن + حرف علة = مقطع: b + a = ba.","نقرأ: ba، be، bi، bo، bu.","قراءة المقاطع تساعد على قراءة الكلمات."]},
+qs:[
+{q:["b + a = ?","b + a = ؟"],o:[["ba","ba"],["ab","ab"],["bo","bo"],["be","be"]],e:["b + a = ba.","b + a = ba."]},
+{q:["m + i = ?","m + i = ؟"],o:[["mi","mi"],["ma","ma"],["im","im"],["mo","mo"]],e:["m + i = mi.","m + i = mi."]},
+{q:["Quelle syllabe entends-tu : « lo » ?","أي مقطع تسمع: «lo»؟"],o:[["lo","lo"],["la","la"],["li","li"],["lu","lu"]],e:["l + o = lo.","l + o = lo."]},
+{q:["s + u = ?","s + u = ؟"],o:[["su","su"],["si","si"],["us","us"],["sa","sa"]],e:["s + u = su.","s + u = su."]}],
+g:{p:["Écoute la syllabe et touche-la.","استمع إلى المقطع والمسه."],rounds:[
+{opts:[["ba","ba"],["bo","bo"],["bi","bi"]],ok:2,say:["bi","bi"]},
+{opts:[["ma","ma"],["mi","mi"],["mo","mo"]],ok:0,say:["ma","ma"]},
+{opts:[["lu","lu"],["la","la"],["lo","lo"]],ok:0,say:["lu","lu"]},
+{opts:[["se","se"],["sa","sa"],["su","su"]],ok:1,say:["sa","sa"]}]}},
+{n:["Vocabulaire : la classe","المفردات: القسم"],
+notes:{fr:["Dans la classe il y a : un tableau, un cahier, un crayon, une gomme, une règle, un cartable.","Le maître ou la maîtresse écrit au tableau.","On range ses affaires dans le cartable."],
+ar:["في القسم يوجد: السبورة (tableau)، الكراس (cahier)، القلم (crayon)، الممحاة (gomme)، المسطرة (règle)، المحفظة (cartable).","الأستاذ يكتب على السبورة.","نرتب أغراضنا في المحفظة."]},
+qs:[
+{q:["Pour écrire sur le cahier on utilise :","للكتابة على الكراس نستعمل:"],o:[["un crayon","crayon (قلم)"],["une gomme","gomme (ممحاة)"],["un cartable","cartable (محفظة)"]],e:["On écrit avec un crayon.","نكتب بالقلم."]},
+{q:["Pour effacer on utilise :","للمسح نستعمل:"],o:[["une gomme","gomme (ممحاة)"],["une règle","règle (مسطرة)"],["un cahier","cahier (كراس)"]],e:["La gomme efface.","الممحاة تمسح."]},
+{q:["Le maître écrit sur :","الأستاذ يكتب على:"],o:[["le tableau","tableau (السبورة)"],["la gomme","gomme (الممحاة)"],["le cartable","cartable (المحفظة)"]],e:["Sur le tableau.","على السبورة."]},
+{q:["Pour tracer une ligne droite :","لرسم خط مستقيم:"],o:[["une règle","règle (مسطرة)"],["une gomme","gomme (ممحاة)"],["un cahier","cahier (كراس)"]],e:["Avec la règle.","بالمسطرة."]}],
+g:{p:["Écoute et touche le bon mot.","استمع والمس الكلمة الصحيحة."],rounds:[
+{opts:[["le crayon","القلم"],["la règle","المسطرة"],["la gomme","الممحاة"]],ok:1,say:["la règle","règle"]},
+{opts:[["le cartable","المحفظة"],["le tableau","السبورة"],["le cahier","الكراس"]],ok:1,say:["le tableau","tableau"]},
+{opts:[["la gomme","الممحاة"],["le crayon","القلم"],["le cartable","المحفظة"]],ok:0,say:["la gomme","gomme"]},
+{opts:[["le cahier","الكراس"],["le tableau","السبورة"],["la règle","المسطرة"]],ok:0,say:["le cahier","cahier"]}]}},
+{n:["Vocabulaire : la famille","المفردات: الأسرة"],
+notes:{fr:["Le père, la mère, le frère, la sœur, le bébé.","Le père et la mère sont les parents.","Le frère est un garçon, la sœur est une fille."],
+ar:["الأب (père)، الأم (mère)، الأخ (frère)، الأخت (sœur)، الطفل الرضيع (bébé).","الأب والأم هما الوالدان (parents).","الأخ ولد، والأخت بنت."]},
+qs:[
+{q:["« La mère » en arabe veut dire :","«La mère» بالعربية تعني:"],o:[["الأم","الأم"],["الأب","الأب"],["الأخت","الأخت"]],e:["mère = الأم.","mère = الأم."]},
+{q:["« Le frère » c'est :","«Le frère» هو:"],o:[["un garçon","ولد"],["une fille","بنت"],["un bébé","رضيع"]],e:["Frère = أخ.","frère = الأخ."]},
+{q:["Le père et la mère sont :","الأب والأم هما:"],o:[["les parents","الوالدان"],["les frères","الإخوة"],["les bébés","الرضع"]],e:["Père + mère = parents.","الأب + الأم = الوالدان."]},
+{q:["« La sœur » en arabe veut dire :","«La sœur» بالعربية تعني:"],o:[["الأخت","الأخت"],["الأم","الأم"],["الأب","الأب"]],e:["sœur = الأخت.","sœur = الأخت."]}],
+g:{p:["Écoute et touche le bon mot.","استمع والمس الكلمة الصحيحة."],rounds:[
+{opts:[["le père","الأب"],["la mère","الأم"],["le bébé","الرضيع"]],ok:1,say:["la mère","mère"]},
+{opts:[["la sœur","الأخت"],["le frère","الأخ"],["le père","الأب"]],ok:0,say:["la sœur","sœur"]},
+{opts:[["le frère","الأخ"],["le bébé","الرضيع"],["la mère","الأم"]],ok:1,say:["le bébé","bébé"]},
+{opts:[["la mère","الأم"],["la sœur","الأخت"],["le père","الأب"]],ok:2,say:["le père","père"]}]}}
+]};
+
+const LI={fr:0,ar:1};let lang=SUBJ.only||'fr',les=0,picked={},shown=false,grnd=0,gscore=0,glock=false;
+if(!SUBJ.only&&location.hash==='#ar')lang='ar';
+const $=id=>document.getElementById(id);
+const T={fr:{sub:"Leçons et exercices d'entraînement. Contenu original, pas un manuel officiel.",les:"La leçon",game:"Le jeu",show:"Voir les réponses",reset:"Recommencer",score:"Score",q:"Question",lv:["Facile","Moyen"],why:"Explication : ",snd:"🔊 Écouter",mt:"Traduction arabe automatique (bouton العربية) : à faire relire par un enseignant.",foot:"9raSmart · entraînement pour les élèves (CP). Contenu original, pas des sujets officiels.",play:"Rejouer",well:"Bravo !",again:"Essaie encore"},
+ar:{sub:"دروس وتمارين تدريبية. محتوى من إعدادنا وليس مقررا رسميا.",les:"الدرس",game:"اللعبة",show:"إظهار الأجوبة",reset:"إعادة المحاولة",score:"النتيجة",q:"السؤال",lv:["سهل","متوسط"],why:"التعليل: ",snd:"🔊 استمع",mt:"الترجمة العربية آلية وتحتاج إلى مراجعة أستاذ قبل الاعتماد النهائي.",foot:"9raSmart · تدريب للتلاميذ (السنة الأولى ابتدائي). محتوى من إعدادنا وليس من أوراق رسمية.",play:"العب من جديد",well:"أحسنت!",again:"حاول مرة أخرى"}};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drw(spec){if(!spec)return'';const[t,v]=spec.split(':');
+if(t=='dots'){let h='';for(let i=0;i<+v;i++)h+='<span class="dot"></span>';return h}
+if(t=='dotsb'){const[a,b]=v.split(',');let h='';for(let i=0;i<+a;i++)h+='<span class="dot"></span>';for(let i=0;i<+b;i++)h+='<span class="dot b"></span>';return h}
+if(t=='sh')return `<span class="shp ${v}"></span>`;
+if(t=='co')return `<span class="disc" style="background:${v}"></span>`;
+return ''}
+function speak(txt,l){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/…/g,' '));const ll=l||lang;u.lang=ll=='ar'?'ar-SA':ll=='en'?'en-US':'fr-FR';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(ll));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function render(){const t=T[lang],L=SUBJ.lessons[les];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=SUBJ.t[lang];$('sub').textContent=t.sub;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;$('mtnote').textContent=t.mt;
+$('ls').innerHTML=SUBJ.lessons.map((l,i)=>`<option value="${i}"${i==les?' selected':''}>${i+1}. ${l.n[LI[lang]]}</option>`).join('');
+const prep=L.qs.map((x,k)=>{const idx=shuf(x.o.map((_,j)=>j),les*100+k*7+3);return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});
+let sc=0;prep.forEach((x,k)=>{if(picked[k]===x.a)sc++});
+let h=`<div class="lesson"><div class="lt">${t.les} : ${L.n[LI[lang]]}</div><ul>${L.notes[lang].map(n=>'<li>'+n+'</li>').join('')}${L.big?'<li class="big">'+L.big[lang]+'</li>':''}</ul></div>`;
+h+=`<div class="game"><div class="gp">🎮 ${t.game} : ${L.g.p[LI[lang]]} <button class="snd" onclick="speak(L.g.p[LI[lang]])">${t.snd}</button></div><div id="gapp"></div><div class="gmsg" id="gmsg"></div></div>`;
+h+=`<div class="score"><span>${lang=='fr'?'Exercices':'التمارين'}</span><span class="badge" dir="ltr">${t.score}: ${sc} / ${prep.length}</span></div>`;
+prep.forEach((x,k)=>{const p=picked[k],done=shown||p!==undefined,lv=k<3?0:1;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${k+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${x.q[LI[lang]]}</div><button class="snd" onclick="speak(PREP(${k}).q[LI[lang]])">${t.snd}</button>`+x.opts.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick(${k},${i})"><span>${'ABCD'[i]}.</span><span>${o[LI[lang]]}</span>${SUBJ.optlang?`<span class="snd" onclick="event.stopPropagation();speak('${String(o[0]).replace(/'/g,"\\'")}','${SUBJ.optlang}')">🔊</span>`:''}</button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${x.e[LI[lang]]}</div></div>`});
+$('app').innerHTML=h;window.PREP=k=>prep[k];renderGame()}
+function renderGame(){const t=T[lang],G=SUBJ.lessons[les].g,app2=$('gapp');grnd=0;gscore=0;glock=false;window._gs=shuf(G.rounds.map((_,i)=>i),les*31+5);
+function round(){const r=G.rounds[window._gs[grnd]],ok=r.ok;
+const opts=r.ospec?r.opts.map((o,i)=>({l:o,s:r.ospec[i]})):r.opts.map(o=>({l:o,s:null}));
+const idx=shuf(opts.map((_,i)=>i),les*977+grnd*13+7);
+let h=r.show?`<div class="gshow">${drw(r.show)}</div>`:'';
+h+='<div class="cards">'+idx.map(i=>`<button class="card" data-i="${i}">${opts[i].s?drw(opts[i].s):''}<span>${opts[i].l[LI[lang]]}</span></button>`).join('')+'</div>';
+app2.innerHTML=h;$('gmsg').textContent='';
+if(r.say)speak(r.say[LI[lang]],SUBJ.optlang||undefined);
+[...app2.querySelectorAll('.card')].forEach(c=>c.onclick=()=>{if(glock)return;glock=true;const i=+c.dataset.i;
+if(i===ok){c.classList.add('ok');gscore++}else{c.classList.add('no');[...app2.querySelectorAll('.card')].forEach(x=>{if(+x.dataset.i===ok)x.classList.add('ok')})}
+setTimeout(()=>{grnd++;if(grnd<window._gs.length){glock=false;round()}else{$('gmsg').innerHTML=`${t.well} ${gscore}/${window._gs.length} <button class="snd" id="gagain">${t.play}</button>`;$('gagain').onclick=()=>renderGame()}},950)})}
+round()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;picked={};shown=false;render();scrollTo(0,0)};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script></body></html>

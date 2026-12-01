@@ -1,0 +1,151 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التربية الإسلامية CP · 9raSmart</title><link rel="icon" type="image/png" href="./3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:21px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit;font-weight:700}
+.note{font-size:12.5px;color:#a45a00;background:#fff7ee;border:1px solid #f5dfc0;border-radius:10px;padding:8px 10px;margin-top:10px}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson .lt{padding:13px;background:#fff7ee;color:var(--b);font-weight:700}
+.lesson ul{padding:10px 30px 6px;font-size:16px}.lesson li{margin:8px 0}
+.big{font-size:26px;letter-spacing:2px;list-style:none}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}
+.qt{font-weight:700;margin-bottom:6px;font-size:17px}
+.snd{margin-top:6px;padding:6px 14px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:11px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;color:inherit;align-items:center}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.game{margin-top:14px;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px}
+.gp{font-weight:700;font-size:17px;margin-bottom:8px}
+.gshow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:12px;background:#f8fafd;border-radius:12px;margin-bottom:10px;min-height:52px;align-items:center}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--o);display:inline-block}
+.dot.b{background:var(--b)}
+.cards{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.card{min-width:64px;padding:12px 10px;border:2px solid var(--bd);background:#fff;border-radius:14px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px}
+.card .cl{font-size:13px;font-weight:600;color:#5a6a8a}
+.card:disabled{cursor:default}.card.ok{background:var(--ok);border-color:var(--okb)}.card.no{background:var(--bad);border-color:var(--badb)}
+.shp{width:34px;height:34px;background:var(--b)}
+.shp.circle{border-radius:50%}.shp.triangle{width:0;height:0;background:none;border-left:19px solid transparent;border-right:19px solid transparent;border-bottom:33px solid var(--b)}.shp.rect{width:44px}
+.disc{width:34px;height:34px;border-radius:50%;border:1px solid #999}
+.gmsg{text-align:center;font-weight:700;margin-top:10px;min-height:24px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="./3-owl192.png" alt=""><span>9raSmart</span></a><div class="langs" id="langs" style="display:none"><button data-l="fr" class="on">Français</button><button data-l="ar">العربية</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="acts"><button id="show"></button><button id="reset"></button></div><div class="note" id="mtnote" style="display:none"></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SUBJ={only:"ar",t:{fr:"التربية الإسلامية · السنة الأولى ابتدائي",ar:"التربية الإسلامية · السنة الأولى ابتدائي"},lessons:[
+{n:["سورة الفاتحة","سورة الفاتحة"],
+notes:{fr:["سورة الفاتحة هي أول سورة في القرآن الكريم، وعدد آياتها سبع.","نقرؤها في كل صلاة.","نحفظها ونرددها مع الأستاذ."],ar:["سورة الفاتحة هي أول سورة في القرآن الكريم، وعدد آياتها سبع.","نقرؤها في كل صلاة.","نحفظها ونرددها مع الأستاذ."]},
+big:{fr:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾",ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾"},
+qs:[
+{q:["أول سورة في القرآن الكريم هي:","أول سورة في القرآن الكريم هي:"],o:[["الفاتحة","الفاتحة"],["الإخلاص","الإخلاص"],["الناس","الناس"]],e:["الفاتحة هي أول سورة.","الفاتحة هي أول سورة."]},
+{q:["عدد آيات سورة الفاتحة:","عدد آيات سورة الفاتحة:"],o:[["7","7"],["5","5"],["3","3"],["10","10"]],e:["سبع آيات.","سبع آيات."]},
+{q:["نقرأ الفاتحة في:","نقرأ الفاتحة في:"],o:[["كل صلاة","كل صلاة"],["رمضان فقط","رمضان فقط"],["العيد فقط","العيد فقط"]],e:["في كل ركعة من الصلاة.","في كل ركعة من الصلاة."]},
+{q:["«الْحَمْدُ لِلَّهِ» تعني:","«الْحَمْدُ لِلَّهِ» تعني:"],o:[["نشكر الله ونحمده","نشكر الله ونحمده"],["ننام","ننام"],["نلعب","نلعب"]],e:["الحمد لله = الشكر لله.","الحمد لله = الشكر لله."]}],
+g:{p:["المس الجواب الصحيح.","المس الجواب الصحيح."],rounds:[
+{opts:[["الفاتحة","الفاتحة"],["الناس","الناس"],["الفلق","الفلق"]],ok:0,say:["ما أول سورة في القرآن؟","ما أول سورة في القرآن؟"]},
+{opts:[["3","3"],["7","7"],["10","10"]],ok:1,say:["كم عدد آيات الفاتحة؟","كم عدد آيات الفاتحة؟"]}]}},
+{n:["قصار السور: الإخلاص والفلق والناس","قصار السور: الإخلاص والفلق والناس"],
+notes:{fr:["سورة الإخلاص: قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾","سورة الفلق وسورة الناس نستعيذ بهما بالله.","نحفظ هذه السور القصيرة ونقرؤها في الصلاة."],ar:["سورة الإخلاص: قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾","سورة الفلق وسورة الناس نستعيذ بهما بالله.","نحفظ هذه السور القصيرة ونقرؤها في الصلاة."]},
+big:{fr:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ · قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾",ar:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ · قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾"},
+qs:[
+{q:["سورة الإخلاص تبدأ بـ:","سورة الإخلاص تبدأ بـ:"],o:[["قُلْ هُوَ اللَّهُ أَحَدٌ","قُلْ هُوَ اللَّهُ أَحَدٌ"],["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","قُلْ أَعُوذُ بِرَبِّ النَّاسِ"],["الْحَمْدُ لِلَّهِ","الْحَمْدُ لِلَّهِ"]],e:["قل هو الله أحد.","قل هو الله أحد."]},
+{q:["عدد آيات سورة الإخلاص:","عدد آيات سورة الإخلاص:"],o:[["4","4"],["7","7"],["6","6"]],e:["أربع آيات.","أربع آيات."]},
+{q:["سورة الناس تبدأ بـ:","سورة الناس تبدأ بـ:"],o:[["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","قُلْ أَعُوذُ بِرَبِّ النَّاسِ"],["قُلْ هُوَ اللَّهُ أَحَدٌ","قُلْ هُوَ اللَّهُ أَحَدٌ"],["بِسْمِ اللَّهِ الرَّحْمَٰنِ","بِسْمِ اللَّهِ الرَّحْمَٰنِ"]],e:["قل أعوذ برب الناس.","قل أعوذ برب الناس."]},
+{q:["نستعيذ بالله بسورتي:","نستعيذ بالله بسورتي:"],o:[["الفلق والناس","الفلق والناس"],["الفاتحة والإخلاص","الفاتحة والإخلاص"]],e:["الفلق والناس.","الفلق والناس."]}],
+g:{p:["استمع والمس اسم السورة.","استمع والمس اسم السورة."],rounds:[
+{opts:[["الإخلاص","الإخلاص"],["الفلق","الفلق"],["الناس","الناس"]],ok:0,say:["المس سورة الإخلاص","المس سورة الإخلاص"]},
+{opts:[["الناس","الناس"],["الفلق","الفلق"],["الفاتحة","الفاتحة"]],ok:1,say:["المس سورة الفلق","المس سورة الفلق"]},
+{opts:[["الفلق","الفلق"],["الإخلاص","الإخلاص"],["الناس","الناس"]],ok:2,say:["المس سورة الناس","المس سورة الناس"]}]}},
+{n:["البسملة وآداب التحية","البسملة وآداب التحية"],
+notes:{fr:["نبدأ كل عمل بـ«بِسْمِ اللَّهِ».","تحية المسلم: «السَّلَامُ عَلَيْكُمْ»، ونجيب: «وَعَلَيْكُمُ السَّلَامُ».","التحية الطيبة تنشر المحبة بين الناس."],ar:["نبدأ كل عمل بـ«بِسْمِ اللَّهِ».","تحية المسلم: «السَّلَامُ عَلَيْكُمْ»، ونجيب: «وَعَلَيْكُمُ السَّلَامُ».","التحية الطيبة تنشر المحبة بين الناس."]},
+big:{fr:"بِسْمِ اللَّهِ · السَّلَامُ عَلَيْكُمْ · وَعَلَيْكُمُ السَّلَامُ",ar:"بِسْمِ اللَّهِ · السَّلَامُ عَلَيْكُمْ · وَعَلَيْكُمُ السَّلَامُ"},
+qs:[
+{q:["قبل الأكل نقول:","قبل الأكل نقول:"],o:[["بِسْمِ اللَّهِ","بِسْمِ اللَّهِ"],["مع السلامة","مع السلامة"],["تصبح على خير","تصبح على خير"]],e:["نبدأ بالبسملة.","نبدأ بالبسملة."]},
+{q:["تحية المسلم هي:","تحية المسلم هي:"],o:[["السَّلَامُ عَلَيْكُمْ","السَّلَامُ عَلَيْكُمْ"],["صباح الخير فقط","صباح الخير فقط"],["مرحبا فقط","مرحبا فقط"]],e:["السلام عليكم.","السلام عليكم."]},
+{q:["نجيب على «السلام عليكم» بـ:","نجيب على «السلام عليكم» بـ:"],o:[["وَعَلَيْكُمُ السَّلَامُ","وَعَلَيْكُمُ السَّلَامُ"],["بِسْمِ اللَّهِ","بِسْمِ اللَّهِ"],["الْحَمْدُ لِلَّهِ","الْحَمْدُ لِلَّهِ"]],e:["وعليكم السلام.","وعليكم السلام."]},
+{q:["نقول «بسم الله» قبل:","نقول «بسم الله» قبل:"],o:[["كل عمل","كل عمل"],["النوم فقط","النوم فقط"],["اللعب فقط","اللعب فقط"]],e:["قبل كل عمل.","قبل كل عمل."]}],
+g:{p:["المس الجواب الصحيح.","المس الجواب الصحيح."],rounds:[
+{opts:[["بِسْمِ اللَّهِ","بِسْمِ اللَّهِ"],["الْحَمْدُ لِلَّهِ","الْحَمْدُ لِلَّهِ"]],ok:0,say:["ماذا نقول قبل الأكل؟","ماذا نقول قبل الأكل؟"]},
+{opts:[["وَعَلَيْكُمُ السَّلَامُ","وَعَلَيْكُمُ السَّلَامُ"],["بِسْمِ اللَّهِ","بِسْمِ اللَّهِ"]],ok:0,say:["كيف نجيب على السلام؟","كيف نجيب على السلام؟"]}]}},
+{n:["أدعية اليوم والليلة","أدعية اليوم والليلة"],
+notes:{fr:["قبل النوم: «بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا».","عند الاستيقاظ: «الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ».","بعد الأكل نقول: «الْحَمْدُ لِلَّهِ»."],ar:["قبل النوم: «بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا».","عند الاستيقاظ: «الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ».","بعد الأكل نقول: «الْحَمْدُ لِلَّهِ»."]},
+qs:[
+{q:["دعاء النوم هو:","دعاء النوم هو:"],o:[["بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا"],["بِسْمِ اللَّهِ","بِسْمِ اللَّهِ"],["السَّلَامُ عَلَيْكُمْ","السَّلَامُ عَلَيْكُمْ"]],e:["باسمك اللهم أموت وأحيا.","باسمك اللهم أموت وأحيا."]},
+{q:["بعد الأكل نقول:","بعد الأكل نقول:"],o:[["الْحَمْدُ لِلَّهِ","الْحَمْدُ لِلَّهِ"],["بِسْمِ اللَّهِ فقط","بِسْمِ اللَّهِ فقط"]],e:["الحمد لله بعد الأكل.","الحمد لله بعد الأكل."]},
+{q:["عند الاستيقاظ من النوم نحمد:","عند الاستيقاظ من النوم نحمد:"],o:[["الله","الله"],["أحدا غير الله","أحدا غير الله"]],e:["الحمد لله الذي أحيانا.","الحمد لله الذي أحيانا."]},
+{q:["الدعاء هو:","الدعاء هو:"],o:[["أن نطلب من الله الخير","أن نطلب من الله الخير"],["أغنية","أغنية"],["لعبة","لعبة"]],e:["الدعاء طلب من الله.","الدعاء طلب من الله."]}],
+g:{p:["المس الدعاء المناسب.","المس الدعاء المناسب."],rounds:[
+{opts:[["بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا"],["بِسْمِ اللَّهِ","بِسْمِ اللَّهِ"]],ok:0,say:["ما دعاء النوم؟","ما دعاء النوم؟"]},
+{opts:[["الْحَمْدُ لِلَّهِ","الْحَمْدُ لِلَّهِ"],["السَّلَامُ عَلَيْكُمْ","السَّلَامُ عَلَيْكُمْ"]],ok:0,say:["ماذا نقول بعد الأكل؟","ماذا نقول بعد الأكل؟"]}]}},
+{n:["بر الوالدين","بر الوالدين"],
+notes:{fr:["نطيع أباك وأمك ونكلمهما بكلام طيب.","نساعدهما في البيت ولا نرفع صوتنا عليهما.","الله يحب من يبر والديه."],ar:["نطيع أباك وأمك ونكلمهما بكلام طيب.","نساعدهما في البيت ولا نرفع صوتنا عليهما.","الله يحب من يبر والديه."]},
+qs:[
+{q:["بر الوالدين يعني:","بر الوالدين يعني:"],o:[["طاعتهما واحترامهما","طاعتهما واحترامهما"],["رفع الصوت عليهما","رفع الصوت عليهما"],["عدم سماع كلامهما","عدم سماع كلامهما"]],e:["البر = الطاعة والاحترام.","البر = الطاعة والاحترام."]},
+{q:["عندما تطلب مني أمي المساعدة:","عندما تطلب مني أمي المساعدة:"],o:[["أساعدها فورا","أساعدها فورا"],["أرفض","أرفض"],["أغضب","أغضب"]],e:["نساعد الوالدين.","نساعد الوالدين."]},
+{q:["الكلام مع الوالدين يكون:","الكلام مع الوالدين يكون:"],o:[["طيبا ولطيفا","طيبا ولطيفا"],["قاسيا","قاسيا"],["بصوت عال","بصوت عال"]],e:["نكلمهما بلطف.","نكلمهما بلطف."]},
+{q:["الله يحب:","الله يحب:"],o:[["من يبر والديه","من يبر والديه"],["من يعصي والديه","من يعصي والديه"]],e:["الله يحب البار.","الله يحب البار."]}],
+g:{p:["المس التصرف الصحيح.","المس التصرف الصحيح."],rounds:[
+{opts:[["مساعدة الأم","مساعدة الأم"],["الصراخ عليها","الصراخ عليها"]],ok:0,say:["ما التصرف الصحيح؟","ما التصرف الصحيح؟"]},
+{opts:[["طاعة الأب","طاعة الأب"],["عصيانه","عصيانه"]],ok:0,say:["ما التصرف الصحيح؟","ما التصرف الصحيح؟"]}]}}
+]};
+
+const LI={fr:0,ar:1};let lang=SUBJ.only||'fr',les=0,picked={},shown=false,grnd=0,gscore=0,glock=false;
+if(!SUBJ.only&&location.hash==='#ar')lang='ar';
+const $=id=>document.getElementById(id);
+const T={fr:{sub:"Leçons et exercices d'entraînement. Contenu original, pas un manuel officiel.",les:"La leçon",game:"Le jeu",show:"Voir les réponses",reset:"Recommencer",score:"Score",q:"Question",lv:["Facile","Moyen"],why:"Explication : ",snd:"🔊 Écouter",mt:"Traduction arabe automatique (bouton العربية) : à faire relire par un enseignant.",foot:"9raSmart · entraînement pour les élèves (CP). Contenu original, pas des sujets officiels.",play:"Rejouer",well:"Bravo !",again:"Essaie encore"},
+ar:{sub:"دروس وتمارين تدريبية. محتوى من إعدادنا وليس مقررا رسميا.",les:"الدرس",game:"اللعبة",show:"إظهار الأجوبة",reset:"إعادة المحاولة",score:"النتيجة",q:"السؤال",lv:["سهل","متوسط"],why:"التعليل: ",snd:"🔊 استمع",mt:"الترجمة العربية آلية وتحتاج إلى مراجعة أستاذ قبل الاعتماد النهائي.",foot:"9raSmart · تدريب للتلاميذ (السنة الأولى ابتدائي). محتوى من إعدادنا وليس من أوراق رسمية.",play:"العب من جديد",well:"أحسنت!",again:"حاول مرة أخرى"}};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drw(spec){if(!spec)return'';const[t,v]=spec.split(':');
+if(t=='dots'){let h='';for(let i=0;i<+v;i++)h+='<span class="dot"></span>';return h}
+if(t=='dotsb'){const[a,b]=v.split(',');let h='';for(let i=0;i<+a;i++)h+='<span class="dot"></span>';for(let i=0;i<+b;i++)h+='<span class="dot b"></span>';return h}
+if(t=='sh')return `<span class="shp ${v}"></span>`;
+if(t=='co')return `<span class="disc" style="background:${v}"></span>`;
+return ''}
+function speak(txt,l){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/…/g,' '));const ll=l||lang;u.lang=ll=='ar'?'ar-SA':ll=='en'?'en-US':'fr-FR';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(ll));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function render(){const t=T[lang],L=SUBJ.lessons[les];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=SUBJ.t[lang];$('sub').textContent=t.sub;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;$('mtnote').textContent=t.mt;
+$('ls').innerHTML=SUBJ.lessons.map((l,i)=>`<option value="${i}"${i==les?' selected':''}>${i+1}. ${l.n[LI[lang]]}</option>`).join('');
+const prep=L.qs.map((x,k)=>{const idx=shuf(x.o.map((_,j)=>j),les*100+k*7+3);return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});
+let sc=0;prep.forEach((x,k)=>{if(picked[k]===x.a)sc++});
+let h=`<div class="lesson"><div class="lt">${t.les} : ${L.n[LI[lang]]}</div><ul>${L.notes[lang].map(n=>'<li>'+n+'</li>').join('')}${L.big?'<li class="big">'+L.big[lang]+'</li>':''}</ul></div>`;
+h+=`<div class="game"><div class="gp">🎮 ${t.game} : ${L.g.p[LI[lang]]} <button class="snd" onclick="speak(L.g.p[LI[lang]])">${t.snd}</button></div><div id="gapp"></div><div class="gmsg" id="gmsg"></div></div>`;
+h+=`<div class="score"><span>${lang=='fr'?'Exercices':'التمارين'}</span><span class="badge" dir="ltr">${t.score}: ${sc} / ${prep.length}</span></div>`;
+prep.forEach((x,k)=>{const p=picked[k],done=shown||p!==undefined,lv=k<3?0:1;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${k+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${x.q[LI[lang]]}</div><button class="snd" onclick="speak(PREP(${k}).q[LI[lang]])">${t.snd}</button>`+x.opts.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick(${k},${i})"><span>${'ABCD'[i]}.</span><span>${o[LI[lang]]}</span>${SUBJ.optlang?`<span class="snd" onclick="event.stopPropagation();speak('${String(o[0]).replace(/'/g,"\\'")}','${SUBJ.optlang}')">🔊</span>`:''}</button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${x.e[LI[lang]]}</div></div>`});
+$('app').innerHTML=h;window.PREP=k=>prep[k];renderGame()}
+function renderGame(){const t=T[lang],G=SUBJ.lessons[les].g,app2=$('gapp');grnd=0;gscore=0;glock=false;window._gs=shuf(G.rounds.map((_,i)=>i),les*31+5);
+function round(){const r=G.rounds[window._gs[grnd]],ok=r.ok;
+const opts=r.ospec?r.opts.map((o,i)=>({l:o,s:r.ospec[i]})):r.opts.map(o=>({l:o,s:null}));
+const idx=shuf(opts.map((_,i)=>i),les*977+grnd*13+7);
+let h=r.show?`<div class="gshow">${drw(r.show)}</div>`:'';
+h+='<div class="cards">'+idx.map(i=>`<button class="card" data-i="${i}">${opts[i].s?drw(opts[i].s):''}<span>${opts[i].l[LI[lang]]}</span></button>`).join('')+'</div>';
+app2.innerHTML=h;$('gmsg').textContent='';
+if(r.say)speak(r.say[LI[lang]],SUBJ.optlang||undefined);
+[...app2.querySelectorAll('.card')].forEach(c=>c.onclick=()=>{if(glock)return;glock=true;const i=+c.dataset.i;
+if(i===ok){c.classList.add('ok');gscore++}else{c.classList.add('no');[...app2.querySelectorAll('.card')].forEach(x=>{if(+x.dataset.i===ok)x.classList.add('ok')})}
+setTimeout(()=>{grnd++;if(grnd<window._gs.length){glock=false;round()}else{$('gmsg').innerHTML=`${t.well} ${gscore}/${window._gs.length} <button class="snd" id="gagain">${t.play}</button>`;$('gagain').onclick=()=>renderGame()}},950)})}
+round()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;picked={};shown=false;render();scrollTo(0,0)};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script></body></html>
