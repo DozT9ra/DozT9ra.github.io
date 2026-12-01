@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>9raSmart</title>
+<style>body{font-family:system-ui,sans-serif;background:#f4f6fb;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}a{color:#2563eb}p{text-align:center}</style></head>
+<body><p id="m">كنحمل الصفحة...</p>
+<script>
+(async function(){
+  const SUPA_URL='https://gcsopaaztaksghkaoqvm.supabase.co';
+  const SUPA_KEY='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
+  const m=document.getElementById('m');
+  const fail=t=>{m.innerHTML=t+'<br><br><a href="doroos.html">رجع للدخول</a>'};
+  let s=null; try{s=JSON.parse(localStorage.getItem('pay_session')||'null')}catch(e){}
+  const name=new URLSearchParams(location.search).get('p');
+  if(!s||!name) return fail('خاصك تدخل بالكود أولا.');
+  try{
+    const r=await fetch(SUPA_URL+'/functions/v1/play',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPA_KEY},body:JSON.stringify({token:s.token,page:name})});
+    const d=await r.json();
+    if(!d.ok){ if(d.error==='no_session'){localStorage.removeItem('pay_session');return fail('الجلسة سالات. دخل من جديد.')} return fail('هاد الصفحة ما مفعلاش فحسابك.') }
+    const h=await (await fetch(d.url)).text();
+    document.open(); document.write(h); document.close();
+  }catch(e){ fail('وقع مشكل فالتحميل. عاود.') }
+})();
+</script></body></html>
