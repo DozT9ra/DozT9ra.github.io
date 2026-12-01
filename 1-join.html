@@ -1,0 +1,84 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الانضمام · دوز تقرى</title><link rel="icon" href="./logo.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}:root{--o:#df7102;--b:#012d76}
+body{font-family:Cairo,system-ui,sans-serif;color:#0f1b3a;background:linear-gradient(#eef3fc 0,#f8f9fc 280px);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+.bar{display:flex;justify-content:space-between;align-items:center}
+.bar img{width:90px;height:auto}
+.lang button{font:inherit;border:1px solid #dfe5f2;background:#fff;color:var(--b);border-radius:999px;padding:4px 14px;cursor:pointer}
+.lang button.on{background:var(--b);color:#fff;border-color:var(--b)}
+h1{text-align:center;color:var(--b);font-size:1.7rem;margin:26px 0 6px}
+.sub{text-align:center;color:#5b6785;margin-bottom:22px}
+.card{display:flex;align-items:center;gap:16px;width:100%;font:inherit;color:inherit;text-align:start;background:#fff;border:1px solid #e2e8f4;border-radius:20px;padding:16px;margin-bottom:14px;cursor:pointer;box-shadow:0 3px 12px #012d7612;transition:transform .12s,border-color .12s}
+.card:hover,.card:focus-visible{border-color:var(--o);outline:none}.card:active{transform:scale(.985)}
+.card svg{flex:none;width:92px;height:104px}
+.card strong{display:block;color:var(--b);font-size:1.2rem;margin-bottom:4px}
+.card span{color:#5b6785;font-size:.95rem;line-height:1.6}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #c9d2e6;margin-inline-start:auto}
+.card:hover .dot{background:var(--o);border-color:var(--o)}
+.note{margin-top:18px;background:#fff7ed;border:1px solid #f6d9b4;border-radius:14px;padding:12px 14px;color:#7a4a10;font-size:.88rem;line-height:1.7}
+.guest{display:block;text-align:center;margin-top:16px;color:var(--b);font-size:.95rem}
+.view{display:none}.view.on{display:block}
+.back{font:inherit;border:1px solid #dfe5f2;background:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;color:var(--b);margin:18px 0 0}
+form{background:#fff;border:1px solid #e2e8f4;border-radius:20px;padding:18px;box-shadow:0 3px 12px #012d7612}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:.88rem;font-weight:700;color:#0f1b3a;margin:12px 0 4px}label i{color:#d33;font-style:normal}
+input,select{width:100%;font:inherit;font-size:.92rem;padding:10px 14px;border:1px solid #dfe5f2;border-radius:999px;background:#fff;color:#0f1b3a}
+input:focus,select:focus{outline:2px solid #f6d9b4;border-color:var(--o)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.85rem;margin-top:16px}.chk input{width:auto;margin-top:4px}
+.btn{width:100%;margin-top:16px;border:0;border-radius:999px;background:var(--o);color:#fff;font:inherit;font-weight:700;padding:12px;cursor:pointer}
+.sw{text-align:center;margin-top:14px;font-size:.88rem;color:#5b6785}.sw a{color:var(--o);font-weight:700;cursor:pointer}
+.err{color:#c0392b;font-size:.85rem;margin-top:10px;min-height:1em;text-align:center}
+.ftitle{text-align:center;color:var(--b);font-size:1.4rem;margin:12px 0 2px}
+</style></head><body><div class="wrap">
+<div class="bar"><img src="./logo.png" alt=""><div class="lang"><button id="bar" class="on">العربية</button> <button id="bfr">Français</button></div></div>
+<div class="view on" id="v1"><h1 id="h">الانضمام إلى دوز تقرى</h1><p class="sub" id="s">اختر كيف تريد استعمال المنصة</p>
+<button class="card" data-r="student"><svg viewBox="0 0 92 104" aria-hidden="true"><circle cx="46" cy="30" r="20" fill="#f4c9a0"/><path d="M24 26c0-14 10-20 22-20s22 6 22 20c-6-6-14-9-22-9s-16 3-22 9z" fill="#4a2c17"/><circle cx="39" cy="31" r="2.4" fill="#222"/><circle cx="53" cy="31" r="2.4" fill="#222"/><path d="M40 39q6 6 12 0" stroke="#a8431f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 100c0-26 10-40 28-40s28 14 28 40z" fill="#df7102"/><rect x="30" y="68" width="32" height="26" rx="5" fill="#fff" stroke="#012d76" stroke-width="2.5"/><path d="M36 76h20M36 82h14" stroke="#012d76" stroke-width="2.5" stroke-linecap="round"/></svg><div><strong id="t1">تلميذ</strong><span id="d1">راجع دروسك وتمرن بأسئلة QCM في كل المواد</span></div><i class="dot"></i></button>
+<button class="card" data-r="teacher"><svg viewBox="0 0 92 104" aria-hidden="true"><circle cx="40" cy="28" r="19" fill="#e9b88a"/><path d="M22 24c0-12 8-18 18-18s18 6 18 18c-5-5-11-7-18-7s-13 2-18 7z" fill="#222"/><circle cx="33" cy="29" r="6" fill="none" stroke="#012d76" stroke-width="2"/><circle cx="47" cy="29" r="6" fill="none" stroke="#012d76" stroke-width="2"/><path d="M39 29h2" stroke="#012d76" stroke-width="2"/><path d="M34 40q6 5 12 0" stroke="#a8431f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M10 100c0-24 10-38 30-38s30 14 30 38z" fill="#1f6f6b"/><rect x="52" y="52" width="36" height="28" rx="3" fill="#fff" stroke="#012d76" stroke-width="2.5"/><path d="M58 62h24M58 70h16" stroke="#df7102" stroke-width="2.5" stroke-linecap="round"/><path d="M58 76l-14-6" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/></svg><div><strong id="t2">أستاذ</strong><span id="d2">شارك معرفتك وتابع أسئلة التمارين لتلاميذك</span></div><i class="dot"></i></button>
+<a class="guest" id="g" href="./index.html">تصفح بدون حساب</a>
+<div class="note" id="n">هذه الصفحة للاختيار فقط. إنشاء الحسابات وتسجيل الدخول غير متوفرين بعد، وكل المحتوى مفتوح بدون حساب.</div>
+</div></div>
+<div class="view" id="v2"><button class="back" id="bk" type="button">&#8592;</button>
+<h2 class="ftitle" id="ft"></h2><p class="sub" id="fs"></p>
+<form id="su" autocomplete="off"><div class="g2"><div><label><span data-k="fn"></span> <i>*</i></label><input name="fn" required></div><div><label><span data-k="ln"></span> <i>*</i></label><input name="ln" required></div></div>
+<div class="g2"><div><label data-k="gd"></label><select name="gd"><option value="">-</option><option value="m" data-k="gm"></option><option value="f" data-k="gf"></option></select></div><div><label data-k="bd"></label><input type="date" name="bd"></div></div>
+<label><span data-k="em"></span> <i>*</i></label><input type="email" name="em" required>
+<div class="g2"><div><label><span data-k="ph"></span> <i>*</i></label><input type="tel" name="ph" required></div><div><label data-k="ct"></label><input name="ct"></div></div>
+<div class="g2" id="tf"><div><label><span data-k="sj"></span> <i>*</i></label><select name="sj"><option value="" data-k="pick"></option><option data-k="s_ar"></option><option data-k="s_fr"></option><option data-k="s_en"></option><option data-k="s_ma"></option><option data-k="s_ph"></option><option data-k="s_sv"></option><option data-k="s_is"></option></select></div><div><label data-k="lv"></label><select name="lv"><option value="" data-k="pick"></option><option data-k="l_1"></option><option data-k="l_2"></option><option data-k="l_3"></option></select></div></div>
+<label><span data-k="pw"></span> <i>*</i></label><input type="password" name="pw" required minlength="6">
+<label class="chk"><input type="checkbox" required><span data-k="tm"></span></label>
+<div class="err" id="er"></div><button class="btn" type="submit" id="sb"></button>
+<p class="sw"><span data-k="al"></span> <a id="sl"></a></p></form>
+<div class="note" data-k="n2"></div></div>
+<div style="display:none"></div>
+<script>
+const T={ar:{dir:'rtl',h:'الانضمام إلى دوز تقرى',s:'اختر كيف تريد استعمال المنصة',t1:'تلميذ',d1:'راجع دروسك وتمرن بأسئلة QCM في كل المواد',t2:'أستاذ',d2:'شارك معرفتك وتابع أسئلة التمارين لتلاميذك',g:'تصفح بدون حساب',n:'هذه الصفحة للاختيار فقط. إنشاء الحسابات وتسجيل الدخول غير متوفرين بعد، وكل المحتوى مفتوح بدون حساب.'},
+fr:{dir:'ltr',h:'Rejoindre dozT9ra',s:'Choisissez comment utiliser la plateforme',t1:'Élève',d1:'Révisez vos leçons et entraînez-vous avec des QCM dans toutes les matières',t2:'Enseignant',d2:'Partagez vos connaissances et suivez les exercices pour vos élèves',g:'Parcourir sans compte',n:'Cette page sert seulement à choisir. La création de compte et la connexion ne sont pas encore disponibles ; tout le contenu est ouvert sans compte.'}};
+function setL(l){const x=T[l];document.documentElement.lang=l;document.documentElement.dir=x.dir;for(const k of['h','s','t1','d1','t2','d2','g','n'])document.getElementById(k).textContent=x[k];document.getElementById('bar').classList.toggle('on',l=='ar');document.getElementById('bfr').classList.toggle('on',l=='fr');try{localStorage.setItem('lang',l)}catch(e){}}
+document.getElementById('bar').onclick=()=>setL('ar');document.getElementById('bfr').onclick=()=>setL('fr');
+let l0='ar';try{l0=localStorage.getItem('lang')||'ar'}catch(e){}setL(l0);
+
+const F={ar:{sj:'المادة',lv:'المستويات',pick:'اختر',s_ar:'اللغة العربية',s_fr:'اللغة الفرنسية',s_en:'اللغة الإنجليزية',s_ma:'الرياضيات',s_ph:'الفيزياء والكيمياء',s_sv:'علوم الحياة والأرض',s_is:'التربية الإسلامية',l_1:'الأولى إعدادي',l_2:'الثانية إعدادي',l_3:'الثالثة إعدادي',fn:'الاسم الشخصي',ln:'الاسم العائلي',gd:'الجنس',gm:'ذكر',gf:'أنثى',bd:'تاريخ الازدياد',em:'البريد الإلكتروني',ph:'رقم الهاتف',ct:'المدينة',pw:'كلمة السر',tm:'أقبل شروط الاستعمال وسياسة الخصوصية',al:'عندك حساب؟',su:'إنشاء حساب',si:'تسجيل الدخول',s1:'أدخل معلوماتك لإنشاء حساب',s2:'أدخل بريدك وكلمة السر',b1:'التسجيل كتلميذ',b2:'التسجيل كأستاذ',b3:'دخول',na:'ليس عندك حساب؟',n2:'هذا الشكل فقط. لا يتم إرسال أو حفظ أي شيء على خادم، وكلمة السر لا تحفظ إطلاقا. يحفظ فقط اسمك ودورك في هذا المتصفح لتحية بسيطة.',bad:'املأ الحقول المطلوبة',nf:'لا يوجد ملف محلي بهذا البريد في هذا المتصفح'},
+fr:{sj:'Matière',lv:'Niveaux',pick:'Sélectionner',s_ar:'Arabe',s_fr:'Français',s_en:'Anglais',s_ma:'Mathématiques',s_ph:'Physique-chimie',s_sv:'SVT',s_is:'Éducation islamique',l_1:'1ère année collège',l_2:'2ème année collège',l_3:'3ème année collège',fn:'Prénom',ln:'Nom de famille',gd:'Genre',gm:'Homme',gf:'Femme',bd:'Date de naissance',em:'Email',ph:'Numéro de téléphone',ct:'Ville',pw:'Mot de passe',tm:"J'accepte les conditions d'utilisation et la politique de confidentialité",al:'Vous avez déjà un compte ?',su:'Créer un compte',si:'Se connecter',s1:'Entrez vos informations pour créer un compte',s2:'Entrez votre email et mot de passe',b1:"S'inscrire en tant qu'élève",b2:"S'inscrire en tant qu'enseignant",b3:'Entrer',na:"Pas encore de compte ?",n2:"Maquette visuelle seulement. Rien n'est envoyé ni enregistré sur un serveur et le mot de passe n'est jamais conservé. Seuls votre prénom et votre rôle sont gardés dans ce navigateur pour un simple message d'accueil.",bad:'Remplissez les champs obligatoires',nf:'Aucun profil local avec cet email dans ce navigateur'}};
+let role='student',mode='su',L='ar';
+function paint(){const x=F[L];document.querySelectorAll('[data-k]').forEach(e=>e.textContent=x[e.dataset.k]);
+document.getElementById('ft').textContent=mode=='su'?x.su:x.si;document.getElementById('fs').textContent=mode=='su'?x.s1:x.s2;
+document.getElementById('sb').textContent=mode=='su'?(role=='teacher'?x.b2:x.b1):x.b3;
+document.getElementById('sl').textContent=mode=='su'?x.si:x.su;document.querySelector('.sw span').textContent=mode=='su'?x.al:x.na;
+const f=document.getElementById('su');f.querySelectorAll('input,select,label.chk').forEach(e=>{});
+['fn','ln','gd','bd','ph','ct'].forEach(n=>{const el=f.elements[n].closest('div');el.style.display=mode=='su'?'':'none'});
+f.querySelectorAll('.g2').forEach(g=>g.style.display=mode=='su'?'':'none');f.elements.fn.required=f.elements.ln.required=f.elements.ph.required=mode=='su';
+document.getElementById('tf').style.display=(mode=='su'&&role=='teacher')?'':'none';f.elements.sj.required=(mode=='su'&&role=='teacher');f.querySelector('.chk').style.display=mode=='su'?'':'none';f.querySelector('.chk input').required=mode=='su';}
+const _s=setL;setL=function(l){L=l;_s(l);paint()};
+function show(v){document.getElementById('v1').classList.toggle('on',v==1);document.getElementById('v2').classList.toggle('on',v==2)}
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{role=c.dataset.r;mode='su';paint();show(2)});
+document.getElementById('bk').onclick=()=>show(1);
+document.getElementById('sl').onclick=()=>{mode=mode=='su'?'si':'su';document.getElementById('er').textContent='';paint()};
+document.getElementById('su').onsubmit=e=>{e.preventDefault();const f=e.target,x=F[L];
+try{if(mode=='su'){localStorage.setItem('profile',JSON.stringify({fn:f.fn.value,role,em:f.em.value,sj:f.sj.value,lv:f.lv.value}))}
+else{const p=JSON.parse(localStorage.getItem('profile')||'null');if(!p||p.em!==f.em.value){document.getElementById('er').textContent=x.nf;return}}}catch(_){}
+location.href='./index.html'};
+setL(l0);
+if(location.hash=='#teacher'||location.hash=='#student'){role=location.hash.slice(1);paint();show(2)}
+if(location.hash=='#signin'){mode='si';paint();show(2)}
+</script></body></html>
