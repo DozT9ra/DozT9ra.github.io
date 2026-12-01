@@ -764,7 +764,7 @@ Q(["ما الذي يبقى في الدم بعد مرور الكلية ولا ي�
  ["الكلية تعيد الغلوكوز إلى الدم.","Le rein réabsorbe le glucose.","The kidney returns glucose to blood."])
 ]});
 
-SVT.add(6,{
+SVT.add(7,{
 notes:{
 ar:["<b>أنواع العضلات</b>: عضلات هيكلية مخططة إرادية (تحرك الهيكل)، عضلات ملساء لا إرادية (الأحشاء كالمعدة والأمعاء)، عضلة القلب مخططة لا إرادية.",
 "<b>العضلة الهيكلية</b>: بطن عضلي يتكون من ألياف عضلية، يتصل بالعظام بواسطة أوتار. تحريكها يتم بالانقباض (تقصر وتنتفخ) ثم الارتخاء.",
@@ -911,7 +911,7 @@ Q(["أي عضلة تعمل دون أن نشعر بها طوال الحياة؟",
  ["القلب ينبض بلا توقف.","Le cœur bat sans arrêt.","The heart beats non-stop."])
 ]});
 
-SVT.add(7,{
+SVT.add(6,{
 notes:{
 ar:["<b>مكونات الجهاز العصبي</b>: مراكز عصبية (الدماغ: المخ والمخيخ والنخاع المستطيل، والنخاع الشوكي)، أعصاب (حسية، حركية، مختلطة)، مستقبلات حسية (الجلد، العين، الأذن...) ومنفذات (العضلات والغدد).",
 "<b>العصبون</b> خلية عصبية: جسم خلوي، تشعبات (زوائد قصيرة)، محور أسطواني طويل. يحمل الرسالة العصبية.",
@@ -1328,7 +1328,7 @@ const T={
 ar:{dir:'rtl',h1:'QCM علوم الحياة والأرض: الثالثة إعدادي',sub:'أسئلة تدريب مع شرح الدروس. ليست امتحانات رسمية.',les:'شرح الدرس',p1:'القسم 1 (1 إلى 20)',p2:'القسم 2 (21 إلى 40)',show:'إظهار الأجوبة',reset:'إعادة المحاولة',score:'النتيجة',q:'السؤال',lv:['سهل','متوسط','تحدي'],why:'التعليل: ',soon:'هذا الدرس قريبا',foot:'9raSmart · تدريب للتلاميذ. الأسئلة من إنجازنا وليست من أوراق رسمية.'},
 fr:{dir:'ltr',h1:'QCM SVT : 3ème année collège',sub:'Questions d\'entraînement avec résumé de leçon. Pas des examens officiels.',les:'Résumé de la leçon',p1:'Partie 1 (1 à 20)',p2:'Partie 2 (21 à 40)',show:'Voir les réponses',reset:'Recommencer',score:'Score',q:'Question',lv:['Facile','Moyen','Défi'],why:'Explication : ',soon:'Leçon bientôt disponible',foot:'9raSmart · entraînement pour les élèves. Questions originales, pas des sujets officiels.'},
 en:{dir:'ltr',h1:'SVT Quiz (Life & Earth Sciences): Grade 9',sub:'Practice questions with lesson summaries. Not official exams.',les:'Lesson summary',p1:'Part 1 (1 to 20)',p2:'Part 2 (21 to 40)',show:'Show answers',reset:'Try again',score:'Score',q:'Question',lv:['Easy','Medium','Challenge'],why:'Explanation: ',soon:'Lesson coming soon',foot:'9raSmart · practice for pupils. Original questions, not official papers.'}};
-const LES=[["الأغذية وحاجيات الجسم والتربية الغذائية","Aliments, besoins de l'organisme et éducation nutritionnelle","Foods, body needs and nutrition education"],["الهضم والامتصاص المعوي","Digestion et absorption intestinale","Digestion and intestinal absorption"],["التنفس عند الإنسان","La respiration chez l'Homme","Respiration in humans"],["الدم والدوران الدموي","Le sang et la circulation sanguine","Blood and blood circulation"],["الإبراز البولي","L'excrétion urinaire","Urinary excretion"],["الجهاز العضلي","Le système musculaire","The muscular system"],["الجهاز العصبي","Le système nerveux","The nervous system"],["الجراثيم وعلم المناعة","Micro-organismes et immunologie","Microbes and immunology"],["اضطرابات المناعة وتحاقن الدم وتدعيم المناعة","Troubles immunitaires, transfusion et renforcement de l'immunité","Immune disorders, blood transfusion and boosting immunity"]];
+const LES=[["الأغذية وحاجيات الجسم والتربية الغذائية","Aliments, besoins de l'organisme et éducation nutritionnelle","Foods, body needs and nutrition education"],["الهضم والامتصاص المعوي","Digestion et absorption intestinale","Digestion and intestinal absorption"],["التنفس عند الإنسان","La respiration chez l'Homme","Respiration in humans"],["الدم والدوران الدموي","Le sang et la circulation sanguine","Blood and blood circulation"],["الإبراز البولي","L'excrétion urinaire","Urinary excretion"],["الجهاز العصبي","Le système nerveux","The nervous system"],["الجهاز العضلي","Le système musculaire","The muscular system"],["الجراثيم وعلم المناعة","Micro-organismes et immunologie","Microbes and immunology"],["اضطرابات المناعة وتحاقن الدم وتدعيم المناعة","Troubles immunitaires, transfusion et renforcement de l'immunité","Immune disorders, blood transfusion and boosting immunity"]];
 const LI={ar:0,fr:1,en:2};let lang='ar',les=1,part=1,picked={},shown=false,lopen=true;
 const $=id=>document.getElementById(id);
 function Q(q,o,e){return{q,o,e}}
