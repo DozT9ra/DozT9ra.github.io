@@ -1,0 +1,76 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الفيزياء والكيمياء - الثانية باك · دوز تقرى</title><link rel="icon" href="./logo.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+body[dir=ltr]{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:20px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit}
+.tabs{display:flex;gap:8px;margin-top:10px}.tabs button{flex:1;padding:10px 6px;border:1px solid var(--bd);background:#f1f4fa;border-radius:12px;font:inherit;font-size:13px;cursor:pointer;color:inherit}
+.tabs button.on{background:var(--o);color:#fff;border-color:var(--o);font-weight:700}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson>button{width:100%;display:flex;justify-content:space-between;padding:13px;border:0;background:#fff7ee;color:var(--b);font:inherit;font-weight:700;cursor:pointer}
+.lesson ul{padding:10px 30px 14px;font-size:14px}.lesson li{margin:6px 0}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}.l2{background:#fde8e8;color:#b02a2a}
+.qt{font-weight:700;margin-bottom:10px}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:10px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:14.5px;cursor:pointer;color:inherit}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:13.5px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.soon{padding:30px 10px;text-align:center;color:#5a6a8a}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+[data-l=fr]{display:none!important}</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="./logo.png" alt=""><span id="brand">دوز تقرى</span></a><div class="langs" id="langs"><button data-l="ar" class="on">العربية</button><button data-l="fr">Français</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="tabs"><button id="t1" class="on"></button><button id="t2"></button></div><div class="acts"><button id="show"></button><button id="reset"></button></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SVT={data:{},add(n,d){this.data[n]=d}};
+SVT.add(1,{notes:{ar:["الموجة الميكانيكية تنتشر في وسط مادي. λ = v × T ؛ T = 1/f."],fr:[]},qs:[{q:["λ = v × T. v = 340 m/s و T = 0,01 s:", "λ = v × T. v = 340 m/s و T = 0,01 s:"],o:[["3,4 m", "3,4 m"], ["34 m", "34 m"], ["0,034 m", "0,034 m"], ["340 m", "340 m"]],e:["340×0,01.", "340×0,01."]},{q:["f = 1/T. T = 0,02 s:", "f = 1/T. T = 0,02 s:"],o:[["50 Hz", "50 Hz"], ["0,02 Hz", "0,02 Hz"], ["20 Hz", "20 Hz"], ["5 Hz", "5 Hz"]],e:["1 ÷ 0,02.", "1 ÷ 0,02."]},{q:["الصوت موجة:", "الصوت موجة:"],o:[["ميكانيكية طولية", "ميكانيكية طولية"], ["كهرمغنطيسية", "كهرمغنطيسية"], ["عرضية فقط", "عرضية فقط"], ["ضوئية", "ضوئية"]],e:["تحتاج وسطا.", "تحتاج وسطا."]},{q:["وحدة التردد:", "وحدة التردد:"],o:[["الهرتز", "الهرتز"], ["الثانية", "الثانية"], ["المتر", "المتر"], ["الجول", "الجول"]],e:["Hz.", "Hz."]},{q:["الضوء يتميز بأنه:", "الضوء يتميز بأنه:"],o:[["ينتشر في الفراغ", "ينتشر في الفراغ"], ["لا ينتشر في الفراغ", "لا ينتشر في الفراغ"], ["موجة صوتية", "موجة صوتية"], ["ميكانيكية فقط", "ميكانيكية فقط"]],e:["كهرمغنطيسية.", "كهرمغنطيسية."]}]});
+SVT.add(2,{notes:{ar:["النشاط الإشعاعي: عمر النصف t½ هو المدة اللازمة لتفكك نصف النوى. N = N₀ e^(−λt). E = Δm·c²."],fr:[]},qs:[{q:["بعد عمر نصف واحد يبقى من النوى:", "بعد عمر نصف واحد يبقى من النوى:"],o:[["النصف", "النصف"], ["الربع", "الربع"], ["الكل", "الكل"], ["الثلث", "الثلث"]],e:["تعريف.", "تعريف."]},{q:["بعد عمرين نصفيين يبقى:", "بعد عمرين نصفيين يبقى:"],o:[["الربع", "الربع"], ["النصف", "النصف"], ["الثمن", "الثمن"], ["الصفر", "الصفر"]],e:["½ × ½.", "½ × ½."]},{q:["الإشعاع α هو نواة:", "الإشعاع α هو نواة:"],o:[["الهيليوم", "الهيليوم"], ["الهيدروجين", "الهيدروجين"], ["إلكترون", "إلكترون"], ["فوتون", "فوتون"]],e:["He.", "He."]},{q:["الطاقة المحررة E = Δm c². وحدة Δm:", "الطاقة المحررة E = Δm c². وحدة Δm:"],o:[["kg", "kg"], ["J", "J"], ["N", "N"], ["W", "W"]],e:["كتلة.", "كتلة."]},{q:["الإشعاع γ:", "الإشعاع γ:"],o:[["إشعاع كهرمغنطيسي", "إشعاع كهرمغنطيسي"], ["إلكترون", "إلكترون"], ["نواة هيليوم", "نواة هيليوم"], ["بروتون", "بروتون"]],e:["فوتون.", "فوتون."]}]});
+SVT.add(3,{notes:{ar:["المكثف: q = C·u. ثابتة الزمن τ = R·C. تحت توتر مستمر يشحن المكثف تدريجيا."],fr:[]},qs:[{q:["q = C·u. C = 2 F و u = 3 V:", "q = C·u. C = 2 F و u = 3 V:"],o:[["6 C", "6 C"], ["1,5 C", "1,5 C"], ["5 C", "5 C"], ["0,67 C", "0,67 C"]],e:["2 × 3.", "2 × 3."]},{q:["τ = R·C. R = 1000 Ω و C = 10⁻³ F:", "τ = R·C. R = 1000 Ω و C = 10⁻³ F:"],o:[["1 s", "1 s"], ["10³ s", "10³ s"], ["10⁻³ s", "10⁻³ s"], ["100 s", "100 s"]],e:["1000 × 0,001.", "1000 × 0,001."]},{q:["وحدة السعة:", "وحدة السعة:"],o:[["الفاراد", "الفاراد"], ["الأوم", "الأوم"], ["الهنري", "الهنري"], ["الفولط", "الفولط"]],e:["F.", "F."]},{q:["τ يمثل:", "τ يمثل:"],o:[["ثابتة الزمن", "ثابتة الزمن"], ["الشحنة", "الشحنة"], ["التوتر", "التوتر"], ["الشدة", "الشدة"]],e:["تعريف.", "تعريف."]},{q:["عند نهاية الشحن شدة التيار:", "عند نهاية الشحن شدة التيار:"],o:[["تنعدم", "تنعدم"], ["تبلغ أقصاها", "تبلغ أقصاها"], ["تتغير باستمرار", "تتغير باستمرار"], ["لا نهائية", "لا نهائية"]],e:["اكتمال الشحن.", "اكتمال الشحن."]}]});
+
+
+const T={ar:{dir:'rtl',h1:"الفيزياء والكيمياء - الثانية باك",sub:'أسئلة تدريب مع شرح الدروس. ليست امتحانات رسمية.',les:'شرح الدرس',p1:'القسم 1',p2:'القسم 2',show:'إظهار الأجوبة',reset:'إعادة المحاولة',score:'النتيجة',q:'السؤال',lv:['سهل','متوسط','تحدي'],why:'التعليل: ',soon:'هذا الدرس قريبا',foot:'دوز تقرى · تدريب للتلاميذ. الأسئلة من إنجازنا وليست من أوراق رسمية.'},
+fr:{dir:'ltr',h1:"",sub:'Questions d\'entraînement avec résumé de leçon. Pas des examens officiels.',les:'Résumé de la leçon',p1:'Partie 1',p2:'Partie 2',show:'Voir les réponses',reset:'Recommencer',score:'Score',q:'Question',lv:['Facile','Moyen','Défi'],why:'Explication : ',soon:'Leçon bientôt disponible',foot:'dozT9ra · entraînement pour les élèves. Questions originales, pas des sujets officiels.'}};
+const LES=[["الموجات", "الموجات", "الموجات"], ["التحولات النووية", "التحولات النووية", "التحولات النووية"], ["الكهرباء: ثنائي القطب RC", "الكهرباء: ثنائي القطب RC", "الكهرباء: ثنائي القطب RC"]];
+const LI={ar:0,fr:1,en:2};let lang='ar',les=1,part=1,picked={},shown=false,lopen=true;
+const $=id=>document.getElementById(id);
+function Q(q,o,e){return{q,o,e}}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const cache={};
+function prep(n){if(cache[n])return cache[n];const d=SVT.data[n];if(!d)return null;
+cache[n]=d.qs.map((x,i)=>{const r=rng(n*1000+i*7+3);const idx=[0,1,2,3];for(let k=3;k>0;k--){const j=Math.floor(r()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]]}return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});return cache[n]}
+const tx=(v)=>Array.isArray(v)?v[LI[lang]]:v;
+function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=t.h1;$('sub').textContent=t.sub;$('t1').textContent=t.p1;$('t2').textContent=t.p2;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;
+$('brand').textContent=lang=='ar'?'دوز تقرى':'dozT9ra';
+$('t1').className=part==1?'on':'';$('t2').className=part==2?'on':'';
+$('ls').innerHTML=LES.map((l,i)=>`<option value="${i+1}"${SVT.data[i+1]?'':' disabled'}${i+1==les?' selected':''}>${i+1}. ${l[LI[lang]]}${SVT.data[i+1]?'':' ('+(lang=='ar'?'قريبا':lang=='fr'?'bientôt':'soon')+')'}</option>`).join('');
+const qs=prep(les),app=$('app');if(!qs){app.innerHTML='<div class="soon">'+t.soon+'</div>';return}
+const d=SVT.data[les],sl=qs.slice((part-1)*20,part*20);$('t2').style.display=$('t1').style.display=qs.length>20?'':'none';let sc=0;sl.forEach((x,k)=>{if(picked[les+'_'+((part-1)*20+k)]===x.a)sc++});
+let h=`<div class="lesson"><button onclick="tg()"><span>${t.les}: ${LES[les-1][LI[lang]]}</span><span>${lopen?'▲':'▼'}</span></button>${lopen?'<ul>'+d.notes[lang].map(n=>'<li>'+n+'</li>').join('')+'</ul>':''}</div>`;
+h+=`<div class="score"><span>${LES[les-1][LI[lang]]}</span><span class="badge">${t.score}: ${sc} / ${sl.length}</span></div>`;
+sl.forEach((x,k)=>{const n=(part-1)*20+k,key=les+'_'+n,p=picked[key],done=shown||p!==undefined,lv=n<qs.length*0.35?0:n<qs.length*0.7?1:2;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${n+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${tx(x.q)}</div>`+x.opts.map((o,i)=>`<button class="opt${done&&i==x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick('${key}',${i})"><span>${'ABCD'[i]}.</span><span>${tx(o)}</span></button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${tx(x.e)}</div></div>`});
+app.innerHTML=h}
+function tg(){lopen=!lopen;render()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;part=1;picked={};shown=false;render();scrollTo(0,0)};
+$('t1').onclick=()=>{part=1;picked={};shown=false;render()};$('t2').onclick=()=>{part=2;picked={};shown=false;render()};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script></body></html>
