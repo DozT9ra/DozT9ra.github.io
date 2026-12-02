@@ -5,95 +5,131 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة الإدارة | 9raSmart</title>
 <link rel="icon" type="image/png" href="./3-owl192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
-:root{--b:#2563eb;--bg:#f6f7fb;--card:#fff;--tx:#1f2937;--mut:#6b7280;--red:#b91c1c}
+:root{--b:#2563eb;--bd:#1d4ed8;--bg:#f3f5fa;--card:#fff;--tx:#111827;--mut:#6b7280;--red:#b91c1c;--ok:#047857;--line:#e5e7eb}
 *{box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{margin:0;background:var(--bg);color:var(--tx)}
-.wrap{max-width:860px;margin:0 auto;padding:24px 16px}
-.head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.head img{width:44px;height:44px}
-.card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px}
-h1{font-size:20px;margin:0}
-h2{font-size:16px;margin:0 0 12px}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-input,select{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:9px;font-size:14px;font-family:inherit}
-button{background:var(--b);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:inherit}
-button.ghost{background:#e5e7eb;color:var(--tx)}
-button.danger{background:var(--red)}
-button.small{padding:5px 10px;font-size:13px}
-.msg{font-size:13px;color:var(--red);min-height:16px;margin-top:8px}
-.codebox{background:#ecfdf5;border:1px dashed #059669;border-radius:10px;padding:14px;margin-top:12px;display:none;text-align:center}
-.codebox b{font-size:22px;letter-spacing:2px;direction:ltr;display:block}
+body{margin:0;background:var(--bg);color:var(--tx);-webkit-text-size-adjust:100%}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.top img{width:36px;height:36px}
+.top h1{font-size:17px;margin:0;flex:1}
+.bn{position:absolute;top:-6px;left:-6px;background:#dc2626;color:#fff;border-radius:999px;font-size:11px;min-width:18px;padding:0 5px;line-height:18px}
+.ev{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.ev.new{background:#fffbeb}
+.ev small{color:var(--mut);white-space:nowrap}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--line);margin-bottom:16px}
+h2{font-size:16px;margin:0 0 4px}
+.sub{font-size:12.5px;color:var(--mut);margin:0 0 12px;line-height:1.7}
+label.l{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input[type=text],input[type=email],input[type=password],input[type=number],input:not([type]){width:100%;padding:11px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:15px;background:#fff}
+input:focus{outline:2px solid #bfdbfe;border-color:var(--b)}
+button{background:var(--b);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:42px}
+button:hover{background:var(--bd)}
+button.ghost{background:#eef0f4;color:var(--tx)}
+button.ghost:hover{background:#e2e5eb}
+button.danger{background:#fee2e2;color:var(--red)}
+button.sm{padding:7px 12px;font-size:13px;min-height:36px}
+button.full{width:100%}
+.seg{display:flex;background:#eef0f4;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;background:transparent;color:var(--mut);min-height:40px}
+.seg button.on{background:#fff;color:var(--b);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #d1d5db;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.chip input{display:none}
+.chip.on{background:#eff6ff;border-color:var(--b);color:var(--bd);font-weight:600}
+.hint{font-size:12.5px;color:var(--mut);margin-top:6px}
+.msg{font-size:13px;color:var(--red);min-height:18px;margin-top:8px}
+.codebox{background:#ecfdf5;border:1px dashed #059669;border-radius:12px;padding:14px;margin-top:14px;display:none;text-align:center}
+.codebox .em{font-size:13px;color:#065f46;margin-bottom:4px}
+.codebox b{font-size:26px;letter-spacing:3px;direction:ltr;display:block;margin:6px 0 10px}
+.acc{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:#fff}
+.acc .r1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.acc .em{font-weight:600;font-size:14.5px;word-break:break-all}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badge{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 11px;font-size:12px}
+.badge.g{background:#dcfce7;color:#166534}.badge.r{background:#fee2e2;color:#991b1b}.badge.y{background:#fef3c7;color:#92400e}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.perm{display:none;background:#f9fafb;border-radius:12px;padding:12px;margin-top:12px}
+.sec{font-size:13px;font-weight:700;margin:10px 0 6px}
+.small{font-size:12.5px;color:var(--mut);line-height:1.7}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:8px 6px;border-bottom:1px solid #e5e7eb;text-align:right;vertical-align:top}
-.badge{display:inline-block;background:#eef2ff;border-radius:20px;padding:1px 10px;font-size:12px}
-.badge.off{background:#fee2e2}
-.lessons-edit{display:none;background:#f9fafb;border-radius:8px;padding:10px;margin-top:6px}
-.lessons-edit label{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;color:var(--tx)}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row>div{flex:1;min-width:140px}
-.small{font-size:12px;color:var(--mut);line-height:1.7}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:150px}
+details summary{cursor:pointer;font-weight:700;font-size:16px}
+@media(max-width:520px){.wrap{padding:12px}.card{padding:14px}}
 </style>
 </head>
 <body>
+<div class="top"><div class="in"><img src="./3-owl192.png" alt=""><h1>لوحة إدارة 9raSmart</h1><button class="ghost sm" id="bell" onclick="toggleEvents()" style="display:none;position:relative">🔔<span id="bellN" class="bn" style="display:none"></span></button><button class="ghost sm" id="outBtn" onclick="signOut()" style="display:none">خروج</button></div></div>
 <div class="wrap">
-  <div class="head"><img src="./3-owl192.png" alt="9raSmart"><h1>لوحة إدارة الحسابات</h1></div>
 
   <div class="card" id="loginCard">
     <h2>دخول الأدمن</h2>
-    <label>الإيميل</label>
-    <input id="aemail" type="email" dir="ltr">
-    <label>كلمة السر</label>
-    <input id="apass" type="password" dir="ltr">
+    <p class="sub">دخل بالإيميل وكلمة السر ديالك.</p>
+    <label class="l">الإيميل</label>
+    <input id="aemail" type="email" dir="ltr" autocomplete="username">
+    <label class="l">كلمة السر</label>
+    <input id="apass" type="password" dir="ltr" autocomplete="current-password">
     <div class="msg" id="loginMsg"></div>
-    <button onclick="login()" style="margin-top:8px">دخول</button>
+    <button class="full" onclick="login()" style="margin-top:6px">دخول</button>
   </div>
 
   <div id="panel" style="display:none">
+    <div class="card" id="evCard" style="display:none">
+      <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">الإشعارات</h2><button class="sm ghost" onclick="markSeen()">علّم الكل كمقروء</button></div>
+      <div id="evList" style="margin-top:8px"></div>
+    </div>
     <div class="card">
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <h2 style="margin:0">حساب جديد</h2>
-        <button class="ghost small" onclick="signOut()">خروج</button>
-      </div>
-      <div class="row">
-        <div><label>الإيميل (ديال ولي الأمر للتلاميذ)</label><input id="nemail" type="email" dir="ltr"></div>
-        <div><label>النوع</label><select id="nrole"><option value="pupil">تلميذ</option><option value="teacher">أستاذ</option></select></div>
-        <div><label>ملاحظة (اختياري)</label><input id="nlabel"></div>
-      </div>
+      <h2>حساب جديد</h2>
+      <p class="sub">التلميذ كيختار مستوى واحد. الأستاذ يقدر يختار بزاف ديال المستويات.</p>
+      <label class="l">النوع</label>
+      <div class="seg"><button id="tPupil" class="on" onclick="setType('pupil')">تلميذ</button><button id="tTeacher" onclick="setType('teacher')">أستاذ</button></div>
+      <label class="l">الإيميل (ديال ولي الأمر للتلميذ)</label>
+      <input id="nemail" type="email" dir="ltr">
+      <label class="l">ملاحظة (اختياري)</label>
+      <input id="nlabel">
+      <div class="sec" style="margin-top:14px" id="lvTitle">المستوى (واحد فقط)</div>
+      <div class="chips" id="nLevels"></div>
+      <div class="sec">إضافات (اختياري)</div>
+      <div class="chips" id="nExtras"></div>
       <div class="msg" id="createMsg"></div>
-      <button onclick="createAccount()" style="margin-top:8px">صاوب الحساب والكود</button>
+      <button class="full" onclick="createAccount()" style="margin-top:6px">صاوب الحساب والكود</button>
       <div class="codebox" id="codeBox">
-        <div class="small">الكود الجديد (صيفطو للتلميذ/الأستاذ فواتساب):</div>
+        <div class="em" id="codeFor">الكود الجديد (صيفطو فواتساب):</div>
         <b id="theCode"></b>
-        <button class="small ghost" onclick="copyCode()">نسخ</button>
+        <button class="sm ghost" onclick="copyCode()">نسخ الكود</button>
       </div>
     </div>
 
     <div class="card">
       <h2>الحسابات</h2>
-      <div style="overflow-x:auto"><table id="accTable"></table></div>
+      <input id="search" type="search" placeholder="قلّب بالإيميل، الاسم، المستوى أو النوع..." oninput="renderAccounts()" style="margin-bottom:6px"><p class="sub" id="accCount"></p>
+      <div id="accList"></div>
       <div class="msg" id="accMsg"></div>
     </div>
 
     <div class="card">
-      <h2>الدروس</h2>
-      <p class="small">الفيديو كيتزاد فـSupabase (Storage &gt; videos) ماشي من هنا. من بعد سجل الدرس هنا بنفس اسم الملف.</p>
-      <div style="overflow-x:auto"><table id="lessonTable"></table></div>
-      <h2 style="margin-top:16px">زيد / بدل درس</h2>
-      <div class="row">
-        <div><label>المعرف (حروف لاتينية بلا فراغات)</label><input id="lid" dir="ltr" placeholder="maths-1ac-l1"></div>
-        <div><label>المستوى</label><input id="llevel" placeholder="1AC"></div>
-        <div><label>المادة</label><input id="lsubject" placeholder="maths"></div>
-      </div>
-      <div class="row">
-        <div><label>العنوان</label><input id="ltitle"></div>
-        <div><label>اسم الملف فـStorage</label><input id="lpath" dir="ltr" placeholder="demo/maths1ac.mp4"></div>
-        <div><label>الترتيب</label><input id="lsort" type="number" value="0"></div>
-      </div>
-      <div class="msg" id="lessonMsg"></div>
-      <button onclick="saveLesson()" style="margin-top:8px">سجل الدرس</button>
+      <details>
+        <summary>الفيديوهات</summary>
+        <p class="sub" style="margin-top:8px">الفيديو كيتزاد فـSupabase (Storage &gt; videos) ماشي من هنا. من بعد سجل الدرس هنا بنفس اسم الملف.</p>
+        <div style="overflow-x:auto"><table id="lessonTable"></table></div>
+        <div class="sec" style="margin-top:16px">زيد / بدل درس</div>
+        <div class="row">
+          <div><label class="l">المعرف (حروف لاتينية بلا فراغات)</label><input id="lid" dir="ltr" placeholder="maths-1ac-l1"></div>
+          <div><label class="l">المستوى</label><input id="llevel" placeholder="1AC"></div>
+          <div><label class="l">المادة</label><input id="lsubject" placeholder="maths"></div>
+        </div>
+        <div class="row">
+          <div><label class="l">العنوان</label><input id="ltitle"></div>
+          <div><label class="l">اسم الملف فـStorage</label><input id="lpath" dir="ltr" placeholder="demo/maths1ac.mp4"></div>
+          <div><label class="l">الترتيب</label><input id="lsort" type="number" value="0"></div>
+        </div>
+        <div class="msg" id="lessonMsg"></div>
+        <button onclick="saveLesson()">سجل الدرس</button>
+      </details>
     </div>
   </div>
 </div>
@@ -103,80 +139,178 @@ const SUPA_URL = 'https://gcsopaaztaksghkaoqvm.supabase.co';
 const SUPA_KEY = 'sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
 const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
 const pay = sb.schema('pay');
-let accounts = [], lessons = [], lastCode = '';
+const LEVELS = [['primary','الابتدائي'],['level_1ac','1 إعدادي (1AC)'],['level_2ac','2 إعدادي (2AC)'],['level_3ac','3 إعدادي (3AC)'],['level_tc','جذع مشترك (TC)'],['level_1bac','أولى باك (1BAC)'],['level_2bac','ثانية باك (2BAC)']];
+const EXTRAS = [['languages','اللغات'],['regional_3ac','الجهوي 3AC'],['regional_1bac','الجهوي 1BAC']];
+const LVKEYS = LEVELS.map(x => x[0]);
+const LABEL = Object.fromEntries(LEVELS.concat(EXTRAS));
+let accounts = [], lessons = [], lastCode = '', ntype = 'pupil';
+
+function $(id){ return document.getElementById(id) }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) }
+
+function chipHTML(group, key, label, type, checked){
+  return '<label class="chip' + (checked ? ' on' : '') + '"><input type="' + type + '" name="' + group + '" value="' + key + '"' + (checked ? ' checked' : '') + ' onchange="chipChange(this)">' + esc(label) + '</label>';
+}
+function chipChange(inp){
+  const box = inp.closest('.chips');
+  box.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.querySelector('input').checked));
+}
+function levelsHTML(group, type, sel){
+  return LEVELS.map(x => chipHTML(group, x[0], x[1], type, sel.includes(x[0]))).join('');
+}
+function extrasHTML(group, sel){
+  return EXTRAS.map(x => chipHTML(group, x[0], x[1], 'checkbox', sel.includes(x[0]))).join('');
+}
+function picked(root, group){
+  return [...root.querySelectorAll('input[name="' + group + '"]:checked')].map(i => i.value);
+}
+
+function setType(t){
+  ntype = t;
+  $('tPupil').classList.toggle('on', t === 'pupil');
+  $('tTeacher').classList.toggle('on', t === 'teacher');
+  $('lvTitle').textContent = t === 'pupil' ? 'المستوى (واحد فقط)' : 'المستويات (تقدر تختار بزاف)';
+  $('nLevels').innerHTML = levelsHTML('nlv', t === 'pupil' ? 'radio' : 'checkbox', []);
+}
 
 async function login(){
-  const email = document.getElementById('aemail').value.trim();
-  const password = document.getElementById('apass').value;
-  const msg = document.getElementById('loginMsg');
+  const email = $('aemail').value.trim();
+  const password = $('apass').value;
+  const msg = $('loginMsg');
   msg.textContent = '';
   const { error } = await sb.auth.signInWithPassword({ email, password });
   if(error){ msg.textContent = 'الإيميل ولا كلمة السر غلط.'; return }
   const { data } = await pay.rpc('admin_list_accounts');
   if(!data || !data.ok){ msg.textContent = 'هاد الحساب ماشي أدمن.'; await sb.auth.signOut(); return }
-  document.getElementById('loginCard').style.display = 'none';
-  document.getElementById('panel').style.display = 'block';
+  showPanel();
+}
+function showPanel(){
+  $('loginCard').style.display = 'none';
+  $('panel').style.display = 'block';
+  $('outBtn').style.display = 'block'; $('bell').style.display = 'block';
+  loadEvents(); setInterval(loadEvents, 30000);
+  $('nExtras').innerHTML = extrasHTML('nex', []);
+  setType('pupil');
   refresh();
 }
 
 async function refresh(){
   const [a, l] = await Promise.all([pay.rpc('admin_list_accounts'), pay.rpc('admin_list_lessons')]);
   accounts = (a.data && a.data.accounts) || [];
-  lessons = (l.data && l.data.lessons) || [];
-  renderAccounts(); renderLessons();
+  lessons = ((l.data && l.data.lessons) || []).filter(x => x.subject !== 'access');
+  renderAccounts(); renderLessons(); loadEvents();
+}
+
+function showCode(email, code){
+  lastCode = code;
+  $('theCode').textContent = code;
+  $('codeFor').textContent = 'الكود الجديد ديال ' + email + ' (صيفطو فواتساب):';
+  $('codeBox').style.display = 'block';
+  $('codeBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 async function createAccount(){
-  const email = document.getElementById('nemail').value.trim();
-  const role = document.getElementById('nrole').value;
-  const label = document.getElementById('nlabel').value.trim();
-  const msg = document.getElementById('createMsg');
+  const email = $('nemail').value.trim();
+  const label = $('nlabel').value.trim();
+  const msg = $('createMsg');
   msg.textContent = '';
   if(!email){ msg.textContent = 'عمر الإيميل.'; return }
-  const { data } = await pay.rpc('admin_create_account', { p_email: email, p_role: role, p_label: label });
+  const lv = picked($('nLevels'), 'nlv');
+  const ex = picked($('nExtras'), 'nex');
+  if(ntype === 'pupil' && lv.length !== 1){ msg.textContent = 'التلميذ خاصو مستوى واحد.'; return }
+  if(ntype === 'teacher' && lv.length < 1){ msg.textContent = 'اختار على الأقل مستوى واحد.'; return }
+  const { data } = await pay.rpc('admin_create_account', { p_email: email, p_role: ntype, p_label: label });
   if(!data || !data.ok){ msg.textContent = data && data.error === 'email_exists' ? 'هاد الإيميل كاين من قبل.' : 'وقع مشكل.'; return }
-  lastCode = data.code;
-  document.getElementById('theCode').textContent = data.code;
-  document.getElementById('codeBox').style.display = 'block';
+  const acc = (await pay.rpc('admin_list_accounts')).data.accounts.find(a => a.email.toLowerCase() === email.toLowerCase());
+  if(acc){
+    const r = await pay.rpc('admin_set_entitlements', { p_account: acc.id, p_lessons: lv.concat(ex) });
+    if(!r.data || !r.data.ok){ msg.textContent = 'تخلق الحساب ولكن المستويات ما تسجلوش. عاود من الحسابات.' }
+  }
+  showCode(email, data.code);
+  $('nemail').value = ''; $('nlabel').value = '';
+  $('nExtras').innerHTML = extrasHTML('nex', []);
+  setType(ntype);
   refresh();
 }
 
-function copyCode(){
-  navigator.clipboard && navigator.clipboard.writeText(lastCode);
+const EVT = { created:'تخلق حساب جديد', login:'تسجل الدخول بالكود (جهاز مربوط)', blocked_device:'محاولة من جهاز ثاني تحبسات', blocked_code_used:'كود مستعمل تعاود', bad_code:'كود غلط', blocked_disabled:'محاولة دخول لحساب موقوف' };
+let events = [];
+function seenId(){ return parseInt(localStorage.getItem('adm_seen') || '0', 10) }
+async function loadEvents(){
+  const { data } = await pay.rpc('admin_list_events', { p_limit: 60 });
+  if(!data || !data.ok) return;
+  events = data.events;
+  const s = seenId(), n = events.filter(e => e.id > s).length;
+  const b = $('bellN'); b.textContent = n; b.style.display = n ? 'inline-block' : 'none';
+  if($('evCard').style.display === 'block') renderEvents();
 }
+function renderEvents(){
+  const s = seenId();
+  $('evList').innerHTML = events.length ? events.map(e => '<div class="ev' + (e.id > s ? ' new' : '') + '"><div><span dir="ltr">' + esc(e.email) + '</span> · ' + esc(EVT[e.kind] || e.kind) + '</div><small>' + new Date(e.ts).toLocaleString('ar-MA', { dateStyle:'short', timeStyle:'short' }) + '</small></div>').join('') : '<p class="small">ما كاين حتى إشعار.</p>';
+}
+function toggleEvents(){
+  const c = $('evCard'); const open = c.style.display !== 'block';
+  c.style.display = open ? 'block' : 'none';
+  if(open){ renderEvents(); window.scrollTo(0, 0) }
+}
+function markSeen(){
+  if(events.length) localStorage.setItem('adm_seen', String(events[0].id));
+  loadEvents(); renderEvents();
+}
+function copyCode(){ navigator.clipboard && navigator.clipboard.writeText(lastCode) }
 
 function renderAccounts(){
-  const t = document.getElementById('accTable');
-  if(!accounts.length){ t.innerHTML = '<tr><td class="small">ما كاين حتى حساب.</td></tr>'; return }
-  let html = '<tr><th>الإيميل</th><th>النوع</th><th>الحالة</th><th>الجهاز</th><th>الدروس</th><th></th></tr>';
-  accounts.forEach((a, i) => {
-    html += '<tr><td dir="ltr">' + esc(a.email) + (a.label ? '<div class="small">' + esc(a.label) + '</div>' : '') + '</td>'
-      + '<td>' + (a.role === 'teacher' ? 'أستاذ' : 'تلميذ') + '</td>'
-      + '<td><span class="badge' + (a.status === 'active' ? '' : ' off') + '">' + (a.status === 'active' ? 'خدام' : 'موقوف') + '</span></td>'
-      + '<td>' + (a.has_session ? 'مربوط' : 'خالي') + '</td>'
-      + '<td><button class="small ghost" onclick="toggleLessons(' + i + ')">الدروس (' + a.lessons.length + ')</button>'
-      + '<div class="lessons-edit" id="le' + i + '">'
-      + lessons.map(l => '<label><input type="checkbox" data-l="' + esc(l.id) + '"' + (a.lessons.includes(l.id) ? ' checked' : '') + '> ' + esc(l.title) + '</label>').join('')
-      + '<br><button class="small" onclick="saveLessons(' + i + ')">سجل</button></div></td>'
-      + '<td style="white-space:nowrap">'
-      + '<button class="small" onclick="resetAcc(' + i + ')">كود جديد</button> '
-      + (a.status === 'active'
-          ? '<button class="small ghost" onclick="setStatus(' + i + ',\'disabled\')">وقف</button> '
-          : '<button class="small ghost" onclick="setStatus(' + i + ',\'active\')">رجع</button> ')
-      + '<button class="small danger" onclick="delAcc(' + i + ')">مسح</button></td></tr>';
-  });
-  t.innerHTML = html;
+  const box = $('accList');
+  const q = ($('search').value || '').trim().toLowerCase();
+  const hay = a => [a.email, a.label || '', a.role === 'teacher' ? 'أستاذ teacher' : 'تلميذ pupil', a.status === 'active' ? 'خدام active' : 'موقوف disabled']
+    .concat(a.lessons.map(k => (LABEL[k] || '') + ' ' + k)).join(' ').toLowerCase();
+  const shown = accounts.map((a, i) => [a, i]).filter(x => !q || hay(x[0]).includes(q));
+  $('accCount').textContent = accounts.length ? (q ? shown.length + ' من ' : '') + accounts.length + ' حساب' : '';
+  if(!accounts.length){ box.innerHTML = '<p class="small">ما كاين حتى حساب.</p>'; return }
+  if(!shown.length){ box.innerHTML = '<p class="small">ما لقينا والو.</p>'; return }
+  box.innerHTML = shown.map(([a, i]) => {
+    const keys = a.lessons.filter(k => LABEL[k]);
+    const vids = a.lessons.filter(k => !LABEL[k]);
+    const lvs = keys.filter(k => LVKEYS.includes(k)), exs = keys.filter(k => !LVKEYS.includes(k));
+    const t = a.role === 'teacher';
+    return '<div class="acc"><div class="r1"><div><div class="em" dir="ltr">' + esc(a.email) + '</div>'
+      + (a.label ? '<div class="small">' + esc(a.label) + '</div>' : '') + '</div>'
+      + '<span class="badge ' + (t ? 'y' : '') + '">' + (t ? 'أستاذ' : 'تلميذ') + '</span></div>'
+      + '<div class="badges"><span class="badge ' + (a.status === 'active' ? 'g' : 'r') + '">' + (a.status === 'active' ? 'خدام' : 'موقوف') + '</span>'
+      + '<span class="badge">' + (a.has_session ? 'جهاز مربوط' : 'ما مربوط بحتى جهاز') + '</span>'
+      + lvs.map(k => '<span class="badge">' + esc(LABEL[k]) + '</span>').join('')
+      + exs.map(k => '<span class="badge">' + esc(LABEL[k]) + '</span>').join('')
+      + (!lvs.length ? '<span class="badge r">بلا مستوى</span>' : '') + '</div>'
+      + '<div class="acts"><button class="sm ghost" onclick="togglePerm(' + i + ')">الصلاحيات</button>'
+      + '<button class="sm" onclick="resetAcc(' + i + ')">كود جديد</button>'
+      + (a.status === 'active' ? '<button class="sm ghost" onclick="setStatus(' + i + ',\'disabled\')">وقف</button>' : '<button class="sm ghost" onclick="setStatus(' + i + ',\'active\')">رجع</button>')
+      + '<button class="sm danger" onclick="delAcc(' + i + ')">مسح</button></div>'
+      + '<div class="perm" id="pm' + i + '">'
+      + '<div class="sec">' + (t ? 'المستويات (بزاف)' : 'المستوى (واحد فقط)') + '</div>'
+      + '<div class="chips" id="pl' + i + '">' + levelsHTML('pl' + i, t ? 'checkbox' : 'radio', lvs) + '</div>'
+      + '<div class="sec">إضافات</div><div class="chips" id="pe' + i + '">' + extrasHTML('pe' + i, exs) + '</div>'
+      + (lessons.length ? '<div class="sec">فيديوهات</div><div class="chips" id="pv' + i + '">'
+          + lessons.map(l => chipHTML('pv' + i, l.id, l.title, 'checkbox', vids.includes(l.id))).join('') + '</div>' : '')
+      + '<div class="msg" id="pmsg' + i + '"></div>'
+      + '<button class="sm" onclick="savePerm(' + i + ')">سجل</button></div></div>';
+  }).join('');
 }
 
-function toggleLessons(i){
-  const d = document.getElementById('le' + i);
+function togglePerm(i){
+  const d = $('pm' + i);
   d.style.display = d.style.display === 'block' ? 'none' : 'block';
 }
 
-async function saveLessons(i){
+async function savePerm(i){
   const a = accounts[i];
-  const ids = [...document.querySelectorAll('#le' + i + ' input[type=checkbox]:checked')].map(c => c.dataset.l);
-  await pay.rpc('admin_set_entitlements', { p_account: a.id, p_lessons: ids });
+  const lv = picked($('pl' + i), 'pl' + i);
+  const ex = picked($('pe' + i), 'pe' + i);
+  const vd = $('pv' + i) ? picked($('pv' + i), 'pv' + i) : [];
+  const msg = $('pmsg' + i);
+  if(a.role !== 'teacher' && lv.length !== 1){ msg.textContent = 'التلميذ خاصو مستوى واحد.'; return }
+  if(a.role === 'teacher' && lv.length < 1){ msg.textContent = 'اختار على الأقل مستوى واحد.'; return }
+  const r = await pay.rpc('admin_set_entitlements', { p_account: a.id, p_lessons: lv.concat(ex, vd) });
+  if(!r.data || !r.data.ok){ msg.textContent = 'ما تسجلش. عاود.'; return }
   refresh();
 }
 
@@ -184,12 +318,7 @@ async function resetAcc(i){
   const a = accounts[i];
   if(!confirm('كود جديد لـ ' + a.email + '؟ الجهاز القديم غادي يتحبس.')) return;
   const { data } = await pay.rpc('admin_reset_account', { p_account: a.id });
-  if(data && data.ok){
-    lastCode = data.code;
-    document.getElementById('theCode').textContent = data.code;
-    document.getElementById('codeBox').style.display = 'block';
-    window.scrollTo(0, 0);
-  }
+  if(data && data.ok){ showCode(a.email, data.code) }
   refresh();
 }
 
@@ -206,60 +335,44 @@ async function delAcc(i){
 }
 
 function renderLessons(){
-  const t = document.getElementById('lessonTable');
+  const t = $('lessonTable');
   if(!lessons.length){ t.innerHTML = '<tr><td class="small">ما كاين حتى درس.</td></tr>'; return }
   let html = '<tr><th>المعرف</th><th>العنوان</th><th>الملف</th><th>الحالة</th><th></th></tr>';
   lessons.forEach((l, i) => {
     html += '<tr><td dir="ltr">' + esc(l.id) + '</td><td>' + esc(l.title) + '</td>'
       + '<td dir="ltr" class="small">' + esc(l.storage_path) + '</td>'
-      + '<td><span class="badge' + (l.active ? '' : ' off') + '">' + (l.active ? 'مفعل' : 'مخبي') + '</span></td>'
-      + '<td style="white-space:nowrap"><button class="small ghost" onclick="toggleLesson(' + i + ')">' + (l.active ? 'خبي' : 'فعل') + '</button> '
-      + '<button class="small danger" onclick="delLesson(' + i + ')">مسح</button></td></tr>';
+      + '<td><span class="badge ' + (l.active ? 'g' : 'r') + '">' + (l.active ? 'مفعل' : 'مخبي') + '</span></td>'
+      + '<td style="white-space:nowrap"><button class="sm ghost" onclick="toggleLesson(' + i + ')">' + (l.active ? 'خبي' : 'فعل') + '</button> '
+      + '<button class="sm danger" onclick="delLesson(' + i + ')">مسح</button></td></tr>';
   });
   t.innerHTML = html;
 }
 
 async function saveLesson(){
   const p = {
-    p_id: document.getElementById('lid').value.trim(),
-    p_level: document.getElementById('llevel').value.trim(),
-    p_subject: document.getElementById('lsubject').value.trim(),
-    p_title: document.getElementById('ltitle').value.trim(),
-    p_path: document.getElementById('lpath').value.trim(),
-    p_active: true,
-    p_sort: parseInt(document.getElementById('lsort').value || '0', 10)
+    p_id: $('lid').value.trim(), p_level: $('llevel').value.trim(), p_subject: $('lsubject').value.trim(),
+    p_title: $('ltitle').value.trim(), p_path: $('lpath').value.trim(), p_active: true,
+    p_sort: parseInt($('lsort').value || '0', 10)
   };
-  const msg = document.getElementById('lessonMsg');
+  const msg = $('lessonMsg');
   if(!p.p_id || !p.p_title || !p.p_path){ msg.textContent = 'عمر المعرف والعنوان واسم الملف.'; return }
   msg.textContent = '';
   await pay.rpc('admin_upsert_lesson', p);
   refresh();
 }
-
 async function toggleLesson(i){
   const l = lessons[i];
   await pay.rpc('admin_upsert_lesson', { p_id: l.id, p_level: l.level, p_subject: l.subject, p_title: l.title, p_path: l.storage_path, p_active: !l.active, p_sort: l.sort });
   refresh();
 }
-
 async function delLesson(i){
   if(!confirm('تمسح الدرس ' + lessons[i].id + '؟')) return;
   await pay.rpc('admin_delete_lesson', { p_id: lessons[i].id });
   refresh();
 }
+async function signOut(){ await sb.auth.signOut(); location.reload() }
 
-async function signOut(){
-  await sb.auth.signOut();
-  location.reload();
-}
-
-function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) }
-
-sb.auth.getSession().then(({ data }) => { if(data.session){
-  document.getElementById('loginCard').style.display = 'none';
-  document.getElementById('panel').style.display = 'block';
-  refresh();
-}});
+sb.auth.getSession().then(({ data }) => { if(data.session){ showPanel() } });
 </script>
 </body>
 </html>
