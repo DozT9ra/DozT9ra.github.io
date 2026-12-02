@@ -5,11 +5,11 @@
 <link rel="icon" type="image/png" href="./3-owl192.png"><link rel="apple-touch-icon" href="./3-owl192.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0b2a6b;--blue:#1a56c4;--org:#e8780c;--gold:#c9a24b;--ink:#13294f;--mut:#5b6b88;--bg:#f5f8ff}
+:root{--navy:#0b2a6b;--blue:#1a56c4;--org:#e8780c;--gold:#c9a24b;--ink:#13294f;--mut:#5b6b88;--bg:#f8f9fd}
 *{box-sizing:border-box}
 body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
 a{text-decoration:none;color:inherit}
-.top{position:relative;text-align:center;padding:22px 18px 6px;overflow:hidden}
+.top{position:relative;text-align:center;padding:22px 18px 0;overflow:hidden}
 .top:before{content:"";position:absolute;inset:0 0 auto 0;height:430px;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c9a24b' stroke-width='1'%3E%3Cpath d='M28 3l5.6 13.5L47.5 10.5 41.5 24.4 56 28l-14.5 3.6 6 13.9-13.9-6L28 53l-5.6-13.5-13.9 6 6-13.9L0 28l14.5-3.6-6-13.9 13.9 6z'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
 .top>*{position:relative}
 .badge{display:inline-block;background:#fff;border:1px solid #e8d9ab;color:var(--navy);font-weight:700;font-size:14px;padding:3px 16px;border-radius:99px;box-shadow:0 3px 10px rgba(11,42,107,.07)}
@@ -24,8 +24,7 @@ h1 em{font-style:normal;color:var(--org)}
 .divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 4px;max-width:260px;color:var(--gold)}
 .divider:before,.divider:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .divider:after{transform:scaleX(-1)}
-.arch{max-width:330px;margin:10px auto 0;padding:8px;background:#fff;border:1.5px solid #ead9a8;border-radius:30px;box-shadow:0 12px 30px rgba(11,42,107,.10)}
-.arch img{display:block;width:100%;height:auto;border-radius:22px}
+.art{display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:6px -18px 0}.top{max-width:520px;margin:0 auto}
 .list{max-width:440px;margin:22px auto 0;padding:0 16px;display:grid;gap:11px}
 .lv{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #e6ecf7;border-radius:20px;padding:11px 13px;box-shadow:0 4px 14px rgba(11,42,107,.06)}
 .ico{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
@@ -42,7 +41,7 @@ h1 em{font-style:normal;color:var(--org)}
 <div class="cta"><a class="btn p" href="./doroos.html">دخول التلاميذ</a><a class="btn s" href="./doroos.html">دخول الأساتذة</a></div>
 <p class="note">محتوى تدريبي لم يُراجَع مع الكتاب المدرسي أو الأستاذ.</p>
 <div class="divider"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 6.4L21 4.6 18.2 11 24 12l-5.8 1 2.8 6.4-6.4-2.8L12 23l-2.6-6.4L3 19.4 5.8 13 0 12l5.8-1L3 4.6l6.4 2.8z"/></svg></div>
-<div class="arch"><img src="./brand.jpg" width="400" height="411" alt="9raSmart قرا سمارت" fetchpriority="high"></div>
+<img class="art" src="./brand.jpg" width="1080" height="1110" alt="9raSmart قرا سمارت" fetchpriority="high">
 </header>
 <main class="list"><a class="lv c1" href="./doroos.html"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5M8 7h8"/></svg></span><span class="tx"><b>الابتدائي</b><small>من الأول إلى السادس ابتدائي</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a><a class="lv c2" href="./doroos.html"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9M10 19v-5h4v5"/></svg></span><span class="tx"><b>الإعدادي</b><small>من الأولى إلى الثالثة إعدادي</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a><a class="lv c3" href="./doroos.html"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></svg></span><span class="tx"><b>الثانوي</b><small>الجذع المشترك والأولى والثانية باك</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a><a class="lv c4" href="./learn/"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 6 6 8M12 5c-.5 3-3 7-8 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></span><span class="tx"><b>اللغات</b><small>كورسات الإنجليزية والألمانية</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a><a class="lv c5" href="./test.html"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5l4.5 9a2 2 0 0 1-1.8 3H6.3a2 2 0 0 1-1.8-3L9 8z"/><path d="M8 14h8"/></svg></span><span class="tx"><b>رائز تشخيصي مجاني</b><small>اعرف نقاط ضعفك واحصل على قائمة الدروس لتراجعها</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a></main>
 <footer class="foot"><b>9raSmart</b> · الشروح والأمثلة من إنجازنا.<br>موقع تدريبي خاص، وليس موقعا رسميا.</footer>
