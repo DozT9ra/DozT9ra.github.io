@@ -1,0 +1,152 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2AC · 9raSmart · 9raSmart</title><link rel="icon" type="image/png" href="https://dozt9ra.github.io/3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:21px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit;font-weight:700}
+.note{font-size:12.5px;color:#a45a00;background:#fff7ee;border:1px solid #f5dfc0;border-radius:10px;padding:8px 10px;margin-top:10px}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson .lt{padding:13px;background:#fff7ee;color:var(--b);font-weight:700}
+.lesson ul{padding:10px 30px 6px;font-size:16px}.lesson li{margin:8px 0}
+.big{font-size:26px;letter-spacing:2px;list-style:none}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}
+.qt{font-weight:700;margin-bottom:6px;font-size:17px}
+.snd{margin-top:6px;padding:6px 14px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:11px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;color:inherit;align-items:center}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.game{margin-top:14px;background:linear-gradient(180deg,#fdeedd 0%,#ffe9f0 55%,#e4edff 100%);border:2px solid #ffd9b8;border-radius:22px;padding:16px;color:#3b2f2f}
+.ghud{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:10px}
+.gstars{font-size:20px;letter-spacing:3px;color:#f59e0b}.gstars .off{color:#e5d6c5}
+.ground{background:linear-gradient(180deg,#fb923c,#f97316);color:#fff;padding:4px 14px;border-radius:999px;font-size:13px;box-shadow:0 3px 0 #c2410c}
+.grow{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.gmascot{width:86px;height:100px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.gbubble{background:#fff;color:#1f2937;border-radius:18px;padding:12px 16px;font-weight:700;font-size:16px;position:relative;flex:1;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gbubble:before{content:"";position:absolute;inset-inline-start:-8px;top:30px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.gbubble .snd{margin-inline-start:6px;margin-top:4px;padding:4px 12px;font-size:12px;border-radius:999px}
+.gshow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px;background:rgba(255,255,255,.6);border:2px dashed #f2c9a8;border-radius:16px;margin-bottom:14px;min-height:60px;align-items:center}
+.dot{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fdba74,#f97316);display:inline-block;box-shadow:0 2px 0 #c2410c}
+.dot.b{background:radial-gradient(circle at 30% 30%,#7dd3fc,#0ea5e9);box-shadow:0 2px 0 #0369a1}
+.cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.card{min-width:86px;padding:16px 14px;border:3px solid var(--ac,#f97316);background:#fffdf7;color:#1f2937;border-radius:18px;font:inherit;font-size:22px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 var(--acd,#c2410c);transition:transform .08s,box-shadow .08s}
+.card:nth-child(3n+2){--ac:#38bdf8;--acd:#0369a1}
+.card:nth-child(3n){--ac:#f59e0b;--acd:#b45309}
+.card .cl{font-size:13px;font-weight:600;color:#6b7280}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--acd,#c2410c)}
+.card:disabled{cursor:default}
+.card.ok{background:#dcfce7;border-color:#22c55e;--acd:#15803d;color:#14532d;box-shadow:0 6px 0 #15803d}
+.card.no{background:#fee2e2;border-color:#ef4444;--acd:#b91c1c;color:#7f1d1d;box-shadow:0 6px 0 #b91c1c}
+.card.ok .cl,.card.no .cl{color:inherit}
+.shp{width:36px;height:36px;background:#0ea5e9}
+.disc{width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.2);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gmsg{display:none;margin-top:14px;background:#fff;border-radius:16px;padding:10px 14px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gmsg.show{display:block}
+.gmsg.good{background:#dcfce7;color:#14532d;border:2px solid #22c55e}
+.gmsg.bad{background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444}
+.gmsg .snd{margin-inline-start:8px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+.surahs{margin:10px 14px;padding:10px;background:#fff6e5;border:2px solid #ffd98e;border-radius:14px;text-align:center}
+.scap{font-size:12px;color:#8a6d3b;margin-bottom:6px}
+.sbtn{display:inline-block;margin:4px;padding:8px 14px;border:none;border-radius:12px;background:#ffb84d;color:#5a3b00;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="https://dozt9ra.github.io/3-owl192.png" alt=""><span>9raSmart</span></a><div class="langs" id="langs" style=""><button data-l="fr" class="on">Français</button><button data-l="ar">العربية</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="acts"><button id="show"></button><button id="reset"></button></div><div class="note" id="mtnote" style=""></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SUBJ={t:{fr:"Français · 2AC",ar:"الفرنسية · السنة الثانية إعدادي"},lessons:[
+{n:["La nouvelle réaliste et le portrait","القصة الواقعية والبورتريه"],notes:{fr:["La nouvelle : un récit court, peu de personnages, une chute (fin surprenante).","La nouvelle réaliste : des personnages et des lieux de la vie quotidienne.","Le portrait : description physique (visage, corps) et morale (caractère, comportement).","On repère le narrateur : « je » (interne) ou « il/elle » (externe)."],ar:["القصة القصيرة: سرد قصير، شخصيات قليلة، ونهاية مفاجئة.","القصة الواقعية: شخصيات وأماكن من الحياة اليومية.","البورتريه: وصف جسماني (الوجه، الجسم) ومعنوي (الطباع، السلوك).","نحدد السارد: «je» (داخلي) أو «il/elle» (خارجي)."]},big:{fr:"nouvelle = récit court + chute",ar:"القصة القصيرة = سرد قصير + نهاية مفاجئة"},qs:[
+{q:["La chute d'une nouvelle est :",["نهاية القصة المفاجئة هي:"]],o:[["la fin surprenante",["النهاية المفاجئة"]],["le début",["البداية"]],["le titre",["العنوان"]]],e:["Elle surprend le lecteur.",["تفاجئ القارئ."]]},
+{q:["La nouvelle réaliste présente :",["تقدم القصة الواقعية:"]],o:[["la vie quotidienne",["الحياة اليومية"]],["des dragons",["تنانين"]],["le futur",["المستقبل"]]],e:["Personnages et lieux ordinaires.",["شخصيات وأماكن عادية."]]},
+{q:["Le portrait moral décrit :",["البورتريه المعنوي يصف:"]],o:[["le caractère",["الطباع"]],["les yeux",["العيون"]],["la taille",["القامة"]]],e:["Gentil, orgueilleux, timide...",["لطيف، متكبر، خجول..."]]},
+{q:["Un récit à la première personne utilise :",["السرد بضمير المتكلم يستعمل:"]],o:[["je",["je"]],["il",["il"]],["vous",["vous"]]],e:["Le narrateur est un personnage.",["السارد شخصية في القصة."]]},
+{q:["La nouvelle se distingue du roman par :",["تتميز القصة القصيرة عن الرواية بـ:"]],o:[["sa brièveté",["قصرها"]],["ses nombreux chapitres",["فصولها الكثيرة"]],["ses centaines de pages",["مئات الصفحات"]]],e:["Peu de personnages, une seule intrigue.",["شخصيات قليلة وحبكة واحدة."]]}]},
+{n:["Initiation aux subordonnées","مدخل إلى الجمل التابعة"],notes:{fr:["Subordonnée relative : introduite par qui, que, où, dont ; elle complète un nom. « Le livre que je lis. »","Subordonnée conjonctive : introduite par que ; COD, sujet ou complément. « Je sais qu'il vient. »","Subordonnée circonstancielle : temps (quand), cause (parce que), but (pour que), conséquence (si... que).","On reconnaît la subordonnée : elle ne peut pas exister seule."],ar:["جملة الصلة: تبدأ بـ qui، que، où، dont وتكمل اسما. «Le livre que je lis.»","الجملة التابعة الموصولة بـ que: مفعول به أو فاعل أو متممة. «Je sais qu'il vient.»","جملة الظرف: زمن (quand)، سبب (parce que)، غاية (pour que)، نتيجة.","نتعرف على التابعة: لا يمكنها الوجود وحدها."]},big:{fr:"Je sais qu'il vient.",ar:"أعرف أنه قادم."},qs:[
+{q:["« Le livre que je lis » : que je lis est une subordonnée :",["«Le livre que je lis»: جملة que je lis تابعة:"]],o:[["relative",["صلة"]],["conjunctive COD",["موصولة مفعول به"]],["de but",["غاية"]]],e:["Elle complète le nom livre.",["تكمل الاسم livre."]]},
+{q:["« Je sais qu'il vient » : qu'il vient est :",["«Je sais qu'il vient»: جملة qu'il vient هي:"]],o:[["conjunctive COD",["تابعة مفعول به"]],["relative",["صلة"]],["de temps",["زمن"]]],e:["Je sais quoi ? Qu'il vient.",["أعرف ماذا؟ أنه قادم."]]},
+{q:["« Quand il arrive » exprime :",["«Quand il arrive» تفيد:"]],o:[["le temps",["الزمن"]],["la cause",["السبب"]],["le but",["الغاية"]]],e:["Quand = moment.",["Quand = الوقت."]]},
+{q:["« Il étudie pour réussir » exprime :",["«Il étudie pour réussir» تفيد:"]],o:[["le but",["الغاية"]],["le temps",["الزمن"]],["la conséquence",["النتيجة"]]],e:["Pour + infinitif = but.",["Pour + مصدر = غاية."]]},
+{q:["Une subordonnée :",["الجملة التابعة:"]],o:[["ne peut pas exister seule",["لا توجد وحدها"]],["est toujours la principale",["هي الرئيسة دائما"]],["n'a pas de verbe",["لا فعل فيها"]]],e:["Elle dépend d'une principale.",["تعتمد على جملة رئيسة."]]}]},
+{n:["Voix active et voix passive","المبني للمعلوم والمبني للمجهول"],notes:{fr:["Voix active : le sujet fait l'action. « Le chat mange la souris. »","Voix passive : le sujet subit l'action. « La souris est mangée par le chat. »","Formation : être (au temps du verbe actif) + participe passé + par + agent.","Le participe passé s'accorde avec le sujet : « Les souris sont mangées. »"],ar:["المبني للمعلوم: الفاعل يقوم بالفعل. «Le chat mange la souris.»","المبني للمجهول: الفاعل يتلقى الفعل. «La souris est mangée par le chat.»","التركيب: être (في زمن الفعل الأصلي) + اسم المفعول + par + الفاعل الحقيقي.","اسم المفعول يطابق الفاعل: «Les souris sont mangées.»"]},big:{fr:"La souris est mangée par le chat.",ar:"الفأرة أُكلت من طرف القط."},qs:[
+{q:["« Le chat mange la souris » est à la voix :",["«Le chat mange la souris» في المبني:"]],o:[["active",["للمعلوم"]],["passive",["للمجهول"]],["pronominale",["الانعكاسي"]]],e:["Le sujet fait l'action.",["الفاعل يقوم بالفعل."]]},
+{q:["La voix passive se forme avec :",["المبني للمجهول يركب بـ:"]],o:[["être + participe passé",["être + اسم المفعول"]],["avoir + infinitif",["avoir + مصدر"]],["deux verbes conjugués",["فعلين مصرّفين"]]],e:["Être au temps du verbe actif.",["être في زمن الفعل الأصلي."]]},
+{q:["« Les souris sont ___ » (manger)",["«Les souris sont ___» (manger)"]],o:[["mangées",["mangées"]],["mangé",["mangé"]],["mangeant",["mangeant"]]],e:["Accord avec le sujet pluriel féminin.",["مطابقة مع الفاعل الجمع المؤنث."]]},
+{q:["À la voix passive, l'agent est introduit par :",["في المبني للمجهول، الفاعل الحقيقي يبدأ بـ:"]],o:[["par",["par"]],["pour",["pour"]],["avec",["avec"]]],e:["« mangée par le chat ».",["«mangée par le chat»."]]},
+{q:["« Le livre est lu par Marie » : celui qui fait l'action est :",["«Le livre est lu par Marie»: من يقوم بالفعل هو:"]],o:[["Marie",["Marie"]],["le livre",["le livre"]],["personne",["لا أحد"]]],e:["L'agent après par.",["الفاعل بعد par."]]}]},
+{n:["Passé simple, imparfait, conditionnel et accords du participe passé","الماضي البسيط والمستمر وصيغة الشرط ومطابقة اسم المفعول"],notes:{fr:["Imparfait : description et habitude au passé. Passé simple : actions du récit. « Il neigeait quand le prince arriva. »","Conditionnel : souhait, hypothèse, politesse. « Je voudrais un verre d'eau. » « Si j'avais le temps, je viendrais. »","Participe passé avec avoir : accord avec le COD placé AVANT. « Les pommes que j'ai mangées. »","Avec être : accord avec le sujet. « Elles sont arrivées. »"],ar:["الماضي المستمر: الوصف والعادة. الماضي البسيط: أحداث السرد. «Il neigeait quand le prince arriva.»","صيغة الشرط: التمني والفرضية والتهذيب. «Je voudrais un verre d'eau.»","اسم المفعول مع avoir: يطابق المفعول به المباشر إذا تقدمه. «Les pommes que j'ai mangées.»","مع être: يطابق الفاعل. «Elles sont arrivées.»"]},big:{fr:"les pommes que j'ai mangées",ar:"التفاحات التي أكلتها"},qs:[
+{q:["« Il neigeait » : l'imparfait sert ici à :",["«Il neigeait»: الماضي المستمر يستعمل هنا لـ:"]],o:[["décrire",["الوصف"]],["raconter l'action",["سرد الحدث"]],["donner un ordre",["إعطاء أمر"]]],e:["Le décor du récit.",["ديكور السرد."]]},
+{q:["« Je voudrais » est au conditionnel et exprime :",["«Je voudrais» في صيغة الشرط وتفيد:"]],o:[["la politesse",["التهذيب"]],["l'ordre",["الأمر"]],["le passé",["الماضي"]]],e:["Demande polie.",["طلب مهذب."]]},
+{q:["« Elles sont ___ » (arriver)",["«Elles sont ___» (arriver)"]],o:[["arrivées",["arrivées"]],["arrivé",["arrivé"]],["arrivés",["arrivés"]]],e:["Accord avec elles : -es.",["مطابقة مع elles: -es."]]},
+{q:["« Les pommes que j'ai ___ » (manger)",["«Les pommes que j'ai ___» (manger)"]],o:[["mangées",["mangées"]],["mangé",["mangé"]],["mangez",["mangez"]]],e:["COD avant le verbe → accord.",["المفعول قبل الفعل ← مطابقة."]]},
+{q:["« Si j'avais le temps, je viendrais » : viendrais exprime :",["«Si j'avais le temps, je viendrais»: viendrais تفيد:"]],o:[["l'hypothèse",["الفرضية"]],["l'habitude",["العادة"]],["la certitude",["اليقين"]]],e:["Si + imparfait → conditionnel.",["Si + مستمر ← شرط."]]}]},
+{n:["Figures de style, production et débat","الصور البلاغية والإنتاج والمناظرة"],notes:{fr:["Comparaison : avec un outil (comme, tel que). « Fort comme un lion. »","Métaphore : sans outil. « Ce garçon est un lion. »","Personnification : donner des traits humains à un objet. « Le vent murmure. »","Production : récit et description avec temps du passé, connecteurs et adjectifs. Débat à l'oral : j'écoute, je respecte la parole, j'argumente avec des exemples."],ar:["المقارنة: بأداة (comme، tel que). «قوي كالأسد.»","الاستعارة: بدون أداة. «هذا الفتى أسد.»","التشخيص: إعطاء صفات إنسانية لشيء. «الريح تهمس.»","الإنتاج: سرد ووصف بأزمنة الماضي وروابط ونعوت. المناظرة شفهيا: أنصت وأحترم الكلام وأحاجج بالأمثلة."]},big:{fr:"fort comme un lion / c'est un lion",ar:"قوي كالأسد / إنه أسد"},qs:[
+{q:["« Fort comme un lion » est :",["«Fort comme un lion» هي:"]],o:[["une comparaison",["مقارنة"]],["une métaphore",["استعارة"]],["une personnification",["تشخيص"]]],e:["Avec l'outil « comme ».",["بأداة «comme»."]]},
+{q:["« Ce garçon est un lion » est :",["«Ce garçon est un lion» هي:"]],o:[["une métaphore",["استعارة"]],["une comparaison",["مقارنة"]],["un fait réel",["حقيقة"]]],e:["Sans outil de comparaison.",["بدون أداة مقارنة."]]},
+{q:["« Le vent murmure » est :",["«Le vent murmure» هي:"]],o:[["une personnification",["تشخيص"]],["une comparaison",["مقارنة"]],["une exclamation",["تعجب"]]],e:["Le vent agit comme un humain.",["الريح تتصرف كإنسان."]]},
+{q:["Dans un débat, je dois :",["في المناظرة يجب أن:"]],o:[["écouter et argumenter",["أنصت وأحاجج"]],["crier",["أصرخ"]],["interrompre",["أقاطع"]]],e:["Respecter la parole des autres.",["أحترم كلام الآخرين."]]},
+{q:["Une métaphore sert à :",["تستعمل الاستعارة لـ:"]],o:[["créer une image forte",["خلق صورة قوية"]],["compter",["العد"]],["définir un mot",["تعريف كلمة"]]],e:["Elle frappe l'imagination.",["تؤثر في الخيال."]]}]}
+]};
+
+const AU=null;const AUPAGE="";
+const LI={fr:0,ar:1};let lang=SUBJ.only||'fr',les=0,picked={},shown=false,grnd=0,gscore=0,glock=false;
+if(!SUBJ.only&&location.hash==='#ar')lang='ar';
+const $=id=>document.getElementById(id);
+const T={fr:{sub:"Leçons et exercices d'entraînement. Contenu original, pas un manuel officiel.",les:"La leçon",game:"Le jeu",show:"Voir les réponses",reset:"Recommencer",score:"Score",q:"Question",lv:["Facile","Moyen"],why:"Explication : ",snd:"🔊 Écouter",mt:"Traduction arabe automatique (bouton العربية) : à faire relire par un enseignant.",foot:"9raSmart · entraînement pour les élèves (2ème année collège). Contenu original, pas des sujets officiels.",play:"Rejouer",well:"Bravo !",again:"Essaie encore"},
+ar:{sub:"دروس وتمارين تدريبية. محتوى من إعدادنا وليس مقررا رسميا.",les:"الدرس",game:"اللعبة",show:"إظهار الأجوبة",reset:"إعادة المحاولة",score:"النتيجة",q:"السؤال",lv:["سهل","متوسط"],why:"التعليل: ",snd:"🔊 استمع",mt:"الترجمة العربية آلية وتحتاج إلى مراجعة أستاذ قبل الاعتماد النهائي.",foot:"9raSmart · تدريب للتلاميذ (السنة الثانية إعدادي). محتوى من إعدادنا وليس من أوراق رسمية.",play:"العب من جديد",well:"أحسنت!",again:"حاول مرة أخرى"}};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drw(spec){if(!spec)return'';const[t,v]=spec.split(':');
+if(t=='dots'){let h='';for(let i=0;i<+v;i++)h+='<span class="dot"></span>';return h}
+if(t=='dotsb'){const[a,b]=v.split(',');let h='';for(let i=0;i<+a;i++)h+='<span class="dot"></span>';for(let i=0;i<+b;i++)h+='<span class="dot b"></span>';return h}
+if(t=='sh')return `<span class="shp ${v}"></span>`;
+if(t=='co')return `<span class="disc" style="background:${v}"></span>`;
+return ''}
+function speak(txt,l){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/…/g,' '));const ll=l||lang;u.lang=ll=='ar'?'ar-SA':ll=='en'?'en-US':'fr-FR';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(ll));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let _auEl=null;function au(f){if(!AU||!AU[f])return;if(_auEl)_auEl.pause();if('speechSynthesis' in window)speechSynthesis.cancel();const a=new Audio('./au/'+f+'.mp3');_auEl=a;a.onerror=()=>speak(AU[f]);a.play().catch(()=>{})}
+function auOr(k,txt,l){if(AU&&AU[k])au(k);else speak(txt,l)}
+function render(){const t=T[lang],L=SUBJ.lessons[les];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=SUBJ.t[lang];$('sub').textContent=t.sub;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;$('mtnote').textContent=t.mt;
+$('ls').innerHTML=SUBJ.lessons.map((l,i)=>`<option value="${i}"${i==les?' selected':''}>${i+1}. ${l.n[LI[lang]]}</option>`).join('');
+const prep=L.qs.map((x,k)=>{const idx=shuf(x.o.map((_,j)=>j),les*100+k*7+3);return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});
+let sc=0;prep.forEach((x,k)=>{if(picked[k]===x.a)sc++});
+const bk=AUPAGE+'-l'+(les+1)+'-big';
+let h=`<div class="lesson"><div class="lt">${t.les} : ${L.n[LI[lang]]}</div><ul>${L.notes[lang].map((n,ni)=>'<li>'+n+(AU&&L.nau&&L.nau[ni]?` <button class="snd" onclick="au(AUPAGE+'-l${les+1}-n${ni+1}')">&#x1F50A;</button>`:'')+'</li>').join('')}${L.big?'<li class="big">'+L.big[lang]+(AU&&AU[bk]?` <button class="snd" onclick="au('${bk}')">&#x1F50A;</button>`:'')+'</li>':''}</ul>${L.surahs?`<div class="surahs"><div class="scap">&#x1F50A; استمع: قراءة مساعدة للنص، وليست تلاوة مجوّدة</div>`+L.surahs.map((s2,si)=>`<button class="sbtn" onclick="au(AUPAGE+'-l${les+1}-s${si+1}')">${s2.label}</button>`).join('')+`</div>`:''}</div>`;
+h+=L.g?`<div class="game"><div class="ghud"><span class="gstars" id="gstars"></span><span class="ground" id="ground"></span></div><div class="grow"><img class="gmascot" src="https://dozt9ra.github.io/t9-owl.png" alt=""><div class="gbubble">${L.g.p[LI[lang]]} <button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-g',L.g.p[LI[lang]])">${t.snd}</button></div></div><div id="gapp"></div><div class="gmsg" id="gmsg"></div></div>`:'';
+h+=`<div class="score"><span>${lang=='fr'?'Exercices':'التمارين'}</span><span class="badge" dir="ltr">${t.score}: ${sc} / ${prep.length}</span></div>`;
+prep.forEach((x,k)=>{const p=picked[k],done=shown||p!==undefined,lv=k<3?0:1;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${k+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${x.q[LI[lang]]}</div><button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-q${k+1}',PREP(${k}).q[LI[lang]])">${t.snd}</button>`+x.opts.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick(${k},${i})"><span>${'ABCD'[i]}.</span><span>${o[LI[lang]]}</span>${SUBJ.optlang?`<span class="snd" onclick="event.stopPropagation();speak('${String(o[0]).replace(/'/g,"\\'")}','${SUBJ.optlang}')">🔊</span>`:''}</button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${x.e[LI[lang]]}</div></div>`});
+$('app').innerHTML=h;window.PREP=k=>prep[k];if(L.g)renderGame()}
+function renderGame(){const t=T[lang],G=SUBJ.lessons[les].g,app2=$('gapp');grnd=0;gscore=0;glock=false;window._gs=shuf(G.rounds.map((_,i)=>i),les*31+5);
+function hud(){$('gstars').innerHTML=window._gs.map((_,i)=>`<span class="${i<gscore?'':'off'}">★</span>`).join('');$('ground').textContent=Math.min(grnd+1,window._gs.length)+' / '+window._gs.length}
+function round(){const ri0=window._gs[grnd],r=G.rounds[ri0],ok=r.ok;hud();
+const opts=r.ospec?r.opts.map((o,i)=>({l:o,s:r.ospec[i]})):r.opts.map(o=>({l:o,s:null}));
+const idx=shuf(opts.map((_,i)=>i),les*977+grnd*13+7);
+let h=r.show?`<div class="gshow">${drw(r.show)}</div>`:'';
+h+='<div class="cards">'+idx.map(i=>`<button class="card" data-i="${i}">${opts[i].s?drw(opts[i].s):''}<span>${opts[i].l[LI[lang]]}</span></button>`).join('')+'</div>';
+app2.innerHTML=h;const m=$('gmsg');m.className='gmsg';m.textContent='';
+if(r.say)auOr(AUPAGE+'-l'+(les+1)+'-r'+(ri0+1),r.say[LI[lang]],SUBJ.optlang||undefined);
+[...app2.querySelectorAll('.card')].forEach(c=>c.onclick=()=>{if(glock)return;glock=true;const i=+c.dataset.i;const good=i===ok;
+if(good){c.classList.add('ok');gscore++}else{c.classList.add('no');[...app2.querySelectorAll('.card')].forEach(x=>{if(+x.dataset.i===ok)x.classList.add('ok')})}
+hud();m.textContent=good?t.well:t.again;m.className='gmsg show '+(good?'good':'bad');
+setTimeout(()=>{grnd++;if(grnd<window._gs.length){glock=false;round()}else{hud();m.className='gmsg show good';m.innerHTML=`${t.well} ${gscore} / ${window._gs.length} ★ <button class="snd" id="gagain">${t.play}</button>`;$('gagain').onclick=()=>renderGame()}},1000)})}
+round()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;picked={};shown=false;render();scrollTo(0,0)};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script></body></html>

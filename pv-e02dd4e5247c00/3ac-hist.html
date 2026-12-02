@@ -1,0 +1,164 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3AC · 9raSmart · 9raSmart</title><link rel="icon" type="image/png" href="https://dozt9ra.github.io/3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:21px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit;font-weight:700}
+.note{font-size:12.5px;color:#a45a00;background:#fff7ee;border:1px solid #f5dfc0;border-radius:10px;padding:8px 10px;margin-top:10px}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson .lt{padding:13px;background:#fff7ee;color:var(--b);font-weight:700}
+.lesson ul{padding:10px 30px 6px;font-size:16px}.lesson li{margin:8px 0}
+.big{font-size:26px;letter-spacing:2px;list-style:none}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}
+.qt{font-weight:700;margin-bottom:6px;font-size:17px}
+.snd{margin-top:6px;padding:6px 14px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:11px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;color:inherit;align-items:center}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.game{margin-top:14px;background:linear-gradient(180deg,#fdeedd 0%,#ffe9f0 55%,#e4edff 100%);border:2px solid #ffd9b8;border-radius:22px;padding:16px;color:#3b2f2f}
+.ghud{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:10px}
+.gstars{font-size:20px;letter-spacing:3px;color:#f59e0b}.gstars .off{color:#e5d6c5}
+.ground{background:linear-gradient(180deg,#fb923c,#f97316);color:#fff;padding:4px 14px;border-radius:999px;font-size:13px;box-shadow:0 3px 0 #c2410c}
+.grow{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.gmascot{width:86px;height:100px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.gbubble{background:#fff;color:#1f2937;border-radius:18px;padding:12px 16px;font-weight:700;font-size:16px;position:relative;flex:1;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gbubble:before{content:"";position:absolute;inset-inline-start:-8px;top:30px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.gbubble .snd{margin-inline-start:6px;margin-top:4px;padding:4px 12px;font-size:12px;border-radius:999px}
+.gshow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px;background:rgba(255,255,255,.6);border:2px dashed #f2c9a8;border-radius:16px;margin-bottom:14px;min-height:60px;align-items:center}
+.dot{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fdba74,#f97316);display:inline-block;box-shadow:0 2px 0 #c2410c}
+.dot.b{background:radial-gradient(circle at 30% 30%,#7dd3fc,#0ea5e9);box-shadow:0 2px 0 #0369a1}
+.cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.card{min-width:86px;padding:16px 14px;border:3px solid var(--ac,#f97316);background:#fffdf7;color:#1f2937;border-radius:18px;font:inherit;font-size:22px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 var(--acd,#c2410c);transition:transform .08s,box-shadow .08s}
+.card:nth-child(3n+2){--ac:#38bdf8;--acd:#0369a1}
+.card:nth-child(3n){--ac:#f59e0b;--acd:#b45309}
+.card .cl{font-size:13px;font-weight:600;color:#6b7280}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--acd,#c2410c)}
+.card:disabled{cursor:default}
+.card.ok{background:#dcfce7;border-color:#22c55e;--acd:#15803d;color:#14532d;box-shadow:0 6px 0 #15803d}
+.card.no{background:#fee2e2;border-color:#ef4444;--acd:#b91c1c;color:#7f1d1d;box-shadow:0 6px 0 #b91c1c}
+.card.ok .cl,.card.no .cl{color:inherit}
+.shp{width:36px;height:36px;background:#0ea5e9}
+.disc{width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.2);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gmsg{display:none;margin-top:14px;background:#fff;border-radius:16px;padding:10px 14px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gmsg.show{display:block}
+.gmsg.good{background:#dcfce7;color:#14532d;border:2px solid #22c55e}
+.gmsg.bad{background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444}
+.gmsg .snd{margin-inline-start:8px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+.surahs{margin:10px 14px;padding:10px;background:#fff6e5;border:2px solid #ffd98e;border-radius:14px;text-align:center}
+.scap{font-size:12px;color:#8a6d3b;margin-bottom:6px}
+.sbtn{display:inline-block;margin:4px;padding:8px 14px;border:none;border-radius:12px;background:#ffb84d;color:#5a3b00;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="https://dozt9ra.github.io/3-owl192.png" alt=""><span>9raSmart</span></a><div class="langs" id="langs" style="display:none"><button data-l="fr" class="on">Français</button><button data-l="ar">العربية</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="acts"><button id="show"></button><button id="reset"></button></div><div class="note" id="mtnote" style="display:none"></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SUBJ={t:{fr:"التاريخ والجغرافيا · السنة الثالثة إعدادي",ar:"التاريخ والجغرافيا · السنة الثالثة إعدادي"},only:"ar",lessons:[
+{n:["المغرب والضغوط الاستعمارية",["المغرب والضغوط الاستعمارية"]],notes:{fr:["","",""],ar:["في القرن 19 تعرض المغرب لضغوط الدول الأوروبية: إسبانيا في الشمال، وفرنسا من جهة الجزائر.","من مظاهر الضغوط: المنافسة التجارية، القروض المالية، التدخل في الشؤون الداخلية، والنزاعات الحدودية.","وقعت معارك مقاومة: إيسلي ضد الفرنسيين (1844)، وتطوان ضد الإسبان (1860)، مما أثقل المغرب بالديون.","انتهت الضغوط بفرض الحماية على المغرب سنة 1912 بموجب معاهدة فاس (حماية فرنسية وإسبانية)."]},big:{fr:"",ar:"معاهدة فاس 1912: بداية الحماية"},bigau:true,qs:[
+{q:["من الدول التي ضغطت على المغرب في القرن 19:",["من الدول التي ضغطت على المغرب في القرن 19:"]],o:[["فرنسا وإسبانيا",["فرنسا وإسبانيا"]],["اليابان",["اليابان"]],["البرازيل",["البرازيل"]]],e:["إسبانيا في الشمال وفرنسا من الجزائر.",["إسبانيا في الشمال وفرنسا من الجزائر."]]},
+{q:["معركة إيسلي وقعت سنة 1844 ضد:",["معركة إيسلي وقعت سنة 1844 ضد:"]],o:[["الفرنسيين",["الفرنسيين"]],["الإسبان",["الإسبان"]],["البرتغاليين",["البرتغاليين"]]],e:["وانتصر فيها الفرنسيون.",["وانتصر فيها الفرنسيون."]]},
+{q:["من نتائج المعارك على المغرب:",["من نتائج المعارك على المغرب:"]],o:[["تراكم الديون",["تراكم الديون"]],["ازدهار الاقتصاد",["ازدهار الاقتصاد"]],["التوسع في أوروبا",["التوسع في أوروبا"]]],e:["القروض والتعويضات أثقلت الخزينة.",["القروض والتعويضات أثقلت الخزينة."]]},
+{q:["فُرضت الحماية على المغرب بموجب معاهدة:",["فُرضت الحماية على المغرب بموجب معاهدة:"]],o:[["فاس 1912",["فاس 1912"]],["فرساي",["فرساي"]],["إيفيان",["إيفيان"]]],e:["حماية فرنسية وإسبانية.",["حماية فرنسية وإسبانية."]]},
+{q:["من مظاهر الضغوط الاستعمارية:",["من مظاهر الضغوط الاستعمارية:"]],o:[["القروض والتدخل في الشؤون الداخلية",["القروض والتدخل في الشؤون الداخلية"]],["بناء المدارس",["بناء المدارس"]],["السلام الدائم",["السلام الدائم"]]],e:["والمنافسة التجارية والنزاعات الحدودية.",["والمنافسة التجارية والنزاعات الحدودية."]]}]},
+{n:["الحربان العالميتان",["الحربان العالميتان"]],notes:{fr:["","",""],ar:["الحرب العالمية الأولى (1914-1918): بين دول الوفاق (فرنسا، بريطانيا، روسيا) والقوى المركزية (ألمانيا، النمسا-المجر). انتهت بانتصار الوفاق ومعاهدة فرساي 1919.","شارك جنود مغاربة في الحرب الأولى إلى جانب فرنسا، ودفع المغرب ضحايا وخسائر.","الحرب العالمية الثانية (1939-1945): بين دول المحور (ألمانيا، إيطاليا، اليابان) والحلفاء (بريطانيا، فرنسا، الاتحاد السوفياتي، الولايات المتحدة).","انتهت الحرب الثانية بهزيمة المحور وإنشاء هيئة الأمم المتحدة سنة 1945 لحفظ السلم العالمي."]},big:{fr:"",ar:"1914-1918 · 1939-1945 · تأسيس الأمم المتحدة 1945"},bigau:true,qs:[
+{q:["الحرب العالمية الأولى امتدت من:",["الحرب العالمية الأولى امتدت من:"]],o:[["1914 إلى 1918",["1914 إلى 1918"]],["1939 إلى 1945",["1939 إلى 1945"]],["1900 إلى 1910",["1900 إلى 1910"]]],e:["انتهت بمعاهدة فرساي.",["انتهت بمعاهدة فرساي."]]},
+{q:["من دول المحور في الحرب الثانية:",["من دول المحور في الحرب الثانية:"]],o:[["ألمانيا وإيطاليا واليابان",["ألمانيا وإيطاليا واليابان"]],["فرنسا وبريطانيا",["فرنسا وبريطانيا"]],["المغرب",["المغرب"]]],e:["في مواجهة الحلفاء.",["في مواجهة الحلفاء."]]},
+{q:["شارك جنود مغاربة في الحرب العالمية:",["شارك جنود مغاربة في الحرب العالمية:"]],o:[["الأولى والثانية",["الأولى والثانية"]],["لم يشاركوا أبدا",["لم يشاركوا أبدا"]],["الثالثة",["الثالثة"]]],e:["إلى جانب فرنسا.",["إلى جانب فرنسا."]]},
+{q:["تأسست هيئة الأمم المتحدة سنة:",["تأسست هيئة الأمم المتحدة سنة:"]],o:[["1945",["1945"]],["1919",["1919"]],["1956",["1956"]]],e:["بعد الحرب العالمية الثانية لحفظ السلم.",["بعد الحرب العالمية الثانية لحفظ السلم."]]},
+{q:["معاهدة فرساي أنهت:",["معاهدة فرساي أنهت:"]],o:[["الحرب العالمية الأولى",["الحرب العالمية الأولى"]],["الحرب العالمية الثانية",["الحرب العالمية الثانية"]],["الحرب الباردة",["الحرب الباردة"]]],e:["سنة 1919.",["سنة 1919."]]}]},
+{n:["الكفاح من أجل الاستقلال",["الكفاح من أجل الاستقلال"]],notes:{fr:["","",""],ar:["قاوم المغاربة الحماية منذ البداية: مقاومات قبلية (عبد الكريم الخطابي في الريف 1921-1926) ومعركة أنوال الشهيرة.","انتقل الكفاح إلى العمل السياسي: تأسيس كتلة العمل الوطني (1934) ثم حزب الاستقلال (1944) الذي قدم وثيقة الاستقلال في 11 يناير 1944.","نفي السلطان محمد الخامس سنة 1953 فاشتعلت المقاومة وجيش التحرير، وعاد السلطان منتصرا سنة 1955.","نال المغرب استقلاله سنة 1956، واسترجعت الصحراء سنة 1975 بالمسيرة الخضراء."]},big:{fr:"",ar:"وثيقة الاستقلال: 11 يناير 1944 · الاستقلال: 1956"},bigau:true,qs:[
+{q:["قاد عبد الكريم الخطابي مقاومة:",["قاد عبد الكريم الخطابي مقاومة:"]],o:[["الريف",["الريف"]],["الجنوب",["الجنوب"]],["فاس",["فاس"]]],e:["وانتصر في معركة أنوال 1921.",["وانتصر في معركة أنوال 1921."]]},
+{q:["قدمت وثيقة الاستقلال في:",["قدمت وثيقة الاستقلال في:"]],o:[["11 يناير 1944",["11 يناير 1944"]],["18 نونبر 1955",["18 نونبر 1955"]],["2 مارس 1956",["2 مارس 1956"]]],e:["من طرف حزب الاستقلال.",["من طرف حزب الاستقلال."]]},
+{q:["نُفي السلطان محمد الخامس سنة:",["نُفي السلطان محمد الخامس سنة:"]],o:[["1953",["1953"]],["1944",["1944"]],["1956",["1956"]]],e:["إلى كورسيكا ثم مدغشقر.",["إلى كورسيكا ثم مدغشقر."]]},
+{q:["نال المغرب استقلاله سنة:",["نال المغرب استقلاله سنة:"]],o:[["1956",["1956"]],["1944",["1944"]],["1975",["1975"]]],e:["بعد عودة محمد الخامس 1955.",["بعد عودة محمد الخامس 1955."]]},
+{q:["استرجعت الصحراء المغربية سنة 1975 بـ:",["استرجعت الصحراء المغربية سنة 1975 بـ:"]],o:[["المسيرة الخضراء",["المسيرة الخضراء"]],["معاهدة فاس",["معاهدة فاس"]],["معركة أنوال",["معركة أنوال"]]],e:["مسيرة سلمية شارك فيها 350 ألف مغربي.",["مسيرة سلمية شارك فيها 350 ألف مغربي."]]}]},
+{n:["المغرب: الموارد والتنمية",["المغرب: الموارد والتنمية"]],notes:{fr:["","",""],ar:["موارد المغرب الطبيعية: الفوسفاط (أكبر احتياطي في العالم)، المعادن، الأسماك (سواحل غنية)، الأراضي الفلاحية والمياه.","موارد بشرية واقتصادية: يد عاملة شابة، صناعة السيارات والطائرات (طنجة والدار البيضاء)، السياحة، تحويلات المهاجرين.","الطاقات المتجددة: أكبر محطة شمسية في العالم بنواحي ورزازات (نور)، وطاقة الرياح بطنجة والصحراء.","التنمية تحتاج استثمار الموارد مع الحفاظ على البيئة والتعليم الجيد والتقليل من الفوارق الاجتماعية."]},big:{fr:"",ar:"المغرب: أكبر احتياطي عالمي للفوسفاط"},bigau:true,qs:[
+{q:["يملك المغرب أكبر احتياطي عالمي من:",["يملك المغرب أكبر احتياطي عالمي من:"]],o:[["الفوسفاط",["الفوسفاط"]],["البترول",["البترول"]],["الذهب",["الذهب"]]],e:["يستخرج أساسا بخريبكة وأبي الجعد.",["يستخرج أساسا بخريبكة وأبي الجعد."]]},
+{q:["من الصناعات الحديثة بالمغرب:",["من الصناعات الحديثة بالمغرب:"]],o:[["صناعة السيارات والطائرات",["صناعة السيارات والطائرات"]],["صناعة الأقمار",["صناعة الأقمار"]],["التنقيب عن الماس",["التنقيب عن الماس"]]],e:["خاصة بطنجة والدار البيضاء.",["خاصة بطنجة والدار البيضاء."]]},
+{q:["محطة نور للطاقة الشمسية توجد بـ:",["محطة نور للطاقة الشمسية توجد بـ:"]],o:[["ورزازات",["ورزازات"]],["الرباط",["الرباط"]],["أكادير",["أكادير"]]],e:["من أكبر المحطات الشمسية في العالم.",["من أكبر المحطات الشمسية في العالم."]]},
+{q:["من موارد المغرب البحرية:",["من موارد المغرب البحرية:"]],o:[["الأسماك",["الأسماك"]],["الجليد",["الجليد"]],["النفط الصخري",["النفط الصخري"]]],e:["سواحل على البحر والمحيط.",["سواحل على البحر والمحيط."]]},
+{q:["التنمية المستدامة تعني:",["التنمية المستدامة تعني:"]],o:[["استثمار الموارد مع الحفاظ على البيئة",["استثمار الموارد مع الحفاظ على البيئة"]],["استنزاف كل الموارد",["استنزاف كل الموارد"]],["وقف الصناعة",["وقف الصناعة"]]],e:["لأجيال اليوم والغد.",["لأجيال اليوم والغد."]]}]},
+{n:["المجموعات الاقتصادية الكبرى",["المجموعات الاقتصادية الكبرى"]],notes:{fr:["","",""],ar:["العالم مقسم اقتصاديا إلى ثلاث مجموعات كبرى (الثالوث): أمريكا الشمالية (الولايات المتحدة)، أوروبا الغربية (الاتحاد الأوروبي)، وجنوب شرق آسيا (الصين، اليابان، كوريا الجنوبية).","تتركز في هذه المجموعات أغلب الإنتاج والتجارة العالمية وكبريات الشركات والبنوك.","في المقابل: بلدان نامية تعاني ضعف التصنيع والمديونية، وأغلبها في إفريقيا وأمريكا الجنوبية وجنوب آسيا.","الصين أصبحت ثاني قوة اقتصادية في العالم بفضل التصنيع والتصدير والاستثمار في التكنولوجيا."]},big:{fr:"",ar:"الثالوث: أمريكا الشمالية + أوروبا الغربية + جنوب شرق آسيا"},bigau:true,qs:[
+{q:["مجموعات (الثالوث) الاقتصادي هي:",["مجموعات (الثالوث) الاقتصادي هي:"]],o:[["أمريكا الشمالية وأوروبا الغربية وجنوب شرق آسيا",["أمريكا الشمالية وأوروبا الغربية وجنوب شرق آسيا"]],["إفريقيا وأوقيانوسيا",["إفريقيا وأوقيانوسيا"]],["القطبان",["القطبان"]]],e:["تتركز فيها التجارة العالمية.",["تتركز فيها التجارة العالمية."]]},
+{q:["من أقوى اقتصادات العالم:",["من أقوى اقتصادات العالم:"]],o:[["الولايات المتحدة والصين",["الولايات المتحدة والصين"]],["جزر القمر",["جزر القمر"]],["لبنان",["لبنان"]]],e:["الصين الثانية عالميا.",["الصين الثانية عالميا."]]},
+{q:["من مشاكل البلدان النامية:",["من مشاكل البلدان النامية:"]],o:[["ضعف التصنيع والمديونية",["ضعف التصنيع والمديونية"]],["كثرة الأقمار الصناعية",["كثرة الأقمار الصناعية"]],["البرودة",["البرودة"]]],e:["أغلبها في إفريقيا وجنوب آسيا.",["أغلبها في إفريقيا وجنوب آسيا."]]},
+{q:["قوة الصين الاقتصادية مبنية على:",["قوة الصين الاقتصادية مبنية على:"]],o:[["التصنيع والتصدير",["التصنيع والتصدير"]],["السياحة فقط",["السياحة فقط"]],["الصيد",["الصيد"]]],e:["والاستثمار في التكنولوجيا.",["والاستثمار في التكنولوجيا."]]},
+{q:["الاتحاد الأوروبي مجموعة:",["الاتحاد الأوروبي مجموعة:"]],o:[["اقتصادية وسياسية لدول أوروبية",["اقتصادية وسياسية لدول أوروبية"]],["إفريقية",["إفريقية"]],["آسيوية",["آسيوية"]]],e:["عملته المشتركة اليورو لدى أغلب أعضائه.",["عملته المشتركة اليورو لدى أغلب أعضائه."]]}]},
+{n:["الدولة والمؤسسات",["الدولة والمؤسسات"]],notes:{fr:["","",""],ar:["الدولة: كيان سياسي يقوم على الشعب والتراب والسلطة السيادية (الاستقلال في القرار).","السلطات الثلاث: التشريعية (البرلمان يصوت على القوانين)، التنفيذية (الملك والحكومة تنفذها)، القضائية (المحاكم تحمي الحقوق وتطبق القانون).","البرلمان المغربي مجلسان: مجلس النواب ومجلس المستشارين.","الدستور هو القانون الأعلى: ينظم المؤسسات ويضمن الحقوق والحريات، وآخر دستور مغربي صدر سنة 2011."]},big:{fr:"",ar:"السلطات الثلاث: تشريعية + تنفيذية + قضائية"},bigau:true,qs:[
+{q:["تقوم الدولة على:",["تقوم الدولة على:"]],o:[["الشعب والتراب والسلطة السيادية",["الشعب والتراب والسلطة السيادية"]],["المال فقط",["المال فقط"]],["الجيش فقط",["الجيش فقط"]]],e:["عناصر الدولة الثلاثة.",["عناصر الدولة الثلاثة."]]},
+{q:["السلطة التشريعية في المغرب يمارسها:",["السلطة التشريعية في المغرب يمارسها:"]],o:[["البرلمان",["البرلمان"]],["المحاكم",["المحاكم"]],["الجماعات",["الجماعات"]]],e:["يصوت على القوانين.",["يصوت على القوانين."]]},
+{q:["السلطة التنفيذية يمارسها:",["السلطة التنفيذية يمارسها:"]],o:[["الملك والحكومة",["الملك والحكومة"]],["البرلمان",["البرلمان"]],["القضاة",["القضاة"]]],e:["تنفيذ القوانين وتدبير الشأن العام.",["تنفيذ القوانين وتدبير الشأن العام."]]},
+{q:["السلطة القضائية دورها:",["السلطة القضائية دورها:"]],o:[["تطبيق القانون وحماية الحقوق",["تطبيق القانون وحماية الحقوق"]],["سن القوانين",["سن القوانين"]],["جمع الضرائب",["جمع الضرائب"]]],e:["عبر المحاكم.",["عبر المحاكم."]]},
+{q:["آخر دستور مغربي صدر سنة:",["آخر دستور مغربي صدر سنة:"]],o:[["2011",["2011"]],["1956",["1956"]],["1999",["1999"]]],e:["الدستور هو القانون الأعلى.",["الدستور هو القانون الأعلى."]]}]},
+{n:["الديمقراطية والمشاركة",["الديمقراطية والمشاركة"]],notes:{fr:["","",""],ar:["الديمقراطية: حكم الشعب بنفسه عبر ممثلين ينتخبهم في اقتراع حر ودوري.","من مبادئها: حرية التعبير والصحافة، التعددية السياسية، الفصل بين السلطات، سيادة القانون.","المشاركة المواطنة: التصويت في الانتخابات (من سن 18 بالمغرب)، الانخراط في الجمعيات والأحزاب، المشاركة في تدبير الشأن المحلي.","الشباب يشارك عبر مجالس التلاميذ والجمعيات والمنصات الرقمية، فالمواطنة ممارسة يومية لا مجرد شعار."]},big:{fr:"",ar:"الديمقراطية = انتخابات حرة + فصل السلطات + سيادة القانون"},bigau:true,qs:[
+{q:["الديمقراطية تعني:",["الديمقراطية تعني:"]],o:[["حكم الشعب بنفسه عبر ممثليه المنتخبين",["حكم الشعب بنفسه عبر ممثليه المنتخبين"]],["حكم فرد واحد مدى الحياة",["حكم فرد واحد مدى الحياة"]],["حكم الجيش",["حكم الجيش"]]],e:["في اقتراع حر ودوري.",["في اقتراع حر ودوري."]]},
+{q:["من مبادئ الديمقراطية:",["من مبادئ الديمقراطية:"]],o:[["الفصل بين السلطات وسيادة القانون",["الفصل بين السلطات وسيادة القانون"]],["منع التعبير",["منع التعبير"]],["حزب وحيد",["حزب وحيد"]]],e:["وحرية الصحافة والتعددية.",["وحرية الصحافة والتعددية."]]},
+{q:["يحق التصويت في الانتخابات بالمغرب من سن:",["يحق التصويت في الانتخابات بالمغرب من سن:"]],o:[["18 سنة",["18 سنة"]],["12 سنة",["12 سنة"]],["25 سنة",["25 سنة"]]],e:["حق وواجب مواطن.",["حق وواجب مواطن."]]},
+{q:["من صور المشاركة المواطنة:",["من صور المشاركة المواطنة:"]],o:[["التصويت والانخراط في الجمعيات",["التصويت والانخراط في الجمعيات"]],["الغياب عن الانتخابات",["الغياب عن الانتخابات"]],["اللامبالاة",["اللامبالاة"]]],e:["والمشاركة في تدبير الشأن المحلي.",["والمشاركة في تدبير الشأن المحلي."]]},
+{q:["يشارك الشباب في الحياة المواطنة عبر:",["يشارك الشباب في الحياة المواطنة عبر:"]],o:[["مجالس التلاميذ والجمعيات",["مجالس التلاميذ والجمعيات"]],["العنف",["العنف"]],["الانعزال",["الانعزال"]]],e:["المواطنة ممارسة يومية.",["المواطنة ممارسة يومية."]]}]}
+]};
+
+const AUPAGE="3ac-hist";const AU={"3ac-hist-l1-q1":["من الدول التي ضغطت على المغرب في القرن 19:"],"3ac-hist-l1-q2":["معركة إيسلي وقعت سنة 1844 ضد:"],"3ac-hist-l1-q3":["من نتائج المعارك على المغرب:"],"3ac-hist-l1-q4":["فُرضت الحماية على المغرب بموجب معاهدة:"],"3ac-hist-l1-q5":["من مظاهر الضغوط الاستعمارية:"],"3ac-hist-l1-big":true,"3ac-hist-l2-q1":["الحرب العالمية الأولى امتدت من:"],"3ac-hist-l2-q2":["من دول المحور في الحرب الثانية:"],"3ac-hist-l2-q3":["شارك جنود مغاربة في الحرب العالمية:"],"3ac-hist-l2-q4":["تأسست هيئة الأمم المتحدة سنة:"],"3ac-hist-l2-q5":["معاهدة فرساي أنهت:"],"3ac-hist-l2-big":true,"3ac-hist-l3-q1":["قاد عبد الكريم الخطابي مقاومة:"],"3ac-hist-l3-q2":["قدمت وثيقة الاستقلال في:"],"3ac-hist-l3-q3":["نُفي السلطان محمد الخامس سنة:"],"3ac-hist-l3-q4":["نال المغرب استقلاله سنة:"],"3ac-hist-l3-q5":["استرجعت الصحراء المغربية سنة 1975 بـ:"],"3ac-hist-l3-big":true,"3ac-hist-l4-q1":["يملك المغرب أكبر احتياطي عالمي من:"],"3ac-hist-l4-q2":["من الصناعات الحديثة بالمغرب:"],"3ac-hist-l4-q3":["محطة نور للطاقة الشمسية توجد بـ:"],"3ac-hist-l4-q4":["من موارد المغرب البحرية:"],"3ac-hist-l4-q5":["التنمية المستدامة تعني:"],"3ac-hist-l4-big":true,"3ac-hist-l5-q1":["مجموعات (الثالوث) الاقتصادي هي:"],"3ac-hist-l5-q2":["من أقوى اقتصادات العالم:"],"3ac-hist-l5-q3":["من مشاكل البلدان النامية:"],"3ac-hist-l5-q4":["قوة الصين الاقتصادية مبنية على:"],"3ac-hist-l5-q5":["الاتحاد الأوروبي مجموعة:"],"3ac-hist-l5-big":true,"3ac-hist-l6-q1":["تقوم الدولة على:"],"3ac-hist-l6-q2":["السلطة التشريعية في المغرب يمارسها:"],"3ac-hist-l6-q3":["السلطة التنفيذية يمارسها:"],"3ac-hist-l6-q4":["السلطة القضائية دورها:"],"3ac-hist-l6-q5":["آخر دستور مغربي صدر سنة:"],"3ac-hist-l6-big":true,"3ac-hist-l7-q1":["الديمقراطية تعني:"],"3ac-hist-l7-q2":["من مبادئ الديمقراطية:"],"3ac-hist-l7-q3":["يحق التصويت في الانتخابات بالمغرب من سن:"],"3ac-hist-l7-q4":["من صور المشاركة المواطنة:"],"3ac-hist-l7-q5":["يشارك الشباب في الحياة المواطنة عبر:"],"3ac-hist-l7-big":true};
+const LI={fr:0,ar:1};let lang=SUBJ.only||'fr',les=0,picked={},shown=false,grnd=0,gscore=0,glock=false;
+if(!SUBJ.only&&location.hash==='#ar')lang='ar';
+const $=id=>document.getElementById(id);
+const T={fr:{sub:"Leçons et exercices d'entraînement. Contenu original, pas un manuel officiel.",les:"La leçon",game:"Le jeu",show:"Voir les réponses",reset:"Recommencer",score:"Score",q:"Question",lv:["Facile","Moyen"],why:"Explication : ",snd:"🔊 Écouter",mt:"Traduction arabe automatique (bouton العربية) : à faire relire par un enseignant.",foot:"9raSmart · entraînement pour les élèves (3ème année collège). Contenu original, pas des sujets officiels.",play:"Rejouer",well:"Bravo !",again:"Essaie encore"},
+ar:{sub:"دروس وتمارين تدريبية. محتوى من إعدادنا وليس مقررا رسميا.",les:"الدرس",game:"اللعبة",show:"إظهار الأجوبة",reset:"إعادة المحاولة",score:"النتيجة",q:"السؤال",lv:["سهل","متوسط"],why:"التعليل: ",snd:"🔊 استمع",mt:"الترجمة العربية آلية وتحتاج إلى مراجعة أستاذ قبل الاعتماد النهائي.",foot:"9raSmart · تدريب للتلاميذ (السنة الثالثة إعدادي). محتوى من إعدادنا وليس من أوراق رسمية.",play:"العب من جديد",well:"أحسنت!",again:"حاول مرة أخرى"}};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drw(spec){if(!spec)return'';const[t,v]=spec.split(':');
+if(t=='dots'){let h='';for(let i=0;i<+v;i++)h+='<span class="dot"></span>';return h}
+if(t=='dotsb'){const[a,b]=v.split(',');let h='';for(let i=0;i<+a;i++)h+='<span class="dot"></span>';for(let i=0;i<+b;i++)h+='<span class="dot b"></span>';return h}
+if(t=='sh')return `<span class="shp ${v}"></span>`;
+if(t=='co')return `<span class="disc" style="background:${v}"></span>`;
+return ''}
+function speak(txt,l){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/…/g,' '));const ll=l||lang;u.lang=ll=='ar'?'ar-SA':ll=='en'?'en-US':'fr-FR';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(ll));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let _auEl=null;function au(f){if(!AU||!AU[f])return;if(_auEl)_auEl.pause();if('speechSynthesis' in window)speechSynthesis.cancel();const a=new Audio('./au/'+f+'.mp3');_auEl=a;a.onerror=()=>speak(AU[f]);a.play().catch(()=>{})}
+function auOr(k,txt,l){if(AU&&AU[k])au(k);else speak(txt,l)}
+function render(){const t=T[lang],L=SUBJ.lessons[les];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=SUBJ.t[lang];$('sub').textContent=t.sub;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;$('mtnote').textContent=t.mt;
+$('ls').innerHTML=SUBJ.lessons.map((l,i)=>`<option value="${i}"${i==les?' selected':''}>${i+1}. ${l.n[LI[lang]]}</option>`).join('');
+const prep=L.qs.map((x,k)=>{const idx=shuf(x.o.map((_,j)=>j),les*100+k*7+3);return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});
+let sc=0;prep.forEach((x,k)=>{if(picked[k]===x.a)sc++});
+const bk=AUPAGE+'-l'+(les+1)+'-big';
+let h=`<div class="lesson"><div class="lt">${t.les} : ${L.n[LI[lang]]}</div><ul>${L.notes[lang].map((n,ni)=>'<li>'+n+(AU&&L.nau&&L.nau[ni]?` <button class="snd" onclick="au(AUPAGE+'-l${les+1}-n${ni+1}')">&#x1F50A;</button>`:'')+'</li>').join('')}${L.big?'<li class="big">'+L.big[lang]+(AU&&AU[bk]?` <button class="snd" onclick="au('${bk}')">&#x1F50A;</button>`:'')+'</li>':''}</ul>${L.surahs?`<div class="surahs"><div class="scap">&#x1F50A; استمع: قراءة مساعدة للنص، وليست تلاوة مجوّدة</div>`+L.surahs.map((s2,si)=>`<button class="sbtn" onclick="au(AUPAGE+'-l${les+1}-s${si+1}')">${s2.label}</button>`).join('')+`</div>`:''}</div>`;
+h+=L.g?`<div class="game"><div class="ghud"><span class="gstars" id="gstars"></span><span class="ground" id="ground"></span></div><div class="grow"><img class="gmascot" src="https://dozt9ra.github.io/t9-owl.png" alt=""><div class="gbubble">${L.g.p[LI[lang]]} <button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-g',L.g.p[LI[lang]])">${t.snd}</button></div></div><div id="gapp"></div><div class="gmsg" id="gmsg"></div></div>`:'';
+h+=`<div class="score"><span>${lang=='fr'?'Exercices':'التمارين'}</span><span class="badge" dir="ltr">${t.score}: ${sc} / ${prep.length}</span></div>`;
+prep.forEach((x,k)=>{const p=picked[k],done=shown||p!==undefined,lv=k<3?0:1;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${k+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${x.q[LI[lang]]}</div><button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-q${k+1}',PREP(${k}).q[LI[lang]])">${t.snd}</button>`+x.opts.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick(${k},${i})"><span>${'ABCD'[i]}.</span><span>${o[LI[lang]]}</span>${SUBJ.optlang?`<span class="snd" onclick="event.stopPropagation();speak('${String(o[0]).replace(/'/g,"\\'")}','${SUBJ.optlang}')">🔊</span>`:''}</button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${x.e[LI[lang]]}</div></div>`});
+$('app').innerHTML=h;window.PREP=k=>prep[k];if(L.g)renderGame()}
+function renderGame(){const t=T[lang],G=SUBJ.lessons[les].g,app2=$('gapp');grnd=0;gscore=0;glock=false;window._gs=shuf(G.rounds.map((_,i)=>i),les*31+5);
+function hud(){$('gstars').innerHTML=window._gs.map((_,i)=>`<span class="${i<gscore?'':'off'}">★</span>`).join('');$('ground').textContent=Math.min(grnd+1,window._gs.length)+' / '+window._gs.length}
+function round(){const ri0=window._gs[grnd],r=G.rounds[ri0],ok=r.ok;hud();
+const opts=r.ospec?r.opts.map((o,i)=>({l:o,s:r.ospec[i]})):r.opts.map(o=>({l:o,s:null}));
+const idx=shuf(opts.map((_,i)=>i),les*977+grnd*13+7);
+let h=r.show?`<div class="gshow">${drw(r.show)}</div>`:'';
+h+='<div class="cards">'+idx.map(i=>`<button class="card" data-i="${i}">${opts[i].s?drw(opts[i].s):''}<span>${opts[i].l[LI[lang]]}</span></button>`).join('')+'</div>';
+app2.innerHTML=h;const m=$('gmsg');m.className='gmsg';m.textContent='';
+if(r.say)auOr(AUPAGE+'-l'+(les+1)+'-r'+(ri0+1),r.say[LI[lang]],SUBJ.optlang||undefined);
+[...app2.querySelectorAll('.card')].forEach(c=>c.onclick=()=>{if(glock)return;glock=true;const i=+c.dataset.i;const good=i===ok;
+if(good){c.classList.add('ok');gscore++}else{c.classList.add('no');[...app2.querySelectorAll('.card')].forEach(x=>{if(+x.dataset.i===ok)x.classList.add('ok')})}
+hud();m.textContent=good?t.well:t.again;m.className='gmsg show '+(good?'good':'bad');
+setTimeout(()=>{grnd++;if(grnd<window._gs.length){glock=false;round()}else{hud();m.className='gmsg show good';m.innerHTML=`${t.well} ${gscore} / ${window._gs.length} ★ <button class="snd" id="gagain">${t.play}</button>`;$('gagain').onclick=()=>renderGame()}},1000)})}
+round()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;picked={};shown=false;render();scrollTo(0,0)};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script></body></html>

@@ -1,0 +1,164 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1AC · 9raSmart</title><link rel="icon" type="image/png" href="https://dozt9ra.github.io/3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:21px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit;font-weight:700}
+.note{font-size:12.5px;color:#a45a00;background:#fff7ee;border:1px solid #f5dfc0;border-radius:10px;padding:8px 10px;margin-top:10px}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson .lt{padding:13px;background:#fff7ee;color:var(--b);font-weight:700}
+.lesson ul{padding:10px 30px 6px;font-size:16px}.lesson li{margin:8px 0}
+.big{font-size:26px;letter-spacing:2px;list-style:none}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}
+.qt{font-weight:700;margin-bottom:6px;font-size:17px}
+.snd{margin-top:6px;padding:6px 14px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:11px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;color:inherit;align-items:center}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.game{margin-top:14px;background:linear-gradient(180deg,#fdeedd 0%,#ffe9f0 55%,#e4edff 100%);border:2px solid #ffd9b8;border-radius:22px;padding:16px;color:#3b2f2f}
+.ghud{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:10px}
+.gstars{font-size:20px;letter-spacing:3px;color:#f59e0b}.gstars .off{color:#e5d6c5}
+.ground{background:linear-gradient(180deg,#fb923c,#f97316);color:#fff;padding:4px 14px;border-radius:999px;font-size:13px;box-shadow:0 3px 0 #c2410c}
+.grow{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.gmascot{width:86px;height:100px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.gbubble{background:#fff;color:#1f2937;border-radius:18px;padding:12px 16px;font-weight:700;font-size:16px;position:relative;flex:1;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gbubble:before{content:"";position:absolute;inset-inline-start:-8px;top:30px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.gbubble .snd{margin-inline-start:6px;margin-top:4px;padding:4px 12px;font-size:12px;border-radius:999px}
+.gshow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px;background:rgba(255,255,255,.6);border:2px dashed #f2c9a8;border-radius:16px;margin-bottom:14px;min-height:60px;align-items:center}
+.dot{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fdba74,#f97316);display:inline-block;box-shadow:0 2px 0 #c2410c}
+.dot.b{background:radial-gradient(circle at 30% 30%,#7dd3fc,#0ea5e9);box-shadow:0 2px 0 #0369a1}
+.cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.card{min-width:86px;padding:16px 14px;border:3px solid var(--ac,#f97316);background:#fffdf7;color:#1f2937;border-radius:18px;font:inherit;font-size:22px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 var(--acd,#c2410c);transition:transform .08s,box-shadow .08s}
+.card:nth-child(3n+2){--ac:#38bdf8;--acd:#0369a1}
+.card:nth-child(3n){--ac:#f59e0b;--acd:#b45309}
+.card .cl{font-size:13px;font-weight:600;color:#6b7280}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--acd,#c2410c)}
+.card:disabled{cursor:default}
+.card.ok{background:#dcfce7;border-color:#22c55e;--acd:#15803d;color:#14532d;box-shadow:0 6px 0 #15803d}
+.card.no{background:#fee2e2;border-color:#ef4444;--acd:#b91c1c;color:#7f1d1d;box-shadow:0 6px 0 #b91c1c}
+.card.ok .cl,.card.no .cl{color:inherit}
+.shp{width:36px;height:36px;background:#0ea5e9}
+.disc{width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.2);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gmsg{display:none;margin-top:14px;background:#fff;border-radius:16px;padding:10px 14px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gmsg.show{display:block}
+.gmsg.good{background:#dcfce7;color:#14532d;border:2px solid #22c55e}
+.gmsg.bad{background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444}
+.gmsg .snd{margin-inline-start:8px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+.surahs{margin:10px 14px;padding:10px;background:#fff6e5;border:2px solid #ffd98e;border-radius:14px;text-align:center}
+.scap{font-size:12px;color:#8a6d3b;margin-bottom:6px}
+.sbtn{display:inline-block;margin:4px;padding:8px 14px;border:none;border-radius:12px;background:#ffb84d;color:#5a3b00;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="https://dozt9ra.github.io/3-owl192.png" alt=""><span>9raSmart</span></a><div class="langs" id="langs" style=""><button data-l="fr" class="on">Français</button><button data-l="ar">العربية</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="acts"><button id="show"></button><button id="reset"></button></div><div class="note" id="mtnote" style=""></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SUBJ={t:{fr:"Maths · 1AC",ar:"الرياضيات · السنة الأولى إعدادي"},lessons:[
+{n:["Priorités opératoires et fractions","الأولويات في العمليات والكسور"],notes:{fr:["Ordre des opérations : parenthèses d'abord, puis × et ÷, puis + et −. 3 + 4 × 5 = 23.","Même priorité : on calcule de gauche à droite. 20 − 8 + 2 = 14.","Écriture fractionnaire : a/b avec b ≠ 0. Une fraction est un quotient.","Simplifier, réduire au même dénominateur pour comparer et additionner."],ar:["ترتيب العمليات: الأقواس أولا، ثم الضرب والقسمة، ثم الجمع والطرح. 3 + 4 × 5 = 23.","نفس الأولوية: نحسب من اليسار إلى اليمين. 20 − 8 + 2 = 14.","الكتابة الكسرية: a/b حيث b ≠ 0. الكسر هو خارج قسمة.","نختزل ونوحد المقامات للمقارنة والجمع."]},big:{fr:"3 + 4 × 5 = 23",ar:"3 + 4 × 5 = 23"},qs:[
+{q:["3 + 4 × 5 = ...",["3 + 4 × 5 = ..."]],o:[["23",["23"]],["35",["35"]],["17",["17"]]],e:["La multiplication d'abord : 4 × 5 = 20, puis 3 + 20.",["الضرب أولا: 4 × 5 = 20 ثم 3 + 20."]]},
+{q:["(3 + 4) × 5 = ...",["(3 + 4) × 5 = ..."]],o:[["35",["35"]],["23",["23"]],["60",["60"]]],e:["Les parenthèses changent tout.",["الأقواس تغير كل شيء."]]},
+{q:["20 − 8 + 2 = ...",["20 − 8 + 2 = ..."]],o:[["14",["14"]],["10",["10"]],["26",["26"]]],e:["De gauche à droite : 12 + 2.",["من اليسار لليمين: 12 + 2."]]},
+{q:["1/2 + 1/4 = ...",["1/2 + 1/4 = ..."]],o:[["3/4",["3/4"]],["2/6",["2/6"]],["2/4",["2/4"]]],e:["1/2 = 2/4, donc 3/4.",["1/2 = 2/4 إذن 3/4."]]},
+{q:["Dans a/b, la condition est :",["في الكسر a/b الشرط هو:"]],o:[["b ≠ 0",["b ≠ 0"]],["a ≠ 0",["a ≠ 0"]],["a = b",["a = b"]]],e:["On ne divise jamais par zéro.",["لا نقسم أبدا على صفر."]]}]},
+{n:["Les nombres relatifs","الأعداد النسبية"],notes:{fr:["Les nombres relatifs : positifs (+3) et négatifs (−5). Zéro n'est ni positif ni négatif.","Comparer : −5 < −2 < 0 < +3. Le plus proche de zéro n'est pas toujours le plus grand : −2 > −5.","Addition : (−3) + (−5) = −8 ; (−7) + (+4) = −3.","Soustraction : a − b = a + (−b). (−3) − (−5) = (−3) + 5 = +2."],ar:["الأعداد النسبية: موجبة (+3) وسالبة (−5). الصفر ليس موجبا ولا سالبا.","المقارنة: −5 < −2 < 0 < +3. ‏−2 أكبر من −5.","الجمع: (−3) + (−5) = −8 ؛ (−7) + (+4) = −3.","الطرح: a − b = a + (−b). مثال: (−3) − (−5) = (−3) + 5 = +2."]},big:{fr:"(−3) − (−5) = +2",ar:"(−3) − (−5) = +2"},qs:[
+{q:["Le plus grand nombre est :",["العدد الأكبر هو:"]],o:[["−2",["−2"]],["−5",["−5"]],["−10",["−10"]]],e:["Sur la droite, −2 est à droite de −5.",["على المستقيم المدرج −2 يمين −5."]]},
+{q:["(−3) + (−5) = ...",["(−3) + (−5) = ..."]],o:[["−8",["−8"]],["+8",["+8"]],["−2",["−2"]]],e:["Même signe : on additionne, signe négatif.",["نفس الإشارة: نجمع ونحتفظ بالإشارة."]]},
+{q:["(−7) + (+4) = ...",["(−7) + (+4) = ..."]],o:[["−3",["−3"]],["−11",["−11"]],["+3",["+3"]]],e:["7 − 4 = 3, signe du plus grand : −3.",["7 − 4 = 3 بإشارة الأكبر: −3."]]},
+{q:["Soustraire, c'est :",["الطرح هو:"]],o:[["ajouter l'opposé",["جمع المعاكس"]],["multiplier",["الضرب"]],["diviser",["القسمة"]]],e:["a − b = a + (−b).",["a − b = a + (−b)."]]},
+{q:["Zéro est :",["الصفر هو:"]],o:[["ni positif ni négatif",["ليس موجبا ولا سالبا"]],["positif",["موجب"]],["négatif",["سالب"]]],e:["Zéro sépare les deux.",["الصفر يفصل بينهما."]]}]},
+{n:["Puissances, développement et factorisation","القوى والنشر والتحليل"],notes:{fr:["Puissance : 3⁴ = 3 × 3 × 3 × 3 = 81. 10³ = 1 000.","Règles : aᵐ × aⁿ = aᵐ⁺ⁿ ; (aᵐ)ⁿ = aᵐⁿ.","Développer : k(a + b) = ka + kb. 3(x + 2) = 3x + 6.","Factoriser : ka + kb = k(a + b). 5x + 10 = 5(x + 2)."],ar:["القوة: 3⁴ = 3 × 3 × 3 × 3 = 81. و10³ = 1000.","القواعد: aᵐ × aⁿ = aᵐ⁺ⁿ ؛ (aᵐ)ⁿ = aᵐⁿ.","النشر: k(a + b) = ka + kb. مثال: 3(x + 2) = 3x + 6.","التحليل: ka + kb = k(a + b). مثال: 5x + 10 = 5(x + 2)."]},big:{fr:"3(x + 2) = 3x + 6",ar:"3(x + 2) = 3x + 6"},qs:[
+{q:["3⁴ = ...",["3⁴ = ..."]],o:[["81",["81"]],["12",["12"]],["64",["64"]]],e:["3 × 3 × 3 × 3 = 81.",["3 × 3 × 3 × 3 = 81."]]},
+{q:["2³ × 2² = ...",["2³ × 2² = ..."]],o:[["2⁵",["2⁵"]],["2⁶",["2⁶"]],["4⁵",["4⁵"]]],e:["On additionne les exposants : 3 + 2 = 5.",["نجمع الأسس: 3 + 2 = 5."]]},
+{q:["Développer 3(x + 2) donne :",["نشر 3(x + 2) يعطي:"]],o:[["3x + 6",["3x + 6"]],["3x + 2",["3x + 2"]],["x + 6",["x + 6"]]],e:["On distribue : 3x + 3×2.",["نوزع: 3x + 3×2."]]},
+{q:["Factoriser 5x + 10 donne :",["تحليل 5x + 10 يعطي:"]],o:[["5(x + 2)",["5(x + 2)"]],["x(5 + 10)",["x(5 + 10)"]],["10(x + 5)",["10(x + 5)"]]],e:["Facteur commun 5.",["العامل المشترك 5."]]},
+{q:["10³ = ...",["10³ = ..."]],o:[["1 000",["1000"]],["30",["30"]],["300",["300"]]],e:["10 × 10 × 10.",["10 × 10 × 10."]]}]},
+{n:["Proportionnalité et pourcentages","التناسبية والنسب المئوية"],notes:{fr:["Tableau de proportionnalité : les quotients sont égaux ; coefficient k.","Produit en croix : si a/b = c/x alors x = b × c / a.","Pourcentage : t% de N = N × t / 100. 15% de 80 = 12.","Échelle : distance carte = distance réelle × échelle."],ar:["جدول التناسبية: الخوارج متساوية؛ ومعامل التناسب k.","الضرب التبادلي: إذا كان a/b = c/x فإن x = b × c / a.","النسبة المئوية: t% من N = N × t / 100. مثال: 15% من 80 = 12.","المقياس: المسافة على الخريطة = المسافة الحقيقية × المقياس."]},big:{fr:"15% de 80 = 12",ar:"15% من 80 = 12"},qs:[
+{q:["15% de 80 = ...",["15% من 80 = ..."]],o:[["12",["12"]],["15",["15"]],["8",["8"]]],e:["80 × 15 / 100 = 12.",["80 × 15 / 100 = 12."]]},
+{q:["3 kg coûtent 12 dh, 5 kg coûtent :",["3 كغ بـ 12 درهما، 5 كغ بـ:"]],o:[["20 dh",["20 درهما"]],["15 dh",["15 درهما"]],["18 dh",["18 درهما"]]],e:["12 ÷ 3 = 4, 5 × 4 = 20.",["12 ÷ 3 = 4، 5 × 4 = 20."]]},
+{q:["Le produit en croix de 2/5 = x/20 donne x =",["الضرب التبادلي 2/5 = x/20 يعطي x ="]],o:[["8",["8"]],["10",["10"]],["4",["4"]]],e:["5 × x = 2 × 20 = 40, x = 8.",["5 × x = 40 إذن x = 8."]]},
+{q:["Échelle 1/100 000 : 3 cm sur la carte = ... km",["مقياس 1/100000: 3 سم على الخريطة = ... كلم"]],o:[["3",["3"]],["30",["30"]],["300",["300"]]],e:["3 × 100 000 cm = 3 km.",["3 × 100000 سم = 3 كلم."]]},
+{q:["Un prix de 200 dh augmente de 10% : nouveau prix",["ثمن 200 درهما زيد فيه 10%: الثمن الجديد"]],o:[["220 dh",["220 درهما"]],["210 dh",["210 درهما"]],["230 dh",["230 درهما"]]],e:["200 + 20 = 220.",["200 + 20 = 220."]]}]},
+{n:["Triangles et droites remarquables","المثلثات والمستقيمات المميزة"],notes:{fr:["Inégalité triangulaire : dans un triangle, chaque côté est inférieur à la somme des deux autres. AB < AC + CB.","Médiatrice : droite ⊥ au segment en son milieu ; tout point de la médiatrice est à égale distance des extrémités.","Hauteur : perpendiculaire à un côté passant par le sommet opposé. Médiane : du sommet au milieu du côté opposé.","Somme des angles d'un triangle = 180°. On construit un triangle avec règle, compas, rapporteur."],ar:["المتباينة المثلثية: في المثلث كل ضلع أصغر من مجموع الضلعين الآخرين. AB < AC + CB.","المنصف: مستقيم عمودي على القطعة في منتصفها؛ كل نقطة منه متباعدة بنفس البعد عن الطرفين.","الارتفاع: عمودي على ضلع يمر من الرأس المقابل. المتوسط: من الرأس إلى منتصف الضلع المقابل.","مجموع زوايا المثلث 180 درجة. ننشئ المثلث بالمسطرة والمدور والمنقلة."]},big:{fr:"AB < AC + CB",ar:"AB < AC + CB"},qs:[
+{q:["Un triangle de côtés 3, 4, 8 existe-t-il ?",["هل يوجد مثلث أضلاعه 3، 4، 8؟"]],o:[["Non, car 3 + 4 < 8",["لا، لأن 3 + 4 < 8"]],["Oui, toujours",["نعم دائما"]],["Oui, car 8 > 4",["نعم لأن 8 > 4"]]],e:["Il faut que chaque côté < somme des deux autres.",["يجب أن يكون كل ضلع أصغر من مجموع الآخرين."]]},
+{q:["Tout point de la médiatrice est :",["كل نقطة من المنصف:"]],o:[["à égale distance des extrémités",["متباعدة بنفس البعد عن الطرفين"]],["sur le segment",["على القطعة"]],["au milieu",["في المنتصف دائما"]]],e:["MA = MB pour tout M de la médiatrice.",["MA = MB لكل نقطة M من المنصف."]]},
+{q:["La hauteur est :",["الارتفاع هو:"]],o:[["perpendiculaire à un côté passant par le sommet opposé",["العمودي على ضلع المار من الرأس المقابل"]],["la bissectrice de l'angle",["منصف الزاوية"]],["le milieu du côté",["منتصف الضلع"]]],e:["Elle mesure aussi la distance sommet-côté.",["يقيس أيضا بعد الرأس عن الضلع."]]},
+{q:["La médiane joint le sommet :",["المتوسط يصل الرأس بـ:"]],o:[["au milieu du côté opposé",["منتصف الضلع المقابل"]],["au sommet opposé",["الرأس المقابل"]],["perpendiculairement au côté",["عموديا على الضلع"]]],e:["Médiane = milieu, hauteur = perpendiculaire.",["المتوسط = منتصف، الارتفاع = عمودي."]]},
+{q:["Un triangle a des angles 40° et 90°. Le 3e :",["مثلث زاويتاه 40° و90°. الثالثة:"]],o:[["50°",["50°"]],["60°",["60°"]],["40°",["40°"]]],e:["180 − 40 − 90 = 50.",["180 − 40 − 90 = 50."]]}]},
+{n:["Symétrie centrale et parallélogramme","التناظر المركزي ومتوازي الأضلاع"],notes:{fr:["Symétrie centrale de centre O : le point A' tel que O est le milieu de [AA'].","La symétrie centrale conserve les longueurs, les angles, l'alignement.","Le parallélogramme a un centre de symétrie : le point d'intersection de ses diagonales.","Parallélogramme : côtés opposés parallèles et égaux, angles opposés égaux, diagonales qui se coupent en leur milieu."],ar:["التناظر المركزي بمركز O: النقطة A' حيث O منتصف [AA'].","التناظر المركزي يحافظ على الأطوال والزوايا والاستقامية.","لمتوازي الأضلاع مركز تناظر: نقطة تقاطع قطريه.","متوازي الأضلاع: الأضلاع المتقابلة متوازية ومتساوية، الزوايا المتقابلة متساوية، القطران يتناصفان."]},big:{fr:"O milieu de [AA']",ar:"O منتصف [AA']"},qs:[
+{q:["Dans une symétrie centrale de centre O, O est :",["في التناظر المركزي بمركز O، فإن O:"]],o:[["le milieu de [AA']",["منتصف [AA']"]],["un point quelconque",["نقطة عادية"]],["l'extrémité",["طرف القطعة"]]],e:["Le centre partage en deux parties égales.",["المركز ينصف القطعة."]]},
+{q:["La symétrie centrale conserve :",["التناظر المركزي يحافظ على:"]],o:[["les longueurs et les angles",["الأطوال والزوايا"]],["rien",["لا شيء"]],["seulement les couleurs",["الألوان فقط"]]],e:["C'est une isométrie.",["إنه تحويل حافظ للمقادير."]]},
+{q:["Le centre de symétrie du parallélogramme est :",["مركز تناظر متوازي الأضلاع هو:"]],o:[["l'intersection des diagonales",["نقطة تقاطع القطرين"]],["un sommet",["رأس"]],["le milieu d'un côté",["منتصف ضلع"]]],e:["Les diagonales se coupent en leur milieu.",["القطران يتناصفان."]]},
+{q:["Dans un parallélogramme, les angles opposés sont :",["في متوازي الأضلاع، الزوايا المتقابلة:"]],o:[["égaux",["متساوية"]],["supplémentaires toujours",["متكاملة دائما"]],["droits",["قائمة"]]],e:["Et les côtés opposés parallèles et égaux.",["والأضلاع المتقابلة متوازية ومتساوية."]]},
+{q:["L'image d'une droite par symétrie centrale est :",["صورة مستقيم بالتناظر المركزي هي:"]],o:[["une droite parallèle",["مستقيم موازٍ"]],["un point",["نقطة"]],["un cercle",["دائرة"]]],e:["La symétrie conserve l'alignement.",["التناظر يحافظ على الاستقامية."]]}]},
+{n:["Cercle, prismes et cylindres ; statistiques","الدائرة والمناشير والأسطوانات؛ الإحصاء"],notes:{fr:["Cercle : centre O, rayon r, diamètre d = 2r. Périmètre = 2 × π × r. Aire du disque = π × r².","Prisme droit : deux bases identiques parallèles, faces latérales rectangles. Volume = aire de base × hauteur.","Cylindre : bases des disques. Volume = π × r² × h.","Statistiques : tableau d'effectifs, diagramme en bâtons, circulaire ; effectif total, fréquence = effectif / total."],ar:["الدائرة: مركز O ونصف قطر r وقطر d = 2r. المحيط = 2 × π × r. مساحة القرص = π × r².","المنشور القائم: قاعدتان متطابقتان متوازيتان وأوجه جانبية مستطيلة. الحجم = مساحة القاعدة × الارتفاع.","الأسطوانة: قاعدتاها قرصان. الحجم = π × r² × h.","الإحصاء: جدول التكرارات، مدرج بالأعمدة، دائري؛ التكرار النسبي = التكرار / المجموع."]},big:{fr:"V = aire de base × h",ar:"الحجم = مساحة القاعدة × الارتفاع"},qs:[
+{q:["Le périmètre d'un cercle de rayon 5 cm :",["محيط دائرة نصف قطرها 5 سم:"]],o:[["31,4 cm",["31,4 سم"]],["15,7 cm",["15,7 سم"]],["78,5 cm",["78,5 سم"]]],e:["2 × 3,14 × 5 = 31,4.",["2 × 3,14 × 5 = 31,4."]]},
+{q:["Volume d'un prisme : base 20 cm², hauteur 6 cm :",["حجم منشور: قاعدته 20 سم² وارتفاعه 6 سم:"]],o:[["120 cm³",["120 سم³"]],["26 cm³",["26 سم³"]],["60 cm³",["60 سم³"]]],e:["20 × 6 = 120.",["20 × 6 = 120."]]},
+{q:["Volume d'un cylindre : r = 2 cm, h = 5 cm :",["حجم أسطوانة: نق = 2 سم، ع = 5 سم:"]],o:[["62,8 cm³",["62,8 سم³"]],["31,4 cm³",["31,4 سم³"]],["20 cm³",["20 سم³"]]],e:["3,14 × 4 × 5 = 62,8.",["3,14 × 4 × 5 = 62,8."]]},
+{q:["La fréquence d'une valeur est :",["التكرار النسبي لقيمة هو:"]],o:[["effectif / effectif total",["التكرار / المجموع"]],["effectif × 100",["التكرار × 100 فقط"]],["le maximum",["القيمة القصوى"]]],e:["Un nombre entre 0 et 1 (ou en %).",["عدد بين 0 و1 (أو بالنسبة المئوية)."]]},
+{q:["Le diamètre d'un cercle de rayon 7 cm :",["قطر دائرة نصف قطرها 7 سم:"]],o:[["14 cm",["14 سم"]],["7 cm",["7 سم"]],["21 cm",["21 سم"]]],e:["d = 2r.",["d = 2r."]]}]}
+]};
+
+const AU=null;const AUPAGE="";
+const LI={fr:0,ar:1};let lang=SUBJ.only||'fr',les=0,picked={},shown=false,grnd=0,gscore=0,glock=false;
+if(!SUBJ.only&&location.hash==='#ar')lang='ar';
+const $=id=>document.getElementById(id);
+const T={fr:{sub:"Leçons et exercices d'entraînement. Contenu original, pas un manuel officiel.",les:"La leçon",game:"Le jeu",show:"Voir les réponses",reset:"Recommencer",score:"Score",q:"Question",lv:["Facile","Moyen"],why:"Explication : ",snd:"🔊 Écouter",mt:"Traduction arabe automatique (bouton العربية) : à faire relire par un enseignant.",foot:"9raSmart · entraînement pour les élèves (1ère année collège). Contenu original, pas des sujets officiels.",play:"Rejouer",well:"Bravo !",again:"Essaie encore"},
+ar:{sub:"دروس وتمارين تدريبية. محتوى من إعدادنا وليس مقررا رسميا.",les:"الدرس",game:"اللعبة",show:"إظهار الأجوبة",reset:"إعادة المحاولة",score:"النتيجة",q:"السؤال",lv:["سهل","متوسط"],why:"التعليل: ",snd:"🔊 استمع",mt:"الترجمة العربية آلية وتحتاج إلى مراجعة أستاذ قبل الاعتماد النهائي.",foot:"9raSmart · تدريب للتلاميذ (السنة الأولى إعدادي). محتوى من إعدادنا وليس من أوراق رسمية.",play:"العب من جديد",well:"أحسنت!",again:"حاول مرة أخرى"}};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drw(spec){if(!spec)return'';const[t,v]=spec.split(':');
+if(t=='dots'){let h='';for(let i=0;i<+v;i++)h+='<span class="dot"></span>';return h}
+if(t=='dotsb'){const[a,b]=v.split(',');let h='';for(let i=0;i<+a;i++)h+='<span class="dot"></span>';for(let i=0;i<+b;i++)h+='<span class="dot b"></span>';return h}
+if(t=='sh')return `<span class="shp ${v}"></span>`;
+if(t=='co')return `<span class="disc" style="background:${v}"></span>`;
+return ''}
+function speak(txt,l){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/…/g,' '));const ll=l||lang;u.lang=ll=='ar'?'ar-SA':ll=='en'?'en-US':'fr-FR';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(ll));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let _auEl=null;function au(f){if(!AU||!AU[f])return;if(_auEl)_auEl.pause();if('speechSynthesis' in window)speechSynthesis.cancel();const a=new Audio('./au/'+f+'.mp3');_auEl=a;a.onerror=()=>speak(AU[f]);a.play().catch(()=>{})}
+function auOr(k,txt,l){if(AU&&AU[k])au(k);else speak(txt,l)}
+function render(){const t=T[lang],L=SUBJ.lessons[les];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=SUBJ.t[lang];$('sub').textContent=t.sub;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;$('mtnote').textContent=t.mt;
+$('ls').innerHTML=SUBJ.lessons.map((l,i)=>`<option value="${i}"${i==les?' selected':''}>${i+1}. ${l.n[LI[lang]]}</option>`).join('');
+const prep=L.qs.map((x,k)=>{const idx=shuf(x.o.map((_,j)=>j),les*100+k*7+3);return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});
+let sc=0;prep.forEach((x,k)=>{if(picked[k]===x.a)sc++});
+const bk=AUPAGE+'-l'+(les+1)+'-big';
+let h=`<div class="lesson"><div class="lt">${t.les} : ${L.n[LI[lang]]}</div><ul>${L.notes[lang].map((n,ni)=>'<li>'+n+(AU&&L.nau&&L.nau[ni]?` <button class="snd" onclick="au(AUPAGE+'-l${les+1}-n${ni+1}')">&#x1F50A;</button>`:'')+'</li>').join('')}${L.big?'<li class="big">'+L.big[lang]+(AU&&AU[bk]?` <button class="snd" onclick="au('${bk}')">&#x1F50A;</button>`:'')+'</li>':''}</ul>${L.surahs?`<div class="surahs"><div class="scap">&#x1F50A; استمع: قراءة مساعدة للنص، وليست تلاوة مجوّدة</div>`+L.surahs.map((s2,si)=>`<button class="sbtn" onclick="au(AUPAGE+'-l${les+1}-s${si+1}')">${s2.label}</button>`).join('')+`</div>`:''}</div>`;
+h+=L.g?`<div class="game"><div class="ghud"><span class="gstars" id="gstars"></span><span class="ground" id="ground"></span></div><div class="grow"><img class="gmascot" src="https://dozt9ra.github.io/t9-owl.png" alt=""><div class="gbubble">${L.g.p[LI[lang]]} <button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-g',L.g.p[LI[lang]])">${t.snd}</button></div></div><div id="gapp"></div><div class="gmsg" id="gmsg"></div></div>`:'';
+h+=`<div class="score"><span>${lang=='fr'?'Exercices':'التمارين'}</span><span class="badge" dir="ltr">${t.score}: ${sc} / ${prep.length}</span></div>`;
+prep.forEach((x,k)=>{const p=picked[k],done=shown||p!==undefined,lv=k<3?0:1;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${k+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${x.q[LI[lang]]}</div><button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-q${k+1}',PREP(${k}).q[LI[lang]])">${t.snd}</button>`+x.opts.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick(${k},${i})"><span>${'ABCD'[i]}.</span><span>${o[LI[lang]]}</span>${SUBJ.optlang?`<span class="snd" onclick="event.stopPropagation();speak('${String(o[0]).replace(/'/g,"\\'")}','${SUBJ.optlang}')">🔊</span>`:''}</button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${x.e[LI[lang]]}</div></div>`});
+$('app').innerHTML=h;window.PREP=k=>prep[k];if(L.g)renderGame()}
+function renderGame(){const t=T[lang],G=SUBJ.lessons[les].g,app2=$('gapp');grnd=0;gscore=0;glock=false;window._gs=shuf(G.rounds.map((_,i)=>i),les*31+5);
+function hud(){$('gstars').innerHTML=window._gs.map((_,i)=>`<span class="${i<gscore?'':'off'}">★</span>`).join('');$('ground').textContent=Math.min(grnd+1,window._gs.length)+' / '+window._gs.length}
+function round(){const ri0=window._gs[grnd],r=G.rounds[ri0],ok=r.ok;hud();
+const opts=r.ospec?r.opts.map((o,i)=>({l:o,s:r.ospec[i]})):r.opts.map(o=>({l:o,s:null}));
+const idx=shuf(opts.map((_,i)=>i),les*977+grnd*13+7);
+let h=r.show?`<div class="gshow">${drw(r.show)}</div>`:'';
+h+='<div class="cards">'+idx.map(i=>`<button class="card" data-i="${i}">${opts[i].s?drw(opts[i].s):''}<span>${opts[i].l[LI[lang]]}</span></button>`).join('')+'</div>';
+app2.innerHTML=h;const m=$('gmsg');m.className='gmsg';m.textContent='';
+if(r.say)auOr(AUPAGE+'-l'+(les+1)+'-r'+(ri0+1),r.say[LI[lang]],SUBJ.optlang||undefined);
+[...app2.querySelectorAll('.card')].forEach(c=>c.onclick=()=>{if(glock)return;glock=true;const i=+c.dataset.i;const good=i===ok;
+if(good){c.classList.add('ok');gscore++}else{c.classList.add('no');[...app2.querySelectorAll('.card')].forEach(x=>{if(+x.dataset.i===ok)x.classList.add('ok')})}
+hud();m.textContent=good?t.well:t.again;m.className='gmsg show '+(good?'good':'bad');
+setTimeout(()=>{grnd++;if(grnd<window._gs.length){glock=false;round()}else{hud();m.className='gmsg show good';m.innerHTML=`${t.well} ${gscore} / ${window._gs.length} ★ <button class="snd" id="gagain">${t.play}</button>`;$('gagain').onclick=()=>renderGame()}},1000)})}
+round()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;picked={};shown=false;render();scrollTo(0,0)};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script></body></html>

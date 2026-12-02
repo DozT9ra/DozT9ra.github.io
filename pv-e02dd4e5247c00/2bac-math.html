@@ -1,0 +1,164 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2BAC · 9raSmart · 9raSmart</title><link rel="icon" type="image/png" href="https://dozt9ra.github.io/3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:21px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit;font-weight:700}
+.note{font-size:12.5px;color:#a45a00;background:#fff7ee;border:1px solid #f5dfc0;border-radius:10px;padding:8px 10px;margin-top:10px}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson .lt{padding:13px;background:#fff7ee;color:var(--b);font-weight:700}
+.lesson ul{padding:10px 30px 6px;font-size:16px}.lesson li{margin:8px 0}
+.big{font-size:26px;letter-spacing:2px;list-style:none}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}
+.qt{font-weight:700;margin-bottom:6px;font-size:17px}
+.snd{margin-top:6px;padding:6px 14px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:11px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;color:inherit;align-items:center}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.game{margin-top:14px;background:linear-gradient(180deg,#fdeedd 0%,#ffe9f0 55%,#e4edff 100%);border:2px solid #ffd9b8;border-radius:22px;padding:16px;color:#3b2f2f}
+.ghud{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:10px}
+.gstars{font-size:20px;letter-spacing:3px;color:#f59e0b}.gstars .off{color:#e5d6c5}
+.ground{background:linear-gradient(180deg,#fb923c,#f97316);color:#fff;padding:4px 14px;border-radius:999px;font-size:13px;box-shadow:0 3px 0 #c2410c}
+.grow{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.gmascot{width:86px;height:100px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.gbubble{background:#fff;color:#1f2937;border-radius:18px;padding:12px 16px;font-weight:700;font-size:16px;position:relative;flex:1;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gbubble:before{content:"";position:absolute;inset-inline-start:-8px;top:30px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.gbubble .snd{margin-inline-start:6px;margin-top:4px;padding:4px 12px;font-size:12px;border-radius:999px}
+.gshow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px;background:rgba(255,255,255,.6);border:2px dashed #f2c9a8;border-radius:16px;margin-bottom:14px;min-height:60px;align-items:center}
+.dot{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fdba74,#f97316);display:inline-block;box-shadow:0 2px 0 #c2410c}
+.dot.b{background:radial-gradient(circle at 30% 30%,#7dd3fc,#0ea5e9);box-shadow:0 2px 0 #0369a1}
+.cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.card{min-width:86px;padding:16px 14px;border:3px solid var(--ac,#f97316);background:#fffdf7;color:#1f2937;border-radius:18px;font:inherit;font-size:22px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 var(--acd,#c2410c);transition:transform .08s,box-shadow .08s}
+.card:nth-child(3n+2){--ac:#38bdf8;--acd:#0369a1}
+.card:nth-child(3n){--ac:#f59e0b;--acd:#b45309}
+.card .cl{font-size:13px;font-weight:600;color:#6b7280}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--acd,#c2410c)}
+.card:disabled{cursor:default}
+.card.ok{background:#dcfce7;border-color:#22c55e;--acd:#15803d;color:#14532d;box-shadow:0 6px 0 #15803d}
+.card.no{background:#fee2e2;border-color:#ef4444;--acd:#b91c1c;color:#7f1d1d;box-shadow:0 6px 0 #b91c1c}
+.card.ok .cl,.card.no .cl{color:inherit}
+.shp{width:36px;height:36px;background:#0ea5e9}
+.disc{width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.2);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gmsg{display:none;margin-top:14px;background:#fff;border-radius:16px;padding:10px 14px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gmsg.show{display:block}
+.gmsg.good{background:#dcfce7;color:#14532d;border:2px solid #22c55e}
+.gmsg.bad{background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444}
+.gmsg .snd{margin-inline-start:8px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+.surahs{margin:10px 14px;padding:10px;background:#fff6e5;border:2px solid #ffd98e;border-radius:14px;text-align:center}
+.scap{font-size:12px;color:#8a6d3b;margin-bottom:6px}
+.sbtn{display:inline-block;margin:4px;padding:8px 14px;border:none;border-radius:12px;background:#ffb84d;color:#5a3b00;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="https://dozt9ra.github.io/3-owl192.png" alt=""><span>9raSmart</span></a><div class="langs" id="langs" style=""><button data-l="fr" class="on">Français</button><button data-l="ar">العربية</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="acts"><button id="show"></button><button id="reset"></button></div><div class="note" id="mtnote" style=""></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SUBJ={t:{fr:"Maths · 2BAC",ar:"الرياضيات · الثانية باك"},lessons:[
+{n:["Limites et continuité","النهايات والاتصال"],notes:{fr:["f est continue en a si lim f(x) = f(a) quand x tend vers a. Les fonctions usuelles (polynômes, cos, sin) sont continues sur leur domaine.","Théorème des valeurs intermédiaires (TVI) : si f est continue sur [a;b] et k entre f(a) et f(b), alors il existe c tel que f(c) = k.","Corollaire : si f est continue et strictement monotone sur [a;b] avec f(a)×f(b) < 0, l'équation f(x) = 0 a une solution unique.","Limite de la composée et croissances comparées : ln(x)/x tend vers 0 en +∞ ; eˣ/x tend vers +∞."],ar:["f متصلة في a إذا كانت نهاية f(x) تساوي f(a) عندما يؤول x إلى a. الدوال المألوفة (كثيرات الحدود، cos، sin) متصلة على مجالها.","مبرهنة القيم المتوسطة (TVI): إذا كانت f متصلة على [a;b] و k محصور بين f(a) و f(b)، فإنه يوجد c بحيث f(c) = k.","مترتبة: إذا كانت f متصلة ورتيبة قطعا على [a;b] مع f(a)×f(b) < 0، فإن المعادلة f(x) = 0 تقبل حلا وحيدا.","نهاية التركيب والتقارنات: ln(x)/x تؤول إلى 0 عند +∞ ؛ eˣ/x تؤول إلى +∞."]},big:{fr:"TVI : f continue + f(a)f(b) < 0 ⇒ solution",ar:"TVI: f متصلة + f(a)f(b) < 0 ⇒ يوجد حل"},qs:[
+{q:["f est continue en a si :",["f متصلة في a إذا:"]],o:[["lim f(x) = f(a) en a",["نهاية f(x) تساوي f(a) في a"]],["f(a) = 0",["f(a) = 0"]],["f est croissante",["f متزايدة"]]],e:["Pas de saut dans la courbe.",["لا قطع في المنحنى."]]},
+{q:["Le TVI exige que f soit :",["تتطلب TVI أن تكون f:"]],o:[["continue sur [a;b]",["متصلة على [a;b]"]],["dérivable en 0",["قابلة للاشتقاق في 0"]],["positive",["موجبة"]]],e:["La continuité suffit pour l'existence de c.",["الاتصال يكفي لوجود c."]]},
+{q:["Si f(a) et f(b) sont de signes contraires et f continue, alors f(x)=0 :",["إذا كان f(a) و f(b) مختلفين في الإشارة و f متصلة، فإن f(x)=0:"]],o:[["a au moins une solution",["لها حل واحد على الأقل"]],["n'a pas de solution",["ليس لها حل"]],["a une infinité de solutions",["لها عدد لا نهائي من الحلول"]]],e:["Théorème des valeurs intermédiaires.",["مبرهنة القيم المتوسطة."]]},
+{q:["La limite de ln(x)/x en +∞ est :",["نهاية ln(x)/x عند +∞ هي:"]],o:[["0",["0"]],["+∞",["+∞"]],["1",["1"]]],e:["Croissances comparées.",["التقارنات."]]},
+{q:["Pour l'unicité de la solution, on ajoute que f est :",["لوحدة الحل نضيف أن f:"]],o:[["strictement monotone",["رتيبة قطعا"]],["paire",["زوجية"]],["périodique",["دورية"]]],e:["Continue + strictement monotone = bijection.",["متصلة + رتيبة قطعا = تقابل."]]}]},
+{n:["Dérivation et étude des fonctions","الاشتقاق ودراسة الدوال"],notes:{fr:["f dérivable en a : le taux d'accroissement a une limite finie f'(a). Toute fonction dérivable est continue ; la réciproque est fausse (|x| en 0).","Théorème des accroissements finis (TAF) : si f continue sur [a;b] et dérivable sur ]a;b[, il existe c tel que f(b)−f(a) = f'(c)(b−a).","Inégalité des accroissements finis : si |f'| ≤ M alors |f(b)−f(a)| ≤ M(b−a).","Branches infinies : asymptote oblique y = ax+b si f(x)−(ax+b) tend vers 0 ; branche parabolique sinon. Étude complète : domaine, dérivée, variations, limites, tableau, courbe."],ar:["f قابلة للاشتقاق في a: لمعدل التغير نهاية منتهية f'(a). كل دالة قابلة للاشتقاق متصلة؛ والعكس غير صحيح (|x| في 0).","مبرهنة التزايدات المنتهية (TAF): إذا كانت f متصلة على [a;b] وقابلة للاشتقاق على ]a;b[، يوجد c بحيث f(b)−f(a) = f'(c)(b−a).","متراجحة التزايدات المنتهية: إذا كان |f'| ≤ M فإن |f(b)−f(a)| ≤ M(b−a).","الفروع اللانهائية: مقارب مائل y = ax+b إذا كانت f(x)−(ax+b) تؤول إلى 0؛ فرع شبه قطع مكافئ وإلا. الدراسة الكاملة: المجال، المشتقة، الاتجاه، النهايات، الجدول، المنحنى."]},big:{fr:"TAF : f(b)−f(a) = f'(c)(b−a)",ar:"TAF: f(b)−f(a) = f'(c)(b−a)"},qs:[
+{q:["Toute fonction dérivable en a est :",["كل دالة قابلة للاشتقاق في a هي:"]],o:[["continue en a",["متصلة في a"]],["paire",["زوجية"]],["bornée",["محدودة"]]],e:["La réciproque est fausse.",["العكس غير صحيح."]]},
+{q:["|x| en 0 est :",["|x| في 0:"]],o:[["continue mais non dérivable",["متصلة لكن غير قابلة للاشتقاق"]],["dérivable",["قابلة للاشتقاق"]],["discontinue",["غير متصلة"]]],e:["Demi-tangentes différentes.",["نصفا مماس مختلفان."]]},
+{q:["Le TAF donne :",["تعطي TAF:"]],o:[["f(b)−f(a) = f'(c)(b−a)",["f(b)−f(a) = f'(c)(b−a)"]],["f(a) = f(b)",["f(a) = f(b)"]],["f'(c) = 0 toujours",["f'(c) = 0 دائما"]]],e:["c entre a et b.",["c محصور بين a و b."]]},
+{q:["Si f(x)−(2x+1) tend vers 0 en +∞, la droite y=2x+1 est :",["إذا كانت f(x)−(2x+1) تؤول إلى 0 عند +∞، فإن المستقيم y=2x+1 هو:"]],o:[["asymptote oblique",["مقارب مائل"]],["asymptote verticale",["مقارب عمودي"]],["tangente en 0",["مماس في 0"]]],e:["La courbe s'en rapproche à l'infini.",["المنحنى يقترب منه في اللانهاية."]]},
+{q:["Si |f'| ≤ 2 alors |f(5)−f(1)| ≤",["إذا كان |f'| ≤ 2 فإن |f(5)−f(1)| ≤"]],o:[["8",["8"]],["4",["4"]],["2",["2"]]],e:["2 × (5−1) = 8.",["‏2 × (5−1) = 8."]]}]},
+{n:["Les suites numériques (2BAC)","المتتاليات العددية"],notes:{fr:["Limite d'une suite : u(n) tend vers L si les termes se rapprochent de L. Toute suite croissante majorée converge ; toute suite croissante non majorée tend vers +∞.","Théorème d'encadrement (des gendarmes) : si u(n) ≤ v(n) ≤ w(n) et que u et w tendent vers L, alors v tend vers L.","Suites géométriques : si |q| < 1, qⁿ tend vers 0 ; si q > 1, qⁿ tend vers +∞.","Suites récurrentes u(n+1) = f(u(n)) : si f est continue et u(n) converge vers L, alors L = f(L) (point fixe)."],ar:["نهاية متتالية: u(n) تؤول إلى L إذا اقتربت حدودها من L. كل متتالية متزايدة محدودة من الأعلى تتقارب؛ وكل متتالية متزايدة غير محدودة من الأعلى تؤول إلى +∞.","مبرهنة الإطار: إذا كان u(n) ≤ v(n) ≤ w(n) وكانت u و w تؤولان إلى L، فإن v تؤول إلى L.","المتتاليات الهندسية: إذا كان |q| < 1 فإن qⁿ تؤول إلى 0؛ إذا كان q > 1 فإن qⁿ تؤول إلى +∞.","المتتاليات التراجعية u(n+1) = f(u(n)): إذا كانت f متصلة و u(n) تتقارب نحو L، فإن L = f(L) (النقطة الثابتة)."]},big:{fr:"croissante + majorée ⇒ convergente",ar:"متزايدة + محدودة من الأعلى ⇒ متقاربة"},qs:[
+{q:["Une suite croissante majorée est :",["المتتالية المتزايدة المحدودة من الأعلى:"]],o:[["convergente",["متقاربة"]],["divergente vers +∞",["متباعدة نحو +∞"]],["constante",["ثابتة"]]],e:["Théorème de convergence monotone.",["مبرهنة التقارب الرتيب."]]},
+{q:["Le théorème des gendarmes sert à :",["تستعمل مبرهنة الإطار لـ:"]],o:[["trouver une limite par encadrement",["إيجاد نهاية بالتأطير"]],["calculer une dérivée",["حساب مشتقة"]],["résoudre une équation",["حل معادلة"]]],e:["u ≤ v ≤ w.",["u ≤ v ≤ w."]]},
+{q:["q = 3/2 : la suite qⁿ tend vers :",["q = 3/2: المتتالية qⁿ تؤول إلى:"]],o:[["+∞",["+∞"]],["0",["0"]],["1",["1"]]],e:["q > 1.",["q > 1."]]},
+{q:["Pour une suite récurrente convergente avec f continue, la limite L vérifie :",["لمتتالية تراجعية متقاربة مع f متصلة، النهاية L تحقق:"]],o:[["L = f(L)",["L = f(L)"]],["L = 0",["L = 0"]],["L = f(0)",["L = f(0)"]]],e:["Point fixe.",["النقطة الثابتة."]]},
+{q:["Une suite croissante non majorée tend vers :",["متتالية متزايدة غير محدودة من الأعلى تؤول إلى:"]],o:[["+∞",["+∞"]],["0",["0"]],["un nombre fini",["عدد منته"]]],e:["Elle dépasse toute borne.",["تتجاوز كل حد."]]}]},
+{n:["Les fonctions logarithmiques","الدوال اللوغاريتمية"],notes:{fr:["ln x est définie sur ]0 ; +∞[, strictement croissante, avec ln 1 = 0 et ln e = 1.","Propriétés algébriques : ln(ab) = ln a + ln b ; ln(a/b) = ln a − ln b ; ln(aⁿ) = n ln a ; ln(√a) = ½ ln a.","Dérivée : (ln x)' = 1/x ; (ln u)' = u'/u. Limites : ln x → −∞ en 0⁺ et → +∞ en +∞, mais ln(x)/x → 0 en +∞.","Équations : ln x = a ⇔ x = eᵃ ; ln u = ln v ⇔ u = v (avec u,v > 0)."],ar:["ln x معرفة على ]0 ; +∞[، متزايدة قطعا، مع ln 1 = 0 و ln e = 1.","الخصائص الجبرية: ln(ab) = ln a + ln b ؛ ln(a/b) = ln a − ln b ؛ ln(aⁿ) = n ln a ؛ ln(√a) = ½ ln a.","المشتقة: (ln x)' = 1/x ؛ (ln u)' = u'/u. النهايات: ln x → −∞ عند 0⁺ و → +∞ عند +∞، لكن ln(x)/x → 0 عند +∞.","المعادلات: ln x = a ⇔ x = eᵃ ؛ ln u = ln v ⇔ u = v (بشرط u,v > 0)."]},big:{fr:"ln(ab) = ln a + ln b · (ln u)' = u'/u",ar:"ln(ab) = ln a + ln b · (ln u)' = u'/u"},qs:[
+{q:["ln 1 =",["ln 1 ="]],o:[["0",["0"]],["1",["1"]],["e",["e"]]],e:["Et ln e = 1.",["و ln e = 1."]]},
+{q:["ln(2×3) =",["ln(2×3) ="]],o:[["ln 2 + ln 3",["ln 2 + ln 3"]],["ln 2 × ln 3",["ln 2 × ln 3"]],["ln 6 × ln 1",["ln 6 × ln 1"]]],e:["Le produit devient une somme.",["الجداء يصبح مجموعا."]]},
+{q:["La dérivée de ln(x²) est :",["مشتقة ln(x²) هي:"]],o:[["2/x",["2/x"]],["1/x²",["1/x²"]],["2x",["2x"]]],e:["u'/u = 2x/x² = 2/x.",["u'/u = 2x/x² = 2/x."]]},
+{q:["ln x = 2 ⇔ x =",["ln x = 2 ⇔ x ="]],o:[["e²",["e²"]],["2e",["2e"]],["ln 2",["ln 2"]]],e:["Par définition de ln.",["بتعريف ln."]]},
+{q:["ln x est définie pour :",["ln x معرفة لـ:"]],o:[["x > 0",["x > 0"]],["tout réel",["كل عدد حقيقي"]],["x ≥ 0",["x ≥ 0"]]],e:["Domaine ]0 ; +∞[.",["المجال ]0 ; +∞[."]]}]},
+{n:["Les nombres complexes : forme algébrique","الأعداد العقدية: الشكل الجبري"],notes:{fr:["Un nombre complexe s'écrit z = a + ib avec i² = −1 ; a est la partie réelle, b la partie imaginaire.","Opérations : somme et produit comme dans ℝ en remplaçant i² par −1. Le conjugué de z = a+ib est z̄ = a−ib.","Module : |z| = √(a²+b²). Propriété : z × z̄ = |z|². On élimine i au dénominateur en multipliant par le conjugué.","Interprétation géométrique : le point M(a;b) est l'image de z ; |z| = OM ; |zB − zA| = AB."],ar:["العدد العقدي يكتب z = a + ib مع i² = −1 ؛ a الجزء الحقيقي و b الجزء التخيلي.","العمليات: الجمع والجداء كما في ℝ مع تعويض i² بـ −1. مرافق z = a+ib هو z̄ = a−ib.","العيار: |z| = √(a²+b²). الخاصية: z × z̄ = |z|². نحذف i من المقام بالضرب في المرافق.","التأويل الهندسي: النقطة M(a;b) هي لاحقة z ؛ |z| = OM ؛ |zB − zA| = AB."]},big:{fr:"i² = −1 · z.z̄ = |z|²",ar:"i² = −1 · z.z̄ = |z|²"},qs:[
+{q:["i² =",["i² ="]],o:[["−1",["−1"]],["1",["1"]],["i",["i"]]],e:["Définition du nombre i.",["تعريف العدد i."]]},
+{q:["(2+3i) + (1−i) =",["(2+3i) + (1−i) ="]],o:[["3+2i",["3+2i"]],["3+4i",["3+4i"]],["2+2i",["2+2i"]]],e:["On additionne parties réelles et imaginaires.",["نجمع الجزأين الحقيقي والتخيلي."]]},
+{q:["Le conjugué de 4−5i est :",["مرافق 4−5i هو:"]],o:[["4+5i",["4+5i"]],["−4+5i",["−4+5i"]],["−4−5i",["−4−5i"]]],e:["On change le signe de la partie imaginaire.",["نغير إشارة الجزء التخيلي."]]},
+{q:["|3+4i| =",["|3+4i| ="]],o:[["5",["5"]],["7",["7"]],["25",["25"]]],e:["√(9+16) = 5.",["√(9+16) = 5."]]},
+{q:["z × z̄ =",["z × z̄ ="]],o:[["|z|²",["|z|²"]],["2z",["2z"]],["z²",["z²"]]],e:["Toujours un réel positif.",["دائما عدد حقيقي موجب."]]}]},
+{n:["Les fonctions exponentielles","الدوال الأسية"],notes:{fr:["eˣ est définie sur ℝ, strictement croissante et positive, avec e⁰ = 1. C'est la réciproque de ln : e^(ln x) = x.","Propriétés : e^(a+b) = eᵃ × eᵇ ; e^(−a) = 1/eᵃ ; (eᵃ)ⁿ = e^(na).","Dérivée : (eˣ)' = eˣ ; (e^u)' = u' e^u. Limites : eˣ → +∞ en +∞, eˣ → 0 en −∞, eˣ/x → +∞ en +∞.","Équations et inéquations : eᵃ = eᵇ ⇔ a = b ; eˣ > 0 pour tout x ; eˣ = k (k > 0) ⇔ x = ln k."],ar:["eˣ معرفة على ℝ، متزايدة قطعا وموجبة، مع e⁰ = 1. وهي دالة عكسية لـ ln: e^(ln x) = x.","الخصائص: e^(a+b) = eᵃ × eᵇ ؛ e^(−a) = 1/eᵃ ؛ (eᵃ)ⁿ = e^(na).","المشتقة: (eˣ)' = eˣ ؛ (e^u)' = u' e^u. النهايات: eˣ → +∞ عند +∞، eˣ → 0 عند −∞، eˣ/x → +∞ عند +∞.","المعادلات والمتراجحات: eᵃ = eᵇ ⇔ a = b ؛ eˣ > 0 لكل x ؛ eˣ = k (k > 0) ⇔ x = ln k."]},big:{fr:"(e^u)' = u'·e^u · eˣ > 0",ar:"(e^u)' = u'·e^u · eˣ > 0"},qs:[
+{q:["e⁰ =",["e⁰ ="]],o:[["1",["1"]],["0",["0"]],["e",["e"]]],e:["Comme toute puissance 0.",["مثل كل قوة 0."]]},
+{q:["La dérivée de e^(3x) est :",["مشتقة e^(3x) هي:"]],o:[["3 e^(3x)",["3 e^(3x)"]],["e^(3x)",["e^(3x)"]],["3x e^(3x)",["3x e^(3x)"]]],e:["u' e^u avec u' = 3.",["u' e^u مع u' = 3."]]},
+{q:["e^(a+b) =",["e^(a+b) ="]],o:[["eᵃ × eᵇ",["eᵃ × eᵇ"]],["eᵃ + eᵇ",["eᵃ + eᵇ"]],["e^(ab)",["e^(ab)"]]],e:["Même règle que les puissances.",["نفس قاعدة القوى."]]},
+{q:["eˣ = 5 ⇔ x =",["eˣ = 5 ⇔ x ="]],o:[["ln 5",["ln 5"]],["5e",["5e"]],["e⁵",["e⁵"]]],e:["ln et exp sont réciproques.",["ln و exp دالتان عكسيتان."]]},
+{q:["Le signe de eˣ sur ℝ est :",["إشارة eˣ على ℝ هي:"]],o:[["toujours positif",["موجبة دائما"]],["négatif",["سالبة"]],["dépend de x",["تعتمد على x"]]],e:["L'exponentielle ne s'annule jamais.",["الأسية لا تنعدم أبدا."]]}]},
+{n:["Le calcul intégral","الحساب التكاملي"],notes:{fr:["F est une primitive de f sur I si F' = f. Ex : primitives de xⁿ : xⁿ⁺¹/(n+1) ; de 1/x : ln|x| ; de eˣ : eˣ ; de cos : sin.","L'intégrale de a à b de f(x) dx = F(b) − F(a). Si f ≥ 0, c'est l'aire sous la courbe en unités d'aire.","Propriétés : linéarité (l'intégrale d'une somme est la somme des intégrales) ; relation de Chasles : ∫a→b + ∫b→c = ∫a→c.","Valeur moyenne de f sur [a;b] : (1/(b−a)) × ∫a→b f(x) dx. Intégration par parties : ∫u v' = [uv] − ∫u' v."],ar:["F دالة أصلية لـ f على I إذا كانت F' = f. أمثلة: أصلية xⁿ هي xⁿ⁺¹/(n+1) ؛ و 1/x هي ln|x| ؛ و eˣ هي eˣ ؛ و cos هي sin.","التكامل من a إلى b لـ f(x) dx = F(b) − F(a). إذا كانت f ≥ 0 فهو المساحة تحت المنحنى بوحدات المساحة.","الخصائص: الخطية (تكامل المجموع هو مجموع التكاملين)؛ علاقة شال: ∫a→b + ∫b→c = ∫a→c.","القيمة المتوسطة لـ f على [a;b]: (1/(b−a)) × ∫a→b f(x) dx. التكامل بالتجزئة: ∫u v' = [uv] − ∫u' v."]},big:{fr:"∫a→b f = F(b) − F(a)",ar:"∫a→b f = F(b) − F(a)"},qs:[
+{q:["Une primitive de 2x est :",["دالة أصلية لـ 2x هي:"]],o:[["x²",["x²"]],["2",["2"]],["x³",["x³"]]],e:["(x²)' = 2x.",["(x²)' = 2x."]]},
+{q:["∫0→1 3x² dx =",["∫0→1 3x² dx ="]],o:[["1",["1"]],["3",["3"]],["0",["0"]]],e:["[x³]0→1 = 1.",["[x³]0→1 = 1."]]},
+{q:["Une primitive de 1/x sur ]0;+∞[ est :",["دالة أصلية لـ 1/x على ]0;+∞[ هي:"]],o:[["ln x",["ln x"]],["−1/x²",["−1/x²"]],["eˣ",["eˣ"]]],e:["(ln x)' = 1/x.",["(ln x)' = 1/x."]]},
+{q:["Si f ≥ 0 sur [a;b], l'intégrale représente :",["إذا كانت f ≥ 0 على [a;b] فإن التكامل يمثل:"]],o:[["l'aire sous la courbe",["المساحة تحت المنحنى"]],["la pente",["معامل التوجيه"]],["la dérivée",["المشتقة"]]],e:["En unités d'aire.",["بوحدات المساحة."]]},
+{q:["La relation de Chasles dit :",["تقول علاقة شال:"]],o:[["∫a→b + ∫b→c = ∫a→c",["∫a→b + ∫b→c = ∫a→c"]],["∫a→b = ∫b→a",["∫a→b = ∫b→a"]],["∫a→b = 0",["∫a→b = 0"]]],e:["On peut découper l'intervalle.",["يمكن تقسيم المجال."]]}]}
+]};
+
+const AU=null;const AUPAGE="";
+const LI={fr:0,ar:1};let lang=SUBJ.only||'fr',les=0,picked={},shown=false,grnd=0,gscore=0,glock=false;
+if(!SUBJ.only&&location.hash==='#ar')lang='ar';
+const $=id=>document.getElementById(id);
+const T={fr:{sub:"Leçons et exercices d'entraînement. Contenu original, pas un manuel officiel.",les:"La leçon",game:"Le jeu",show:"Voir les réponses",reset:"Recommencer",score:"Score",q:"Question",lv:["Facile","Moyen"],why:"Explication : ",snd:"🔊 Écouter",mt:"Traduction arabe automatique (bouton العربية) : à faire relire par un enseignant.",foot:"9raSmart · entraînement pour les élèves (2ème année Bac). Contenu original, pas des sujets officiels.",play:"Rejouer",well:"Bravo !",again:"Essaie encore"},
+ar:{sub:"دروس وتمارين تدريبية. محتوى من إعدادنا وليس مقررا رسميا.",les:"الدرس",game:"اللعبة",show:"إظهار الأجوبة",reset:"إعادة المحاولة",score:"النتيجة",q:"السؤال",lv:["سهل","متوسط"],why:"التعليل: ",snd:"🔊 استمع",mt:"الترجمة العربية آلية وتحتاج إلى مراجعة أستاذ قبل الاعتماد النهائي.",foot:"9raSmart · تدريب للتلاميذ (الثانية باك). محتوى من إعدادنا وليس من أوراق رسمية.",play:"العب من جديد",well:"أحسنت!",again:"حاول مرة أخرى"}};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drw(spec){if(!spec)return'';const[t,v]=spec.split(':');
+if(t=='dots'){let h='';for(let i=0;i<+v;i++)h+='<span class="dot"></span>';return h}
+if(t=='dotsb'){const[a,b]=v.split(',');let h='';for(let i=0;i<+a;i++)h+='<span class="dot"></span>';for(let i=0;i<+b;i++)h+='<span class="dot b"></span>';return h}
+if(t=='sh')return `<span class="shp ${v}"></span>`;
+if(t=='co')return `<span class="disc" style="background:${v}"></span>`;
+return ''}
+function speak(txt,l){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/…/g,' '));const ll=l||lang;u.lang=ll=='ar'?'ar-SA':ll=='en'?'en-US':'fr-FR';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(ll));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let _auEl=null;function au(f){if(!AU||!AU[f])return;if(_auEl)_auEl.pause();if('speechSynthesis' in window)speechSynthesis.cancel();const a=new Audio('./au/'+f+'.mp3');_auEl=a;a.onerror=()=>speak(AU[f]);a.play().catch(()=>{})}
+function auOr(k,txt,l){if(AU&&AU[k])au(k);else speak(txt,l)}
+function render(){const t=T[lang],L=SUBJ.lessons[les];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=SUBJ.t[lang];$('sub').textContent=t.sub;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;$('mtnote').textContent=t.mt;
+$('ls').innerHTML=SUBJ.lessons.map((l,i)=>`<option value="${i}"${i==les?' selected':''}>${i+1}. ${l.n[LI[lang]]}</option>`).join('');
+const prep=L.qs.map((x,k)=>{const idx=shuf(x.o.map((_,j)=>j),les*100+k*7+3);return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});
+let sc=0;prep.forEach((x,k)=>{if(picked[k]===x.a)sc++});
+const bk=AUPAGE+'-l'+(les+1)+'-big';
+let h=`<div class="lesson"><div class="lt">${t.les} : ${L.n[LI[lang]]}</div><ul>${L.notes[lang].map((n,ni)=>'<li>'+n+(AU&&L.nau&&L.nau[ni]?` <button class="snd" onclick="au(AUPAGE+'-l${les+1}-n${ni+1}')">&#x1F50A;</button>`:'')+'</li>').join('')}${L.big?'<li class="big">'+L.big[lang]+(AU&&AU[bk]?` <button class="snd" onclick="au('${bk}')">&#x1F50A;</button>`:'')+'</li>':''}</ul>${L.surahs?`<div class="surahs"><div class="scap">&#x1F50A; استمع: قراءة مساعدة للنص، وليست تلاوة مجوّدة</div>`+L.surahs.map((s2,si)=>`<button class="sbtn" onclick="au(AUPAGE+'-l${les+1}-s${si+1}')">${s2.label}</button>`).join('')+`</div>`:''}</div>`;
+h+=L.g?`<div class="game"><div class="ghud"><span class="gstars" id="gstars"></span><span class="ground" id="ground"></span></div><div class="grow"><img class="gmascot" src="https://dozt9ra.github.io/t9-owl.png" alt=""><div class="gbubble">${L.g.p[LI[lang]]} <button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-g',L.g.p[LI[lang]])">${t.snd}</button></div></div><div id="gapp"></div><div class="gmsg" id="gmsg"></div></div>`:'';
+h+=`<div class="score"><span>${lang=='fr'?'Exercices':'التمارين'}</span><span class="badge" dir="ltr">${t.score}: ${sc} / ${prep.length}</span></div>`;
+prep.forEach((x,k)=>{const p=picked[k],done=shown||p!==undefined,lv=k<3?0:1;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${k+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${x.q[LI[lang]]}</div><button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-q${k+1}',PREP(${k}).q[LI[lang]])">${t.snd}</button>`+x.opts.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick(${k},${i})"><span>${'ABCD'[i]}.</span><span>${o[LI[lang]]}</span>${SUBJ.optlang?`<span class="snd" onclick="event.stopPropagation();speak('${String(o[0]).replace(/'/g,"\\'")}','${SUBJ.optlang}')">🔊</span>`:''}</button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${x.e[LI[lang]]}</div></div>`});
+$('app').innerHTML=h;window.PREP=k=>prep[k];if(L.g)renderGame()}
+function renderGame(){const t=T[lang],G=SUBJ.lessons[les].g,app2=$('gapp');grnd=0;gscore=0;glock=false;window._gs=shuf(G.rounds.map((_,i)=>i),les*31+5);
+function hud(){$('gstars').innerHTML=window._gs.map((_,i)=>`<span class="${i<gscore?'':'off'}">★</span>`).join('');$('ground').textContent=Math.min(grnd+1,window._gs.length)+' / '+window._gs.length}
+function round(){const ri0=window._gs[grnd],r=G.rounds[ri0],ok=r.ok;hud();
+const opts=r.ospec?r.opts.map((o,i)=>({l:o,s:r.ospec[i]})):r.opts.map(o=>({l:o,s:null}));
+const idx=shuf(opts.map((_,i)=>i),les*977+grnd*13+7);
+let h=r.show?`<div class="gshow">${drw(r.show)}</div>`:'';
+h+='<div class="cards">'+idx.map(i=>`<button class="card" data-i="${i}">${opts[i].s?drw(opts[i].s):''}<span>${opts[i].l[LI[lang]]}</span></button>`).join('')+'</div>';
+app2.innerHTML=h;const m=$('gmsg');m.className='gmsg';m.textContent='';
+if(r.say)auOr(AUPAGE+'-l'+(les+1)+'-r'+(ri0+1),r.say[LI[lang]],SUBJ.optlang||undefined);
+[...app2.querySelectorAll('.card')].forEach(c=>c.onclick=()=>{if(glock)return;glock=true;const i=+c.dataset.i;const good=i===ok;
+if(good){c.classList.add('ok');gscore++}else{c.classList.add('no');[...app2.querySelectorAll('.card')].forEach(x=>{if(+x.dataset.i===ok)x.classList.add('ok')})}
+hud();m.textContent=good?t.well:t.again;m.className='gmsg show '+(good?'good':'bad');
+setTimeout(()=>{grnd++;if(grnd<window._gs.length){glock=false;round()}else{hud();m.className='gmsg show good';m.innerHTML=`${t.well} ${gscore} / ${window._gs.length} ★ <button class="snd" id="gagain">${t.play}</button>`;$('gagain').onclick=()=>renderGame()}},1000)})}
+round()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;picked={};shown=false;render();scrollTo(0,0)};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script></body></html>

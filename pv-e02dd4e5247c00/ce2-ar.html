@@ -1,0 +1,176 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>العربية CE2 · 9raSmart · 9raSmart</title><link rel="icon" type="image/png" href="https://dozt9ra.github.io/3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:21px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit;font-weight:700}
+.note{font-size:12.5px;color:#a45a00;background:#fff7ee;border:1px solid #f5dfc0;border-radius:10px;padding:8px 10px;margin-top:10px}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson .lt{padding:13px;background:#fff7ee;color:var(--b);font-weight:700}
+.lesson ul{padding:10px 30px 6px;font-size:16px}.lesson li{margin:8px 0}
+.big{font-size:26px;letter-spacing:2px;list-style:none}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}
+.qt{font-weight:700;margin-bottom:6px;font-size:17px}
+.snd{margin-top:6px;padding:6px 14px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:11px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;color:inherit;align-items:center}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.game{margin-top:14px;background:linear-gradient(180deg,#fdeedd 0%,#ffe9f0 55%,#e4edff 100%);border:2px solid #ffd9b8;border-radius:22px;padding:16px;color:#3b2f2f}
+.ghud{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:10px}
+.gstars{font-size:20px;letter-spacing:3px;color:#f59e0b}.gstars .off{color:#e5d6c5}
+.ground{background:linear-gradient(180deg,#fb923c,#f97316);color:#fff;padding:4px 14px;border-radius:999px;font-size:13px;box-shadow:0 3px 0 #c2410c}
+.grow{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.gmascot{width:86px;height:100px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.gbubble{background:#fff;color:#1f2937;border-radius:18px;padding:12px 16px;font-weight:700;font-size:16px;position:relative;flex:1;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gbubble:before{content:"";position:absolute;inset-inline-start:-8px;top:30px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.gbubble .snd{margin-inline-start:6px;margin-top:4px;padding:4px 12px;font-size:12px;border-radius:999px}
+.gshow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px;background:rgba(255,255,255,.6);border:2px dashed #f2c9a8;border-radius:16px;margin-bottom:14px;min-height:60px;align-items:center}
+.dot{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fdba74,#f97316);display:inline-block;box-shadow:0 2px 0 #c2410c}
+.dot.b{background:radial-gradient(circle at 30% 30%,#7dd3fc,#0ea5e9);box-shadow:0 2px 0 #0369a1}
+.cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.card{min-width:86px;padding:16px 14px;border:3px solid var(--ac,#f97316);background:#fffdf7;color:#1f2937;border-radius:18px;font:inherit;font-size:22px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 var(--acd,#c2410c);transition:transform .08s,box-shadow .08s}
+.card:nth-child(3n+2){--ac:#38bdf8;--acd:#0369a1}
+.card:nth-child(3n){--ac:#f59e0b;--acd:#b45309}
+.card .cl{font-size:13px;font-weight:600;color:#6b7280}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--acd,#c2410c)}
+.card:disabled{cursor:default}
+.card.ok{background:#dcfce7;border-color:#22c55e;--acd:#15803d;color:#14532d;box-shadow:0 6px 0 #15803d}
+.card.no{background:#fee2e2;border-color:#ef4444;--acd:#b91c1c;color:#7f1d1d;box-shadow:0 6px 0 #b91c1c}
+.card.ok .cl,.card.no .cl{color:inherit}
+.shp{width:36px;height:36px;background:#0ea5e9}
+.disc{width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.2);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gmsg{display:none;margin-top:14px;background:#fff;border-radius:16px;padding:10px 14px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gmsg.show{display:block}
+.gmsg.good{background:#dcfce7;color:#14532d;border:2px solid #22c55e}
+.gmsg.bad{background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444}
+.gmsg .snd{margin-inline-start:8px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+.surahs{margin:10px 14px;padding:10px;background:#fff6e5;border:2px solid #ffd98e;border-radius:14px;text-align:center}
+.scap{font-size:12px;color:#8a6d3b;margin-bottom:6px}
+.sbtn{display:inline-block;margin:4px;padding:8px 14px;border:none;border-radius:12px;background:#ffb84d;color:#5a3b00;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="https://dozt9ra.github.io/3-owl192.png" alt=""><span>9raSmart</span></a><div class="langs" id="langs" style="display:none"><button data-l="fr" class="on">Français</button><button data-l="ar">العربية</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="acts"><button id="show"></button><button id="reset"></button></div><div class="note" id="mtnote" style="display:none"></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SUBJ={t:{fr:"العربية · السنة الثالثة ابتدائي",ar:"العربية · السنة الثالثة ابتدائي"},only:"ar",lessons:[
+{n:["القراءة: النصوص السردية","القراءة: النصوص السردية"],
+notes:{fr:["","",""],ar:["النص السردي يحكي قصة فيها شخصيات وزمان ومكان وأحداث.","نتتبع الأحداث: البداية، الوسط، النهاية.","بعد القراءة أجيب: من؟ أين؟ متى؟ ماذا حدث؟"]},
+big:{fr:"البداية · الوسط · النهاية",ar:"البداية · الوسط · النهاية"},bigau:"النَّصُّ السَّرْدِيُّ يَحْكِي قِصَّةً: بِدَايَةٌ، وَوَسَطٌ، وَنِهَايَةٌ.",
+qs:[
+{q:["النص السردي يحكي...","النص السردي يحكي..."],o:[["قصة أو حدثا","قصة أو حدثا"],["وصفة طبخ فقط","وصفة طبخ فقط"],["أرقاما فقط","أرقاما فقط"]],e:["السرد = حكاية.","السرد = حكاية."]},
+{q:["من عناصر القصة...","من عناصر القصة..."],o:[["الشخصيات والزمان والمكان","الشخصيات والزمان والمكان"],["الأرقام فقط","الأرقام فقط"],["الألوان فقط","الألوان فقط"]],e:["القصة = شخصيات + زمان + مكان + أحداث.","القصة = شخصيات + زمان + مكان + أحداث."]},
+{q:["«ذهب سعيد إلى الغابة صباحا»، المكان هو...","«ذهب سعيد إلى الغابة صباحا»، المكان هو..."],o:[["الغابة","الغابة"],["المدرسة","المدرسة"],["البيت","البيت"]],e:["ذهب إلى الغابة.","ذهب إلى الغابة."]},
+{q:["في الجملة السابقة، الزمان هو...","في الجملة السابقة، الزمان هو..."],o:[["صباحا","صباحا"],["مساء","مساء"],["ليلا","ليلا"]],e:["ذهب صباحا.","ذهب صباحا."]},
+{q:["نرتب أحداث القصة حسب...","نرتب أحداث القصة حسب..."],o:[["تسلسلها: البداية ثم الوسط ثم النهاية","تسلسلها: البداية ثم الوسط ثم النهاية"],["حروفها الهجائية","حروفها الهجائية"],["عدد كلماتها","عدد كلماتها"]],e:["الأحداث تتبع بعضها بالترتيب.","الأحداث تتبع بعضها بالترتيب."]}]},
+{n:["القراءة: النصوص الإخبارية","القراءة: النصوص الإخبارية"],
+notes:{fr:["","",""],ar:["النص الإخباري يخبرنا بمعلومة صحيحة: خبر عن المدرسة، الطقس، مناسبة.","الخبر يجيب عن: ماذا حدث؟ أين؟ متى؟ من؟","نفرق بين الخبر (معلومة) والقصة (حكاية)."]},
+big:{fr:"ماذا؟ أين؟ متى؟ من؟",ar:"ماذا؟ أين؟ متى؟ من؟"},bigau:"النَّصُّ الْإِخْبَارِيُّ يُخْبِرُنَا بِمَعْلُومَةٍ صَحِيحَةٍ.",
+qs:[
+{q:["النص الإخباري يقدم...","النص الإخباري يقدم..."],o:[["معلومة صحيحة","معلومة صحيحة"],["حكاية خيالية","حكاية خيالية"],["ألغازا","ألغازا"]],e:["الخبر معلومة واقعية.","الخبر معلومة واقعية."]},
+{q:["«فاز فريق المدرسة بمباراة كرة القدم يوم الجمعة»، هذا النص...","«فاز فريق المدرسة بمباراة كرة القدم يوم الجمعة»، هذا النص..."],o:[["إخباري","إخباري"],["سردي خيالي","سردي خيالي"],["شعري","شعري"]],e:["يخبرنا بحادثة واقعية.","يخبرنا بحادثة واقعية."]},
+{q:["في الخبر السابق، متى فاز الفريق؟","في الخبر السابق، متى فاز الفريق؟"],o:[["يوم الجمعة","يوم الجمعة"],["يوم الاثنين","يوم الاثنين"],["في العطلة","في العطلة"]],e:["الخبر يحدد اليوم.","الخبر يحدد اليوم."]},
+{q:["الفرق بين الخبر والقصة هو أن الخبر...","الفرق بين الخبر والقصة هو أن الخبر..."],o:[["يعطي معلومة واقعية","يعطي معلومة واقعية"],["دائما خيالي","دائما خيالي"],["أطول دائما","أطول دائما"]],e:["الخبر واقعي والقصة قد تكون خيالية.","الخبر واقعي والقصة قد تكون خيالية."]},
+{q:["عنوان الخبر يجب أن يكون...","عنوان الخبر يجب أن يكون..."],o:[["واضحا يدل على المعلومة","واضحا يدل على المعلومة"],["طويلا جدا","طويلا جدا"],["بلا علاقة","بلا علاقة"]],e:["العنوان يلخص الخبر.","العنوان يلخص الخبر."]}]},
+{n:["الجملة الاسمية والجملة الفعلية","الجملة الاسمية والجملة الفعلية"],
+notes:{fr:["","",""],ar:["الجملة الاسمية تبدأ باسم: «المدرسةُ كبيرةٌ».","الجملة الفعلية تبدأ بفعل: «يلعبُ الأولادُ في الساحةِ».","أبحث عن أول كلمة في الجملة لأعرف نوعها."]},
+big:{fr:"المدرسةُ كبيرةٌ (اسمية) · يلعبُ الأولادُ (فعلية)",ar:"المدرسةُ كبيرةٌ (اسمية) · يلعبُ الأولادُ (فعلية)"},bigau:"الْجُمْلَةُ الِاسْمِيَّةُ تَبْدَأُ بِاسْمٍ، وَالْجُمْلَةُ الْفِعْلِيَّةُ تَبْدَأُ بِفِعْلٍ.",
+qs:[
+{q:["«الحديقةُ جميلةٌ» جملة...","«الحديقةُ جميلةٌ» جملة..."],o:[["اسمية","اسمية"],["فعلية","فعلية"],["استفهامية","استفهامية"]],e:["بدأت باسم: الحديقة.","بدأت باسم: الحديقة."]},
+{q:["«يقرأُ التلميذُ الدرسَ» جملة...","«يقرأُ التلميذُ الدرسَ» جملة..."],o:[["فعلية","فعلية"],["اسمية","اسمية"]],e:["بدأت بفعل: يقرأ.","بدأت بفعل: يقرأ."]},
+{q:["«الشمسُ ساطعةٌ» تبدأ بـ...","«الشمسُ ساطعةٌ» تبدأ بـ..."],o:[["اسم","اسم"],["فعل","فعل"],["حرف جر","حرف جر"]],e:["الشمس اسم.","الشمس اسم."]},
+{q:["«كتبَ أحمدُ الواجبَ»، الفعل هو...","«كتبَ أحمدُ الواجبَ»، الفعل هو..."],o:[["كتبَ","كتبَ"],["أحمدُ","أحمدُ"],["الواجبَ","الواجبَ"]],e:["كتب فعل ماضٍ.","كتب فعل ماضٍ."]},
+{q:["أي جملة فعلية؟","أي جملة فعلية؟"],o:[["شربَ الطفلُ الحليبَ","شربَ الطفلُ الحليبَ"],["الحليبُ مفيدٌ","الحليبُ مفيدٌ"],["القسمُ نظيفٌ","القسمُ نظيفٌ"]],e:["بدأت بالفعل شرب.","بدأت بالفعل شرب."]}]},
+{n:["الماضي والمضارع والأمر وجزم المضارع","الماضي والمضارع والأمر وجزم المضارع"],
+notes:{fr:["","",""],ar:["الفعل الماضي يدل على حدث انتهى: كتبَ، لعبَ، قرأَ.","الفعل المضارع يدل على حدث يحدث الآن أو مستقبلا: يكتبُ، يلعبُ، يقرأُ.","فعل الأمر يطلب فعل شيء: اكتبْ، العبْ، اقرأْ.","تجزم «لا» الناهية و«لم» الفعلَ المضارع: لا تلعبْ في الشارع، لم يكتبْ الدرس."]},
+big:{fr:"كَتَبَ · يَكْتُبُ · اكْتُبْ",ar:"كَتَبَ · يَكْتُبُ · اكْتُبْ"},bigau:"كَتَبَ، يَكْتُبُ، اكْتُبْ. لَا تَلْعَبْ فِي الشَّارِعِ.",
+qs:[
+{q:["«لعبَ الأولادُ أمس»، الفعل لعبَ فعل...","«لعبَ الأولادُ أمس»، الفعل لعبَ فعل..."],o:[["ماضٍ","ماضٍ"],["مضارع","مضارع"],["أمر","أمر"]],e:["أمس = حدث انتهى.","أمس = حدث انتهى."]},
+{q:["«يكتبُ التلميذُ الآن»، الفعل يكتبُ فعل...","«يكتبُ التلميذُ الآن»، الفعل يكتبُ فعل..."],o:[["مضارع","مضارع"],["ماضٍ","ماضٍ"],["أمر","أمر"]],e:["الآن = يحدث حاليا.","الآن = يحدث حاليا."]},
+{q:["«افتحْ كتابَك»، الفعل افتحْ فعل...","«افتحْ كتابَك»، الفعل افتحْ فعل..."],o:[["أمر","أمر"],["ماضٍ","ماضٍ"],["مضارع","مضارع"]],e:["يطلب منك فعل شيء.","يطلب منك فعل شيء."]},
+{q:["«لا ترمِ النفاياتِ في الساحةِ»، «لا» هنا...","«لا ترمِ النفاياتِ في الساحةِ»، «لا» هنا..."],o:[["تنهى عن الفعل وتجزم المضارع","تنهى عن الفعل وتجزم المضارع"],["تنفي الماضي","تنفي الماضي"],["للاستفهام","للاستفهام"]],e:["لا الناهية تنهى وتجزم.","لا الناهية تنهى وتجزم."]},
+{q:["«لم يحضرْ أخي اليومَ»، الفعل المضارع بعد لم يكون...","«لم يحضرْ أخي اليومَ»، الفعل المضارع بعد لم يكون..."],o:[["مجزوما","مجزوما"],["مرفوعا","مرفوعا"],["منصوبا","منصوبا"]],e:["لم أداة جزم.","لم أداة جزم."]}]},
+{n:["تنوين الأسماء","تنوين الأسماء"],
+notes:{fr:["","",""],ar:["التنوين نون زائدة تلفظ ولا تكتب حرفا، تكون في آخر الاسم.","تنوين الفتح: ً (كتابًا)، تنوين الضم: ٌ (كتابٌ)، تنوين الكسر: ٍ (كتابٍ).","تنوين الفتح يكتب معه ألف غالبا: شجرةً لكن بدون ألف في التاء المربوطة: مدرسةٌ."]},
+big:{fr:"كِتَابٌ · كِتَابًا · كِتَابٍ",ar:"كِتَابٌ · كِتَابًا · كِتَابٍ"},bigau:"كِتَابٌ، كِتَابًا، كِتَابٍ.",
+qs:[
+{q:["التنوين يكون في...","التنوين يكون في..."],o:[["آخر الاسم","آخر الاسم"],["أول الفعل","أول الفعل"],["وسط الحرف","وسط الحرف"]],e:["التنوين آخر الاسم.","التنوين آخر الاسم."]},
+{q:["«قلمٌ» في آخره تنوين...","«قلمٌ» في آخره تنوين..."],o:[["ضم","ضم"],["فتح","فتح"],["كسر","كسر"]],e:["ضمتان فوق الحرف.","ضمتان فوق الحرف."]},
+{q:["«شجرةً» في آخره تنوين...","«شجرةً» في آخره تنوين..."],o:[["فتح","فتح"],["ضم","ضم"],["كسر","كسر"]],e:["فتحتان على التاء المربوطة.","فتحتان على التاء المربوطة."]},
+{q:["تنوين الكسر يكون علامته...","تنوين الكسر يكون علامته..."],o:[["كسرتان تحت الحرف (ٍ)","كسرتان تحت الحرف (ٍ)"],["فتحتان (ً)","فتحتان (ً)"],["ضمتان (ٌ)","ضمتان (ٌ)"]],e:["كتابٍ.","كتابٍ."]},
+{q:["التنوين يُلفظ كأنه...","التنوين يُلفظ كأنه..."],o:[["نون ساكنة في آخر الكلمة","نون ساكنة في آخر الكلمة"],["ميم مشددة","ميم مشددة"],["ألف طويلة","ألف طويلة"]],e:["كتابٌ = كتابن.","كتابٌ = كتابن."]}]},
+{n:["المعجم وكتابة نص قصير","المعجم وكتابة نص قصير"],
+notes:{fr:["","",""],ar:["المعجم يساعدنا على معرفة معاني الكلمات الصعبة.","نبحث عن الكلمة بحرفها الأول مرتبة هجائيا.","لكتابة نص قصير: فكرة أولى، ثم جمل مترابطة، ثم خاتمة، مع الانتباه للإملاء والترقيم."]},
+big:{fr:"أبحث بحرف الكلمة الأول",ar:"أبحث بحرف الكلمة الأول"},bigau:"الْمُعْجَمُ يُسَاعِدُنَا عَلَى مَعْرِفَةِ مَعَانِي الْكَلِمَاتِ.",
+qs:[
+{q:["المعجم يفيد في...","المعجم يفيد في..."],o:[["معرفة معاني الكلمات","معرفة معاني الكلمات"],["حفظ الأرقام","حفظ الأرقام"],["رسم الصور","رسم الصور"]],e:["المعجم قاموس الكلمات.","المعجم قاموس الكلمات."]},
+{q:["الكلمات في المعجم مرتبة حسب...","الكلمات في المعجم مرتبة حسب..."],o:[["الحروف الهجائية","الحروف الهجائية"],["الألوان","الألوان"],["الأطوال","الأطوال"]],e:["أ، ب، ت، ث...","أ، ب، ت، ث..."]},
+{q:["أبحث عن كلمة «جميل» في المعجم بحرف...","أبحث عن كلمة «جميل» في المعجم بحرف..."],o:[["الجيم","الجيم"],["الميم","الميم"],["اللام","اللام"]],e:["نبدأ بالحرف الأول.","نبدأ بالحرف الأول."]},
+{q:["النص القصير يتكون من...","النص القصير يتكون من..."],o:[["مقدمة وجمل مترابطة وخاتمة","مقدمة وجمل مترابطة وخاتمة"],["كلمة واحدة","كلمة واحدة"],["عنوان فقط","عنوان فقط"]],e:["بداية + وسط + نهاية.","بداية + وسط + نهاية."]},
+{q:["قبل تسليم نصي أتحقق من...","قبل تسليم نصي أتحقق من..."],o:[["الإملاء وعلامات الترقيم","الإملاء وعلامات الترقيم"],["لون القلم فقط","لون القلم فقط"],["لا شيء","لا شيء"]],e:["المراجعة خطوة مهمة.","المراجعة خطوة مهمة."]}]}
+]};
+
+const AUPAGE="ce2-ar";const AU={"ce2-ar-l1-q1":"النص السردي يحكي...","ce2-ar-l1-q2":"من عناصر القصة...","ce2-ar-l1-q3":"«ذهب سعيد إلى الغابة صباحا»، المكان هو...","ce2-ar-l1-q4":"في الجملة السابقة، الزمان هو...","ce2-ar-l1-q5":"نرتب أحداث القصة حسب...","ce2-ar-l1-big":"النَّصُّ السَّرْدِيُّ يَحْكِي قِصَّةً: بِدَايَةٌ، وَوَسَطٌ، وَنِهَايَةٌ.","ce2-ar-l2-q1":"النص الإخباري يقدم...","ce2-ar-l2-q2":"«فاز فريق المدرسة بمباراة كرة القدم يوم الجمعة»، هذا النص...","ce2-ar-l2-q3":"في الخبر السابق، متى فاز الفريق؟","ce2-ar-l2-q4":"الفرق بين الخبر والقصة هو أن الخبر...","ce2-ar-l2-q5":"عنوان الخبر يجب أن يكون...","ce2-ar-l2-big":"النَّصُّ الْإِخْبَارِيُّ يُخْبِرُنَا بِمَعْلُومَةٍ صَحِيحَةٍ.","ce2-ar-l3-q1":"«الحديقةُ جميلةٌ» جملة...","ce2-ar-l3-q2":"«يقرأُ التلميذُ الدرسَ» جملة...","ce2-ar-l3-q3":"«الشمسُ ساطعةٌ» تبدأ بـ...","ce2-ar-l3-q4":"«كتبَ أحمدُ الواجبَ»، الفعل هو...","ce2-ar-l3-q5":"أي جملة فعلية؟","ce2-ar-l3-big":"الْجُمْلَةُ الِاسْمِيَّةُ تَبْدَأُ بِاسْمٍ، وَالْجُمْلَةُ الْفِعْلِيَّةُ تَبْدَأُ بِفِعْلٍ.","ce2-ar-l4-q1":"«لعبَ الأولادُ أمس»، الفعل لعبَ فعل...","ce2-ar-l4-q2":"«يكتبُ التلميذُ الآن»، الفعل يكتبُ فعل...","ce2-ar-l4-q3":"«افتحْ كتابَك»، الفعل افتحْ فعل...","ce2-ar-l4-q4":"«لا ترمِ النفاياتِ في الساحةِ»، «لا» هنا...","ce2-ar-l4-q5":"«لم يحضرْ أخي اليومَ»، الفعل المضارع بعد لم يكون...","ce2-ar-l4-big":"كَتَبَ، يَكْتُبُ، اكْتُبْ. لَا تَلْعَبْ فِي الشَّارِعِ.","ce2-ar-l5-q1":"التنوين يكون في...","ce2-ar-l5-q2":"«قلمٌ» في آخره تنوين...","ce2-ar-l5-q3":"«شجرةً» في آخره تنوين...","ce2-ar-l5-q4":"تنوين الكسر يكون علامته...","ce2-ar-l5-q5":"التنوين يُلفظ كأنه...","ce2-ar-l5-big":"كِتَابٌ، كِتَابًا، كِتَابٍ.","ce2-ar-l6-q1":"المعجم يفيد في...","ce2-ar-l6-q2":"الكلمات في المعجم مرتبة حسب...","ce2-ar-l6-q3":"أبحث عن كلمة «جميل» في المعجم بحرف...","ce2-ar-l6-q4":"النص القصير يتكون من...","ce2-ar-l6-q5":"قبل تسليم نصي أتحقق من...","ce2-ar-l6-big":"الْمُعْجَمُ يُسَاعِدُنَا عَلَى مَعْرِفَةِ مَعَانِي الْكَلِمَاتِ."};
+const LI={fr:0,ar:1};let lang=SUBJ.only||'fr',les=0,picked={},shown=false,grnd=0,gscore=0,glock=false;
+if(!SUBJ.only&&location.hash==='#ar')lang='ar';
+const $=id=>document.getElementById(id);
+const T={fr:{sub:"Leçons et exercices d'entraînement. Contenu original, pas un manuel officiel.",les:"La leçon",game:"Le jeu",show:"Voir les réponses",reset:"Recommencer",score:"Score",q:"Question",lv:["Facile","Moyen"],why:"Explication : ",snd:"🔊 Écouter",mt:"Traduction arabe automatique (bouton العربية) : à faire relire par un enseignant.",foot:"9raSmart · entraînement pour les élèves (CE2). Contenu original, pas des sujets officiels.",play:"Rejouer",well:"Bravo !",again:"Essaie encore"},
+ar:{sub:"دروس وتمارين تدريبية. محتوى من إعدادنا وليس مقررا رسميا.",les:"الدرس",game:"اللعبة",show:"إظهار الأجوبة",reset:"إعادة المحاولة",score:"النتيجة",q:"السؤال",lv:["سهل","متوسط"],why:"التعليل: ",snd:"🔊 استمع",mt:"الترجمة العربية آلية وتحتاج إلى مراجعة أستاذ قبل الاعتماد النهائي.",foot:"9raSmart · تدريب للتلاميذ (السنة الثالثة ابتدائي). محتوى من إعدادنا وليس من أوراق رسمية.",play:"العب من جديد",well:"أحسنت!",again:"حاول مرة أخرى"}};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drw(spec){if(!spec)return'';const[t,v]=spec.split(':');
+if(t=='dots'){let h='';for(let i=0;i<+v;i++)h+='<span class="dot"></span>';return h}
+if(t=='dotsb'){const[a,b]=v.split(',');let h='';for(let i=0;i<+a;i++)h+='<span class="dot"></span>';for(let i=0;i<+b;i++)h+='<span class="dot b"></span>';return h}
+if(t=='sh')return `<span class="shp ${v}"></span>`;
+if(t=='co')return `<span class="disc" style="background:${v}"></span>`;
+return ''}
+function speak(txt,l){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/…/g,' '));const ll=l||lang;u.lang=ll=='ar'?'ar-SA':ll=='en'?'en-US':'fr-FR';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(ll));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let _auEl=null;function au(f){if(!AU||!AU[f])return;if(_auEl)_auEl.pause();if('speechSynthesis' in window)speechSynthesis.cancel();const a=new Audio('./au/'+f+'.mp3');_auEl=a;a.onerror=()=>speak(AU[f]);a.play().catch(()=>{})}
+function auOr(k,txt,l){if(AU&&AU[k])au(k);else speak(txt,l)}
+function render(){const t=T[lang],L=SUBJ.lessons[les];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=SUBJ.t[lang];$('sub').textContent=t.sub;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;$('mtnote').textContent=t.mt;
+$('ls').innerHTML=SUBJ.lessons.map((l,i)=>`<option value="${i}"${i==les?' selected':''}>${i+1}. ${l.n[LI[lang]]}</option>`).join('');
+const prep=L.qs.map((x,k)=>{const idx=shuf(x.o.map((_,j)=>j),les*100+k*7+3);return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});
+let sc=0;prep.forEach((x,k)=>{if(picked[k]===x.a)sc++});
+const bk=AUPAGE+'-l'+(les+1)+'-big';
+let h=`<div class="lesson"><div class="lt">${t.les} : ${L.n[LI[lang]]}</div><ul>${L.notes[lang].map((n,ni)=>'<li>'+n+(AU&&L.nau&&L.nau[ni]?` <button class="snd" onclick="au(AUPAGE+'-l${les+1}-n${ni+1}')">&#x1F50A;</button>`:'')+'</li>').join('')}${L.big?'<li class="big">'+L.big[lang]+(AU&&AU[bk]?` <button class="snd" onclick="au('${bk}')">&#x1F50A;</button>`:'')+'</li>':''}</ul>${L.surahs?`<div class="surahs"><div class="scap">&#x1F50A; استمع: قراءة مساعدة للنص، وليست تلاوة مجوّدة</div>`+L.surahs.map((s2,si)=>`<button class="sbtn" onclick="au(AUPAGE+'-l${les+1}-s${si+1}')">${s2.label}</button>`).join('')+`</div>`:''}</div>`;
+h+=L.g?`<div class="game"><div class="ghud"><span class="gstars" id="gstars"></span><span class="ground" id="ground"></span></div><div class="grow"><img class="gmascot" src="https://dozt9ra.github.io/t9-owl.png" alt=""><div class="gbubble">${L.g.p[LI[lang]]} <button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-g',L.g.p[LI[lang]])">${t.snd}</button></div></div><div id="gapp"></div><div class="gmsg" id="gmsg"></div></div>`:'';
+h+=`<div class="score"><span>${lang=='fr'?'Exercices':'التمارين'}</span><span class="badge" dir="ltr">${t.score}: ${sc} / ${prep.length}</span></div>`;
+prep.forEach((x,k)=>{const p=picked[k],done=shown||p!==undefined,lv=k<3?0:1;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${k+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${x.q[LI[lang]]}</div><button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-q${k+1}',PREP(${k}).q[LI[lang]])">${t.snd}</button>`+x.opts.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick(${k},${i})"><span>${'ABCD'[i]}.</span><span>${o[LI[lang]]}</span>${SUBJ.optlang?`<span class="snd" onclick="event.stopPropagation();speak('${String(o[0]).replace(/'/g,"\\'")}','${SUBJ.optlang}')">🔊</span>`:''}</button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${x.e[LI[lang]]}</div></div>`});
+$('app').innerHTML=h;window.PREP=k=>prep[k];if(L.g)renderGame()}
+function renderGame(){const t=T[lang],G=SUBJ.lessons[les].g,app2=$('gapp');grnd=0;gscore=0;glock=false;window._gs=shuf(G.rounds.map((_,i)=>i),les*31+5);
+function hud(){$('gstars').innerHTML=window._gs.map((_,i)=>`<span class="${i<gscore?'':'off'}">★</span>`).join('');$('ground').textContent=Math.min(grnd+1,window._gs.length)+' / '+window._gs.length}
+function round(){const ri0=window._gs[grnd],r=G.rounds[ri0],ok=r.ok;hud();
+const opts=r.ospec?r.opts.map((o,i)=>({l:o,s:r.ospec[i]})):r.opts.map(o=>({l:o,s:null}));
+const idx=shuf(opts.map((_,i)=>i),les*977+grnd*13+7);
+let h=r.show?`<div class="gshow">${drw(r.show)}</div>`:'';
+h+='<div class="cards">'+idx.map(i=>`<button class="card" data-i="${i}">${opts[i].s?drw(opts[i].s):''}<span>${opts[i].l[LI[lang]]}</span></button>`).join('')+'</div>';
+app2.innerHTML=h;const m=$('gmsg');m.className='gmsg';m.textContent='';
+if(r.say)auOr(AUPAGE+'-l'+(les+1)+'-r'+(ri0+1),r.say[LI[lang]],SUBJ.optlang||undefined);
+[...app2.querySelectorAll('.card')].forEach(c=>c.onclick=()=>{if(glock)return;glock=true;const i=+c.dataset.i;const good=i===ok;
+if(good){c.classList.add('ok');gscore++}else{c.classList.add('no');[...app2.querySelectorAll('.card')].forEach(x=>{if(+x.dataset.i===ok)x.classList.add('ok')})}
+hud();m.textContent=good?t.well:t.again;m.className='gmsg show '+(good?'good':'bad');
+setTimeout(()=>{grnd++;if(grnd<window._gs.length){glock=false;round()}else{hud();m.className='gmsg show good';m.innerHTML=`${t.well} ${gscore} / ${window._gs.length} ★ <button class="snd" id="gagain">${t.play}</button>`;$('gagain').onclick=()=>renderGame()}},1000)})}
+round()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;picked={};shown=false;render();scrollTo(0,0)};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script></body></html>
