@@ -1,0 +1,1002 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Français CE3 · 9raSmart · 9raSmart</title><link rel="icon" type="image/png" href="https://dozt9ra.github.io/3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:21px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit;font-weight:700}
+.note{font-size:12.5px;color:#a45a00;background:#fff7ee;border:1px solid #f5dfc0;border-radius:10px;padding:8px 10px;margin-top:10px}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson .lt{padding:13px;background:#fff7ee;color:var(--b);font-weight:700}
+.lesson ul{padding:10px 30px 6px;font-size:16px}.lesson li{margin:8px 0}
+.big{font-size:26px;letter-spacing:2px;list-style:none}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}
+.qt{font-weight:700;margin-bottom:6px;font-size:17px}
+.snd{margin-top:6px;padding:6px 14px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:11px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;color:inherit;align-items:center}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.game{margin-top:14px;background:linear-gradient(180deg,#fdeedd 0%,#ffe9f0 55%,#e4edff 100%);border:2px solid #ffd9b8;border-radius:22px;padding:16px;color:#3b2f2f}
+.ghud{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:10px}
+.gstars{font-size:20px;letter-spacing:3px;color:#f59e0b}.gstars .off{color:#e5d6c5}
+.ground{background:linear-gradient(180deg,#fb923c,#f97316);color:#fff;padding:4px 14px;border-radius:999px;font-size:13px;box-shadow:0 3px 0 #c2410c}
+.grow{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.gmascot{width:86px;height:100px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.gbubble{background:#fff;color:#1f2937;border-radius:18px;padding:12px 16px;font-weight:700;font-size:16px;position:relative;flex:1;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gbubble:before{content:"";position:absolute;inset-inline-start:-8px;top:30px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.gbubble .snd{margin-inline-start:6px;margin-top:4px;padding:4px 12px;font-size:12px;border-radius:999px}
+.gshow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px;background:rgba(255,255,255,.6);border:2px dashed #f2c9a8;border-radius:16px;margin-bottom:14px;min-height:60px;align-items:center}
+.dot{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fdba74,#f97316);display:inline-block;box-shadow:0 2px 0 #c2410c}
+.dot.b{background:radial-gradient(circle at 30% 30%,#7dd3fc,#0ea5e9);box-shadow:0 2px 0 #0369a1}
+.cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.card{min-width:86px;padding:16px 14px;border:3px solid var(--ac,#f97316);background:#fffdf7;color:#1f2937;border-radius:18px;font:inherit;font-size:22px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 var(--acd,#c2410c);transition:transform .08s,box-shadow .08s}
+.card:nth-child(3n+2){--ac:#38bdf8;--acd:#0369a1}
+.card:nth-child(3n){--ac:#f59e0b;--acd:#b45309}
+.card .cl{font-size:13px;font-weight:600;color:#6b7280}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--acd,#c2410c)}
+.card:disabled{cursor:default}
+.card.ok{background:#dcfce7;border-color:#22c55e;--acd:#15803d;color:#14532d;box-shadow:0 6px 0 #15803d}
+.card.no{background:#fee2e2;border-color:#ef4444;--acd:#b91c1c;color:#7f1d1d;box-shadow:0 6px 0 #b91c1c}
+.card.ok .cl,.card.no .cl{color:inherit}
+.shp{width:36px;height:36px;background:#0ea5e9}
+.disc{width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.2);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gmsg{display:none;margin-top:14px;background:#fff;border-radius:16px;padding:10px 14px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gmsg.show{display:block}
+.gmsg.good{background:#dcfce7;color:#14532d;border:2px solid #22c55e}
+.gmsg.bad{background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444}
+.gmsg .snd{margin-inline-start:8px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+.surahs{margin:10px 14px;padding:10px;background:#fff6e5;border:2px solid #ffd98e;border-radius:14px;text-align:center}
+.scap{font-size:12px;color:#8a6d3b;margin-bottom:6px}
+.sbtn{display:inline-block;margin:4px;padding:8px 14px;border:none;border-radius:12px;background:#ffb84d;color:#5a3b00;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="https://dozt9ra.github.io/3-owl192.png" alt=""><span>9raSmart</span></a><div class="langs" id="langs" style=""><button data-l="fr" class="on">Français</button><button data-l="ar">العربية</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="acts"><button id="show"></button><button id="reset"></button></div><div class="note" id="mtnote" style=""></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SUBJ={
+ "t": {
+  "fr": "Français CE3",
+  "ar": "الفرنسية"
+ },
+ "lessons": [
+  {
+   "n": [
+    "Lecture : comprendre un récit",
+    "القراءة: فهم نص سردي"
+   ],
+   "notes": {
+    "fr": [
+     "Avant de lire : regarder le titre et les images pour deviner le sujet.",
+     "En lisant : repérer les personnages, le lieu, le temps et les événements.",
+     "Après la lecture : résumer avec ses mots et répondre aux questions.",
+     "Les mots de liaison (d'abord, puis, ensuite, enfin) aident à suivre l'histoire."
+    ],
+    "ar": [
+     "قبل القراءة: ننظر إلى العنوان والصور لتوقع الموضوع.",
+     "أثناء القراءة: نحدد الشخصيات والمكان والزمان والأحداث.",
+     "بعد القراءة: نلخص بأسلوبنا ونجيب عن الأسئلة.",
+     "روابط الترتيب (أولا، ثم، بعد ذلك، أخيرا) تساعدنا على تتبع القصة."
+    ]
+   },
+   "big": {
+    "fr": "d'abord, puis, ensuite, enfin",
+    "ar": "d'abord, puis, ensuite, enfin"
+   },
+   "qs": [
+    {
+     "q": [
+      "Pour deviner le sujet d'un texte, on regarde d'abord ...",
+      "لتوقع موضوع نص ننظر أولا إلى ..."
+     ],
+     "o": [
+      [
+       "le titre et les images",
+       "العنوان والصور"
+      ],
+      [
+       "la dernière phrase",
+       "الجملة الأخيرة"
+      ],
+      [
+       "le nom de l'école",
+       "اسم المدرسة"
+      ]
+     ],
+     "e": [
+      "Le titre et les images annoncent le sujet.",
+      "العنوان والصور يعلنان عن الموضوع."
+     ]
+    },
+    {
+     "q": [
+      "« d'abord, puis, ensuite, enfin » servent à ...",
+      "أولا، ثم، بعد ذلك، أخيرا تفيد ..."
+     ],
+     "o": [
+      [
+       "ordonner les événements",
+       "ترتيب الأحداث"
+      ],
+      [
+       "décrire les couleurs",
+       "وصف الألوان"
+      ],
+      [
+       "compter",
+       "العد"
+      ]
+     ],
+     "e": [
+      "Ce sont des marqueurs de temps et d'ordre.",
+      "هذه كلمات تبين ترتيب الأحداث."
+     ]
+    },
+    {
+     "q": [
+      "Résumé une histoire, c'est ...",
+      "تلخيص قصة هو ..."
+     ],
+     "o": [
+      [
+       "la raconter brièvement avec ses mots",
+       "إعادة سردها باختصار بأسلوبنا"
+      ],
+      [
+       "la recopier",
+       "نسخها"
+      ],
+      [
+       "apprendre le titre",
+       "حفظ العنوان"
+      ]
+     ],
+     "e": [
+      "On garde l'essentiel avec ses propres mots.",
+      "نحتفظ بالأساسي بأسلوبنا الخاص."
+     ]
+    },
+    {
+     "q": [
+      "Dans un récit, on repère les personnages, le lieu et ...",
+      "في النص السردي نحدد الشخصيات والمكان و..."
+     ],
+     "o": [
+      [
+       "les événements",
+       "الأحداث"
+      ],
+      [
+       "les rimes",
+       "القوافي"
+      ],
+      [
+       "les calculs",
+       "الحسابات"
+      ]
+     ],
+     "e": [
+      "Un récit raconte des événements.",
+      "النص السردي يحكي أحداثا."
+     ]
+    },
+    {
+     "q": [
+      "Après la lecture, on vérifie sa compréhension en ...",
+      "بعد القراءة نتحقق من فهمنا بـ ..."
+     ],
+     "o": [
+      [
+       "répondant aux questions",
+       "الإجابة عن الأسئلة"
+      ],
+      [
+       "fermant le livre",
+       "إغلاق الكتاب"
+      ],
+      [
+       "dessinant",
+       "الرسم"
+      ]
+     ],
+     "e": [
+      "Les questions vérifient la compréhension.",
+      "الأسئلة تتحقق من الفهم."
+     ]
+    }
+   ]
+  },
+  {
+   "n": [
+    "La phrase et les types de phrases",
+    "الجملة وأنواعها"
+   ],
+   "notes": {
+    "fr": [
+     "Une phrase commence par une majuscule et finit par un point.",
+     "Phrase déclarative : elle informe. « Le chat dort. »",
+     "Phrase interrogative : elle pose une question. « Où vas-tu ? »",
+     "Phrase exclamative : elle exprime un sentiment. « Quelle belle journée ! »"
+    ],
+    "ar": [
+     "الجملة تبدأ بحرف كبير وتنتهي بنقطة.",
+     "الجملة الخبرية: تخبر بمعلومة.",
+     "الجملة الاستفهامية: تطرح سؤالا.",
+     "الجملة التعجبية: تعبر عن شعور."
+    ]
+   },
+   "big": {
+    "fr": "Le chat dort. Où vas-tu ? Quelle belle journée !",
+    "ar": "Le chat dort. Où vas-tu ? Quelle belle journée !"
+   },
+   "qs": [
+    {
+     "q": [
+      "Une phrase commence par ... et finit par ...",
+      "الجملة تبدأ بـ ... وتنتهي بـ ..."
+     ],
+     "o": [
+      [
+       "une majuscule, un point",
+       "حرف كبير، نقطة"
+      ],
+      [
+       "une virgule, un point",
+       "فاصلة، نقطة"
+      ],
+      [
+       "un point, une majuscule",
+       "نقطة، حرف كبير"
+      ]
+     ],
+     "e": [
+      "Majuscule au début, point à la fin.",
+      "حرف كبير في البداية ونقطة في النهاية."
+     ]
+    },
+    {
+     "q": [
+      "« Où vas-tu ? » est une phrase ...",
+      "« Où vas-tu ? » جملة ..."
+     ],
+     "o": [
+      [
+       "interrogative",
+       "استفهامية"
+      ],
+      [
+       "déclarative",
+       "خبرية"
+      ],
+      [
+       "exclamative",
+       "تعجبية"
+      ]
+     ],
+     "e": [
+      "Elle pose une question (point d'interrogation).",
+      "تطرح سؤالا وعلامتها ؟."
+     ]
+    },
+    {
+     "q": [
+      "« Quelle belle journée ! » est une phrase ...",
+      "« Quelle belle journée ! » جملة ..."
+     ],
+     "o": [
+      [
+       "exclamative",
+       "تعجبية"
+      ],
+      [
+       "interrogative",
+       "استفهامية"
+      ],
+      [
+       "déclarative",
+       "خبرية"
+      ]
+     ],
+     "e": [
+      "Elle exprime un sentiment (point d'exclamation).",
+      "تعبر عن شعور وعلامتها !."
+     ]
+    },
+    {
+     "q": [
+      "« Le chat dort. » est une phrase ...",
+      "« Le chat dort. » جملة ..."
+     ],
+     "o": [
+      [
+       "déclarative",
+       "خبرية"
+      ],
+      [
+       "exclamative",
+       "تعجبية"
+      ],
+      [
+       "interrogative",
+       "استفهامية"
+      ]
+     ],
+     "e": [
+      "Elle donne une information.",
+      "تعطي معلومة."
+     ]
+    },
+    {
+     "q": [
+      "Le point d'interrogation se met à la fin d'une phrase ...",
+      "علامة الاستفهام توضع في نهاية جملة ..."
+     ],
+     "o": [
+      [
+       "interrogative",
+       "استفهامية"
+      ],
+      [
+       "déclarative",
+       "خبرية"
+      ],
+      [
+       "exclamative",
+       "تعجبية"
+      ]
+     ],
+     "e": [
+      "? = question.",
+      "؟ للسؤال."
+     ]
+    }
+   ]
+  },
+  {
+   "n": [
+    "Nom commun, nom propre, articles",
+    "الاسم العام والاسم العلم والأدوات"
+   ],
+   "notes": {
+    "fr": [
+     "Le nom commun désigne une personne, un animal ou une chose : un chat, une école.",
+     "Le nom propre désigne une personne ou un lieu précis et prend une majuscule : Lina, Marrakech.",
+     "Articles définis : le, la, les. Articles indéfinis : un, une, des.",
+     "« Le soleil brille » : le = article défini, soleil = nom commun."
+    ],
+    "ar": [
+     "الاسم العام يدل على شخص أو حيوان أو شيء: قطة، مدرسة.",
+     "الاسم العلم يدل على شخص أو مكان محدد ويكتب بحرف كبير: لينا، مراكش.",
+     "أدوات التعريف: le، la، les. أدوات التنكير: un، une، des."
+    ]
+   },
+   "big": {
+    "fr": "le chat · Lina",
+    "ar": "le chat · Lina"
+   },
+   "qs": [
+    {
+     "q": [
+      "« Marrakech » est un nom ...",
+      "Marrakech اسم ..."
+     ],
+     "o": [
+      [
+       "propre",
+       "علم"
+      ],
+      [
+       "commun",
+       "عام"
+      ],
+      [
+       "article",
+       "أداة"
+      ]
+     ],
+     "e": [
+      "C'est une ville précise, avec une majuscule.",
+      "مدينة محددة تكتب بحرف كبير."
+     ]
+    },
+    {
+     "q": [
+      "le, la, les sont des articles ...",
+      "le، la، les أدوات ..."
+     ],
+     "o": [
+      [
+       "définis",
+       "تعريف"
+      ],
+      [
+       "indéfinis",
+       "تنكير"
+      ],
+      [
+       "démonstratifs",
+       "إشارة"
+      ]
+     ],
+     "e": [
+      "Ils désignent quelque chose de précis et connu.",
+      "تدل على شيء محدد معروف."
+     ]
+    },
+    {
+     "q": [
+      "un, une, des sont des articles ...",
+      "un، une، des أدوات ..."
+     ],
+     "o": [
+      [
+       "indéfinis",
+       "تنكير"
+      ],
+      [
+       "définis",
+       "تعريف"
+      ],
+      [
+       "possessifs",
+       "ملكية"
+      ]
+     ],
+     "e": [
+      "Ils désignent quelque chose de non précisé.",
+      "تدل على شيء غير محدد."
+     ]
+    },
+    {
+     "q": [
+      "« une école » : école est un nom ...",
+      "في une école كلمة école اسم ..."
+     ],
+     "o": [
+      [
+       "commun",
+       "عام"
+      ],
+      [
+       "propre",
+       "علم"
+      ],
+      [
+       "verbe",
+       "فعل"
+      ]
+     ],
+     "e": [
+      "C'est une chose ordinaire.",
+      "شيء عادي عام."
+     ]
+    },
+    {
+     "q": [
+      "Quel mot prend une majuscule ?",
+      "أي كلمة تكتب بحرف كبير؟"
+     ],
+     "o": [
+      [
+       "Youssef",
+       "يوسف"
+      ],
+      [
+       "table",
+       "طاولة"
+      ],
+      [
+       "crayon",
+       "قلم"
+      ]
+     ],
+     "e": [
+      "Les noms propres prennent une majuscule.",
+      "أسماء العلم تكتب بحرف كبير."
+     ]
+    }
+   ]
+  },
+  {
+   "n": [
+    "L'adjectif, le masculin et le pluriel",
+    "النعت والمذكر والمؤنث والجمع"
+   ],
+   "notes": {
+    "fr": [
+     "L'adjectif qualificatif décrit le nom : une grande maison.",
+     "Il s'accorde avec le nom : un chat noir, une chatte noire, des chats noirs.",
+     "Féminin : souvent + e (petit → petite).",
+     "Pluriel : souvent + s (livre → livres)."
+    ],
+    "ar": [
+     "النعت يصف الاسم: منزل كبير.",
+     "يوافق النعت الاسم في الجنس والعدد.",
+     "المؤنث: غالبا بإضافة e.",
+     "الجمع: غالبا بإضافة s."
+    ]
+   },
+   "big": {
+    "fr": "un chat noir, une chatte noire",
+    "ar": "un chat noir, une chatte noire"
+   },
+   "qs": [
+    {
+     "q": [
+      "Dans « une grande maison », « grande » est ...",
+      "في une grande maison كلمة grande هي ..."
+     ],
+     "o": [
+      [
+       "un adjectif",
+       "نعت"
+      ],
+      [
+       "un verbe",
+       "فعل"
+      ],
+      [
+       "un article",
+       "أداة"
+      ]
+     ],
+     "e": [
+      "Il décrit le nom maison.",
+      "تصف الاسم maison."
+     ]
+    },
+    {
+     "q": [
+      "Le féminin de « petit » est ...",
+      "مؤنث petit هو ..."
+     ],
+     "o": [
+      [
+       "petite",
+       "petite"
+      ],
+      [
+       "petits",
+       "petits"
+      ],
+      [
+       "petiteux",
+       "petiteux"
+      ]
+     ],
+     "e": [
+      "petit → petite.",
+      "نضيف e للمؤنث."
+     ]
+    },
+    {
+     "q": [
+      "Le pluriel de « livre » est ...",
+      "جمع livre هو ..."
+     ],
+     "o": [
+      [
+       "livres",
+       "livres"
+      ],
+      [
+       "livreux",
+       "livreux"
+      ],
+      [
+       "livreses",
+       "livreses"
+      ]
+     ],
+     "e": [
+      "livre → livres (+s).",
+      "نضيف s للجمع."
+     ]
+    },
+    {
+     "q": [
+      "L'adjectif s'accorde avec ...",
+      "النعت يوافق ..."
+     ],
+     "o": [
+      [
+       "le nom",
+       "الاسم"
+      ],
+      [
+       "le verbe",
+       "الفعل"
+      ],
+      [
+       "le point",
+       "النقطة"
+      ]
+     ],
+     "e": [
+      "Il prend le genre et le nombre du nom.",
+      "يأخذ جنس الاسم وعدده."
+     ]
+    },
+    {
+     "q": [
+      "« des chats noirs » est au ...",
+      "des chats noirs في ..."
+     ],
+     "o": [
+      [
+       "pluriel",
+       "الجمع"
+      ],
+      [
+       "singulier",
+       "المفرد"
+      ],
+      [
+       "féminin singulier",
+       "المؤنث المفرد"
+      ]
+     ],
+     "e": [
+      "des + s = pluriel.",
+      "des و s علامة الجمع."
+     ]
+    }
+   ]
+  },
+  {
+   "n": [
+    "Le verbe : infinitif et présent",
+    "الفعل: المصدر والمضارع"
+   ],
+   "notes": {
+    "fr": [
+     "Le verbe dit ce que fait le sujet : marcher, chanter.",
+     "L'infinitif est la forme de base : manger, finir.",
+     "Présent du 1er groupe (-er) : je chante, tu chantes, il chante, nous chantons, vous chantez, ils chantent.",
+     "être : je suis, tu es, il est... ; avoir : j'ai, tu as, il a..."
+    ],
+    "ar": [
+     "الفعل يبين ما يقوم به الفاعل: يمشي، يغني.",
+     "المصدر هو الصيغة الأصلية للفعل.",
+     "تصريف المضارع لأفعال المجموعة الأولى (-er): je chante، tu chantes، il chante، nous chantons، vous chantez، ils chantent.",
+     "être: je suis، tu es، il est؛ avoir: j'ai، tu as، il a."
+    ]
+   },
+   "big": {
+    "fr": "je chante, tu chantes, il chante",
+    "ar": "je chante, tu chantes, il chante"
+   },
+   "qs": [
+    {
+     "q": [
+      "L'infinitif de « il chante » est ...",
+      "مصدر il chante هو ..."
+     ],
+     "o": [
+      [
+       "chanter",
+       "chanter"
+      ],
+      [
+       "chanté",
+       "chanté"
+      ],
+      [
+       "chantons",
+       "chantons"
+      ]
+     ],
+     "e": [
+      "La forme de base est chanter.",
+      "الصيغة الأصلية هي chanter."
+     ]
+    },
+    {
+     "q": [
+      "Avec « tu », on dit ...",
+      "مع tu نقول ..."
+     ],
+     "o": [
+      [
+       "tu chantes",
+       "tu chantes"
+      ],
+      [
+       "tu chantez",
+       "tu chantez"
+      ],
+      [
+       "tu chantent",
+       "tu chantent"
+      ]
+     ],
+     "e": [
+      "tu → -es.",
+      "مع tu نضيف es."
+     ]
+    },
+    {
+     "q": [
+      "« nous chant... » : la bonne terminaison est ...",
+      "nous chant... النهاية الصحيحة هي ..."
+     ],
+     "o": [
+      [
+       "-ons",
+       "ons-"
+      ],
+      [
+       "-ez",
+       "ez-"
+      ],
+      [
+       "-ent",
+       "ent-"
+      ]
+     ],
+     "e": [
+      "nous chantons.",
+      "مع nous النهاية ons."
+     ]
+    },
+    {
+     "q": [
+      "« je suis » est le verbe ...",
+      "je suis فعل ..."
+     ],
+     "o": [
+      [
+       "être",
+       "يكون"
+      ],
+      [
+       "avoir",
+       "يملك"
+      ],
+      [
+       "chanter",
+       "يغني"
+      ]
+     ],
+     "e": [
+      "je suis = être au présent.",
+      "je suis تصريف être في المضارع."
+     ]
+    },
+    {
+     "q": [
+      "« il a » est le verbe ...",
+      "il a فعل ..."
+     ],
+     "o": [
+      [
+       "avoir",
+       "يملك"
+      ],
+      [
+       "être",
+       "يكون"
+      ],
+      [
+       "aller",
+       "يذهب"
+      ]
+     ],
+     "e": [
+      "il a = avoir au présent.",
+      "il a تصريف avoir في المضارع."
+     ]
+    }
+   ]
+  },
+  {
+   "n": [
+    "Le futur, l'accord et décrire une personne",
+    "المستقبل والتوافق ووصف شخص"
+   ],
+   "notes": {
+    "fr": [
+     "Futur des verbes du 1er groupe : je chanterai, tu chanteras, il chantera, nous chanterons, vous chanterez, ils chanteront.",
+     "Le verbe s'accorde avec son sujet : le chat dort, les chats dorment.",
+     "Décrire une personne : son apparence, son caractère, ce qu'elle aime.",
+     "« Demain, je visiterai ma grand-mère. »"
+    ],
+    "ar": [
+     "تصريف المستقبل لأفعال المجموعة الأولى: je chanterai، tu chanteras، il chantera، nous chanterons، vous chanterez، ils chanteront.",
+     "الفعل يوافق فاعله: القط ينام، القطط ينامون.",
+     "وصف شخص: مظهره وطباعه وما يحب."
+    ]
+   },
+   "big": {
+    "fr": "demain, je chanterai",
+    "ar": "demain, je chanterai"
+   },
+   "qs": [
+    {
+     "q": [
+      "« je chanter... » au futur : la terminaison est ...",
+      "في المستقبل: je chanter... النهاية هي ..."
+     ],
+     "o": [
+      [
+       "-ai",
+       "ai-"
+      ],
+      [
+       "-e",
+       "e-"
+      ],
+      [
+       "-ons",
+       "ons-"
+      ]
+     ],
+     "e": [
+      "je chanterai.",
+      "المستقبل مع je: ai."
+     ]
+    },
+    {
+     "q": [
+      "« ils chanter... » au futur : la terminaison est ...",
+      "ils chanter... في المستقبل: النهاية هي ..."
+     ],
+     "o": [
+      [
+       "-ont",
+       "ont-"
+      ],
+      [
+       "-ent",
+       "ent-"
+      ],
+      [
+       "-ez",
+       "ez-"
+      ]
+     ],
+     "e": [
+      "ils chanteront.",
+      "المستقبل مع ils: ont."
+     ]
+    },
+    {
+     "q": [
+      "« Les chats ... » : le bon verbe est ...",
+      "Les chats ... الفعل الصحيح هو ..."
+     ],
+     "o": [
+      [
+       "dorment",
+       "dorment"
+      ],
+      [
+       "dort",
+       "dort"
+      ],
+      [
+       "dormons",
+       "dormons"
+      ]
+     ],
+     "e": [
+      "Sujet pluriel → verbe au pluriel.",
+      "الفاعل جمع فالفعل جمع."
+     ]
+    },
+    {
+     "q": [
+      "Pour décrire une personne, on parle de ...",
+      "لوصف شخص نتحدث عن ..."
+     ],
+     "o": [
+      [
+       "son apparence et son caractère",
+       "مظهره وطباعه"
+      ],
+      [
+       "la météo",
+       "الطقس"
+      ],
+      [
+       "les calculs",
+       "الحساب"
+      ]
+     ],
+     "e": [
+      "Apparence, caractère, goûts.",
+      "المظهر والطباع والاهتمامات."
+     ]
+    },
+    {
+     "q": [
+      "« Demain, nous chanter... » : la terminaison est ...",
+      "nous chanter... في المستقبل: النهاية هي ..."
+     ],
+     "o": [
+      [
+       "-ons",
+       "ons-"
+      ],
+      [
+       "-ez",
+       "ez-"
+      ],
+      [
+       "-ai",
+       "ai-"
+      ]
+     ],
+     "e": [
+      "nous chanterons.",
+      "المستقبل مع nous: ons."
+     ]
+    }
+   ]
+  }
+ ]
+};
+
+const AU=null;const AUPAGE="";
+const LI={fr:0,ar:1};let lang=SUBJ.only||'fr',les=0,picked={},shown=false,grnd=0,gscore=0,glock=false;
+if(!SUBJ.only&&location.hash==='#ar')lang='ar';
+const $=id=>document.getElementById(id);
+const T={fr:{sub:"Leçons et exercices d'entraînement. Contenu original, pas un manuel officiel.",les:"La leçon",game:"Le jeu",show:"Voir les réponses",reset:"Recommencer",score:"Score",q:"Question",lv:["Facile","Moyen"],why:"Explication : ",snd:"🔊 Écouter",mt:"Traduction arabe automatique (bouton العربية) : à faire relire par un enseignant.",foot:"9raSmart · entraînement pour les élèves (CE3). Contenu original, pas des sujets officiels.",play:"Rejouer",well:"Bravo !",again:"Essaie encore"},
+ar:{sub:"دروس وتمارين تدريبية. محتوى من إعدادنا وليس مقررا رسميا.",les:"الدرس",game:"اللعبة",show:"إظهار الأجوبة",reset:"إعادة المحاولة",score:"النتيجة",q:"السؤال",lv:["سهل","متوسط"],why:"التعليل: ",snd:"🔊 استمع",mt:"الترجمة العربية آلية وتحتاج إلى مراجعة أستاذ قبل الاعتماد النهائي.",foot:"9raSmart · تدريب للتلاميذ (السنة الرابعة ابتدائي). محتوى من إعدادنا وليس من أوراق رسمية.",play:"العب من جديد",well:"أحسنت!",again:"حاول مرة أخرى"}};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drw(spec){if(!spec)return'';const[t,v]=spec.split(':');
+if(t=='dots'){let h='';for(let i=0;i<+v;i++)h+='<span class="dot"></span>';return h}
+if(t=='dotsb'){const[a,b]=v.split(',');let h='';for(let i=0;i<+a;i++)h+='<span class="dot"></span>';for(let i=0;i<+b;i++)h+='<span class="dot b"></span>';return h}
+if(t=='sh')return `<span class="shp ${v}"></span>`;
+if(t=='co')return `<span class="disc" style="background:${v}"></span>`;
+return ''}
+function speak(txt,l){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/…/g,' '));const ll=l||lang;u.lang=ll=='ar'?'ar-SA':ll=='en'?'en-US':'fr-FR';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(ll));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let _auEl=null;function au(f){if(!AU||!AU[f])return;if(_auEl)_auEl.pause();if('speechSynthesis' in window)speechSynthesis.cancel();const a=new Audio('./au/'+f+'.mp3');_auEl=a;a.onerror=()=>speak(AU[f]);a.play().catch(()=>{})}
+function auOr(k,txt,l){if(AU&&AU[k])au(k);else speak(txt,l)}
+function render(){const t=T[lang],L=SUBJ.lessons[les];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=SUBJ.t[lang];$('sub').textContent=t.sub;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;$('mtnote').textContent=t.mt;
+$('ls').innerHTML=SUBJ.lessons.map((l,i)=>`<option value="${i}"${i==les?' selected':''}>${i+1}. ${l.n[LI[lang]]}</option>`).join('');
+const prep=L.qs.map((x,k)=>{const idx=shuf(x.o.map((_,j)=>j),les*100+k*7+3);return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});
+let sc=0;prep.forEach((x,k)=>{if(picked[k]===x.a)sc++});
+const bk=AUPAGE+'-l'+(les+1)+'-big';
+let h=`<div class="lesson"><div class="lt">${t.les} : ${L.n[LI[lang]]}</div><ul>${L.notes[lang].map((n,ni)=>'<li>'+n+(AU&&L.nau&&L.nau[ni]?` <button class="snd" onclick="au(AUPAGE+'-l${les+1}-n${ni+1}')">&#x1F50A;</button>`:'')+'</li>').join('')}${L.big?'<li class="big">'+L.big[lang]+(AU&&AU[bk]?` <button class="snd" onclick="au('${bk}')">&#x1F50A;</button>`:'')+'</li>':''}</ul>${L.surahs?`<div class="surahs"><div class="scap">&#x1F50A; استمع: قراءة مساعدة للنص، وليست تلاوة مجوّدة</div>`+L.surahs.map((s2,si)=>`<button class="sbtn" onclick="au(AUPAGE+'-l${les+1}-s${si+1}')">${s2.label}</button>`).join('')+`</div>`:''}</div>`;
+h+=L.g?`<div class="game"><div class="ghud"><span class="gstars" id="gstars"></span><span class="ground" id="ground"></span></div><div class="grow"><img class="gmascot" src="https://dozt9ra.github.io/t9-owl.png" alt=""><div class="gbubble">${L.g.p[LI[lang]]} <button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-g',L.g.p[LI[lang]])">${t.snd}</button></div></div><div id="gapp"></div><div class="gmsg" id="gmsg"></div></div>`:'';
+h+=`<div class="score"><span>${lang=='fr'?'Exercices':'التمارين'}</span><span class="badge" dir="ltr">${t.score}: ${sc} / ${prep.length}</span></div>`;
+prep.forEach((x,k)=>{const p=picked[k],done=shown||p!==undefined,lv=k<3?0:1;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${k+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${x.q[LI[lang]]}</div><button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-q${k+1}',PREP(${k}).q[LI[lang]])">${t.snd}</button>`+x.opts.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick(${k},${i})"><span>${'ABCD'[i]}.</span><span>${o[LI[lang]]}</span>${SUBJ.optlang?`<span class="snd" onclick="event.stopPropagation();speak('${String(o[0]).replace(/'/g,"\\'")}','${SUBJ.optlang}')">🔊</span>`:''}</button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${x.e[LI[lang]]}</div></div>`});
+$('app').innerHTML=h;window.PREP=k=>prep[k];if(L.g)renderGame()}
+function renderGame(){const t=T[lang],G=SUBJ.lessons[les].g,app2=$('gapp');grnd=0;gscore=0;glock=false;window._gs=shuf(G.rounds.map((_,i)=>i),les*31+5);
+function hud(){$('gstars').innerHTML=window._gs.map((_,i)=>`<span class="${i<gscore?'':'off'}">★</span>`).join('');$('ground').textContent=Math.min(grnd+1,window._gs.length)+' / '+window._gs.length}
+function round(){const ri0=window._gs[grnd],r=G.rounds[ri0],ok=r.ok;hud();
+const opts=r.ospec?r.opts.map((o,i)=>({l:o,s:r.ospec[i]})):r.opts.map(o=>({l:o,s:null}));
+const idx=shuf(opts.map((_,i)=>i),les*977+grnd*13+7);
+let h=r.show?`<div class="gshow">${drw(r.show)}</div>`:'';
+h+='<div class="cards">'+idx.map(i=>`<button class="card" data-i="${i}">${opts[i].s?drw(opts[i].s):''}<span>${opts[i].l[LI[lang]]}</span></button>`).join('')+'</div>';
+app2.innerHTML=h;const m=$('gmsg');m.className='gmsg';m.textContent='';
+if(r.say)auOr(AUPAGE+'-l'+(les+1)+'-r'+(ri0+1),r.say[LI[lang]],SUBJ.optlang||undefined);
+[...app2.querySelectorAll('.card')].forEach(c=>c.onclick=()=>{if(glock)return;glock=true;const i=+c.dataset.i;const good=i===ok;
+if(good){c.classList.add('ok');gscore++}else{c.classList.add('no');[...app2.querySelectorAll('.card')].forEach(x=>{if(+x.dataset.i===ok)x.classList.add('ok')})}
+hud();m.textContent=good?t.well:t.again;m.className='gmsg show '+(good?'good':'bad');
+setTimeout(()=>{grnd++;if(grnd<window._gs.length){glock=false;round()}else{hud();m.className='gmsg show good';m.innerHTML=`${t.well} ${gscore} / ${window._gs.length} ★ <button class="snd" id="gagain">${t.play}</button>`;$('gagain').onclick=()=>renderGame()}},1000)})}
+round()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;picked={};shown=false;render();scrollTo(0,0)};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script></body></html>

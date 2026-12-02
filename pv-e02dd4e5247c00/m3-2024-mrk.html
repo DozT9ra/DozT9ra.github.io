@@ -1,0 +1,76 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الامتحان الجهوي · 9raSmart</title><link rel="icon" type="image/png" href="https://dozt9ra.github.io/3-owl192.png"><link rel="apple-touch-icon" href="https://dozt9ra.github.io/3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#1b2433}
+header{background:var(--b);color:#fff;padding:14px 18px}header a{color:#fff;text-decoration:none;font-weight:700}
+.wrap{max-width:780px;margin:0 auto;padding:16px}h1{font-size:21px;color:var(--b);margin:6px 0}.sub{color:#556;font-size:14px}
+.ex{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;margin:14px 0}.ex h2{margin:0 0 6px;font-size:17px;color:var(--b)}.intro{direction:ltr;text-align:left;color:#334;margin-bottom:8px;line-height:1.7}
+.q{border-top:1px dashed var(--bd);padding:10px 0}.qt{direction:ltr;text-align:left;font-weight:600;line-height:1.7}.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px;margin-inline-start:6px;background:#fff3e6;color:var(--o)}.tag.o{background:#eef2fb;color:var(--b)}
+input[type=text]{direction:ltr;font:600 16px Cairo;border:2px solid var(--bd);border-radius:10px;padding:8px 10px;width:100%;max-width:340px;margin-top:6px}
+label.op{display:block;direction:ltr;text-align:left;border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:6px 0;cursor:pointer}
+.ok{background:var(--ok);border-color:var(--okb)!important}.bad{background:var(--bad);border-color:var(--badb)!important}
+.fb{direction:ltr;text-align:left;font-size:14px;margin-top:6px;line-height:1.7}.sol{background:#fffaf2;border:1px solid #f1d9b8;border-radius:10px;padding:8px 12px;margin-top:6px;direction:ltr;text-align:left;font-size:14px;line-height:1.7}
+button{background:var(--o);color:#fff;border:0;border-radius:12px;padding:11px 22px;font:700 16px Cairo;cursor:pointer;margin:6px 4px 6px 0}button.s{background:#fff;color:var(--b);border:1px solid var(--b)}button.m{padding:6px 14px;font-size:14px}
+.res{background:#fff;border:2px solid var(--o);border-radius:14px;padding:16px;margin:12px 0;line-height:1.9}.note{font-size:12.5px;color:#667;line-height:1.8;margin:16px 0}
+</style></head><body><header><a href="./">9raSmart</a></header><div class="wrap"><h1 id="h1"></h1><div class="sub" id="sub"></div><div id="app"></div><div id="res"></div><div class="note" id="note"></div></div>
+<script>
+const M=(q,a,w,e)=>({k:"mcq",q,o:[a,...w],e}),O=(q,sol)=>({k:"open",q,sol});
+const EX={"m3-2024-mrk":{title:"الامتحان الجهوي: الرياضيات، الثالثة إعدادي، مراكش آسفي 2024",sub:"تمارين تفاعلية مبنية على الموضوع الأصلي (دورة يوليوز 2024، مدة الإنجاز ساعتان). الرسم البياني في التمرين 2 كتبنا معطياته بالكلمات.",
+parts:[
+{t:"Exercice 1 (6 pts)",qs:[
+M("Résoudre 3(x − 1) − 4 = 1 + x.","x = 4",["x = 2","x = −4","x = 8/3"],"3x − 7 = 1 + x donne 2x = 8."),
+M("Résoudre (x + 1)(4 − 2x) = 0.","x = −1 ou x = 2",["x = 1 ou x = −2","x = −1 ou x = −2","x = −1 seulement"],"Un produit est nul si l'un des facteurs est nul."),
+M("Résoudre 3x − 8 ≥ 2 + x.","x ≥ 5",["x ≤ 5","x ≥ 3","x ≥ −5"],"2x ≥ 10."),
+M("Résoudre x + y = 14 et 2x + 5y = 46. Donner (x ; y).","(8 ; 6)",["(6 ; 8)","(7 ; 7)","(9 ; 5)"],"2x + 5y = 46 moins 2(x + y) = 28 donne 3y = 18, y = 6, x = 8."),
+M("460 DH en 14 billets de 20 DH et de 50 DH. Combien de chaque type ?","8 billets de 20 DH et 6 billets de 50 DH",["6 billets de 20 DH et 8 billets de 50 DH","7 et 7","10 de 20 DH et 4 de 50 DH"],"x + y = 14 et 20x + 50y = 460, équivalent à 2x + 5y = 46. Vérification : 160 + 300 = 460.")]},
+{t:"Exercice 2 (4 pts)",intro:"La droite (D) représente la fonction linéaire f. Elle passe par O et par le point (2 ; 3).",qs:[
+M("Image de 2 par f :","3",["2","3/2","6"],"Lecture : le point (2 ; 3) est sur (D)."),
+M("Nombre dont l'image par f est −3 :","−2",["2","−3","3/2"],"Le point (−2 ; −3) est sur (D)."),
+M("Écrire f(x) :","f(x) = (3/2)x",["f(x) = (2/3)x","f(x) = 3x","f(x) = x + 1"],"a = 3/2."),
+M("g(x) = 3x − 1. Calculer g(0) et g(2).","g(0) = −1 et g(2) = 5",["g(0) = 1 et g(2) = 7","g(0) = 0 et g(2) = 6","g(0) = −1 et g(2) = 6"],"On remplace x."),
+M("Nombre dont l'image par g est 0 :","1/3",["−1/3","3","1"],"3x − 1 = 0."),
+M("g(3,2024) − g(2,2024) = ?","3",["1","3,2024","0"],"3 × 3,2024 − 3 × 2,2024 = 3 × 1 = 3.")]},
+{t:"Exercice 3 (2 pts)",intro:"Battements par minute : 55, 65, 70, 75, 90 ; effectifs 5, 3, a, 6, 3 ; total 20.",qs:[
+M("Valeur de a :","3",["2","5","6"],"a = 20 − (5 + 3 + 6 + 3) = 3."),
+M("Effectifs cumulés :","5 ; 8 ; 11 ; 17 ; 20",["5 ; 8 ; 8 ; 14 ; 20","5 ; 3 ; 3 ; 6 ; 3","5 ; 8 ; 11 ; 14 ; 17"],"On additionne progressivement."),
+M("Mode :","75",["55","70","6"],"L'effectif maximal est 6, pour la valeur 75."),
+M("Moyenne :","70",["68","72","75"],"(275 + 195 + 210 + 450 + 270) ÷ 20 = 1400 ÷ 20 = 70.")]},
+{t:"Exercice 4 (6 pts)",intro:"A(1 ; 3), B(−1 ; −1), C(1 ; −2), D(3 ; 2), (Δ) : y = 2x + 1.",qs:[
+O("1) Représenter A, B, C, D.","Placer les points sur le repère."),
+M("A et B appartiennent-ils à (Δ) ?","Oui : 2×1 + 1 = 3 et 2×(−1) + 1 = −1",["Seulement A","Seulement B","Non"],"On remplace."),
+M("Coordonnées du vecteur DC :","(−2 ; −4)",["(2 ; 4)","(−2 ; 4)","(4 ; 0)"],"(1 − 3 ; −2 − 2)."),
+M("DC est égale à :","2√5",["√20 + 1","4","6"],"√(4 + 16) = √20 = 2√5."),
+M("Le vecteur AB est :","(−2 ; −4), donc égal à DC",["(2 ; 4)","(−2 ; 4)","(0 ; −4)"],"(−1 − 1 ; −1 − 3)."),
+M("Équation réduite de (AD), pente −1/2 :","y = −x/2 + 7/2",["y = −x/2 + 3","y = 2x + 1","y = x/2 + 5/2"],"(2 − 3)/(3 − 1) = −1/2 et 3 = −1/2 + b donne b = 7/2."),
+M("Pourquoi (AD) ⟂ (Δ) ?","Produit des pentes : (−1/2) × 2 = −1",["Les pentes sont égales","Les pentes sont opposées","Les deux passent par O"],"Deux droites sont perpendiculaires si le produit de leurs pentes est −1."),
+M("T transforme A en B. Coordonnées de M, image de B :","M(−3 ; −5)",["M(−1 ; −1)","M(1 ; 3)","M(−3 ; −3)"],"M = B + AB = (−1 − 2 ; −1 − 4)."),
+M("Image de D par T :","(1 ; −2) = C",["(5 ; 6)","(−1 ; −2)","(3 ; −2)"],"(3 − 2 ; 2 − 4)."),
+M("Nature du quadrilatère BMCD :","Un parallélogramme",["Un carré","Un trapèze quelconque","Un losange non rectangle"],"T(B) = M et T(D) = C donnent BM = DC.")]},
+{t:"Exercice 5 (2 pts)",intro:"SABCD pyramide de base carrée ABCD, de hauteur [SA] : AB = 3 cm, SA = 9 cm. SEFGH est une réduction avec SE = 6 cm.",qs:[
+M("Volume V de SABCD :","27 cm³",["81 cm³","243 cm³","9 cm³"],"(1/3) × 3² × 9 = 27."),
+M("Coefficient de réduction k :","2/3",["3/2","1/3","6/9 de l'aire"],"k = SE/SA = 6/9 = 2/3."),
+M("Aire de EFGH :","4 cm²",["6 cm²","9 cm²","2 cm²"],"9 × (2/3)² = 4."),
+M("Volume V' de SEFGH :","8 cm³",["18 cm³","12 cm³","27 cm³"],"27 × (2/3)³ = 8.")]}
+]}};
+
+const $=id=>document.getElementById(id);const P=new URLSearchParams(location.search);const X=EX[P.get("e")]||EX[Object.keys(EX)[0]];
+$("h1").textContent=X.title;$("sub").textContent=X.sub;
+$("note").textContent="أسئلة محولة من الامتحان الجهوي الموحد (الموضوع الأصلي) إلى تمارين تفاعلية: ملء الفراغ، اختيار من متعدد، وأسئلة مفتوحة (إنشاءات، برهان، رسم) لا يمكن تصحيحها آليا فنعرض لها الحل النموذجي لتصحح بنفسك. الأجوبة النموذجية حسبناها نحن، ولم تراجع مع الأستاذ.";
+function num(s){s=String(s).trim().replace(/[\s\u00a0]/g,"").replace(/,/g,".").replace(/−|–/g,"-").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));if(s=="")return NaN;let m=s.match(/^\(?(-?[\d.]+)\/(-?[\d.]+)\)?$/);if(m)return +m[1]/+m[2];m=s.match(/^(-?[\d.]*)√(\d+)$/);if(m)return (m[1]===""?1:m[1]=="-"?-1:+m[1])*Math.sqrt(+m[2]);return /^-?[\d.]+$/.test(s)?+s:NaN}
+function nums(s){return String(s).replace(/[xyXY]\s*=/g,"").replace(/[()\[\]]/g,"").split(/[;،\s]+|et|و|أو|ou/).map(t=>t.trim()).filter(Boolean).map(num)}
+const eq=(a,b)=>Math.abs(a-b)<0.011*Math.max(1,Math.abs(b));
+function judge(q,v){if(q.k=="num"){const n=num(v);return !isNaN(n)&&eq(n,q.a)}
+if(q.k=="set"){const n=nums(v);if(n.some(isNaN))return false;const u=[...new Set(n.map(x=>Math.round(x*1000)/1000))].sort((a,b)=>a-b);const t=q.a.slice().sort((a,b)=>a-b);return u.length==t.length&&u.every((x,i)=>eq(x,t[i]))}
+if(q.k=="nums"){const n=nums(v);return n.length==q.a.length&&n.every((x,i)=>!isNaN(x)&&eq(x,q.a[i]))}
+if(q.k=="txt"){const t=String(v).trim().toLowerCase().replace(/\s+/g,"");return q.a.some(a=>a.toLowerCase().replace(/\s+/g,"")==t)}return false}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let n=0;const all=[];
+X.parts.forEach((p,pi)=>p.qs.forEach((q,qi)=>{q.id=n++;q.pi=pi;all.push(q);if(q.k=="mcq"){const r=rng(q.id*17+3),idx=q.o.map((_,i)=>i);for(let k=idx.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]]}q.idx=idx}}));
+function draw(){$("res").innerHTML="";$("app").innerHTML=X.parts.map(p=>`<div class="ex"><h2>${p.t}</h2>${p.intro?`<div class="intro">${p.intro}</div>`:""}${p.qs.map(q=>`<div class="q" id="q${q.id}"><div class="qt">${q.q}<span class="tag${q.k=="open"?" o":""}">${q.k=="mcq"?"QCM":q.k=="open"?"تصحيح ذاتي":"املأ الجواب"}</span></div>${q.k=="open"?`<button class="s m" onclick="showsol(${q.id})">عرض الحل النموذجي</button><div id="s${q.id}"></div>`:q.k=="mcq"?q.idx.map(i=>`<label class="op" id="o${q.id}_${i}"><input type="radio" name="r${q.id}" value="${i}"> ${q.o[i]}</label>`).join(""):`<input type="text" id="i${q.id}" autocomplete="off" placeholder="${q.ph||""}">`}<div class="fb" id="f${q.id}"></div></div>`).join("")}</div>`).join("")+`<button id="go">عرض النتيجة</button><button class="s" id="rs">إعادة</button>`;
+$("go").onclick=check;$("rs").onclick=()=>{draw();scrollTo(0,0)}}
+function showsol(id){const q=all[id];$("s"+id).innerHTML=`<div class="sol">${q.sol||q.e}</div>`}
+function check(){let ok=0,tot=0,open=0;all.forEach(q=>{const f=$("f"+q.id);if(q.k=="open"){open++;return}tot++;let good=false;if(q.k=="mcq"){const e=document.querySelector(`input[name=r${q.id}]:checked`);good=e&&+e.value==0;q.idx.forEach(i=>{const l=$("o"+q.id+"_"+i);l.classList.remove("ok","bad");if(i==0)l.classList.add("ok");else if(e&&+e.value==i)l.classList.add("bad")})}else{const el=$("i"+q.id);good=judge(q,el.value);el.classList.remove("ok","bad");el.classList.add(good?"ok":"bad")}
+if(good)ok++;f.innerHTML=(good?"✔ ":"✘ ")+(q.e||"")});
+$("res").innerHTML=`<div class="res"><div style="font-size:22px;font-weight:700;color:var(--b)">${ok} / ${tot} (${Math.round(ok/tot*100)}%)</div>أسئلة قابلة للتصحيح الآلي: ${tot}. أسئلة مفتوحة للتصحيح الذاتي: ${open} (اضغط "عرض الحل النموذجي" في كل سؤال).</div>`;$("res").scrollIntoView({behavior:"smooth"})}
+draw();
+</script></body></html>

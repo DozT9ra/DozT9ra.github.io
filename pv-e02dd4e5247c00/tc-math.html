@@ -1,0 +1,164 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TC · 9raSmart · 9raSmart</title><link rel="icon" type="image/png" href="https://dozt9ra.github.io/3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:21px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit;font-weight:700}
+.note{font-size:12.5px;color:#a45a00;background:#fff7ee;border:1px solid #f5dfc0;border-radius:10px;padding:8px 10px;margin-top:10px}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson .lt{padding:13px;background:#fff7ee;color:var(--b);font-weight:700}
+.lesson ul{padding:10px 30px 6px;font-size:16px}.lesson li{margin:8px 0}
+.big{font-size:26px;letter-spacing:2px;list-style:none}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}
+.qt{font-weight:700;margin-bottom:6px;font-size:17px}
+.snd{margin-top:6px;padding:6px 14px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:11px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;color:inherit;align-items:center}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.game{margin-top:14px;background:linear-gradient(180deg,#fdeedd 0%,#ffe9f0 55%,#e4edff 100%);border:2px solid #ffd9b8;border-radius:22px;padding:16px;color:#3b2f2f}
+.ghud{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:10px}
+.gstars{font-size:20px;letter-spacing:3px;color:#f59e0b}.gstars .off{color:#e5d6c5}
+.ground{background:linear-gradient(180deg,#fb923c,#f97316);color:#fff;padding:4px 14px;border-radius:999px;font-size:13px;box-shadow:0 3px 0 #c2410c}
+.grow{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.gmascot{width:86px;height:100px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.gbubble{background:#fff;color:#1f2937;border-radius:18px;padding:12px 16px;font-weight:700;font-size:16px;position:relative;flex:1;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gbubble:before{content:"";position:absolute;inset-inline-start:-8px;top:30px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.gbubble .snd{margin-inline-start:6px;margin-top:4px;padding:4px 12px;font-size:12px;border-radius:999px}
+.gshow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px;background:rgba(255,255,255,.6);border:2px dashed #f2c9a8;border-radius:16px;margin-bottom:14px;min-height:60px;align-items:center}
+.dot{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fdba74,#f97316);display:inline-block;box-shadow:0 2px 0 #c2410c}
+.dot.b{background:radial-gradient(circle at 30% 30%,#7dd3fc,#0ea5e9);box-shadow:0 2px 0 #0369a1}
+.cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.card{min-width:86px;padding:16px 14px;border:3px solid var(--ac,#f97316);background:#fffdf7;color:#1f2937;border-radius:18px;font:inherit;font-size:22px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 var(--acd,#c2410c);transition:transform .08s,box-shadow .08s}
+.card:nth-child(3n+2){--ac:#38bdf8;--acd:#0369a1}
+.card:nth-child(3n){--ac:#f59e0b;--acd:#b45309}
+.card .cl{font-size:13px;font-weight:600;color:#6b7280}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--acd,#c2410c)}
+.card:disabled{cursor:default}
+.card.ok{background:#dcfce7;border-color:#22c55e;--acd:#15803d;color:#14532d;box-shadow:0 6px 0 #15803d}
+.card.no{background:#fee2e2;border-color:#ef4444;--acd:#b91c1c;color:#7f1d1d;box-shadow:0 6px 0 #b91c1c}
+.card.ok .cl,.card.no .cl{color:inherit}
+.shp{width:36px;height:36px;background:#0ea5e9}
+.disc{width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.2);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gmsg{display:none;margin-top:14px;background:#fff;border-radius:16px;padding:10px 14px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gmsg.show{display:block}
+.gmsg.good{background:#dcfce7;color:#14532d;border:2px solid #22c55e}
+.gmsg.bad{background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444}
+.gmsg .snd{margin-inline-start:8px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+.surahs{margin:10px 14px;padding:10px;background:#fff6e5;border:2px solid #ffd98e;border-radius:14px;text-align:center}
+.scap{font-size:12px;color:#8a6d3b;margin-bottom:6px}
+.sbtn{display:inline-block;margin:4px;padding:8px 14px;border:none;border-radius:12px;background:#ffb84d;color:#5a3b00;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="https://dozt9ra.github.io/3-owl192.png" alt=""><span>9raSmart</span></a><div class="langs" id="langs" style=""><button data-l="fr" class="on">Français</button><button data-l="ar">العربية</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="acts"><button id="show"></button><button id="reset"></button></div><div class="note" id="mtnote" style=""></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SUBJ={t:{fr:"Maths · TC",ar:"الرياضيات · الجذع المشترك"},lessons:[
+{n:["Les ensembles de nombres ℕ ℤ ℚ 𝔻 ℝ","مجموعات الأعداد"],notes:{fr:["ℕ : entiers naturels (0, 1, 2...). ℤ : entiers relatifs (...−2, −1, 0, 1...). ℚ : rationnels (fractions a/b). 𝔻 : décimaux (nombre de décimales fini). ℝ : réels.","Enchaînement : ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ.","Un décimal est un rationnel : 0,5 = 1/2. L'inverse est faux : 1/3 = 0,333... n'est pas décimal.","√2 est réel mais pas rationnel (irrationnel). π aussi."],ar:["ℕ: الأعداد الطبيعية (0، 1، 2...). ℤ: الأعداد الصحيحة النسبية. ℚ: الأعداد الناطقة (كسور a/b). 𝔻: الأعداد العشرية. ℝ: الأعداد الحقيقية.","التسلسل: ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ.","كل عدد عشري ناطق: 0,5 = 1/2. العكس غير صحيح: 1/3 = 0,333... ليس عشريا.","√2 عدد حقيقي غير ناطق (أصم)، وكذلك π."]},big:{fr:"ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ",ar:"ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ"},qs:[
+{q:["−5 appartient à :",["−5 ينتمي إلى:"]],o:[["ℤ",["ℤ"]],["ℕ",["ℕ"]],["aucun ensemble",["لا مجموعة"]]],e:["Entier relatif négatif.",["عدد صحيح نسبي سالب."]]},
+{q:["0,5 appartient à :",["0,5 ينتمي إلى:"]],o:[["𝔻",["𝔻"]],["seulement ℝ",["ℝ فقط"]],["ℕ",["ℕ"]]],e:["Décimal, donc rationnel et réel aussi.",["عشري، وبالتالي ناطق وحقيقي أيضا."]]},
+{q:["1/3 est :",["1/3 هو:"]],o:[["rationnel non décimal",["ناطق غير عشري"]],["décimal",["عشري"]],["naturel",["طبيعي"]]],e:["0,333... infini.",["0,333... لانهائي."]]},
+{q:["√2 est :",["√2 هو:"]],o:[["irrationnel",["أصم (غير ناطق)"]],["rationnel",["ناطق"]],["entier",["صحيح"]]],e:["Il ne s'écrit pas a/b.",["لا يكتب على شكل a/b."]]},
+{q:["L'ensemble le plus grand est :",["أكبر مجموعة هي:"]],o:[["ℝ",["ℝ"]],["ℚ",["ℚ"]],["ℕ",["ℕ"]]],e:["Il contient tous les autres.",["تحتوي جميع المجموعات."]]}]},
+{n:["L'arithmétique dans ℕ","الحسابيات في ℕ"],notes:{fr:["Division euclidienne : a = bq + r avec 0 ≤ r < b. Exemple : 23 = 5×4 + 3.","a divise b si le reste est 0. Critères : par 2 si chiffre des unités pair, par 3 si somme des chiffres divisible par 3, par 5 si finit par 0 ou 5.","Un nombre premier n'a que deux diviseurs : 1 et lui-même. 2, 3, 5, 7, 11, 13... (1 n'est pas premier).","PGCD : plus grand diviseur commun. PPCM : plus petit multiple commun. PGCD(12,18) = 6, PPCM(12,18) = 36."],ar:["القسمة الإقليدية: a = bq + r حيث 0 ≤ r < b. مثال: 23 = 5×4 + 3.","a يقسم b إذا كان الباقي 0. معايير القابلية: على 2 إذا كان رقم الوحدات زوجيا، على 3 إذا كان مجموع الأرقام يقبل القسمة على 3، على 5 إذا انتهى بـ 0 أو 5.","العدد الأولي له قاسمان فقط: 1 ونفسه. مثل 2، 3، 5، 7، 11... (1 ليس أوليا).","PGCD: أكبر قاسم مشترك. PPCM: أصغر مضاعف مشترك. PGCD(12,18) = 6 و PPCM(12,18) = 36."]},big:{fr:"a = bq + r, 0 ≤ r < b",ar:"a = bq + r حيث 0 ≤ r < b"},qs:[
+{q:["23 = 5×4 + 3 : le quotient est :",["23 = 5×4 + 3: حاصل القسمة هو:"]],o:[["4",["4"]],["5",["5"]],["3",["3"]]],e:["b=5, q=4, r=3.",["b=5 وq=4 وr=3."]]},
+{q:["Un nombre premier a :",["العدد الأولي له:"]],o:[["exactement 2 diviseurs",["قاسمان فقط"]],["3 diviseurs",["3 قواسم"]],["aucun diviseur",["لا قواسم"]]],e:["1 et lui-même.",["1 ونفسه."]]},
+{q:["PGCD(12, 18) = ...",["PGCD(12, 18) = ..."]],o:[["6",["6"]],["3",["3"]],["36",["36"]]],e:["6 est le plus grand diviseur commun.",["6 أكبر قاسم مشترك."]]},
+{q:["PPCM(4, 6) = ...",["PPCM(4, 6) = ..."]],o:[["12",["12"]],["24",["24"]],["2",["2"]]],e:["Multiples de 4 : 4, 8, 12... de 6 : 6, 12...",["مضاعفات 4: 4، 8، 12... ومضاعفات 6: 6، 12..."]]},
+{q:["Le nombre 1 est :",["العدد 1 هو:"]],o:[["ni premier ni composé",["لا أولي ولا مركب"]],["premier",["أولي"]],["pair",["زوجي"]]],e:["Il n'a qu'un seul diviseur.",["له قاسم واحد فقط."]]}]},
+{n:["Les polynômes","كثيرات الحدود"],notes:{fr:["Un polynôme : P(x) = aₙxⁿ + ... + a₁x + a₀. Son degré est la plus grande puissance. 2x³ − x + 5 : degré 3.","Opérations : addition, soustraction, produit. (x+1)(x²−x+1) = x³ + 1.","Factorisation : identités remarquables, facteur commun. x² − 5x + 6 = (x−2)(x−3).","Racine d'un polynôme : valeur qui annule P. 2 et 3 sont les racines de x² − 5x + 6."],ar:["كثيرة الحدود: P(x) = aₙxⁿ + ... + a₁x + a₀. درجتها أكبر قوة. مثال 2x³ − x + 5 درجتها 3.","العمليات: الجمع والطرح والضرب. (x+1)(x²−x+1) = x³ + 1.","التحليل: بالمتطابقات الشهيرة أو العامل المشترك. x² − 5x + 6 = (x−2)(x−3).","جذر كثيرة الحدود: قيمة تنعدم عندها P. العددان 2 و3 جذرا x² − 5x + 6."]},big:{fr:"x² − 5x + 6 = (x−2)(x−3)",ar:"x² − 5x + 6 = (x−2)(x−3)"},qs:[
+{q:["Le degré de 2x³ − x + 5 est :",["درجة 2x³ − x + 5 هي:"]],o:[["3",["3"]],["2",["2"]],["5",["5"]]],e:["La plus grande puissance.",["أكبر قوة."]]},
+{q:["x² − 5x + 6 = ...",["x² − 5x + 6 = ..."]],o:[["(x−2)(x−3)",["(x−2)(x−3)"]],["(x+2)(x+3)",["(x+2)(x+3)"]],["(x−1)(x−6)",["(x−1)(x−6)"]]],e:["2×3 = 6 et 2+3 = 5.",["2×3 = 6 و 2+3 = 5."]]},
+{q:["Une racine de P est une valeur qui :",["جذر كثيرة الحدود قيمة تجعلها:"]],o:[["annule P",["منعدمة"]],["maximale",["عظمى"]],["positive",["موجبة"]]],e:["P(racine) = 0.",["P(الجذر) = 0."]]},
+{q:["(x+1)(x²−x+1) = ...",["(x+1)(x²−x+1) = ..."]],o:[["x³ + 1",["x³ + 1"]],["x³ − 1",["x³ − 1"]],["x³ + x",["x³ + x"]]],e:["x³ − x² + x + x² − x + 1.",["x³ − x² + x + x² − x + 1."]]},
+{q:["Les racines de x² − 5x + 6 sont :",["جذرا x² − 5x + 6 هما:"]],o:[["2 et 3",["2 و3"]],["−2 et −3",["−2 و−3"]],["1 et 6",["1 و6"]]],e:["(x−2)(x−3) = 0.",["(x−2)(x−3) = 0."]]}]},
+{n:["Généralités sur les fonctions","عموميات حول الدوال"],notes:{fr:["Une fonction f associe à chaque x de son domaine une image f(x). Domaine : valeurs de x permises.","Parité : f paire si f(−x) = f(x) (symétrie axe des y) ; f impaire si f(−x) = −f(x) (symétrie origine).","Sens de variation : f croissante si x₁ < x₂ → f(x₁) ≤ f(x₂) ; décroissante si l'ordre s'inverse.","Extremums : maximum (plus grande valeur), minimum (plus petite valeur) sur un intervalle."],ar:["الدالة f تربط بكل x من مجالها صورة f(x). المجال: قيم x المسموحة.","الزوجية: f زوجية إذا f(−x) = f(x) (تناظر بالنسبة لمحور الأراتيب) ؛ فردية إذا f(−x) = −f(x).","الاتجاه: f متزايدة إذا x₁ < x₂ ← f(x₁) ≤ f(x₂) ؛ متناقصة إذا انعكس الترتيب.","القيم القصوى: عظمى (أكبر قيمة) وصغرى (أصغر قيمة) على مجال معين."]},big:{fr:"paire : f(−x)=f(x) · impaire : f(−x)=−f(x)",ar:"زوجية: f(−x)=f(x) · فردية: f(−x)=−f(x)"},qs:[
+{q:["f(x) = x² est :",["f(x) = x² دالة:"]],o:[["paire",["زوجية"]],["impaire",["فردية"]],["ni l'un ni l'autre",["لا هذا ولا ذاك"]]],e:["(−x)² = x².",["(−x)² = x²."]]},
+{q:["f(x) = x³ est :",["f(x) = x³ دالة:"]],o:[["impaire",["فردية"]],["paire",["زوجية"]],["constante",["ثابتة"]]],e:["(−x)³ = −x³.",["(−x)³ = −x³."]]},
+{q:["f croissante sur I signifie :",["f متزايدة على I تعني:"]],o:[["x₁ < x₂ → f(x₁) ≤ f(x₂)",["x₁ < x₂ ← f(x₁) ≤ f(x₂)"]],["f(x₁) ≥ f(x₂)",["f(x₁) ≥ f(x₂)"]],["f constante",["f ثابتة"]]],e:["L'ordre est conservé.",["الترتيب محفوظ."]]},
+{q:["La courbe d'une fonction paire est symétrique par rapport à :",["منحنى الدالة الزوجية متماثل بالنسبة إلى:"]],o:[["l'axe des ordonnées",["محور الأراتيب"]],["l'origine",["المبدأ"]],["l'axe des abscisses",["محور الأفاصيل"]]],e:["Car f(−x) = f(x).",["لأن f(−x) = f(x)."]]},
+{q:["Le domaine de f(x) = 1/x est :",["مجال f(x) = 1/x هو:"]],o:[["ℝ*",["ℝ*"]],["ℝ",["ℝ"]],["[0 ; +∞[",["[0 ؛ +∞["]]],e:["x ≠ 0.",["x ≠ 0."]]}]},
+{n:["Le calcul vectoriel","الحساب الشعاعي"],notes:{fr:["Un vecteur AB→ a une direction, un sens (de A vers B) et une norme (longueur AB).","Somme : relation de Chasles : AB→ + BC→ = AC→. Règle du parallélogramme.","AB→ = CD→ ssi ABDC est un parallélogramme (même direction, sens, norme).","Coordonnées : A(xA,yA), B(xB,yB) → AB→(xB−xA ; yB−yA). Norme : ‖AB→‖ = √((xB−xA)²+(yB−yA)²)."],ar:["الشعاع AB→ له جهة ومنحى (من A نحو B) وطويلة (طول AB).","الجمع: علاقة شال: AB→ + BC→ = AC→. وقاعدة متوازي الأضلاع.","AB→ = CD→ يعني أن ABDC متوازي أضلاع (نفس الجهة والمنحى والطويلة).","الإحداثيات: A(xA,yA) و B(xB,yB) ← AB→(xB−xA ؛ yB−yA). الطويلة: ‖AB→‖ = √((xB−xA)²+(yB−yA)²)."]},big:{fr:"AB→ + BC→ = AC→ (Chasles)",ar:"AB→ + BC→ = AC→ (شال)"},qs:[
+{q:["Relation de Chasles : AB→ + BC→ = ...",["علاقة شال: AB→ + BC→ = ..."]],o:[["AC→",["AC→"]],["CA→",["CA→"]],["BA→",["BA→"]]],e:["On suit le chemin A→B→C.",["نتبع المسار A←B←C."]]},
+{q:["A(1,2), B(4,6) : coordonnées de AB→ :",["A(1,2) و B(4,6): إحداثيا AB→:"]],o:[["(3 ; 4)",["(3 ؛ 4)"]],["(5 ; 8)",["(5 ؛ 8)"]],["(−3 ; −4)",["(−3 ؛ −4)"]]],e:["4−1 = 3 et 6−2 = 4.",["4−1 = 3 و 6−2 = 4."]]},
+{q:["‖AB→‖ avec AB→(3;4) = ...",["‖AB→‖ حيث AB→(3;4) = ..."]],o:[["5",["5"]],["7",["7"]],["12",["12"]]],e:["√(9+16) = √25 = 5.",["√(9+16) = √25 = 5."]]},
+{q:["AB→ = CD→ signifie que ABDC est :",["AB→ = CD→ تعني أن ABDC هو:"]],o:[["un parallélogramme",["متوازي أضلاع"]],["un carré",["مربع"]],["un triangle",["مثلث"]]],e:["Même direction, sens, norme.",["نفس الجهة والمنحى والطويلة."]]},
+{q:["−AB→ = ...",["−AB→ = ..."]],o:[["BA→",["BA→"]],["AB→",["AB→"]],["0→",["0→"]]],e:["L'opposé inverse le sens.",["المعاكس يعكس المنحى."]]}]},
+{n:["Le produit scalaire","الجداء السلمي"],notes:{fr:["Produit scalaire : u→·v→ = ‖u→‖ × ‖v→‖ × cos(u→,v→). Le résultat est un NOMBRE, pas un vecteur.","En coordonnées : u→(x;y), v→(x';y') → u→·v→ = xx' + yy'.","u→ ⊥ v→ ssi u→·v→ = 0. C'est le test d'orthogonalité.","u→·u→ = ‖u→‖². Si les vecteurs sont colinéaires de même sens : u→·v→ = ‖u→‖×‖v→‖."],ar:["الجداء السلمي: u→·v→ = ‖u→‖ × ‖v→‖ × cos(u→,v→). النتيجة عدد وليس شعاعا.","بالإحداثيات: u→(x;y) و v→(x';y') ← u→·v→ = xx' + yy'.","u→ ⊥ v→ يعني u→·v→ = 0. هذا هو اختبار التعامد.","u→·u→ = ‖u→‖². وإذا كان الشعاعان مستقيميين بنفس المنحى: u→·v→ = ‖u→‖×‖v→‖."]},big:{fr:"u→·v→ = xx' + yy' · perpendiculaires ssi = 0",ar:"u→·v→ = xx' + yy' · متعامدان يعني = 0"},qs:[
+{q:["u→(1;2), v→(3;4) : u→·v→ = ...",["u→(1;2) و v→(3;4): u→·v→ = ..."]],o:[["11",["11"]],["7",["7"]],["24",["24"]]],e:["1×3 + 2×4 = 3 + 8 = 11.",["1×3 + 2×4 = 3 + 8 = 11."]]},
+{q:["u→·v→ = 0 signifie :",["u→·v→ = 0 تعني:"]],o:[["u→ et v→ perpendiculaires",["الشعاعان متعامدان"]],["u→ = v→",["الشعاعان متساويان"]],["u→ et v→ nuls",["الشعاعان منعدمان"]]],e:["Test d'orthogonalité.",["اختبار التعامد."]]},
+{q:["Le produit scalaire est :",["الجداء السلمي هو:"]],o:[["un nombre",["عدد"]],["un vecteur",["شعاع"]],["un point",["نقطة"]]],e:["Résultat scalaire.",["نتيجته سلمية (عددية)."]]},
+{q:["u→·u→ = ...",["u→·u→ = ..."]],o:[["‖u→‖²",["‖u→‖²"]],["0",["0"]],["2‖u→‖",["2‖u→‖"]]],e:["cos 0 = 1.",["cos 0 = 1."]]},
+{q:["u→(2;0), v→(0;5) : u→·v→ = ...",["u→(2;0) و v→(0;5): u→·v→ = ..."]],o:[["0",["0"]],["10",["10"]],["7",["7"]]],e:["2×0 + 0×5 = 0 : perpendiculaires.",["2×0 + 0×5 = 0: متعامدان."]]}]},
+{n:["La droite dans le plan","المستقيم في المستوى"],notes:{fr:["Équation cartésienne d'une droite : ax + by + c = 0. Vecteur directeur u→(−b ; a).","Équation réduite : y = mx + p. m : coefficient directeur, p : ordonnée à l'origine.","Deux droites parallèles : même coefficient directeur. Confondues si même m et même p.","Sécantes : m ≠ m'. Le point d'intersection vérifie les deux équations (système)."],ar:["المعادلة الديكارتية للمستقيم: ax + by + c = 0. شعاع توجيهه u→(−b ؛ a).","المعادلة المختزلة: y = mx + p حيث m معامل التوجيه وp الترتيبة عند المبدأ.","مستقيمان متوازيان: نفس معامل التوجيه. منطبقان إذا تساوى m وp.","متقاطعان: m ≠ m'. نقطة التقاطع تحقق المعادلتين معا (جملة)."]},big:{fr:"y = mx + p · parallèles : même m",ar:"y = mx + p · متوازيان: نفس m"},qs:[
+{q:["Dans y = 3x + 2, le coefficient directeur est :",["في y = 3x + 2 معامل التوجيه هو:"]],o:[["3",["3"]],["2",["2"]],["x",["x"]]],e:["C'est m.",["هو m."]]},
+{q:["Un vecteur directeur de 2x + 3y − 6 = 0 est :",["شعاع توجيه 2x + 3y − 6 = 0 هو:"]],o:[["(−3 ; 2)",["(−3 ؛ 2)"]],["(2 ; 3)",["(2 ؛ 3)"]],["(3 ; 2)",["(3 ؛ 2)"]]],e:["u→(−b ; a) avec a=2, b=3.",["u→(−b ؛ a) حيث a=2 وb=3."]]},
+{q:["y = 2x + 1 et y = 2x − 5 sont :",["y = 2x + 1 و y = 2x − 5 مستقيمان:"]],o:[["parallèles",["متوازيان"]],["sécantes",["متقاطعان"]],["confondues",["منطبقان"]]],e:["Même m, p différents.",["نفس m و p مختلفان."]]},
+{q:["y = x + 1 et y = −x + 3 se coupent en :",["y = x + 1 و y = −x + 3 يتقاطعان في:"]],o:[["(1 ; 2)",["(1 ؛ 2)"]],["(0 ; 1)",["(0 ؛ 1)"]],["(2 ; 1)",["(2 ؛ 1)"]]],e:["x + 1 = −x + 3 → x = 1, y = 2.",["x + 1 = −x + 3 ← x = 1 و y = 2."]]},
+{q:["L'ordonnée à l'origine de y = −4x + 7 est :",["الترتيبة عند المبدأ للمستقيم y = −4x + 7 هي:"]],o:[["7",["7"]],["−4",["−4"]],["0",["0"]]],e:["Valeur de y quand x = 0.",["قيمة y عندما x = 0."]]}]}
+]};
+
+const AU=null;const AUPAGE="";
+const LI={fr:0,ar:1};let lang=SUBJ.only||'fr',les=0,picked={},shown=false,grnd=0,gscore=0,glock=false;
+if(!SUBJ.only&&location.hash==='#ar')lang='ar';
+const $=id=>document.getElementById(id);
+const T={fr:{sub:"Leçons et exercices d'entraînement. Contenu original, pas un manuel officiel.",les:"La leçon",game:"Le jeu",show:"Voir les réponses",reset:"Recommencer",score:"Score",q:"Question",lv:["Facile","Moyen"],why:"Explication : ",snd:"🔊 Écouter",mt:"Traduction arabe automatique (bouton العربية) : à faire relire par un enseignant.",foot:"9raSmart · entraînement pour les élèves (Tronc commun). Contenu original, pas des sujets officiels.",play:"Rejouer",well:"Bravo !",again:"Essaie encore"},
+ar:{sub:"دروس وتمارين تدريبية. محتوى من إعدادنا وليس مقررا رسميا.",les:"الدرس",game:"اللعبة",show:"إظهار الأجوبة",reset:"إعادة المحاولة",score:"النتيجة",q:"السؤال",lv:["سهل","متوسط"],why:"التعليل: ",snd:"🔊 استمع",mt:"الترجمة العربية آلية وتحتاج إلى مراجعة أستاذ قبل الاعتماد النهائي.",foot:"9raSmart · تدريب للتلاميذ (الجذع المشترك). محتوى من إعدادنا وليس من أوراق رسمية.",play:"العب من جديد",well:"أحسنت!",again:"حاول مرة أخرى"}};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drw(spec){if(!spec)return'';const[t,v]=spec.split(':');
+if(t=='dots'){let h='';for(let i=0;i<+v;i++)h+='<span class="dot"></span>';return h}
+if(t=='dotsb'){const[a,b]=v.split(',');let h='';for(let i=0;i<+a;i++)h+='<span class="dot"></span>';for(let i=0;i<+b;i++)h+='<span class="dot b"></span>';return h}
+if(t=='sh')return `<span class="shp ${v}"></span>`;
+if(t=='co')return `<span class="disc" style="background:${v}"></span>`;
+return ''}
+function speak(txt,l){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/…/g,' '));const ll=l||lang;u.lang=ll=='ar'?'ar-SA':ll=='en'?'en-US':'fr-FR';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(ll));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let _auEl=null;function au(f){if(!AU||!AU[f])return;if(_auEl)_auEl.pause();if('speechSynthesis' in window)speechSynthesis.cancel();const a=new Audio('./au/'+f+'.mp3');_auEl=a;a.onerror=()=>speak(AU[f]);a.play().catch(()=>{})}
+function auOr(k,txt,l){if(AU&&AU[k])au(k);else speak(txt,l)}
+function render(){const t=T[lang],L=SUBJ.lessons[les];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=SUBJ.t[lang];$('sub').textContent=t.sub;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;$('mtnote').textContent=t.mt;
+$('ls').innerHTML=SUBJ.lessons.map((l,i)=>`<option value="${i}"${i==les?' selected':''}>${i+1}. ${l.n[LI[lang]]}</option>`).join('');
+const prep=L.qs.map((x,k)=>{const idx=shuf(x.o.map((_,j)=>j),les*100+k*7+3);return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});
+let sc=0;prep.forEach((x,k)=>{if(picked[k]===x.a)sc++});
+const bk=AUPAGE+'-l'+(les+1)+'-big';
+let h=`<div class="lesson"><div class="lt">${t.les} : ${L.n[LI[lang]]}</div><ul>${L.notes[lang].map((n,ni)=>'<li>'+n+(AU&&L.nau&&L.nau[ni]?` <button class="snd" onclick="au(AUPAGE+'-l${les+1}-n${ni+1}')">&#x1F50A;</button>`:'')+'</li>').join('')}${L.big?'<li class="big">'+L.big[lang]+(AU&&AU[bk]?` <button class="snd" onclick="au('${bk}')">&#x1F50A;</button>`:'')+'</li>':''}</ul>${L.surahs?`<div class="surahs"><div class="scap">&#x1F50A; استمع: قراءة مساعدة للنص، وليست تلاوة مجوّدة</div>`+L.surahs.map((s2,si)=>`<button class="sbtn" onclick="au(AUPAGE+'-l${les+1}-s${si+1}')">${s2.label}</button>`).join('')+`</div>`:''}</div>`;
+h+=L.g?`<div class="game"><div class="ghud"><span class="gstars" id="gstars"></span><span class="ground" id="ground"></span></div><div class="grow"><img class="gmascot" src="https://dozt9ra.github.io/t9-owl.png" alt=""><div class="gbubble">${L.g.p[LI[lang]]} <button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-g',L.g.p[LI[lang]])">${t.snd}</button></div></div><div id="gapp"></div><div class="gmsg" id="gmsg"></div></div>`:'';
+h+=`<div class="score"><span>${lang=='fr'?'Exercices':'التمارين'}</span><span class="badge" dir="ltr">${t.score}: ${sc} / ${prep.length}</span></div>`;
+prep.forEach((x,k)=>{const p=picked[k],done=shown||p!==undefined,lv=k<3?0:1;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${k+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${x.q[LI[lang]]}</div><button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-q${k+1}',PREP(${k}).q[LI[lang]])">${t.snd}</button>`+x.opts.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick(${k},${i})"><span>${'ABCD'[i]}.</span><span>${o[LI[lang]]}</span>${SUBJ.optlang?`<span class="snd" onclick="event.stopPropagation();speak('${String(o[0]).replace(/'/g,"\\'")}','${SUBJ.optlang}')">🔊</span>`:''}</button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${x.e[LI[lang]]}</div></div>`});
+$('app').innerHTML=h;window.PREP=k=>prep[k];if(L.g)renderGame()}
+function renderGame(){const t=T[lang],G=SUBJ.lessons[les].g,app2=$('gapp');grnd=0;gscore=0;glock=false;window._gs=shuf(G.rounds.map((_,i)=>i),les*31+5);
+function hud(){$('gstars').innerHTML=window._gs.map((_,i)=>`<span class="${i<gscore?'':'off'}">★</span>`).join('');$('ground').textContent=Math.min(grnd+1,window._gs.length)+' / '+window._gs.length}
+function round(){const ri0=window._gs[grnd],r=G.rounds[ri0],ok=r.ok;hud();
+const opts=r.ospec?r.opts.map((o,i)=>({l:o,s:r.ospec[i]})):r.opts.map(o=>({l:o,s:null}));
+const idx=shuf(opts.map((_,i)=>i),les*977+grnd*13+7);
+let h=r.show?`<div class="gshow">${drw(r.show)}</div>`:'';
+h+='<div class="cards">'+idx.map(i=>`<button class="card" data-i="${i}">${opts[i].s?drw(opts[i].s):''}<span>${opts[i].l[LI[lang]]}</span></button>`).join('')+'</div>';
+app2.innerHTML=h;const m=$('gmsg');m.className='gmsg';m.textContent='';
+if(r.say)auOr(AUPAGE+'-l'+(les+1)+'-r'+(ri0+1),r.say[LI[lang]],SUBJ.optlang||undefined);
+[...app2.querySelectorAll('.card')].forEach(c=>c.onclick=()=>{if(glock)return;glock=true;const i=+c.dataset.i;const good=i===ok;
+if(good){c.classList.add('ok');gscore++}else{c.classList.add('no');[...app2.querySelectorAll('.card')].forEach(x=>{if(+x.dataset.i===ok)x.classList.add('ok')})}
+hud();m.textContent=good?t.well:t.again;m.className='gmsg show '+(good?'good':'bad');
+setTimeout(()=>{grnd++;if(grnd<window._gs.length){glock=false;round()}else{hud();m.className='gmsg show good';m.innerHTML=`${t.well} ${gscore} / ${window._gs.length} ★ <button class="snd" id="gagain">${t.play}</button>`;$('gagain').onclick=()=>renderGame()}},1000)})}
+round()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;picked={};shown=false;render();scrollTo(0,0)};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script></body></html>

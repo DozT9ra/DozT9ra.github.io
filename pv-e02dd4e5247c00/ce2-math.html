@@ -1,0 +1,192 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maths CE2 · 9raSmart · 9raSmart</title><link rel="icon" type="image/png" href="https://dozt9ra.github.io/3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:21px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit;font-weight:700}
+.note{font-size:12.5px;color:#a45a00;background:#fff7ee;border:1px solid #f5dfc0;border-radius:10px;padding:8px 10px;margin-top:10px}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson .lt{padding:13px;background:#fff7ee;color:var(--b);font-weight:700}
+.lesson ul{padding:10px 30px 6px;font-size:16px}.lesson li{margin:8px 0}
+.big{font-size:26px;letter-spacing:2px;list-style:none}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}
+.qt{font-weight:700;margin-bottom:6px;font-size:17px}
+.snd{margin-top:6px;padding:6px 14px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:11px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;color:inherit;align-items:center}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.game{margin-top:14px;background:linear-gradient(180deg,#fdeedd 0%,#ffe9f0 55%,#e4edff 100%);border:2px solid #ffd9b8;border-radius:22px;padding:16px;color:#3b2f2f}
+.ghud{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:10px}
+.gstars{font-size:20px;letter-spacing:3px;color:#f59e0b}.gstars .off{color:#e5d6c5}
+.ground{background:linear-gradient(180deg,#fb923c,#f97316);color:#fff;padding:4px 14px;border-radius:999px;font-size:13px;box-shadow:0 3px 0 #c2410c}
+.grow{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.gmascot{width:86px;height:100px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.gbubble{background:#fff;color:#1f2937;border-radius:18px;padding:12px 16px;font-weight:700;font-size:16px;position:relative;flex:1;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gbubble:before{content:"";position:absolute;inset-inline-start:-8px;top:30px;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.gbubble .snd{margin-inline-start:6px;margin-top:4px;padding:4px 12px;font-size:12px;border-radius:999px}
+.gshow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px;background:rgba(255,255,255,.6);border:2px dashed #f2c9a8;border-radius:16px;margin-bottom:14px;min-height:60px;align-items:center}
+.dot{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fdba74,#f97316);display:inline-block;box-shadow:0 2px 0 #c2410c}
+.dot.b{background:radial-gradient(circle at 30% 30%,#7dd3fc,#0ea5e9);box-shadow:0 2px 0 #0369a1}
+.cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.card{min-width:86px;padding:16px 14px;border:3px solid var(--ac,#f97316);background:#fffdf7;color:#1f2937;border-radius:18px;font:inherit;font-size:22px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 var(--acd,#c2410c);transition:transform .08s,box-shadow .08s}
+.card:nth-child(3n+2){--ac:#38bdf8;--acd:#0369a1}
+.card:nth-child(3n){--ac:#f59e0b;--acd:#b45309}
+.card .cl{font-size:13px;font-weight:600;color:#6b7280}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--acd,#c2410c)}
+.card:disabled{cursor:default}
+.card.ok{background:#dcfce7;border-color:#22c55e;--acd:#15803d;color:#14532d;box-shadow:0 6px 0 #15803d}
+.card.no{background:#fee2e2;border-color:#ef4444;--acd:#b91c1c;color:#7f1d1d;box-shadow:0 6px 0 #b91c1c}
+.card.ok .cl,.card.no .cl{color:inherit}
+.shp{width:36px;height:36px;background:#0ea5e9}
+.disc{width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.2);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gmsg{display:none;margin-top:14px;background:#fff;border-radius:16px;padding:10px 14px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gmsg.show{display:block}
+.gmsg.good{background:#dcfce7;color:#14532d;border:2px solid #22c55e}
+.gmsg.bad{background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444}
+.gmsg .snd{margin-inline-start:8px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+.surahs{margin:10px 14px;padding:10px;background:#fff6e5;border:2px solid #ffd98e;border-radius:14px;text-align:center}
+.scap{font-size:12px;color:#8a6d3b;margin-bottom:6px}
+.sbtn{display:inline-block;margin:4px;padding:8px 14px;border:none;border-radius:12px;background:#ffb84d;color:#5a3b00;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="https://dozt9ra.github.io/3-owl192.png" alt=""><span>9raSmart</span></a><div class="langs" id="langs" style=""><button data-l="fr" class="on">Français</button><button data-l="ar">العربية</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="acts"><button id="show"></button><button id="reset"></button></div><div class="note" id="mtnote" style=""></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SUBJ={t:{fr:"Maths · CE2",ar:"الرياضيات · السنة الثالثة ابتدائي"},lessons:[
+{n:["Les nombres jusqu'à 9 999","الأعداد إلى 9999"],
+notes:{fr:["10 centaines font un millier : 1 000.","Dans 3 456 il y a 3 milliers, 4 centaines, 5 dizaines et 6 unités.","On lit le nombre en commençant par les milliers : trois mille quatre cent cinquante-six."],
+ar:["10 مئات تصنع ألفا: 1000.","في العدد 3456 توجد 3 آلاف و4 مئات و5 عشرات و6 وحدات.","نقرأ العدد بدءا من الآلاف: ثلاثة آلاف وأربعمائة وستة وخمسون."]},
+big:{fr:"3 456 = 3 milliers + 4 centaines + 5 dizaines + 6 unités",ar:"3456 = 3 آلاف + 4 مئات + 5 عشرات + 6 وحدات"},
+qs:[
+{q:["Dans 2 305, quel est le chiffre des centaines ?","في العدد 2305، ما هو رقم المئات؟"],o:[["3","3"],["2","2"],["5","5"],["0","0"]],e:["2 305 = 2 milliers, 3 centaines, 0 dizaine, 5 unités.","2305 = ألفان و3 مئات و0 عشرات و5 وحدات."]},
+{q:["Quel nombre vient juste après 999 ?","ما العدد الذي يأتي مباشرة بعد 999؟"],o:[["1 000","1000"],["900","900"],["1 009","1009"],["990","990"]],e:["Après 999 vient 1 000.","بعد 999 يأتي 1000."]},
+{q:["Combien font 4 milliers et 2 centaines ?","كم تساوي 4 آلاف ومئتان؟"],o:[["4 200","4200"],["4 020","4020"],["4 002","4002"],["6 000","6000"]],e:["4 000 + 200 = 4 200.","4000 + 200 = 4200."]},
+{q:["Écris « cinq mille trente » en chiffres :","اكتب «خمسة آلاف وثلاثون» بالأرقام:"],o:[["5 030","5030"],["5 300","5300"],["5 003","5003"],["530","530"]],e:["5 milliers, 0 centaine, 3 dizaines, 0 unité.","5 آلاف، 0 مئات، 3 عشرات، 0 وحدات."]},
+{q:["Quel est le plus grand nombre à 4 chiffres ?","ما هو أكبر عدد من 4 أرقام؟"],o:[["9 999","9999"],["1 000","1000"],["9 000","9000"],["1 999","1999"]],e:["9 999, juste avant 10 000.","9999، قبل 10000 مباشرة."]}]},
+{n:["Comparer et ranger les nombres","مقارنة الأعداد وترتيبها"],
+notes:{fr:["On compare d'abord le nombre de chiffres : 999 < 1 000.","À chiffres égaux, on compare de gauche à droite : 3 240 < 3 260.","Pour ranger, on met du plus petit au plus grand (croissant) ou l'inverse (décroissant)."],
+ar:["نقارن أولا عدد الأرقام: 999 < 1000.","عند تساوي الأرقام نقارن من اليسار إلى اليمين: 3240 < 3260.","للترتيب نضع من الأصغر إلى الأكبر (تصاعديا) أو العكس (تنازليا)."]},
+big:{fr:"999 < 1 000 · 3 240 < 3 260",ar:"999 < 1000 · 3240 < 3260"},
+qs:[
+{q:["Quel est le plus grand ?","ما هو الأكبر؟"],o:[["1 002","1002"],["999","999"],["998","998"],["1000-1","999"]],e:["4 chiffres battent 3 chiffres.","4 أرقام تتفوق على 3 أرقام."]},
+{q:["Compare : 4 150 et 4 105","قارن: 4150 و 4105"],o:[["4 150 > 4 105","4150 > 4105"],["4 150 < 4 105","4150 < 4105"],["4 150 = 4 105","4150 = 4105"]],e:["Les dizaines décident : 5 > 0.","العشرات تحسم: 5 > 0."]},
+{q:["Range en ordre croissant : 2 300, 2 030, 2 330","رتب تصاعديا: 2300، 2030، 2330"],o:[["2 030, 2 300, 2 330","2030، 2300، 2330"],["2 330, 2 300, 2 030","2330، 2300، 2030"],["2 300, 2 030, 2 330","2300، 2030، 2330"]],e:["On compare centaine puis dizaine.","نقارن المئات ثم العشرات."]},
+{q:["Le signe « < » veut dire :","العلامة «<» تعني:"],o:[["plus petit que","أصغر من"],["plus grand que","أكبر من"],["égal à","يساوي"]],e:["< = plus petit que.","< = أصغر من."]},
+{q:["Quel nombre est entre 1 500 et 1 600 ?","أي عدد يقع بين 1500 و 1600؟"],o:[["1 550","1550"],["1 450","1450"],["1 650","1650"],["1 600","1600"]],e:["1 500 < 1 550 < 1 600.","1500 < 1550 < 1600."]}]},
+{n:["Addition et soustraction posées","الجمع والطرح بالوضع العمودي"],
+notes:{fr:["On pose les nombres en colonnes : unités sous unités, dizaines sous dizaines...","On commence toujours par les unités et on retient quand ça dépasse 9.","Pour la soustraction on casse une dizaine ou une centaine si nécessaire."],
+ar:["نضع الأعداد في أعمدة: الوحدات تحت الوحدات، العشرات تحت العشرات...","نبدأ دائما بالوحدات ونحتفظ عندما نتجاوز 9.","في الطرح نفكك عشرة أو مائة عند الحاجة."]},
+big:{fr:"1 245 + 738 = 1 983 · 2 000 - 456 = 1 544",ar:"1245 + 738 = 1983 · 2000 - 456 = 1544"},
+qs:[
+{q:["Calcule : 1 245 + 738","احسب: 1245 + 738"],o:[["1 983","1983"],["1 873","1873"],["1 973","1973"],["2 983","2983"]],e:["5+8=13, on retient 1 ; 4+3+1=8 ; 2+7=9 ; 1.","5+8=13 نحتفظ 1؛ 4+3+1=8؛ 2+7=9؛ 1."]},
+{q:["Calcule : 2 000 - 456","احسب: 2000 - 456"],o:[["1 544","1544"],["1 644","1644"],["1 556","1556"],["2 544","2544"]],e:["On casse le millier pas à pas : 2 000 - 456 = 1 544.","نفكك الألف تدريجيا: 2000 - 456 = 1544."]},
+{q:["Par quelle colonne commence-t-on ?","بأي عمود نبدأ الحساب؟"],o:[["les unités","الوحدات"],["les milliers","الآلاف"],["au hasard","عشوائيا"]],e:["Toujours à droite : les unités.","دائما من اليمين: الوحدات."]},
+{q:["Calcule : 650 + 280","احسب: 650 + 280"],o:[["930","930"],["830","830"],["1 030","1030"],["920","920"]],e:["0+0=0 ; 5+8=13 on retient 1 ; 6+2+1=9.","0+0=0؛ 5+8=13 نحتفظ 1؛ 6+2+1=9."]},
+{q:["Un libraire avait 1 250 cahiers, il en a vendu 475. Il en reste :","عند بائع 1250 كراسا، باع 475. بقي عنده:"],o:[["775","775"],["875","875"],["725","725"],["1 725","1725"]],e:["1 250 - 475 = 775.","1250 - 475 = 775."]}]},
+{n:["La multiplication posée","الضرب بالوضع العمودي"],
+notes:{fr:["Multiplier par un chiffre : 214 × 3 = 642 (3×4=12, on écrit 2 on retient 1 ; 3×1+1=4 ; 3×2=6).","Multiplier par deux chiffres : on multiplie par les unités puis par les dizaines et on ajoute.","23 × 12 = 23×2 + 23×10 = 46 + 230 = 276."],
+ar:["الضرب في رقم واحد: 214 × 3 = 642 (3×4=12 نكتب 2 ونحتفظ 1؛ 3×1+1=4؛ 3×2=6).","الضرب في رقمين: نضرب في الوحدات ثم في العشرات ونجمع.","23 × 12 = 23×2 + 23×10 = 46 + 230 = 276."]},
+big:{fr:"214 × 3 = 642 · 23 × 12 = 276",ar:"214 × 3 = 642 · 23 × 12 = 276"},
+qs:[
+{q:["Calcule : 123 × 3","احسب: 123 × 3"],o:[["369","369"],["339","339"],["396","396"],["366","366"]],e:["3×3=9 ; 3×2=6 ; 3×1=3.","3×3=9؛ 3×2=6؛ 3×1=3."]},
+{q:["Calcule : 45 × 2","احسب: 45 × 2"],o:[["90","90"],["80","80"],["92","92"],["810","810"]],e:["2×5=10, on écrit 0 on retient 1 ; 2×4+1=9.","2×5=10 نكتب 0 نحتفظ 1؛ 2×4+1=9."]},
+{q:["Calcule : 12 × 12","احسب: 12 × 12"],o:[["144","144"],["124","124"],["24","24"],["142","142"]],e:["12×2=24 ; 12×10=120 ; 24+120=144.","12×2=24؛ 12×10=120؛ 24+120=144."]},
+{q:["Calcule : 21 × 13","احسب: 21 × 13"],o:[["273","273"],["263","263"],["63","63"],["283","283"]],e:["21×3=63 ; 21×10=210 ; 63+210=273.","21×3=63؛ 21×10=210؛ 63+210=273."]},
+{q:["Une boîte contient 24 œufs. 5 boîtes contiennent :","علبة فيها 24 بيضة. 5 علب فيها:"],o:[["120 œufs","120 بيضة"],["100 œufs","100 بيضة"],["29 œufs","29 بيضة"],["124 œufs","124 بيضة"]],e:["24 × 5 = 120.","24 × 5 = 120."]}]},
+{n:["Les tables de 6, 7, 8 et 9","جداول الضرب 6 و7 و8 و9"],
+notes:{fr:["Table de 6 : 6, 12, 18, 24, 30, 36, 42, 48, 54, 60.","Table de 7 : 7, 14, 21, 28, 35, 42, 49, 56, 63, 70.","Tables de 8 et 9 : 8, 16, 24, 32, 40... et 9, 18, 27, 36, 45... Astuce 9 : 9×n = 10×n - n."],
+ar:["جدول 6: 6، 12، 18، 24، 30، 36، 42، 48، 54، 60.","جدول 7: 7، 14، 21، 28، 35، 42، 49، 56، 63، 70.","جدولا 8 و9: 8، 16، 24، 32، 40... و 9، 18، 27، 36، 45... حيلة 9: 9×n = 10×n - n."]},
+big:{fr:"7 × 8 = 56 · 9 × 7 = 63",ar:"7 × 8 = 56 · 9 × 7 = 63"},
+qs:[
+{q:["Combien font 6 × 7 ?","كم يساوي 6 × 7؟"],o:[["42","42"],["36","36"],["48","48"],["40","40"]],e:["6×7 = 42.","6×7 = 42."]},
+{q:["Combien font 8 × 8 ?","كم يساوي 8 × 8؟"],o:[["64","64"],["56","56"],["72","72"],["60","60"]],e:["8×8 = 64.","8×8 = 64."]},
+{q:["Combien font 9 × 6 ?","كم يساوي 9 × 6؟"],o:[["54","54"],["45","45"],["63","63"],["56","56"]],e:["9×6 = 60 - 6 = 54.","9×6 = 60 - 6 = 54."]},
+{q:["Combien font 7 × 9 ?","كم يساوي 7 × 9؟"],o:[["63","63"],["56","56"],["72","72"],["69","69"]],e:["7×9 = 63.","7×9 = 63."]},
+{q:["Dans la table de 8, quel nombre vient après 32 ?","في جدول 8، ما العدد الذي يأتي بعد 32؟"],o:[["40","40"],["36","36"],["38","38"],["48","48"]],e:["8, 16, 24, 32, 40.","8، 16، 24، 32، 40."]}]},
+{n:["Le partage et les fractions simples","الاقتسام والكسور البسيطة"],
+notes:{fr:["Partager 12 billes entre 3 enfants : chacun reçoit 4 billes. On écrit 12 ÷ 3 = 4.","La moitié (1/2) : partager en 2 parts égales ; le quart (1/4) : en 4 parts égales ; le tiers (1/3) : en 3.","1/2 est plus grand que 1/4 : moins il y a de parts, plus chaque part est grande."],
+ar:["اقتسام 12 كرة بين 3 أطفال: يأخذ كل واحد 4 كرات. نكتب 12 ÷ 3 = 4.","النصف (1/2): الاقتسام إلى جزأين متساويين؛ الربع (1/4): إلى 4 أجزاء؛ الثلث (1/3): إلى 3.","1/2 أكبر من 1/4: كلما قلت الأجزاء كبر كل جزء."]},
+big:{fr:"12 ÷ 3 = 4 · 1/2 > 1/3 > 1/4",ar:"12 ÷ 3 = 4 · 1/2 > 1/3 > 1/4"},
+qs:[
+{q:["12 ÷ 3 =","12 ÷ 3 ="],o:[["4","4"],["3","3"],["6","6"],["9","9"]],e:["3 paquets de 4 dans 12.","3 مجموعات من 4 في 12."]},
+{q:["On partage une pizza en 2 parts égales. Chaque part est :","اقتسمنا بيتزا إلى جزأين متساويين. كل جزء هو:"],o:[["la moitié (1/2)","النصف (1/2)"],["le quart (1/4)","الربع (1/4)"],["le tiers (1/3)","الثلث (1/3)"]],e:["2 parts égales = moitiés.","جزآن متساويان = نصفان."]},
+{q:["Quelle fraction est la plus grande ?","أي كسر هو الأكبر؟"],o:[["1/2","1/2"],["1/3","1/3"],["1/4","1/4"]],e:["Moins de parts = parts plus grandes.","أجزاء أقل = أجزاء أكبر."]},
+{q:["20 bonbons partagés entre 5 enfants : chacun a :","20 حلوى اقتسمها 5 أطفال: لكل واحد:"],o:[["4 bonbons","4 حلويات"],["5 bonbons","5 حلويات"],["10 bonbons","10 حلويات"],["2 bonbons","حلوتان"]],e:["20 ÷ 5 = 4.","20 ÷ 5 = 4."]},
+{q:["Le quart de 8, c'est :","ربع 8 هو:"],o:[["2","2"],["4","4"],["8","8"],["3","3"]],e:["8 ÷ 4 = 2.","8 ÷ 4 = 2."]}]},
+{n:["Géométrie, mesures et tableaux","الهندسة والقياس والجداول"],
+notes:{fr:["La symétrie axiale : une figure et son image se recouvrent quand on plie sur l'axe.","Le cube a 6 faces carrées, 12 arêtes, 8 sommets ; le pavé a 6 faces rectangulaires.","1 km = 1 000 m ; l'horloge : le quart d'heure = 15 minutes ; un tableau ou un graphique range les données pour les lire vite."],
+ar:["التماثل المحوري: الشكل وصورته يتطابقان عند الطي على المحور.","المكعب له 6 أوجه مربعة و12 حرفا و8 رؤوس؛ متوازي المستطيلات له 6 أوجه مستطيلة.","1 كلم = 1000 م؛ الساعة: ربع الساعة = 15 دقيقة؛ الجدول أو المبيان يرتب المعطيات لقراءتها بسرعة."]},
+big:{fr:"cube : 6 faces · 12 arêtes · 8 sommets · 1 km = 1 000 m",ar:"المكعب: 6 أوجه · 12 حرفا · 8 رؤوس · 1 كلم = 1000 م"},
+qs:[
+{q:["Combien de faces a un cube ?","كم عدد أوجه المكعب؟"],o:[["6","6"],["4","4"],["8","8"],["12","12"]],e:["6 faces carrées.","6 أوجه مربعة."]},
+{q:["Combien de sommets a un cube ?","كم عدد رؤوس المكعب؟"],o:[["8","8"],["6","6"],["12","12"],["4","4"]],e:["8 sommets (coins).","8 رؤوس (زوايا)."]},
+{q:["2 km = ... m","2 كلم = ... م"],o:[["2 000","2000"],["200","200"],["20","20"],["1 000","1000"]],e:["1 km = 1 000 m, donc 2 km = 2 000 m.","1 كلم = 1000 م، إذن 2 كلم = 2000 م."]},
+{q:["3 h 15 se lit aussi :","3:15 تُقرأ أيضا:"],o:[["3 heures et quart","الثالثة والربع"],["3 heures et demie","الثالثة والنصف"],["4 heures moins le quart","الرابعة إلا ربعا"]],e:["15 minutes = un quart d'heure.","15 دقيقة = ربع ساعة."]},
+{q:["Un papillon plié sur son axe : les deux ailes...","فراشة طويت على محورها: الجناحان..."],o:[["se recouvrent exactement (symétrie)","يتطابقان تماما (تماثل)"],["ne se touchent pas","لا يلتقيان"],["sont de tailles différentes","بمقاسين مختلفين"]],e:["C'est la symétrie axiale.","هذا هو التماثل المحوري."]}]}
+]};
+
+const AU=null;const AUPAGE="";
+const LI={fr:0,ar:1};let lang=SUBJ.only||'fr',les=0,picked={},shown=false,grnd=0,gscore=0,glock=false;
+if(!SUBJ.only&&location.hash==='#ar')lang='ar';
+const $=id=>document.getElementById(id);
+const T={fr:{sub:"Leçons et exercices d'entraînement. Contenu original, pas un manuel officiel.",les:"La leçon",game:"Le jeu",show:"Voir les réponses",reset:"Recommencer",score:"Score",q:"Question",lv:["Facile","Moyen"],why:"Explication : ",snd:"🔊 Écouter",mt:"Traduction arabe automatique (bouton العربية) : à faire relire par un enseignant.",foot:"9raSmart · entraînement pour les élèves (CE2). Contenu original, pas des sujets officiels.",play:"Rejouer",well:"Bravo !",again:"Essaie encore"},
+ar:{sub:"دروس وتمارين تدريبية. محتوى من إعدادنا وليس مقررا رسميا.",les:"الدرس",game:"اللعبة",show:"إظهار الأجوبة",reset:"إعادة المحاولة",score:"النتيجة",q:"السؤال",lv:["سهل","متوسط"],why:"التعليل: ",snd:"🔊 استمع",mt:"الترجمة العربية آلية وتحتاج إلى مراجعة أستاذ قبل الاعتماد النهائي.",foot:"9raSmart · تدريب للتلاميذ (السنة الثالثة ابتدائي). محتوى من إعدادنا وليس من أوراق رسمية.",play:"العب من جديد",well:"أحسنت!",again:"حاول مرة أخرى"}};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drw(spec){if(!spec)return'';const[t,v]=spec.split(':');
+if(t=='dots'){let h='';for(let i=0;i<+v;i++)h+='<span class="dot"></span>';return h}
+if(t=='dotsb'){const[a,b]=v.split(',');let h='';for(let i=0;i<+a;i++)h+='<span class="dot"></span>';for(let i=0;i<+b;i++)h+='<span class="dot b"></span>';return h}
+if(t=='sh')return `<span class="shp ${v}"></span>`;
+if(t=='co')return `<span class="disc" style="background:${v}"></span>`;
+return ''}
+function speak(txt,l){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/…/g,' '));const ll=l||lang;u.lang=ll=='ar'?'ar-SA':ll=='en'?'en-US':'fr-FR';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(ll));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let _auEl=null;function au(f){if(!AU||!AU[f])return;if(_auEl)_auEl.pause();if('speechSynthesis' in window)speechSynthesis.cancel();const a=new Audio('./au/'+f+'.mp3');_auEl=a;a.onerror=()=>speak(AU[f]);a.play().catch(()=>{})}
+function auOr(k,txt,l){if(AU&&AU[k])au(k);else speak(txt,l)}
+function render(){const t=T[lang],L=SUBJ.lessons[les];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=SUBJ.t[lang];$('sub').textContent=t.sub;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;$('mtnote').textContent=t.mt;
+$('ls').innerHTML=SUBJ.lessons.map((l,i)=>`<option value="${i}"${i==les?' selected':''}>${i+1}. ${l.n[LI[lang]]}</option>`).join('');
+const prep=L.qs.map((x,k)=>{const idx=shuf(x.o.map((_,j)=>j),les*100+k*7+3);return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});
+let sc=0;prep.forEach((x,k)=>{if(picked[k]===x.a)sc++});
+const bk=AUPAGE+'-l'+(les+1)+'-big';
+let h=`<div class="lesson"><div class="lt">${t.les} : ${L.n[LI[lang]]}</div><ul>${L.notes[lang].map((n,ni)=>'<li>'+n+(AU&&L.nau&&L.nau[ni]?` <button class="snd" onclick="au(AUPAGE+'-l${les+1}-n${ni+1}')">&#x1F50A;</button>`:'')+'</li>').join('')}${L.big?'<li class="big">'+L.big[lang]+(AU&&AU[bk]?` <button class="snd" onclick="au('${bk}')">&#x1F50A;</button>`:'')+'</li>':''}</ul>${L.surahs?`<div class="surahs"><div class="scap">&#x1F50A; استمع: قراءة مساعدة للنص، وليست تلاوة مجوّدة</div>`+L.surahs.map((s2,si)=>`<button class="sbtn" onclick="au(AUPAGE+'-l${les+1}-s${si+1}')">${s2.label}</button>`).join('')+`</div>`:''}</div>`;
+h+=L.g?`<div class="game"><div class="ghud"><span class="gstars" id="gstars"></span><span class="ground" id="ground"></span></div><div class="grow"><img class="gmascot" src="https://dozt9ra.github.io/t9-owl.png" alt=""><div class="gbubble">${L.g.p[LI[lang]]} <button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-g',L.g.p[LI[lang]])">${t.snd}</button></div></div><div id="gapp"></div><div class="gmsg" id="gmsg"></div></div>`:'';
+h+=`<div class="score"><span>${lang=='fr'?'Exercices':'التمارين'}</span><span class="badge" dir="ltr">${t.score}: ${sc} / ${prep.length}</span></div>`;
+prep.forEach((x,k)=>{const p=picked[k],done=shown||p!==undefined,lv=k<3?0:1;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${k+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${x.q[LI[lang]]}</div><button class="snd" onclick="auOr(AUPAGE+'-l'+(les+1)+'-q${k+1}',PREP(${k}).q[LI[lang]])">${t.snd}</button>`+x.opts.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick(${k},${i})"><span>${'ABCD'[i]}.</span><span>${o[LI[lang]]}</span>${SUBJ.optlang?`<span class="snd" onclick="event.stopPropagation();speak('${String(o[0]).replace(/'/g,"\\'")}','${SUBJ.optlang}')">🔊</span>`:''}</button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${x.e[LI[lang]]}</div></div>`});
+$('app').innerHTML=h;window.PREP=k=>prep[k];if(L.g)renderGame()}
+function renderGame(){const t=T[lang],G=SUBJ.lessons[les].g,app2=$('gapp');grnd=0;gscore=0;glock=false;window._gs=shuf(G.rounds.map((_,i)=>i),les*31+5);
+function hud(){$('gstars').innerHTML=window._gs.map((_,i)=>`<span class="${i<gscore?'':'off'}">★</span>`).join('');$('ground').textContent=Math.min(grnd+1,window._gs.length)+' / '+window._gs.length}
+function round(){const ri0=window._gs[grnd],r=G.rounds[ri0],ok=r.ok;hud();
+const opts=r.ospec?r.opts.map((o,i)=>({l:o,s:r.ospec[i]})):r.opts.map(o=>({l:o,s:null}));
+const idx=shuf(opts.map((_,i)=>i),les*977+grnd*13+7);
+let h=r.show?`<div class="gshow">${drw(r.show)}</div>`:'';
+h+='<div class="cards">'+idx.map(i=>`<button class="card" data-i="${i}">${opts[i].s?drw(opts[i].s):''}<span>${opts[i].l[LI[lang]]}</span></button>`).join('')+'</div>';
+app2.innerHTML=h;const m=$('gmsg');m.className='gmsg';m.textContent='';
+if(r.say)auOr(AUPAGE+'-l'+(les+1)+'-r'+(ri0+1),r.say[LI[lang]],SUBJ.optlang||undefined);
+[...app2.querySelectorAll('.card')].forEach(c=>c.onclick=()=>{if(glock)return;glock=true;const i=+c.dataset.i;const good=i===ok;
+if(good){c.classList.add('ok');gscore++}else{c.classList.add('no');[...app2.querySelectorAll('.card')].forEach(x=>{if(+x.dataset.i===ok)x.classList.add('ok')})}
+hud();m.textContent=good?t.well:t.again;m.className='gmsg show '+(good?'good':'bad');
+setTimeout(()=>{grnd++;if(grnd<window._gs.length){glock=false;round()}else{hud();m.className='gmsg show good';m.innerHTML=`${t.well} ${gscore} / ${window._gs.length} ★ <button class="snd" id="gagain">${t.play}</button>`;$('gagain').onclick=()=>renderGame()}},1000)})}
+round()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;picked={};shown=false;render();scrollTo(0,0)};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script></body></html>
