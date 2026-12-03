@@ -21,3 +21,9 @@ svg{filter:drop-shadow(0 2px 3px rgba(11,42,107,.08))}
 @media print{body.lkprinting>*:not(#lkpr){display:none!important}body.lkprinting #lkpr{display:block!important}body.lkprinting{background:#fff!important;color:#000!important;filter:grayscale(1)}.lkrep{font-family:Arial,sans-serif;color:#000;direction:rtl;padding:10mm}.lkrep table{width:100%;border-collapse:collapse;margin:8px 0}.lkrep td,.lkrep th{border:1px solid #000;padding:3px 6px;text-align:center;background:#fff;color:#000}.lkrep h1{font-size:16pt;margin:0}.lkrep h2{font-size:13pt}}
 #lkpr{display:none}
 html[data-t=dark] .lkt th{background:#e8eefc}
+
+.lkfb{border-inline-start:6px solid #2d6ae3;padding:12px 14px}.lkfb p{margin:6px 0 0;line-height:1.7}
+.lkfb-bad{border-color:#d93a3a;background:#fff3f3}.lkfb-ok{border-color:#1f9d55;background:#f0fbf4}.lkfb-info{background:#f0f5ff}
+.lkq .lkqi{margin:12px 0;padding-bottom:10px;border-bottom:1px dashed #cfd8ec}.lkqq{font-weight:700;margin:0 0 8px;line-height:1.7}
+.lkq button.lkgood{background:#1f9d55!important;color:#fff!important;border-color:#1f9d55!important}.lkq button.lkbad{background:#d93a3a!important;color:#fff!important;border-color:#d93a3a!important}
+.lkg{color:#157a41;margin:8px 0 0;line-height:1.7}.lkb{color:#b42323;margin:8px 0 0;line-height:1.7}

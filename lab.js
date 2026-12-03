@@ -29,21 +29,26 @@ function report(cfg,rows,meta){
 function printHTML(cfg,rows,meta){var d=document.createElement('div');d.id='lkpr';d.innerHTML=report(cfg,rows,meta);document.body.appendChild(d);document.body.classList.add('lkprinting');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('lkprinting');d.remove()},400)},50)}
 function shareText(cfg,rows,meta){return '9raSmart · '+cfg.title+'\n'+cfg.cols.map(function(c){return c.l}).join(' | ')+'\n'+rows.map(function(r){return r.join(' | ')}).join('\n')+(meta.note?'\n'+meta.note:'')+'\n'+location.origin+'/lab.html'}
 window.LabKit={init:function(cfg){
- var rows=[],main=$('main'),p=document.createElement('div');p.className='card lkp';
- p.innerHTML='<h2>دفتر التجربة · Carnet d\'expérience</h2><div class="seg"><button id="lkAdd" class="on">＋ تسجيل القياس · Enregistrer la mesure</button></div><div style="overflow:auto;margin-top:10px" id="lkT"></div><div id="lkG"></div>'
- +'<label class="lkl">اسم التلميذ · Nom de l\'élève<input id="lkN" type="text" maxlength="40"></label><label class="lkl">ملاحظات · Observations<textarea id="lkO" rows="2" maxlength="300"></textarea></label>'
- +'<label class="lkl lkch"><input type="checkbox" id="lkTm"> وضع الأستاذ · Mode enseignant</label><label class="lkl" id="lkTw" style="display:none">تعليمات للتلاميذ · Consigne<textarea id="lkTc" rows="2" maxlength="300"></textarea></label>'
- +'<div class="seg" style="margin-top:8px"><button id="lkS">حفظ · Sauvegarder</button><button id="lkP">طباعة (أبيض/أسود) · Imprimer N&amp;B</button><button id="lkSh">مشاركة · Partager</button><button id="lkC">مسح · Effacer</button></div><div id="lkM" class="note"></div><p class="note"><a href="./myexp.html" style="color:#2d6ae3">تجاربي المحفوظة · Mes expériences ←</a></p>';
+ var rows=[],main=$('main');
+ var fbBox=document.createElement('div');fbBox.className='card lkfb';fbBox.style.display='none';
+ var first=main.querySelector('.card');if(first&&first.parentNode)first.parentNode.insertBefore(fbBox,first.nextSibling);else main.appendChild(fbBox);
+ function fbTick(){if(!cfg.fb)return;var r;try{r=cfg.fb()}catch(e){r=null}
+  if(!r){fbBox.style.display='none';return}
+  var k=r.t||'info';fbBox.style.display='';fbBox.className='card lkfb lkfb-'+k;
+  fbBox.innerHTML='<b>'+(k=='ok'?'✔ ':k=='bad'?'✖ ':'ℹ ')+(k=='ok'?'صحيح · Correct':k=='bad'?'تصحيح · Correction':'تلميح · Indice')+'</b><p>'+r.m+'</p>'}
+ if(cfg.fb)setInterval(fbTick,400);
+ if(cfg.quiz){var q=document.createElement('div');q.className='card lkq';var h='<h2>تنبّأ ثم تحقّق · Prédis, puis vérifie</h2>';
+  cfg.quiz.forEach(function(it,qi){h+='<div class="lkqi" data-q="'+qi+'"><p class="lkqq">'+it.q+'</p><div class="seg">'+it.o.map(function(o,oi){return '<button data-o="'+oi+'">'+o+'</button>'}).join('')+'</div><div class="lkqa"></div></div>'});
+  q.innerHTML=h+'<p class="note">أسئلة تدريبية لم تُراجَع مع الكتاب أو الأستاذ · Questions d\'entraînement, non vérifiées avec le manuel ou l\'enseignant.</p>';
+  main.appendChild(q);
+  q.querySelectorAll('.lkqi').forEach(function(box){var it=cfg.quiz[+box.dataset.q];box.querySelectorAll('button').forEach(function(b){b.onclick=function(){var ok=+b.dataset.o==it.a;box.querySelectorAll('button').forEach(function(x){x.classList.remove('on','lkbad','lkgood')});b.classList.add(ok?'lkgood':'lkbad');box.querySelector('.lkqa').innerHTML=ok?'<p class="lkg">✔ أحسنت · Bravo. '+it.why+'</p>':'<p class="lkb">✖ ليس هذا · Pas tout à fait. '+it.hint+'</p>'}})})}
+ if(cfg.cols){var p=document.createElement('div');p.className='card lkp';
+ p.innerHTML='<h2>جدول القياسات · Tableau de mesures</h2><div class="seg"><button id="lkAdd" class="on">＋ تسجيل القياس · Enregistrer la mesure</button><button id="lkC">مسح · Effacer</button></div><div style="overflow:auto;margin-top:10px" id="lkT"></div><div id="lkG"></div><div id="lkM" class="note"></div>';
  main.appendChild(p);
- function meta(){return{date:new Date().toLocaleDateString('fr-FR'),name:$('#lkN').value,note:$('#lkO').value,teacher:$('#lkTm').checked?$('#lkTc').value:''}}
  function draw(){$('#lkT').innerHTML=table(cfg,rows,true);$('#lkG').innerHTML=graph(cfg,rows,false);document.querySelectorAll('.lkx').forEach(function(b){b.onclick=function(){rows.splice(+b.dataset.i,1);draw()}})}
  function msg(t){$('#lkM').textContent=t}
  $('#lkAdd').onclick=function(){var r=cfg.row();if(!r){msg('لا يمكن تسجيل القياس الآن · Mesure impossible pour le moment.');return}rows.push(r);draw();msg('تم التسجيل ✓ · Mesure enregistrée ('+rows.length+')')};
- $('#lkTm').onchange=function(){$('#lkTw').style.display=this.checked?'':'none'};
  $('#lkC').onclick=function(){rows=[];draw();msg('')};
- $('#lkP').onclick=function(){printHTML(cfg,rows,meta())};
- $('#lkS').onclick=function(){if(!rows.length){msg('سجّل قياسا أولا · Enregistre d\'abord une mesure.');return}var a=store(),m=meta();a.unshift({id:cfg.id,title:cfg.title,date:m.date,name:m.name,note:m.note,teacher:m.teacher,cols:cfg.cols,x:cfg.x,y:cfg.y,rows:rows,t:Date.now()});put(a.slice(0,40));msg('تم الحفظ في هذا الجهاز ✓ · Sauvegardé sur cet appareil')};
- $('#lkSh').onclick=function(){var t=shareText(cfg,rows,meta());if(navigator.share){navigator.share({title:cfg.title,text:t}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){msg('تم نسخ النتيجة ✓ · Résultat copié')})}else msg(t)};
- draw()},
- graph:graph,table:table,report:report,store:store,put:put,print:printHTML};
+ draw()}},
+ graph:graph,table:table};
 })();

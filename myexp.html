@@ -1,9 +1,1 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تجاربي | 9raSmart</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css"></head><body>
-<header><a href="./lab.html">→ المختبر</a><h1>تجاربي المحفوظة</h1><p>محفوظة في هذا الجهاز فقط (لا تُرسل لأي مكان).</p></header>
-<main><div id="list"></div></main><script src="./lab.js"></script><script>
-function show(){var a=LabKit.store(),h='';if(!a.length)h='<div class="card">لا توجد تجارب محفوظة بعد. سجّل قياسات في إحدى المحاكاة ثم اضغط «حفظ».</div>';
-a.forEach(function(e,i){var cfg={title:e.title,cols:e.cols,x:e.x,y:e.y};h+='<div class="card" style="margin-bottom:12px"><h2>'+e.date+(e.name?' · '+e.name:'')+'</h2><b>'+e.title+'</b><div style="overflow:auto;margin-top:8px;direction:ltr">'+LabKit.table(cfg,e.rows,false)+'</div>'+LabKit.graph(cfg,e.rows,false)+(e.note?'<p class="note">'+e.note.replace(/[<>&]/g,'')+'</p>':'')+'<div class="seg" style="margin-top:8px"><button data-p="'+i+'">طباعة (أبيض/أسود)</button><button data-d="'+i+'">حذف</button></div></div>'});
-document.getElementById('list').innerHTML=h;
-document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){var e=a[+b.dataset.p];LabKit.print({title:e.title,cols:e.cols,x:e.x,y:e.y},e.rows,{date:e.date,name:e.name,note:e.note,teacher:e.teacher})}});
-document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){a.splice(+b.dataset.d,1);LabKit.put(a);show()}})}
-show();</script><script src="./ui.js"></script></body></html>
+<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./lab.html"><a href="./lab.html">المختبر</a>
