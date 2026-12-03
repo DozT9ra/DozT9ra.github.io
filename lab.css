@@ -27,3 +27,9 @@ html[data-t=dark] .lkt th{background:#e8eefc}
 .lkq .lkqi{margin:12px 0;padding-bottom:10px;border-bottom:1px dashed #cfd8ec}.lkqq{font-weight:700;margin:0 0 8px;line-height:1.7}
 .lkq button.lkgood{background:#1f9d55!important;color:#fff!important;border-color:#1f9d55!important}.lkq button.lkbad{background:#d93a3a!important;color:#fff!important;border-color:#d93a3a!important}
 .lkg{color:#157a41;margin:8px 0 0;line-height:1.7}.lkb{color:#b42323;margin:8px 0 0;line-height:1.7}
+
+#lklang{position:fixed;top:10px;inset-inline-end:10px;z-index:9999;border:0;border-radius:999px;padding:7px 14px;font:700 14px Cairo,system-ui,sans-serif;background:#fff;color:#0b2a6b;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}
+html[dir=rtl] body{font-family:Cairo,system-ui,sans-serif}
+@media print{#lklang{display:none}}
+
+svg{direction:ltr}
