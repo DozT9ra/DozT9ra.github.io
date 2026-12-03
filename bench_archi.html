@@ -1,0 +1,72 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paillasse : poussée d'Archimède | المختبر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css">
+<style>.st{list-style:none;margin:0;padding:0}.st li{padding:7px 10px;border-radius:10px;margin-bottom:5px;background:#f3f6fc;font-size:13px;border:1.5px solid transparent}.st li.cur{border-color:#2d6ae3;background:#eaf1ff;font-weight:700}.st li.dn{background:#e6f6ec;color:#0a8f4d}.st li.dn:before{content:"✔ "}</style></head><body>
+<header><a href="./lab.html">← Laboratoire · → المختبر</a><h1>Paillasse : poussée d'Archimède</h1><p>Plonge l'objet suspendu au dynamomètre et lis le poids apparent. Les erreurs ont des conséquences. · اغمر الجسم المعلّق بالدينامومتر واقرأ الوزن الظاهري. للأخطاء عواقب.</p></header>
+<main><div class="grid"><div class="card">
+<svg id="sc" viewBox="0 0 420 380">
+<defs><linearGradient id="wt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fc4ff" stop-opacity=".75"/><stop offset="1" stop-color="#3f8fe0" stop-opacity=".85"/></linearGradient><clipPath id="bk"><rect x="200" y="170" width="130" height="170"/></clipPath></defs>
+<rect width="420" height="380" rx="16" fill="#e9eef8"/><rect x="0" y="340" width="420" height="40" fill="#c9b99a"/>
+<rect x="30" y="20" width="10" height="320" fill="#6b7280"/><rect x="30" y="20" width="235" height="8" fill="#6b7280"/><rect x="20" y="338" width="60" height="8" fill="#4b5563"/>
+<rect x="250" y="28" width="30" height="100" rx="6" fill="#f5f5f5" stroke="#555" stroke-width="2"/>
+<g id="tk" stroke="#555" stroke-width="1"></g><line id="pt" x1="252" x2="278" y1="40" y2="40" stroke="#d03030" stroke-width="3"/>
+<text id="rd" x="294" y="72" font-size="15" font-weight="800" fill="#13294f"></text><text id="rg" x="294" y="46" font-size="11" fill="#555">5 N</text>
+<line id="str" x1="265" y1="128" x2="265" y2="150" stroke="#444" stroke-width="2"/><rect id="ob" x="247" y="150" width="36" height="60" rx="4" fill="#9aa3b2" stroke="#444" stroke-width="2"/>
+<rect x="200" y="170" width="130" height="170" fill="none"/>
+<g clip-path="url(#bk)"><rect id="wa" x="200" y="250" width="130" height="90" fill="url(#wt)"/></g>
+<path d="M200 170V340H330V170" fill="none" stroke="#5b6b88" stroke-width="4"/>
+<rect id="obw" x="247" y="150" width="36" height="60" rx="4" fill="#9aa3b2" opacity="0" clip-path="url(#bk)"/>
+<g id="bub"></g><ellipse id="sp" cx="350" cy="342" rx="0" ry="4" fill="#7fc4ff" opacity=".7"/>
+<text id="fz" x="210" y="364" text-anchor="middle" font-size="12" font-weight="800" fill="#d03030"></text>
+<text x="338" y="180" font-size="10" fill="#5b6b88">250 mL</text>
+</svg>
+<div style="margin-top:6px"><h2>Descente de l'objet · إنزال الجسم</h2><input type="range" id="dp" min="0" max="100" value="0"></div></div>
+<div class="card"><h2>Protocole · البروتوكول</h2><ol class="st" id="st"><li>Choisir un dynamomètre dont le calibre dépasse le poids. · اختر دينامومترا مداه أكبر من الوزن.</li><li>Lire le poids P dans l'air et l'enregistrer. · اقرأ الوزن P في الهواء وسجّله.</li><li>Plonger entièrement, sans toucher le fond ni déborder. · اغمر كليا دون لمس القعر ودون فيضان.</li><li>Lire le poids apparent P' et l'enregistrer. · اقرأ الوزن الظاهري P' وسجّله.</li></ol>
+<h2 style="margin-top:12px">Objet · الجسم</h2><div class="seg" id="sO"><button data-v="2.7" class="on">Aluminium · ألومنيوم</button><button data-v="7.8">Fer · حديد</button></div>
+<h2 style="margin-top:12px">Liquide · السائل</h2><div class="seg" id="sL"><button data-v="1" class="on">Eau · ماء</button><button data-v="1.1">Eau salée · ماء مملح</button><button data-v="0.92">Huile · زيت</button></div>
+<h2 style="margin-top:12px">Dynamomètre · الدينامومتر</h2><div class="seg" id="sR"><button data-v="2">2 N</button><button data-v="5" class="on">5 N</button></div>
+<h2 style="margin-top:12px">Eau dans le bécher · الماء في الكأس</h2><div class="seg" id="sV"><button data-v="120">120 mL</button><button data-v="170" class="on">170 mL</button><button data-v="220">220 mL</button></div>
+<div class="seg" style="margin-top:12px"><button id="fx">Changer le dynamomètre · غيّر الدينامومتر</button><button id="rf">Remplir / éponger · املأ / امسح</button></div>
+<p class="note">g = 9,8 N/kg. Objet de 50 cm³. Valeurs illustratives avec petite incertitude de lecture. Non vérifié avec le manuel ou l'enseignant. · الجسم حجمه 50 cm³. القيم توضيحية مع شك صغير في القراءة، لم تُراجَع مع الكتاب أو الأستاذ.</p></div></div></main>
+<script>
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg',g=9.8,V=50,H=60;
+var S={rho:2.7,liq:1,R:5,vol:170,broken:0,spill:0,disp:null,flag:[0,0,0,0],imm:0,contact:0,Papp:0,Fa:0,P:0};
+var tk=$('tk');for(var i=0;i<=10;i++){var l=document.createElementNS(NS,'line');l.setAttribute('x1',252);l.setAttribute('x2',i%5==0?262:257);var y=40+i*8.2;l.setAttribute('y1',y);l.setAttribute('y2',y);tk.appendChild(l)}
+function seg(id,f){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.className=''});b.className='on';f(+b.dataset.v)}})}
+seg('sO',function(v){S.rho=v});seg('sL',function(v){S.liq=v});seg('sR',function(v){S.R=v;$('rg').textContent=v+' N'});seg('sV',function(v){S.vol=v;S.spill=0});
+$('fx').onclick=function(){S.broken=0};$('rf').onclick=function(){S.spill=0};
+function gauss(){return(Math.random()+Math.random()+Math.random()-1.5)/1.5}
+function calc(){var d=+$('dp').value/100,yb=100+d*250,rawy=yb;
+ S.P=S.rho*V/1000*g; var vol=S.spill?250:S.vol;
+ var contact=0,yb2=yb; if(yb>338){contact=(yb-338)/12;yb2=338}
+ var surf=340-vol*0.64;var imm=Math.max(0,Math.min(H,yb2-surf));
+ // water rise
+ var Vi=V*imm/H,rise=Vi*0.64*0.7;var level=vol+Vi*0.7; // mL equivalent for overflow
+ if(!S.spill&&level>250){S.spill=1}
+ var surf2=S.spill?340-250*0.64:surf-rise;
+ // recompute immersion with new surface
+ imm=Math.max(0,Math.min(H,yb2-surf2));Vi=V*imm/H;
+ S.imm=imm/H;S.contact=contact;S.yb=yb2;S.surf=surf2;
+ S.Fa=S.liq*Vi/1000*g;S.Papp=Math.max(0,S.P-S.Fa-contact*0.35);return}
+function tick(){calc();
+ var br=S.P>S.R||(S.Papp>S.R);if(!S.broken&&br)S.broken=1;
+ $('ob').setAttribute('y',S.yb-H);$('obw').setAttribute('y',S.yb-H);$('str').setAttribute('y2',S.yb-H);
+ $('ob').setAttribute('fill',S.rho>5?'#5c6370':'#b4bcc9');$('obw').setAttribute('fill',S.rho>5?'#5c6370':'#b4bcc9');$('obw').setAttribute('opacity',S.imm>0?'0.55':'0');
+ $('wa').setAttribute('y',S.surf);$('wa').setAttribute('height',340-S.surf);$('wa').setAttribute('fill',S.liq<1?'#f2d35a':S.liq>1?'#6fb0f0':'url(#wt)');
+ $('sp').setAttribute('rx',S.spill?36:0);
+ // pointer
+ var rd=S.broken?S.R*1.15:S.Papp;var py=40+Math.min(1.2,rd/S.R)*82;$('pt').setAttribute('y1',py);$('pt').setAttribute('y2',py);
+ $('fz').textContent=S.broken?'RESSORT ABÎMÉ · النابض تلف':S.spill?'DÉBORDEMENT · فيضان':S.contact>0?'L\'OBJET TOUCHE LE FOND · الجسم يلمس القعر':'';
+ S.disp=S.broken?null:Math.max(0,S.Papp+0.01*Math.round(gauss()*1.5));$('rd').textContent=S.disp==null?'—':S.disp.toFixed(2)+' N';
+ var f=S.flag,okR=S.R>=S.P&&!S.broken;if(okR)f[0]=1;
+ if(S.imm>=0.99&&!S.contact&&!S.spill&&!S.broken)f[2]=1;else if(S.imm<0.99)f[2]=0;
+ var li=$('st').children,cu=-1;for(var i=0;i<4;i++){li[i].className=f[i]?'dn':'';if(!f[i]&&cu<0){cu=i;li[i].className='cur'}}
+ var b=$('bub');b.innerHTML='';if(S.imm>0&&Math.abs(+$('dp').value-(S.l||0))>0){for(var k=0;k<4;k++){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',255+Math.random()*20);c.setAttribute('cy',S.yb-Math.random()*H);c.setAttribute('r',1+Math.random()*2);c.setAttribute('fill','#fff');c.setAttribute('opacity','.8');b.appendChild(c)}}S.l=+$('dp').value}
+setInterval(tick,300);tick();
+window.__fb=function(){var P=S.P,gl='';
+ if(S.broken)return{t:'bad',m:"Ressort abîmé : le poids ("+P.toFixed(2)+" N) dépasse le calibre "+S.R+" N du dynamomètre. Il faut un calibre supérieur à la force mesurée. Change le dynamomètre et choisis 5 N. · تلف النابض: الوزن ("+P.toFixed(2)+" N) أكبر من مدى الدينامومتر "+S.R+" N. يجب مدى أكبر من القوة المقاسة. غيّر الدينامومتر واختر 5 N."};
+ if(S.spill)return{t:'bad',m:"Débordement : le bécher était trop rempli, l'eau déplacée a débordé. La mesure n'est plus fiable. Remplis moins (120 ou 170 mL) puis recommence. · فاض الماء: الكأس كانت ممتلئة كثيرا. القياس لم يعد موثوقا. املأ أقل ثم أعد."};
+ if(S.contact>0)return{t:'bad',m:"L'objet touche le fond : le fond du bécher le soutient, le dynamomètre indique trop peu. Remonte l'objet pour qu'il soit suspendu dans le liquide. · الجسم يلمس القعر فيحمل جزءا من وزنه والدينامومتر يشير لقيمة أصغر. ارفعه ليبقى معلّقا في السائل."};
+ if(S.imm==0)return{t:'info',m:"Objet dans l'air : le dynamomètre indique le poids P = m × g = "+P.toFixed(2)+" N. Enregistre-le, puis descends l'objet. · الجسم في الهواء: يشير الدينامومتر للوزن P = m × g. سجّله ثم أنزل الجسم."};
+ if(S.imm<0.99)return{t:'info',m:"Immersion partielle ("+Math.round(S.imm*100)+" %) : la poussée est proportionnelle au volume immergé. Continue de descendre. · غمر جزئي: الدافعة تتناسب مع الحجم المغمور. تابع الإنزال."};
+ return{t:'ok',m:"Objet entièrement immergé : poussée Fₐ = P − P' = "+(P-S.Papp).toFixed(2)+" N. Elle ne change plus si on descend plus bas, tant que l'objet ne touche pas le fond. · الجسم مغمور كليا: الدافعة Fₐ = P − P'. لا تتغير بالنزول أكثر ما دام لا يلمس القعر."}};
+</script><script src="./lab.js"></script><script>LabKit.init({id:'bench_archi',fb:function(){return window.__fb()},quiz:[{q:"Quand on passe de l'eau à l'eau salée (plus dense), la poussée sur le même objet : · عند الانتقال من الماء إلى الماء المملح (أكثر كثافة)، الدافعة على نفس الجسم:",o:["augmente · تزداد","diminue · تنقص"],a:0,why:"Fₐ = ρ × V × g : plus ρ du liquide est grand, plus Fₐ est grande. · كلما كبرت كثافة السائل كبرت الدافعة.",hint:"Compare avec l'huile. · قارن مع الزيت."},{q:"Tu descends l'objet déjà entièrement immergé, sans toucher le fond. P' : · تنزل الجسم المغمور كليا دون لمس القعر. P':",o:["change · يتغير","reste constant · يبقى ثابتا"],a:1,why:"Le volume immergé ne change plus. · الحجم المغمور لا يتغير.",hint:"Essaie-le. · جرّبه."}],title:"دافعة أرخميدس · Poussée d'Archimède",cols:[{l:'Liquide'},{l:'Immersion'},{l:"P' (N)"}],row:function(){if(S.broken||S.spill||S.contact>0||S.disp==null)return null;var f=S.flag;if(S.imm==0&&f[0])f[1]=1;if(S.imm>=0.99&&f[2])f[3]=1;return[S.liq==1?'eau':S.liq>1?'eau salée':'huile',Math.round(S.imm*100)+' %',S.disp.toFixed(2)]}});</script><script src="./ui.js"></script></body></html>
