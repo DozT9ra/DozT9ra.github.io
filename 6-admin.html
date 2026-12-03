@@ -60,44 +60,8 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;verti
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:150px}
 details summary{cursor:pointer;font-weight:700;font-size:16px}
 @media(max-width:520px){.wrap{padding:12px}.card{padding:14px}}
-
-/* pro polish */
-:root{--navy:#0b2a6b;--org:#e8780c}
-body{background:linear-gradient(180deg,#eaf0fb 0,#f3f5fa 240px);font-size:15px;line-height:1.7}
-.top{background:linear-gradient(135deg,#0b2a6b,#1a56c4);border-bottom:0;box-shadow:0 4px 18px rgba(11,42,107,.25)}
-.top img{background:#fff;border-radius:10px;padding:3px;width:38px;height:38px}
-.top h1{color:#fff;font-size:18px;font-weight:800;letter-spacing:.2px}
-.top .ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
-.top .ghost:hover{background:rgba(255,255,255,.28)}
-.wrap{max-width:860px;padding:20px 16px 40px}
-.card{border-radius:18px;padding:20px;border:1px solid #e3e9f4;box-shadow:0 6px 22px rgba(11,42,107,.07)}
-#loginCard{max-width:420px;margin:40px auto 0;border-top:4px solid var(--org)}
-h2{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px}
-label.l{font-weight:600;color:#43506b}
-input[type=text],input[type=email],input[type=password],input[type=number],input:not([type]){border:1.5px solid #cfd8e8;border-radius:12px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
-input[type=search],input[type=tel]{width:100%;border:1.5px solid #cfd8e8;border-radius:12px;padding:12px 14px;font-size:15px;background:#fff}input:focus{outline:0;border-color:#1a56c4;box-shadow:0 0 0 4px rgba(26,86,196,.14)}
-button{background:linear-gradient(180deg,#2a6be0,#1a56c4);border-radius:12px;box-shadow:0 3px 10px rgba(26,86,196,.25);transition:transform .08s,box-shadow .15s}
-button:hover{background:linear-gradient(180deg,#245fcf,#154aa8)}
-button:active{transform:translateY(1px)}
-button.ghost{background:#eef2f9;color:#1f2f52;box-shadow:none}
-button.ghost:hover{background:#e0e7f4}
-button.danger{background:#fdecec;color:#b91c1c;box-shadow:none}
-.seg{background:#e8edf6}
-.seg button{box-shadow:none;background:transparent;color:#5b6b88}
-.seg button.on{background:#fff;color:#1a56c4;box-shadow:0 2px 6px rgba(11,42,107,.12)}
-.chip{border:1.5px solid #cfd8e8;font-weight:600;color:#43506b}
-.chip.on{background:#eaf1ff;border-color:#1a56c4;color:#0b2a6b}
-.acc{border-radius:16px;border:1px solid #e3e9f4;box-shadow:0 2px 8px rgba(11,42,107,.05)}
-.badge{font-weight:600}
-table{border-collapse:separate;border-spacing:0;border:1px solid #e3e9f4;border-radius:12px;overflow:hidden}
-th{background:#f1f5fc;color:#43506b;font-weight:700}
-tr:nth-child(even) td{background:#fafbfe}
-details summary{color:var(--navy)}
-.codebox{border-radius:14px}
-.msg{font-weight:600}
-@media(max-width:520px){.top .in{padding:10px 12px}.top h1{font-size:16px}#loginCard{margin-top:20px}}
 </style>
-</head>
+<script src="./frui.js"></script></head>
 <body>
 <div class="top"><div class="in"><img src="./3-owl192.png" alt=""><h1>لوحة إدارة 9raSmart</h1><button class="ghost sm" id="bell" onclick="toggleEvents()" style="display:none;position:relative">🔔<span id="bellN" class="bn" style="display:none"></span></button><button class="ghost sm" id="outBtn" onclick="signOut()" style="display:none">خروج</button></div></div>
 <div class="wrap">
