@@ -1,0 +1,40 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paillasse : vitesse moyenne | المختبر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css">
+<style>.st{list-style:none;margin:0;padding:0}.st li{padding:7px 10px;border-radius:10px;margin-bottom:5px;background:#f3f6fc;font-size:13px;border:1.5px solid transparent}.st li.cur{border-color:#2d6ae3;background:#eaf1ff;font-weight:700}.st li.dn{background:#e6f6ec;color:#0a8f4d}.st li.dn:before{content:"✔ "}</style></head><body>
+<header><a href="./lab.html">← Laboratoire · → المختبر</a><h1>Paillasse : vitesse moyenne</h1><p>Lance le chariot, chronomètre, calcule v = d / t. · أطلق العربة، قس الزمن، واحسب v = d / t.</p></header>
+<main><div class="grid"><div class="card">
+<svg id="sc" viewBox="0 0 420 260"><rect width="420" height="260" rx="16" fill="#e9eef8"/>
+<g id="rail"><path id="ramp" d="M20 90L400 150V160H20Z" fill="#c9b99a" stroke="#8d7a56" stroke-width="2"/></g>
+<g id="ticks" font-size="9" fill="#6a7a99"></g>
+<g id="cart"><rect x="-22" y="-16" width="44" height="18" rx="4" fill="#2d6ae3"/><circle cx="-12" cy="4" r="6" fill="#333"/><circle cx="12" cy="4" r="6" fill="#333"/></g>
+<text x="20" y="30" font-size="13" font-weight="800" fill="#13294f" id="tv">t = 0.00 s</text>
+<text x="20" y="50" font-size="12" fill="#13294f" id="dv"></text>
+<text x="20" y="235" font-size="12" font-weight="800" fill="#d03030" id="fz"></text>
+</svg>
+<div class="seg" style="margin-top:8px" id="dd"><button data-d="50">50 cm</button><button data-d="100" class="on">100 cm</button><button data-d="150">150 cm</button></div>
+<div class="seg" style="margin-top:6px"><button id="bs">Pente : faible · الميل: ضعيف</button><button id="go">Lancer · أطلق</button></div></div>
+<div class="card"><h2>Protocole · البروتوكول</h2><ol class="st" id="st"><li>Choisir la distance d à parcourir. · اختر المسافة d.</li><li>Lancer le chariot et mesurer le temps t. · أطلق العربة وقس الزمن t.</li><li>Calculer v = d / t. · احسب v = d / t.</li><li>Refaire avec une autre distance et comparer. · أعد بمسافة أخرى وقارن.</li></ol>
+<p class="note">La vitesse moyenne dépend de la distance parcourue car le chariot accélère. · السرعة المتوسطة تتغير مع المسافة لأن العربة تتسارع.</p>
+<p class="note">Valeurs illustratives avec petite variation aléatoire. Non vérifié avec le manuel ou l'enseignant. · القيم توضيحية مع تغير عشوائي صغير، لم تُراجَع مع الكتاب أو الأستاذ.</p></div></div></main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var S={d:100,a:10,run:0,t:0,rec:null,last:null,f:[0,0,0,0],ds:{}};
+var A=[10,24];
+function pos(x){var f=x/150;return[40+f*330,86+f*54+0]}
+function place(x){var p=pos(Math.min(150,x));$('cart').setAttribute('transform','translate('+p[0]+' '+(p[1]-8)+') rotate(8)')}
+var tk='';[0,50,100,150].forEach(function(v){var p=pos(v);tk+='<line x1="'+p[0]+'" x2="'+p[0]+'" y1="'+(p[1]+10)+'" y2="'+(p[1]+24)+'" stroke="#13294f"/><text x="'+(p[0]-8)+'" y="'+(p[1]+36)+'">'+v+'</text>'});$('ticks').innerHTML=tk;
+place(0);$('dv').textContent='d = '+S.d+' cm';
+var bs=document.querySelectorAll('#dd button');
+Array.prototype.forEach.call(bs,function(b){b.onclick=function(){if(S.run)return;Array.prototype.forEach.call(bs,function(x){x.className=''});b.className='on';S.d=+b.dataset.d;S.f[0]=1;$('dv').textContent='d = '+S.d+' cm';place(0);$('tv').textContent='t = 0.00 s'}});
+$('bs').onclick=function(){if(S.run)return;S.s=S.s?0:1;S.a=A[S.s];$('bs').innerHTML=S.s?'Pente : forte · الميل: قوي':'Pente : faible · الميل: ضعيف'};
+$('go').onclick=function(){if(S.run)return;S.run=1;S.t=0;S.f[0]=1;S.f[1]=1;place(0)};
+setInterval(function(){if(!S.run)return;S.t+=0.05*2;var x=0.5*S.a*S.t*S.t;
+ if(x>=S.d){var T=Math.sqrt(2*S.d/S.a);S.run=0;place(S.d);var m=Math.max(0.1,T+(Math.random()+Math.random()-1)*0.12);m=Math.round(m*100)/100;$('tv').textContent='t = '+m.toFixed(2)+' s';S.last={d:S.d,t:m,v:S.d/m};S.rec=S.last;S.f[2]=1;S.ds[S.d]=1;if(Object.keys(S.ds).length>1)S.f[3]=1;return}
+ place(x);$('tv').textContent='t = '+S.t.toFixed(2)+' s'},100);
+setInterval(function(){var li=$('st').children,cu=-1;for(var i=0;i<4;i++){li[i].className=S.f[i]?'dn':'';if(!S.f[i]&&cu<0){cu=i;li[i].className='cur'}}},200);
+window.__fb=function(){
+ if(S.run)return{t:'info',m:"Le chariot roule. Attends l'arrivée pour lire t. · العربة تتحرك. انتظر وصولها لقراءة t."};
+ if(!S.last)return{t:'info',m:"Choisis d puis lance le chariot. · اختر d ثم أطلق العربة."};
+ var L=S.last,vm=(L.v/100).toFixed(2),kmh=(L.v/100*3.6).toFixed(2);
+ return{t:'ok',m:"d = "+L.d+" cm = "+(L.d/100)+" m, t = "+L.t.toFixed(2)+" s, donc v = d/t = "+vm+" m/s (≈ "+kmh+" km/h). Pour passer de m/s à km/h on multiplie par 3,6. La vitesse moyenne change avec d car le mouvement est accéléré. · v = d/t = "+vm+" م/ث (≈ "+kmh+" كم/س). للانتقال من م/ث إلى كم/س نضرب في 3,6. تتغير السرعة المتوسطة مع d لأن الحركة متسارعة."}};
+</script><script src="./lab.js"></script><script>LabKit.init({id:'bench_vit',fb:function(){return window.__fb()},quiz:[{q:"Un mobile parcourt 100 m en 20 s. Sa vitesse moyenne est : · يقطع متحرك 100 م في 20 ث. سرعته المتوسطة:",o:["5 m/s · 5 م/ث","0,2 m/s · 0,2 م/ث"],a:0,why:"v = d / t = 100 / 20 = 5 m/s. · v = d / t = 100 / 20 = 5 م/ث.",hint:"Divise la distance par la durée. · اقسم المسافة على المدة."},{q:"5 m/s en km/h : · 5 م/ث بالكم/س:",o:["18 km/h · 18","1,4 km/h · 1,4"],a:0,why:"5 × 3,6 = 18 km/h. · 5 × 3,6 = 18.",hint:"1 m/s = 3,6 km/h. · 1 م/ث = 3,6 كم/س."}],title:"السرعة المتوسطة · Vitesse moyenne",cols:[{l:'d (cm)'},{l:'t (s)'},{l:'v (cm/s)'}],x:0,y:2,row:function(){if(!S.rec)return null;var r=S.rec;S.rec=null;return[r.d,r.t.toFixed(2),r.v.toFixed(1)]}});</script><script src="./ui.js"></script></body></html>
