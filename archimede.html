@@ -1,0 +1,48 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poussée d'Archimède | المختبر</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css"></head><body>
+<header><a href="./lab.html">← المختبر</a><h1>La poussée d'Archimède</h1><p>Plonge un objet dans un liquide et compare son poids et la poussée. · دافعة أرخميدس</p></header>
+<main><div class="grid"><div class="card"><svg viewBox="0 0 420 330">
+<defs><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f0"/><stop offset="1" stop-color="#2d8fd0"/></linearGradient></defs>
+<line x1="60" y1="12" x2="200" y2="12" stroke="#5b6b88" stroke-width="6"/><rect x="170" y="12" width="40" height="86" rx="8" fill="#fff" stroke="#13294f" stroke-width="3"/><text x="190" y="40" text-anchor="middle" font-size="11" fill="#13294f">N</text><rect id="dyr" x="186" y="46" width="8" height="12" fill="#d03030"/><text id="dyt" x="190" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#13294f"></text>
+<line id="cord" x1="190" y1="98" x2="190" y2="140" stroke="#13294f" stroke-width="2"/>
+<path d="M70 150V310H330V150" fill="none" stroke="#13294f" stroke-width="4"/><rect id="liq" x="73" y="190" width="254" height="118" fill="url(#lq)" opacity=".85"/><line id="ls" x1="73" y1="190" x2="327" y2="190" stroke="#fff" stroke-width="2" opacity=".7"/>
+<g id="obj"><rect id="ob" x="160" y="140" width="60" height="60" rx="8" fill="#c97b3a" stroke="#13294f" stroke-width="2"/></g>
+<g id="arr"></g></svg>
+<div class="seg" style="margin-top:8px"><button id="go" class="on">Lâcher / Suspendre</button></div></div>
+<div class="card"><h2>Objet · الجسم</h2><div class="seg" id="so"></div><h2 style="margin-top:10px">Liquide · السائل</h2><div class="seg" id="sl"></div>
+<h2 style="margin-top:10px">Volume V : <span id="vv"></span> cm³</h2><input type="range" id="V" min="20" max="200" step="10" value="100">
+<div class="res" style="margin-top:12px" id="res"></div><p class="note">g = 9,8 N/kg. Les masses volumiques sont des valeurs usuelles arrondies. Contenu d'entraînement, non vérifié avec le manuel ou l'enseignant.</p></div></div></main>
+<script src="./lab.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},g=9.8;
+var O=[['Aluminium',2.7,'#b9c2cf'],['Fer',7.8,'#7b8794'],['Cuivre',8.9,'#c97b3a'],['Glace',0.92,'#d6f1fb'],['Bois (chêne)',0.7,'#b98a55'],['Polystyrène',0.03,'#f1f1f1']];
+var Lq=[['Eau',1.0,'#2d8fd0'],['Eau de mer',1.03,'#1f78b8'],['Huile',0.92,'#e8c14a'],['Glycérine',1.26,'#a8d8c0'],['Mercure',13.6,'#9aa3ad']];
+var o=O[0],l=Lq[0],s={};
+function mk(id,arr,f){arr.forEach(function(a,i){var b=document.createElement('button');b.textContent=a[0]+' ('+a[1]+')';b.onclick=function(){f(a);sel();draw()};b.dataset.i=i;$(id).appendChild(b)})}
+mk('so',O,function(a){o=a});mk('sl',Lq,function(a){l=a});
+function sel(){document.querySelectorAll('#so button').forEach(function(b){b.className=O[b.dataset.i]==o?'on':''});document.querySelectorAll('#sl button').forEach(function(b){b.className=Lq[b.dataset.i]==l?'on':''})}
+$('V').oninput=draw;var anim=0,tgt=0,pos=0;
+function draw(){var V=+$('V').value;$('vv').textContent=V;
+var rho_s=o[1],rho_l=l[1],P=rho_s*V*1e-3*g,floats=rho_s<rho_l,frac=floats?rho_s/rho_l:1,Pi=rho_l*V*frac*1e-3*g,Pa=floats?0:P-Pi;
+s={V:V,P:P,Pi:Pi,Pa:Pa,floats:floats,frac:frac};
+var side=40+V/200*50;$('ob').setAttribute('width',side);$('ob').setAttribute('height',side);$('ob').setAttribute('fill',o[2]);$('liq').setAttribute('fill',l[2]);
+// target y of object top
+var surf=190,top=floats?surf-side*(1-frac):Math.min(surf+10,300-side-4);if(!floats)top=surf+8+(300-surf-side-12)*0;
+tgt=floats?surf-side*(1-frac):Math.max(surf-side*0,surf+16);
+$('liq').setAttribute('opacity',.85);
+$('res').innerHTML='<div>Poids P = ρₒ·V·g = <b>'+P.toFixed(2)+' N</b></div><div>Poussée Π = ρₗ·V<sub>imm</sub>·g = <b>'+Pi.toFixed(2)+' N</b>'+(floats?' (objet qui flotte : '+Math.round(frac*100)+' % immergé)':' (objet entièrement immergé)')+'</div>'+(floats?'<div class="ok" style="margin-top:6px">Π = P : l\'objet flotte (masse volumique de l\'objet < celle du liquide).</div>':'<div style="margin-top:6px">Poids apparent P<sub>app</sub> = P − Π = <b>'+Pa.toFixed(2)+' N</b></div><div class="warn">Π < P : l\'objet coule (il est plus dense que le liquide).</div>')+'<div style="margin-top:6px;font-size:13px">Π est le poids du liquide déplacé. Elle ne dépend pas du matériau de l\'objet, seulement du liquide et du volume immergé.</div>';
+anim=1}
+(function loop(){var side=+$('ob').getAttribute('height'),surf=190,hang=!!window.__hang;
+var floats=s.floats;var goal=hang?surf+14:(floats?surf-side*(1-s.frac):Math.min(300-side-3,surf+14+80));
+if(!hang&&!floats)goal=300-side-3;
+if(pos==0)pos=140;pos+= (goal-pos)*0.06;
+var x=190-side/2;$('ob').setAttribute('y',pos);$('ob').setAttribute('x',x);
+var cordEnd=pos;$('cord').setAttribute('y2',hang?pos:98);$('cord').style.display=hang?'':'none';
+var dy=hang?s.Pa*0+ (s.floats?0:s.Pa):0;var shown=hang?(s.floats?0:s.Pa):null;
+var sub=Math.max(0,Math.min(side,pos+side-surf)),Pi=sub>0?(l[1]*(s.V*sub/side)*1e-3*g):0;
+if(hang){shown=s.P-Pi;$('dyt').textContent=shown.toFixed(2)+' N';$('dyr').setAttribute('y',46+Math.min(40,shown*3))}else{$('dyt').textContent='';$('dyr').setAttribute('y',46)}
+$('arr').innerHTML=(pos+side>surf?'<path d="M190 '+(pos+side)+'v-'+Math.min(45,s.Pi*6)+'" stroke="#1fa873" stroke-width="4"/>':'')+'<path d="M190 '+(pos+side/2)+'v'+Math.min(45,s.P*6)+'" stroke="#d03030" stroke-width="4"/><text x="214" y="'+(pos+side/2+22)+'" font-size="11" fill="#d03030">P</text><text x="214" y="'+(pos+side-6)+'" font-size="11" fill="#1fa873">Π</text>';
+requestAnimationFrame(loop)})();
+$('go').onclick=function(){window.__hang=!window.__hang;this.textContent=window.__hang?'Lâcher':'Suspendre au dynamomètre'};window.__hang=1;$('go').textContent='Lâcher';
+sel();draw();
+LabKit.init({id:'archimede',title:'دافعة أرخميدس · Poussée d\'Archimède',cols:[{l:'Objet'},{l:'Liquide'},{l:'V (cm³)'},{l:'P (N)'},{l:'Π (N)'}],x:2,y:4,row:function(){return[o[0],l[0],s.V,s.P.toFixed(2),s.Pi.toFixed(2)]}});
+</script><script src="./ui.js"></script></body></html>

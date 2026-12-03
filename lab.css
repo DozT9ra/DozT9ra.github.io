@@ -11,3 +11,13 @@ input[type=range]{width:100%;accent-color:#2d6ae3}
 .ok{color:#0a8f4d;font-weight:800}.bad{color:#d03030;font-weight:800}.warn{color:#c76a00;font-weight:800}
 svg{width:100%;height:auto;display:block}.note{font-size:12px;color:#7a879f;margin-top:10px}
 html[data-t=dark] body{background:#0e1626}
+.lkt{width:100%;border-collapse:collapse;font-size:12.5px}.lkt th,.lkt td{border:1px solid #d4ddf0;padding:4px 6px;text-align:center;white-space:nowrap}.lkt th{background:#eef3fc;color:#13294f}.lkx{border:0;background:#fde8e8;color:#c0392b;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.lkl{display:block;margin-top:8px;font-size:12px;color:#4b5b78;font-weight:600}.lkl input[type=text],.lkl textarea{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1.5px solid #d4ddf0;border-radius:10px;font:inherit;font-size:13px}.lkch{display:flex;gap:6px;align-items:center}
+.lkp{margin-top:14px;grid-column:1/-1}
+header{background:linear-gradient(120deg,#1f4fbf,#0b2a6b,#6a2fb0,#1f4fbf);background-size:300% 300%;animation:hg 14s ease infinite;position:relative;overflow:hidden}@keyframes hg{50%{background-position:100% 50%}}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);animation:fl 9s ease-in-out infinite}header:before{width:90px;height:90px;right:-20px;top:-30px}header:after{width:60px;height:60px;left:20%;bottom:-25px;animation-delay:-4s}@keyframes fl{50%{transform:translateY(12px) scale(1.15)}}
+.card{transition:transform .2s,box-shadow .2s}.card:hover{box-shadow:0 8px 24px rgba(11,42,107,.12)}
+svg{filter:drop-shadow(0 2px 3px rgba(11,42,107,.08))}
+@media print{body.lkprinting>*:not(#lkpr){display:none!important}body.lkprinting #lkpr{display:block!important}body.lkprinting{background:#fff!important;color:#000!important;filter:grayscale(1)}.lkrep{font-family:Arial,sans-serif;color:#000;direction:rtl;padding:10mm}.lkrep table{width:100%;border-collapse:collapse;margin:8px 0}.lkrep td,.lkrep th{border:1px solid #000;padding:3px 6px;text-align:center;background:#fff;color:#000}.lkrep h1{font-size:16pt;margin:0}.lkrep h2{font-size:13pt}}
+#lkpr{display:none}
+html[data-t=dark] .lkt th{background:#e8eefc}
