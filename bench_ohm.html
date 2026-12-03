@@ -1,0 +1,60 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paillasse : loi d'Ohm | المختبر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css">
+<style>.st{list-style:none;margin:0;padding:0}.st li{padding:7px 10px;border-radius:10px;margin-bottom:5px;background:#f3f6fc;font-size:13px;border:1.5px solid transparent}.st li.cur{border-color:#2d6ae3;background:#eaf1ff;font-weight:700}.st li.dn{background:#e6f6ec;color:#0a8f4d}.st li.dn:before{content:"✔ "}</style></head><body>
+<header><a href="./lab.html">← Laboratoire · → المختبر</a><h1>Paillasse : loi d'Ohm</h1><p>Mesure U et I pour un conducteur ohmique. Les erreurs ont des conséquences. · قس U و I لموصل أومي. للأخطاء عواقب.</p></header>
+<main><div class="grid"><div class="card">
+<svg id="sc" viewBox="0 0 420 300">
+<rect width="420" height="300" rx="16" fill="#e9eef8"/>
+<defs><radialGradient id="sm"><stop offset="0" stop-color="#555" stop-opacity=".6"/><stop offset="1" stop-color="#555" stop-opacity="0"/></radialGradient></defs>
+<path id="w1" d="M70 120V60H150M210 60H330V120M330 200V250H70V200" fill="none" stroke="#7a879f" stroke-width="3"/>
+<rect x="30" y="120" width="80" height="80" rx="10" fill="#2b3a5c"/><text x="70" y="150" text-anchor="middle" fill="#9bc2ff" font-size="11">GÉNÉRATEUR</text><text id="gu" x="70" y="178" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">0 V</text>
+<circle cx="70" cy="120" r="5" fill="#d33"/><circle cx="70" cy="200" r="5" fill="#222"/>
+<circle cx="180" cy="60" r="26" fill="#fff" stroke="#13294f" stroke-width="3"/><text x="180" y="54" text-anchor="middle" font-size="10" fill="#13294f">A</text><text id="ia" x="180" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#13294f"></text>
+<rect x="290" y="120" width="80" height="80" fill="none"/><rect id="rs" x="300" y="140" width="60" height="40" rx="6" fill="#d9b98a" stroke="#6b4a1a" stroke-width="3"/><g id="rb"><rect x="312" y="140" width="6" height="40" fill="#a33"/><rect x="326" y="140" width="6" height="40" fill="#222"/><rect x="340" y="140" width="6" height="40" fill="#a60"/></g>
+<text id="rl" x="330" y="200" text-anchor="middle" font-size="11" fill="#13294f"></text>
+<circle id="sk" cx="330" cy="140" r="30" fill="url(#sm)" opacity="0"/>
+<path id="vw" d="M300 160H250V215H290" fill="none" stroke="#2d6ae3" stroke-width="2.5" stroke-dasharray="5 3"/>
+<circle id="vm" cx="260" cy="236" r="28" fill="#fff" stroke="#2d6ae3" stroke-width="3"/><text x="260" y="226" text-anchor="middle" font-size="10" fill="#2d6ae3">V</text><text id="uv" x="260" y="246" text-anchor="middle" font-size="13" font-weight="800" fill="#13294f"></text>
+<text id="fz" x="210" y="290" text-anchor="middle" font-size="12" font-weight="800" fill="#d03030"></text>
+</svg>
+<h2 style="margin-top:8px">Tension du générateur · توتر المولد</h2><input type="range" id="U" min="0" max="12" step="0.5" value="0"></div>
+<div class="card"><h2>Protocole · البروتوكول</h2><ol class="st" id="st"><li>Choisir un calibre d'ampèremètre adapté. · اختر ميزانا مناسبا للأمبيرمتر.</li><li>Voltmètre en dérivation aux bornes du conducteur. · الفولطمتر على التوازي مع الموصل.</li><li>Augmenter U par pas et enregistrer au moins 4 mesures. · ارفع U تدريجيا وسجّل 4 قياسات على الأقل.</li><li>Observer le graphe : U/I reste constant. · لاحظ المبيان: U/I ثابت.</li></ol>
+<h2 style="margin-top:12px">Conducteur ohmique · الموصل الأومي</h2><div class="seg" id="sR"><button data-v="47">47 Ω</button><button data-v="100" class="on">100 Ω</button><button data-v="220">220 Ω</button></div>
+<h2 style="margin-top:12px">Calibre de l'ampèremètre · ميزان الأمبيرمتر</h2><div class="seg" id="sA"><button data-v="0.1">100 mA</button><button data-v="0.5" class="on">500 mA</button></div>
+<h2 style="margin-top:12px">Voltmètre · الفولطمتر</h2><div class="seg" id="sV"><button data-v="1" class="on">En dérivation · على التوازي</button><button data-v="0">En série · على التسلسل</button></div>
+<div class="seg" style="margin-top:12px"><button id="fx">Changer le fusible · غيّر الفتيلة</button><button id="rp">Changer le conducteur · غيّر الموصل</button></div>
+<p class="note">Conducteur de 0,5 W. Valeurs illustratives avec petite incertitude de lecture. Non vérifié avec le manuel ou l'enseignant. · موصل 0,5 W. القيم توضيحية مع شك صغير، لم تُراجَع مع الكتاب أو الأستاذ.</p></div></div></main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var S={R:100,A:0.5,par:1,fuse:0,burn:0,flag:[0,0,0,0],I:0,Um:0,Ia:0,n:0};
+function seg(id,f){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.className=''});b.className='on';f(+b.dataset.v)}})}
+seg('sR',function(v){S.R=v;S.burn=0});seg('sA',function(v){S.A=v});seg('sV',function(v){S.par=v});
+$('fx').onclick=function(){S.fuse=0};$('rp').onclick=function(){S.burn=0};
+function gauss(){return(Math.random()+Math.random()+Math.random()-1.5)/1.5}
+var cols={47:['#d9b','#a6c','#a60'],100:['#a33','#222','#a60'],220:['#a33','#a33','#a60']};
+var cc={47:['#cc0','#a2a','#222'],100:['#a33','#222','#a60'],220:['#a33','#a33','#a60']};
+function tick(){var U=+$('U').value,R=S.R;
+ var I=S.par?U/R:U/(R+1e7/1000*1000);if(!S.par)I=U/1e6;if(S.fuse||S.burn)I=0;
+ var P=U*U/R;if(S.par&&!S.burn&&P>0.5&&U>0)S.burn=1;
+ if(!S.fuse&&I>S.A*1.0001)S.fuse=1;
+ if(S.fuse)I=0;
+ S.I=S.burn?0:I;
+ var Um=S.burn?0:(S.par?S.I*R:U);var Ia=S.I;
+ S.Um=Um*(1+0.002*gauss())+0.01*Math.round(gauss()*1);S.Ia=Ia*(1+0.003*gauss())+0.0002*Math.round(gauss());
+ $('gu').textContent=U.toFixed(1)+' V';$('uv').textContent=S.burn?'—':Math.max(0,S.Um).toFixed(2);
+ $('ia').textContent=(S.fuse||S.burn)?'0':(Math.max(0,S.Ia)*1000).toFixed(S.A==0.1?1:0)+'';
+ var c=cc[R];['rb'].forEach(function(){var r=$('rb').children;for(var i=0;i<3;i++)r[i].setAttribute('fill',c[i])});$('rl').textContent=R+' Ω';
+ $('sk').setAttribute('opacity',S.burn?0.9:0);$('rs').setAttribute('fill',S.burn?'#222':'#d9b98a');
+ $('vw').setAttribute('d',S.par?'M300 160H250V215H290':'M330 120V90H260V208');
+ $('fz').textContent=S.fuse?'FUSIBLE GRILLÉ · الفتيلة احترقت':S.burn?'CONDUCTEUR GRILLÉ · الموصل احترق':'';
+ var f=S.flag;if(S.A>=0.1&&!S.fuse)f[0]=1;if(S.par)f[1]=1;else f[1]=0;f[2]=S.n>=4?1:0;f[3]=(S.n>=4&&S.par)?1:0;
+ var li=$('st').children,cu=-1;for(var i=0;i<4;i++){li[i].className=f[i]?'dn':'';if(!f[i]&&cu<0){cu=i;li[i].className='cur'}}}
+setInterval(tick,450);tick();
+window.__fb=function(){var U=+$('U').value;
+ if(S.fuse)return{t:'bad',m:"Fusible grillé : l'intensité ("+(U/S.R*1000).toFixed(0)+" mA) dépasse le calibre de l'ampèremètre. Avant de monter U, estime I = U / R. Change le fusible, choisis un calibre plus grand ou baisse U. · احترقت الفتيلة: الشدة أكبر من ميزان الأمبيرمتر. قدّر I = U / R قبل رفع U. غيّر الفتيلة واختر ميزانا أكبر أو أنقص U."};
+ if(S.burn)return{t:'bad',m:"Conducteur grillé : sa puissance (U²/R = "+(U*U/S.R).toFixed(2)+" W) dépasse 0,5 W. Une résistance chauffe par effet Joule. Change-le, puis garde U²/R < 0,5 W. · احترق الموصل: قدرته أكبر من 0,5 W بمفعول جول. غيّره وابق U²/R < 0,5 W."};
+ if(!S.par)return{t:'bad',m:"Voltmètre en série : sa résistance est très grande, le courant devient presque nul et il indique à peu près la tension du générateur. Un voltmètre se place toujours en dérivation. · الفولطمتر على التسلسل: مقاومته كبيرة جدا فيمر تيار ضعيف جدا ويشير تقريبا لتوتر المولد. يوضع دائما على التوازي."};
+ if(U==0)return{t:'info',m:"Le générateur est à 0 V : aucun courant. Augmente U petit à petit. · المولد على 0 V: لا تيار. ارفع U تدريجيا."};
+ if(S.A==0.5&&S.Ia<0.02&&S.Ia>0)return{t:'info',m:"I est petit devant le calibre 500 mA : le calibre 100 mA serait plus précis (si I reste sous 100 mA). · I صغير مقارنة بالميزان 500 mA والميزان 100 mA أدق."};
+ return{t:'ok',m:"Mesure correcte : U = "+Math.max(0,S.Um).toFixed(2)+" V, I = "+(S.Ia*1000).toFixed(1)+" mA. Calcule U/I : il reste voisin de R = "+S.R+" Ω (loi d'Ohm U = R × I). · قياس صحيح: النسبة U/I تبقى قريبة من R."}};
+</script><script src="./lab.js"></script><script>LabKit.init({id:'bench_ohm',fb:function(){return window.__fb()},quiz:[{q:"Si on double U aux bornes du même conducteur ohmique, I : · إذا ضاعفنا U بين مربطي نفس الموصل الأومي فإن I:",o:["double · يتضاعف","ne change pas · لا يتغير"],a:0,why:"U = R × I : U et I sont proportionnelles. · U و I متناسبتان.",hint:"Essaie U = 3 V puis 6 V. · جرّب 3 V ثم 6 V."},{q:"Avec 220 Ω au lieu de 100 Ω, pour la même tension, I : · مع 220 Ω بدل 100 Ω ولنفس التوتر، I:",o:["augmente · تزداد","diminue · تنقص"],a:1,why:"I = U / R : plus R est grande, plus I est petite. · كلما كبرت R صغرت I.",hint:"Compare les deux valeurs. · قارن القيمتين."}],title:"قانون أوم · Loi d'Ohm",cols:[{l:'U (V)'},{l:'I (mA)'},{l:'U/I (Ω)'}],x:1,y:0,row:function(){if(S.fuse||S.burn||!S.par||S.Ia<=0)return null;S.n++;return[S.Um.toFixed(2),(S.Ia*1000).toFixed(1),(S.Um/S.Ia).toFixed(0)]}});</script><script src="./ui.js"></script></body></html>
