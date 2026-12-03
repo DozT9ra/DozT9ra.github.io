@@ -1,22 +1,22 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratoire | 9raSmart</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="./3-owl192.png"><link rel="stylesheet" href="lab.css">
 <style>.cards{display:grid;gap:12px;margin-top:6px}@media(min-width:600px){.cards{grid-template-columns:1fr 1fr}}.c{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e3e9f6;border-radius:18px;padding:12px 14px;box-shadow:0 3px 12px rgba(11,42,107,.06)}.c b{display:block;font-size:16px;color:#0b2a6b}.c i{font-style:normal;font-size:22px}</style></head><body>
 <header><a href="./">← Accueil · → الرئيسية</a><h1>🔬 Laboratoire · المختبر</h1><p>Simulations d'expériences pour les élèves et les enseignants : change les valeurs, observe, corrige-toi. · محاكاة تجارب علمية تفاعلية: غيّر القيم، لاحظ، وصحّح أخطاءك.</p></header>
-<main><h2 class="s">Physique-Chimie · الفيزياء والكيمياء</h2><div class="cards">
-<a class="c" href="./bench_volt.html"><i>🔌</i><b>Paillasse réaliste : tension d'une lampe (sondes à glisser, erreurs) · مختبر واقعي: توتر مصباح (مسابر تُسحب وأخطاء)</b></a><a class="c" href="./volt.html"><i>⚡</i><b>Mesure de la tension avec le voltmètre · قياس التوتر بالفولطمتر</b></a>
-<a class="c" href="./conduct.html"><i>💡</i><b>Courant dans les solides et les liquides · التيار الكهربائي في الأجسام الصلبة والسوائل</b></a>
-<a class="c" href="./energy.html"><i>🔋</i><b>Conversions d'énergie dans un circuit · تحولات الطاقة في دارة كهربائية</b></a>
-<a class="c" href="./bench_archi.html"><i>⚖️</i><b>Paillasse réaliste : poussée d'Archimède (dynamomètre, erreurs) · مختبر واقعي: دافعة أرخميدس</b></a><a class="c" href="./archimede.html"><i>🛟</i><b>La poussée d'Archimède · دافعة أرخميدس</b></a>
-<a class="c" href="./pendulum.html"><i>🕰️</i><b>Le pendule simple · النواس البسيط</b></a>
-<a class="c" href="./forces3.html"><i>⚖️</i><b>Équilibre d'un corps sous trois forces · توازن جسم تحت تأثير ثلاث قوى</b></a>
-<a class="c" href="./ph.html"><i>🧪</i><b>Acides, bases et pH · الأحماض والأسس وpH</b></a>
+<main><div class="seg" id="lvf" style="margin:10px 0"><button data-v="" class="on">Tous niveaux · كل المستويات</button><button data-v="c">Collège · الإعدادي</button><button data-v="t">Tronc commun · الجذع المشترك</button><button data-v="b">Bac · الباكالوريا</button></div><p class="note" id="lvn" style="display:none">Répartition par niveau indicative, à vérifier avec le programme officiel et l'enseignant. · توزيع المستويات تقريبي، يُراجع مع البرنامج الرسمي والأستاذ.</p><h2 class="s">Physique-Chimie · الفيزياء والكيمياء</h2><div class="cards">
+<a class="c" data-lv="c" href="./bench_volt.html"><i>🔌</i><b>Paillasse réaliste : tension d'une lampe (sondes à glisser, erreurs) · مختبر واقعي: توتر مصباح (مسابر تُسحب وأخطاء)</b></a><a class="c" data-lv="c" href="./volt.html"><i>⚡</i><b>Mesure de la tension avec le voltmètre · قياس التوتر بالفولطمتر</b></a>
+<a class="c" data-lv="c" href="./conduct.html"><i>💡</i><b>Courant dans les solides et les liquides · التيار الكهربائي في الأجسام الصلبة والسوائل</b></a>
+<a class="c" data-lv="c" href="./energy.html"><i>🔋</i><b>Conversions d'énergie dans un circuit · تحولات الطاقة في دارة كهربائية</b></a>
+<a class="c" data-lv="c t" href="./bench_archi.html"><i>⚖️</i><b>Paillasse réaliste : poussée d'Archimède (dynamomètre, erreurs) · مختبر واقعي: دافعة أرخميدس</b></a><a class="c" data-lv="c t" href="./archimede.html"><i>🛟</i><b>La poussée d'Archimède · دافعة أرخميدس</b></a>
+<a class="c" data-lv="t b" href="./pendulum.html"><i>🕰️</i><b>Le pendule simple · النواس البسيط</b></a>
+<a class="c" data-lv="c t" href="./forces3.html"><i>⚖️</i><b>Équilibre d'un corps sous trois forces · توازن جسم تحت تأثير ثلاث قوى</b></a>
+<a class="c" data-lv="c t" href="./ph.html"><i>🧪</i><b>Acides, bases et pH · الأحماض والأسس وpH</b></a>
 </div>
 <h2 class="s" style="margin-top:16px">SVT · علوم الحياة والأرض</h2><div class="cards">
-<a class="c" href="./osmose.html"><i>🧫</i><b>Osmose : cellule dans une solution · التناضح: خلية في محلول</b></a>
-<a class="c" href="./enzyme.html"><i>🧪</i><b>Digestion de l'amidon par l'amylase · هضم النشا بالأميلاز</b></a>
-<a class="c" href="./mendel.html"><i>🧬</i><b>Croisement monohybride (Mendel) · التزاوج أحادي الصفة (مندل)</b></a>
-<a class="c" href="./photosynthese.html"><i>🌿</i><b>Photosynthèse de l'élodée · التركيب الضوئي عند الإلوديا</b></a>
-<a class="c" href="./reflex.html"><i>🧠</i><b>L'arc réflexe · القوس الانعكاسية</b></a>
-<a class="c" href="./levure.html"><i>🍞</i><b>Levure : respiration et fermentation · الخميرة: التنفس والتخمر</b></a>
+<a class="c" data-lv="c t" href="./osmose.html"><i>🧫</i><b>Osmose : cellule dans une solution · التناضح: خلية في محلول</b></a>
+<a class="c" data-lv="t b" href="./enzyme.html"><i>🧪</i><b>Digestion de l'amidon par l'amylase · هضم النشا بالأميلاز</b></a>
+<a class="c" data-lv="b" href="./mendel.html"><i>🧬</i><b>Croisement monohybride (Mendel) · التزاوج أحادي الصفة (مندل)</b></a>
+<a class="c" data-lv="c t" href="./photosynthese.html"><i>🌿</i><b>Photosynthèse de l'élodée · التركيب الضوئي عند الإلوديا</b></a>
+<a class="c" data-lv="c t" href="./reflex.html"><i>🧠</i><b>L'arc réflexe · القوس الانعكاسية</b></a>
+<a class="c" data-lv="t" href="./levure.html"><i>🍞</i><b>Levure : respiration et fermentation · الخميرة: التنفس والتخمر</b></a>
 </div>
 <h2 class="s">Bientôt · قريبا</h2><ul class="rm"><li>Mouvement circulaire (grande roue) · الحركة الدائرية</li><li>Dosage · المعايرة</li><li>Oscillations RLC · تذبذبات RLC</li><li>Ondes mécaniques · الموجات الميكانيكية</li><li>Particule chargée dans un champ · دقيقة مشحونة في مجال</li><li>Microscope · المجهر</li><li>Fréquence cardiaque et effort · نبض القلب والجهد</li></ul>
-<p class="note">Toutes les simulations sont réalisées par 9raSmart. Contenu d'entraînement, non vérifié avec le manuel ou l'enseignant. · كل المحاكاة من إنجاز 9raSmart. محتوى تدريبي لم يُراجَع مع الكتاب المدرسي أو الأستاذ.</p></main><script src="./lab.js"></script><script src="./ui.js"></script></body></html>
+<p class="note">Toutes les simulations sont réalisées par 9raSmart. Contenu d'entraînement, non vérifié avec le manuel ou l'enseignant. · كل المحاكاة من إنجاز 9raSmart. محتوى تدريبي لم يُراجَع مع الكتاب المدرسي أو الأستاذ.</p></main><script src="./lab.js"></script><script src="./ui.js"></script><script>(function(){var b=document.querySelectorAll("#lvf button"),cs=document.querySelectorAll(".c[data-lv]");b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.className=""});x.className="on";var v=x.getAttribute("data-v");document.getElementById("lvn").style.display=v?"":"none";cs.forEach(function(c){c.style.display=(!v||(" "+c.getAttribute("data-lv")+" ").indexOf(" "+v+" ")>-1)?"":"none"})}})})()</script></body></html>
