@@ -3,7 +3,7 @@
 <style>.st{list-style:none;margin:0;padding:0}.st li{padding:7px 10px;border-radius:10px;margin-bottom:5px;background:#f3f6fc;font-size:13px;border:1.5px solid transparent}.st li.cur{border-color:#2d6ae3;background:#eaf1ff;font-weight:700}.st li.dn{background:#e6f6ec;color:#0a8f4d}.st li.dn:before{content:"✔ "}.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rg button{padding:8px 4px;border-radius:12px;border:1.5px solid #d4ddf0;background:#fff;color:#1b2a47;font:600 12px inherit;cursor:pointer}.rg button.s{background:#fff7e6;border-color:#f0c36a}.rg button:active{background:#13294f;color:#fff}</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body>
 <header><a href="./lab.html">← Laboratoire · → المختبر</a><h1>Paillasse de chimie en 3D</h1><p>Prends des réactifs sur l'étagère, ajoute-les dans le flacon et observe. Expérience virtuelle, au niveau du programme. · خذ المواد من الرف وأضفها للدورق ولاحظ. تجربة افتراضية بمستوى المقرر.</p></header>
 <main><div class="grid"><div class="card">
-<div id="c3" style="height:320px;border-radius:16px;overflow:hidden;background:#dfe7f5;touch-action:none"></div><p class="note" style="margin:4px 0 0">Glisse pour tourner, pince pour zoomer. · اسحب للتدوير وقرّب بإصبعين للتكبير.</p><svg id="sc" viewBox="0 0 420 320" style="display:none">
+<div id="c3" style="height:320px;border-radius:16px;overflow:hidden;background:#dfe7f5;touch-action:none"></div><p class="note" style="margin:4px 0 0">Glisse une bouteille au-dessus du flacon et reste immobile pour verser (plus longtemps = plus de liquide). Glisse dans le vide pour tourner, pince pour zoomer. · اسحب قارورة فوق الدورق وتوقف لتصبّ (كلما طال الوقت زادت الكمية). اسحب في الفراغ للتدوير وقرّب بإصبعين للتكبير.</p><svg id="sc" viewBox="0 0 420 320" style="display:none">
 <defs><clipPath id="fl"><path d="M170 100V150L125 270Q120 290 140 290H280Q300 290 295 270L250 150V100Z"/></clipPath><radialGradient id="fg"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient></defs>
 <rect width="420" height="320" rx="16" fill="#e9eef8"/><rect y="292" width="420" height="28" fill="#c9b99a"/>
 <g clip-path="url(#fl)"><rect id="lq" x="100" y="260" width="220" height="40" fill="#cfe8ff" opacity=".85"/><rect id="pp" x="100" y="280" width="220" height="0" fill="#fff"/><g id="bb"></g></g>
@@ -98,8 +98,8 @@ var host=document.getElementById('c3'),W=Math.min(host.getBoundingClientRect().w
 var r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});if(!r.getContext())throw 1;
 r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(W,Hh,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(r.domElement);r.domElement.style.touchAction='none';r.domElement.style.width='100%';r.domElement.style.height='100%';r.domElement.style.display='block';
 var sc=new THREE.Scene();sc.background=new THREE.Color(0xdfe7f5);sc.fog=new THREE.Fog(0xdfe7f5,12,26);
-var cam=new THREE.PerspectiveCamera(42,W/Hh,0.1,60);cam.position.set(0,3.4,9.6);
-var ct=new OrbitControls(cam,r.domElement);ct.target.set(0,1.5,0);ct.enableDamping=true;ct.minDistance=4;ct.maxDistance=13;ct.maxPolarAngle=Math.PI/2.05;ct.update();
+var cam=new THREE.PerspectiveCamera(42,W/Hh,0.1,60);cam.position.set(0,4.2,10.4);
+var ct=new OrbitControls(cam,r.domElement);ct.target.set(0,1.4,-0.6);ct.enableDamping=true;ct.minDistance=4;ct.maxDistance=13;ct.maxPolarAngle=Math.PI/2.05;ct.update();
 sc.add(new THREE.HemisphereLight(0xffffff,0xb9c4d8,0.85));
 var dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(4,8,5);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);dl.shadow.camera.left=-6;dl.shadow.camera.right=6;dl.shadow.camera.top=6;dl.shadow.camera.bottom=-6;sc.add(dl);
 var tb=new THREE.Mesh(new THREE.BoxGeometry(12,0.4,7),new THREE.MeshStandardMaterial({color:0xc9b99a,roughness:.8}));tb.position.y=-0.2;tb.receiveShadow=true;sc.add(tb);
@@ -129,10 +129,61 @@ function frame(){
  bs.forEach(function(b){if(b.visible){b.position.y+=0.045;b.position.x+=(Math.random()-.5)*0.01;if(b.position.y>Math.max(hy,0.3)+0.05)b.visible=false}});
  var fire=!!(S.flame>0||S.eth);fl.visible=fire;if(fire){fm.color.set(S.eth?0x7ab0ff:0xfffbe8);var f=1+Math.random()*0.35;fl.scale.set(1+Math.random()*.15,f,1+Math.random()*.15);fl.position.y=0.25+0.6*f;fli.intensity=S.eth?1.2:4;fli.color.set(S.eth?0x7ab0ff:0xffffff)}else fli.intensity=0;
  var bm2=S.boom>0;bo.visible=bm2;bi.intensity=bm2?8:0;if(bm2){var s=0.6+(14-S.boom)*0.18;bo.scale.setScalar(s);bo.material.opacity=Math.max(0,S.boom/14*.7)}
- ct.update();r.render(sc,cam)}
+ if(window.__hook)window.__hook();ct.update();r.render(sc,cam)}
 window.__frame=frame;window.__dbg=function(){return JSON.stringify({v:fl.visible,fire:(S.flame>0||S.eth),cap:cap.visible})};
 (function loop(){frame();requestAnimationFrame(loop)})();
 addEventListener('resize',function(){var w=Math.min(host.getBoundingClientRect().width,innerWidth-28);r.setSize(w,Hh,false);cam.aspect=w/Hh;cam.updateProjectionMatrix()});
-window.__ok3d=1;
+var ITEMS=[['HCl','HCl',0xdbefff,0],['NaOH','NaOH',0xdbefff,0],['CuSO4','CuSO₄',0x59a8ff,0],['FeSO4','FeSO₄',0xc4dfa8,0],['FeCl3','FeCl₃',0xe3b64a,0],['NaCl','NaCl',0xdbefff,0],['AgNO3','AgNO₃',0xdbefff,0],['BaCl2','BaCl₂',0xdbefff,0],['Eau','H₂O',0xbfe0ff,0],['Chaux','Ca(OH)₂',0xeaf2ff,0],['BBT','BBT',0x3aa876,1],['PHPH','Phph',0xf3c6dc,1],['Zn','Zn',0x9aa3b2,2],['Mg','Mg',0xd9dde6,2],['Fe','Fe',0x555b66,2],['Cu','Cu',0xc7733a,2],['CaCO3','CaCO₃',0xf4f4f0,2],['Na','Na',0xcfd3d8,2]];
+var LANG=(function(){try{return localStorage.getItem('9s_lang')==='ar'?'ar':'fr'}catch(e){return'fr'}})();
+function lab(t){var c=document.createElement('canvas');c.width=128;c.height=64;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,128,64);x.fillStyle='#13294f';x.fillRect(0,0,128,10);x.font='bold 30px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,64,38);var tx=new THREE.CanvasTexture(c);return tx}
+var BT=[],HOME=[];
+ITEMS.forEach(function(it,i){var g=new THREE.Group(),sol=it[3]==2,dr=it[3]==1;
+ var glass=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.7,20),new THREE.MeshPhongMaterial({color:0xcfe8ff,transparent:true,opacity:.35,shininess:120,depthWrite:false}));glass.position.y=0.35;g.add(glass);
+ var inner=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.26,sol?0.3:0.5,18),new THREE.MeshPhongMaterial({color:it[2],transparent:!sol,opacity:sol?1:.9}));inner.position.y=sol?0.17:0.3;g.add(inner);
+ var neck=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.2,0.22,16),glass.material);neck.position.y=0.8;g.add(neck);
+ var cap=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.14,0.14,16),new THREE.MeshPhongMaterial({color:dr?0x222222:sol?0xb8892e:0x2b3a5c}));cap.position.y=0.95;g.add(cap);
+ if(dr){var bu=new THREE.Mesh(new THREE.SphereGeometry(0.12,12,10),new THREE.MeshPhongMaterial({color:0xc22}));bu.position.y=1.08;g.add(bu)}
+ var pl=new THREE.Mesh(new THREE.PlaneGeometry(0.46,0.24),new THREE.MeshBasicMaterial({map:lab(it[1])}));pl.position.set(0,0.36,0.305);g.add(pl);
+ g.userData={k:it[0],col:it[2],kind:it[3]};g.traverse(function(o){o.castShadow=true});
+ var row=i<9?0:1,ci=i<9?i:i-9;var hx=-3.1+ci*0.78,hz=row?-3.0:-2.1,hy=row?0.35:0;
+ if(row){var st=new THREE.Mesh(new THREE.BoxGeometry(7.4,0.35,0.8),new THREE.MeshStandardMaterial({color:0xb2a283}));st.position.set(0,0.175,-3.0);if(i==9)sc.add(st)}
+ g.scale.setScalar(0.78);g.position.set(hx,hy,hz);HOME.push(new THREE.Vector3(hx,hy,hz));BT.push(g);sc.add(g)});
+var strm=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,1,8),new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.85}));strm.visible=false;sc.add(strm);
+var gr=[];for(var i=0;i<40;i++){var m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshPhongMaterial({color:0xcccccc}));m.visible=false;m.userData={v:0,t:0};sc.add(m);gr.push(m)}
+var sp=[];for(var i=0;i<24;i++){var m=new THREE.Mesh(new THREE.SphereGeometry(0.04,6,5),new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.8}));m.visible=false;m.userData={vx:0,vy:0,vz:0};sc.add(m);sp.push(m)}
+var puds=[],puddle=null;
+var ray=new THREE.Raycaster(),pl3=new THREE.Plane(new THREE.Vector3(0,1,0),-3.7),ndc=new THREE.Vector2(),drag=null,tgt=new THREE.Vector3(),still=0,pT=0,pn=0,spilled=0,dropT=0;
+var vol=document.createElement('div');vol.className='note';vol.id='vol';vol.style.cssText='margin:4px 0 0;font-weight:700;color:#13294f';host.parentNode.insertBefore(vol,host.nextSibling.nextSibling);
+function setNdc(e){var b=r.domElement.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height*2-1))}
+host.addEventListener('pointerdown',function(e){setNdc(e);ray.setFromCamera(ndc,cam);var h=ray.intersectObjects(BT,true)[0];if(!h)return;var o=h.object;while(o&&!o.userData.k)o=o.parent;if(!o)return;
+ ct.enabled=false;e.stopPropagation();drag={g:o,i:BT.indexOf(o)};still=0;pT=0;pn=0;spilled=0;dropT=0;tgt.copy(o.position)},true);
+host.addEventListener('pointermove',function(e){if(!drag)return;setNdc(e);ray.setFromCamera(ndc,cam);var p=new THREE.Vector3();if(ray.ray.intersectPlane(pl3,p)){p.x=Math.max(-4,Math.min(4,p.x));p.z=Math.max(-3,Math.min(3,p.z));if(Math.hypot(p.x-0.93,p.z)<1.3){p.x=0.93;p.z=0}tgt.set(p.x,3.7,p.z)}},true);
+function up(){if(!drag)return;drag.rel=1;ct.enabled=true;drag=null}
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+var cl=document.getElementById('cl');if(cl)cl.addEventListener('click',function(){puds.forEach(function(p){p.visible=false});puddle=null});
+function spill(x,z){if(!puddle){puddle=new THREE.Mesh(new THREE.CylinderGeometry(1,1,0.02,24),new THREE.MeshPhongMaterial({color:0x8fc4ff,transparent:true,opacity:.7}));puddle.position.set(x,0.012,z);puddle.scale.set(0.1,1,0.1);sc.add(puddle);puds.push(puddle)}puddle.visible=true;puddle.material.color.set(drag?drag.g.userData.col:0x8fc4ff);puddle.scale.x=puddle.scale.z=Math.min(1.5,puddle.scale.x+0.012)}
+var last=performance.now();
+window.__hook=function(){var now=performance.now(),dt=window.__fdt||Math.min(0.05,(now-last)/1000);last=now;
+ var t=tot();vol.textContent=(LANG=='ar'?'الحجم في الدورق : ':'Volume dans le flacon : ')+(t*5)+' mL / 40 mL';
+ BT.forEach(function(g,i){if(drag&&drag.g===g)return;g.position.lerp(HOME[i],0.18);g.rotation.z*=0.8});
+ strm.visible=false;gr.forEach(function(m){if(m.visible){m.userData.v+=9*dt;m.position.y-=m.userData.v*dt;if(m.position.y<(m.userData.floor||0.1)){m.visible=false}}});
+ sp.forEach(function(m){if(m.visible){m.position.x+=m.userData.vx*dt;m.position.z+=m.userData.vz*dt;m.userData.vy-=6*dt;m.position.y+=m.userData.vy*dt;if(m.position.y<0.05||m.userData.vy<-3)m.visible=false}});
+ if(!drag)return;var g=drag.g,ud=g.userData,mv=g.position.distanceTo(tgt);g.position.lerp(tgt,0.35);
+ if(mv>0.05)still=0;else still+=dt;
+ var want=still>0.35?(ud.kind==1?2.3:1.9):0;g.rotation.z+=(want-g.rotation.z)*0.15;
+ if(g.rotation.z<1.4)return;
+ g.updateMatrixWorld(true);var tip=g.localToWorld(new THREE.Vector3(0,1.0,0));var over=Math.hypot(tip.x,tip.z)<0.7&&tip.y>3.0;
+ var hy=Math.min(1,t/8)*2.0,floor=over?0.06+hy:0.03;
+ if(ud.kind==0||ud.kind==1&&!over){var len=Math.max(0.1,tip.y-floor);strm.visible=ud.kind==0||!over;strm.scale.set(1,len,1);strm.position.set(tip.x,floor+len/2,tip.z);strm.material.color.set(ud.col)}
+ if(ud.kind==1&&over){dropT+=dt;if(dropT>0.35){dropT=0;var m=gr.find(function(q){return!q.visible});if(m){m.visible=true;m.scale.set(.07,.1,.07);m.material.color.set(ud.col);m.position.set(tip.x,tip.y-0.1,tip.z);m.userData.v=0;m.userData.floor=floor}}}
+ if(ud.kind==2){dropT+=dt;if(dropT>0.06){dropT=0;var m=gr.find(function(q){return!q.visible});if(m){m.visible=true;m.scale.setScalar(0.05+Math.random()*0.04);m.material.color.set(ud.col);m.position.set(tip.x+(Math.random()-.5)*0.1,tip.y-0.05,tip.z+(Math.random()-.5)*0.1);m.userData.v=0;m.userData.floor=floor}}}
+ // splash
+ if(ud.kind==0&&Math.random()<0.7){var s=sp.find(function(q){return!q.visible});if(s){s.visible=true;s.material.color.set(ud.col);s.position.set(tip.x,floor+0.03,tip.z);s.userData.vx=(Math.random()-.5)*1.6;s.userData.vz=(Math.random()-.5)*1.6;s.userData.vy=1.5+Math.random()*1.5}}
+ pT+=dt;
+ if(over){var due=pn==0?0.25:0.7;if(ud.kind==1){if(pn==0&&pT>0.4){pn=1;pT=0;add(ud.k)}}else if(pT>due){pT=0;pn++;add(ud.k)}}
+ else{ if(ud.kind!=1||true){spill(tip.x,tip.z);if(!spilled&&pT>0.5){spilled=1;say('bad',"Déversement : le liquide ou le solide est tombé à côté du flacon. Approche le goulot du flacon avant d'incliner, verse lentement et essuie. · انسكب المحتوى خارج الدورق. قرّب عنق القارورة من فوهة الدورق قبل الإمالة وصبّ ببطء.")}}}
+};
+window.__simDrag=function(k){var i=ITEMS.findIndex(function(x){return x[0]==k});drag={g:BT[i],i:i};still=1;pT=0;pn=0;tgt.set(0.93,3.7,0);BT[i].position.copy(tgt);BT[i].rotation.z=1.9};
+window.__ok3d=1;[document.getElementById('rl'),document.getElementById('rs')].forEach(function(e){var h=e.previousElementSibling;e.style.display='none';if(h)h.style.display='none'});
 }catch(e){document.getElementById('c3').style.display='none';document.getElementById('sc').style.display='';}
 </script><script src="./lab.js"></script><script>LabKit.init({id:'bench_chem3d',fb:function(){return window.__fb()},quiz:[{q:"Le zinc dans l'acide chlorhydrique dégage un gaz. Lequel et comment l'identifier ? · الزنك في حمض الهيدروكلوريك يحرر غازا. ما هو وكيف نتعرف عليه؟",o:["H₂, petit « pop » à l'allumette · H₂ وفرقعة عند عود الثقاب","CO₂, trouble l'eau de chaux · CO₂ يعكر ماء الجير"],a:0,why:"Un métal attaqué par un acide dégage du dihydrogène. · الفلز يحرر ثنائي الهيدروجين مع الحمض.",hint:"Essaie Zn + HCl puis le test à l'allumette. · جرّب Zn + HCl."},{q:"Un précipité vert avec NaOH indique : · راسب أخضر مع NaOH يدل على:",o:["Fe²⁺","Cu²⁺"],a:0,why:"Cu²⁺ donne un précipité bleu, Fe³⁺ un précipité rouille. · Cu²⁺ أزرق وFe³⁺ بني محمر.",hint:"Compare avec les trois solutions. · قارن بين المحاليل الثلاثة."}],title:'مختبر الكيمياء · Paillasse de chimie'});</script><script src="./ui.js"></script></body></html>
