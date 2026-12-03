@@ -1,0 +1,61 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paillasse : photosynthèse de l'élodée | المختبر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css">
+<style>.st{list-style:none;margin:0;padding:0}.st li{padding:7px 10px;border-radius:10px;margin-bottom:5px;background:#f3f6fc;font-size:13px;border:1.5px solid transparent}.st li.cur{border-color:#2d6ae3;background:#eaf1ff;font-weight:700}.st li.dn{background:#e6f6ec;color:#0a8f4d}.st li.dn:before{content:"✔ "}</style></head><body>
+<header><a href="./lab.html">← Laboratoire · → المختبر</a><h1>Paillasse : photosynthèse de l'élodée</h1><p>Déplace la lampe, compte les bulles d'O₂. Les erreurs faussent la mesure. · حرّك المصباح وعدّ فقاعات O₂. الأخطاء تفسد القياس.</p></header>
+<main><div class="grid"><div class="card">
+<svg id="sc" viewBox="0 0 420 380" style="touch-action:none">
+<defs><radialGradient id="lg"><stop offset="0" stop-color="#fff7b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient><clipPath id="bc"><path d="M200 150V320Q200 335 215 335H325Q340 335 340 320V150Z"/></clipPath></defs>
+<rect width="420" height="380" rx="16" fill="#e9eef8"/><rect y="335" width="420" height="45" fill="#c9b99a"/><rect x="20" y="332" width="380" height="5" rx="2" fill="#8d7a56"/>
+<g id="ls" font-size="9" fill="#6a7a99"><text x="30" y="360">60 cm</text><text x="150" y="360">35</text><text x="225" y="360">10 cm</text></g>
+<circle id="gw" cx="150" cy="270" r="0" fill="url(#lg)"/>
+<g clip-path="url(#bc)"><rect x="200" y="175" width="140" height="165" fill="#8fc4ff" opacity=".6"/></g>
+<g id="pl" stroke="#2f9e4f" stroke-width="3" fill="none"><path d="M270 330V235"/><path d="M270 300Q250 290 245 270M270 285Q292 275 296 255M270 262Q252 252 248 236M270 245Q286 240 292 226"/></g>
+<path d="M270 330v-10" stroke="#2f9e4f" stroke-width="3"/>
+<path d="M240 232L228 190H312L300 232Z" fill="#cfe8ff" opacity=".55" stroke="#5b6b88" stroke-width="2.5"/>
+<rect x="262" y="80" width="16" height="110" rx="4" fill="#eaf4ff" opacity=".9" stroke="#5b6b88" stroke-width="2.5"/><rect id="gs" x="264" y="160" width="12" height="0" fill="#fff" opacity=".9"/>
+<path d="M200 150V320Q200 335 215 335H325Q340 335 340 320V150" fill="none" stroke="#5b6b88" stroke-width="4"/>
+<g id="bb"></g>
+<g id="lp" style="cursor:ew-resize"><rect x="-22" y="-26" width="44" height="52" rx="8" fill="#3b4258"/><circle id="bulb" cx="22" cy="0" r="16" fill="#ffd84a" stroke="#a88a10" stroke-width="2"/><rect x="-6" y="26" width="12" height="40" fill="#555"/><rect x="-26" y="62" width="52" height="8" rx="3" fill="#333"/><text y="6" text-anchor="middle" font-size="9" fill="#fff">LAMPE</text></g>
+<text id="dv" x="30" y="30" font-size="13" font-weight="800" fill="#13294f"></text><text id="bv" x="30" y="48" font-size="12" fill="#13294f"></text>
+<text id="fz" x="210" y="376" text-anchor="middle" font-size="12" font-weight="800" fill="#d03030"></text>
+<text x="300" y="70" font-size="10" fill="#13294f">tube · أنبوب</text>
+</svg>
+<div class="seg" style="margin-top:8px"><button id="bl" class="on">Lampe : allumée · المصباح: مشتعل</button><button id="bn">NaHCO₃ : non · NaHCO₃: لا</button></div>
+<div class="seg" style="margin-top:6px"><button id="bc2">Compter 60 s (accéléré) · عدّ 60 ثانية (تسريع)</button></div></div>
+<div class="card"><h2>Protocole · البروتوكول</h2><ol class="st" id="st"><li>Ajouter du NaHCO₃ à l'eau (source de CO₂). · أضف NaHCO₃ للماء (مصدر CO₂).</li><li>Allumer la lampe et placer l'élodée à bonne distance (≥ 15 cm). · أشعل المصباح وضع المصباح على مسافة مناسبة (≥ 15 cm).</li><li>Attendre que les bulles soient régulières, puis compter 60 s. · انتظر انتظام الفقاعات ثم عدّ لمدة 60 ثانية.</li><li>Répéter à 3 distances et comparer. · كرّر عند 3 مسافات وقارن.</li></ol>
+<p class="note">Glisse la lampe le long de la règle pour changer la distance d. · اسحب المصباح على المسطرة لتغيير المسافة d.</p>
+<p class="note">Valeurs illustratives avec petite variation aléatoire. Non vérifié avec le manuel ou l'enseignant. · القيم توضيحية مع تغير عشوائي صغير، لم تُراجَع مع الكتاب أو الأستاذ.</p></div></div></main>
+<script>
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg',sv=$('sc');
+var S={d:35,on:1,na:0,cnt:0,res:[],n:0,steady:0,flag:[0,0,0,0],gas:0,last:0,counting:0,tcount:0,bub:0,got:[]};
+function lx(d){return 230-(d-10)*(200/50)*0.6-0*0+0}
+function dx(x){return Math.round(10+(230-x)/(0.6*4))}
+function rate(){if(!S.on)return 0;var I=Math.pow(10/S.d,2),R=50*I/(I+0.35);if(!S.na)R*=0.2;return R}
+function place(){var x=lx(S.d);$('lp').setAttribute('transform','translate('+(x-46)+' 270)');$('gw').setAttribute('cx',x-10);$('gw').setAttribute('r',S.on?Math.min(90,40+800/(S.d)):0);$('bulb').setAttribute('fill',S.on?'#ffd84a':'#bbb');$('dv').textContent='d = '+S.d+' cm'}
+place();
+var drag=0;$('lp').addEventListener('pointerdown',function(e){e.preventDefault();sv.setPointerCapture(e.pointerId);drag=1});
+sv.addEventListener('pointermove',function(e){if(!drag)return;var p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(sv.getScreenCTM().inverse());var x=q.x+46;x=Math.max(30,Math.min(230,x));S.d=Math.max(10,Math.min(60,Math.round(10+(230-x)/2.4)));S.steady=0;place()});
+sv.addEventListener('pointerup',function(){drag=0});sv.addEventListener('pointercancel',function(){drag=0});
+$('bl').onclick=function(){S.on=S.on?0:1;S.steady=0;$('bl').innerHTML=S.on?'Lampe : allumée · المصباح: مشتعل':'Lampe : éteinte · المصباح: مطفأ';place()};
+$('bn').onclick=function(){S.na=S.na?0:1;S.steady=0;$('bn').innerHTML=S.na?'NaHCO₃ : oui · NaHCO₃: نعم':'NaHCO₃ : non · NaHCO₃: لا'};
+function gauss(){return(Math.random()+Math.random()+Math.random()-1.5)/1.5}
+$('bc2').onclick=function(){if(S.counting)return;S.counting=1;S.tcount=0;S.got=[];$('bv').textContent='…'};
+setInterval(function(){var R=rate(),near=S.d<15&&S.on;if(near)R*=0.75;
+ // bubbles
+ var b=$('bb');var sp=R/60*0.4*(S.counting?1:1);if(Math.random()<sp*3){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',270+(Math.random()-.5)*6);c.setAttribute('cy',232);c.setAttribute('r',2+Math.random()*2);c.setAttribute('fill','#fff');c.setAttribute('opacity','.9');c._y=232;b.appendChild(c)}
+ Array.prototype.slice.call(b.children).forEach(function(c){c._y-=3.2;c.setAttribute('cy',c._y);if(c._y<182){b.removeChild(c);S.gas=Math.min(70,S.gas+0.35)}});
+ $('gs').setAttribute('height',S.gas);$('gs').setAttribute('y',190-S.gas);
+ if(S.on&&S.na)S.steady=Math.min(10,S.steady+0.2);else S.steady=Math.max(0,S.steady-0.3);
+ if(S.counting){S.tcount+=0.1;if(S.tcount>=6){S.counting=0;var m=Math.max(0,Math.round(R*(1+0.07*gauss())+gauss()));S.last=m;S.n++;$('bv').textContent='N = '+m+' bulles/min';S.flag[3]=S.n>=3?1:0;S.got.push(m);if(S.steady<5)S.early=1;else S.early=0;S.rec=[S.d,m]}}
+ $('fz').textContent=near?'EAU TROP CHAUDE · الماء ساخن جدا':'';
+ var f=S.flag;if(S.na)f[0]=1;if(S.on&&S.d>=15)f[1]=1;else if(!S.on||S.d<15)f[1]=0;if(S.last&&S.steady>=5&&S.rec)f[2]=1;
+ var li=$('st').children,cu=-1;for(var i=0;i<4;i++){li[i].className=f[i]?'dn':'';if(!f[i]&&cu<0){cu=i;li[i].className='cur'}}
+},100);
+window.__fb=function(){
+ if(!S.on)return{t:'info',m:"La lampe est éteinte : sans lumière, pas de photosynthèse, donc presque pas de bulles. Allume-la. · المصباح مطفأ: بدون ضوء لا توجد عملية تركيب ضوئي فلا فقاعات تقريبا. أشعله."};
+ if(!S.na)return{t:'bad',m:"Peu de bulles : l'eau du robinet contient peu de CO₂. Ajoute du NaHCO₃ pour fournir du CO₂ à l'élodée. · فقاعات قليلة: الماء يحتوي القليل من CO₂. أضف NaHCO₃ ليحصل النبات على CO₂."};
+ if(S.d<15)return{t:'bad',m:"Lampe trop près : l'eau chauffe et les bulles deviennent irrégulières, la mesure est faussée. Éloigne la lampe (≥ 15 cm). · المصباح قريب جدا: الماء يسخن وتصير الفقاعات غير منتظمة فتفسد القياس. أبعده (≥ 15 cm)."};
+ if(S.steady<5)return{t:'info',m:"Attends que le dégagement soit régulier avant de compter (la plante s'adapte à la nouvelle lumière). · انتظر حتى يصير الانطلاق منتظما قبل العدّ (النبات يتأقلم مع الضوء الجديد)."};
+ if(S.rec&&S.rec[1]!=null&&S.last)return{t:'ok',m:"À d = "+S.d+" cm : "+S.last+" bulles/min. Plus la lampe est proche, plus la lumière est forte et plus le dégagement de O₂ augmente, jusqu'à une valeur limite. 6CO₂ + 6H₂O + lumière → C₆H₁₂O₆ + 6O₂. · كلما اقترب المصباح زاد الضوء وزاد انطلاق O₂ إلى قيمة حدية. 6CO₂ + 6H₂O + ضوء → C₆H₁₂O₆ + 6O₂."};
+ return{t:'ok',m:"Conditions correctes. Appuie sur « Compter 60 s ». · الشروط سليمة. اضغط «عدّ 60 ثانية»."}};
+</script><script src="./lab.js"></script><script>LabKit.init({id:'bench_photo',fb:function(){return window.__fb()},quiz:[{q:"Si on éloigne la lampe, le nombre de bulles par minute : · إذا أبعدنا المصباح، عدد الفقاعات في الدقيقة:",o:["diminue · ينقص","augmente · يزداد"],a:0,why:"L'intensité lumineuse diminue avec la distance. · شدة الضوء تنقص مع المسافة.",hint:"Compare d = 15 cm et d = 50 cm. · قارن 15 و 50 cm."},{q:"Quel gaz forme les bulles ? · ما الغاز المكوّن للفقاعات؟",o:["O₂","CO₂"],a:0,why:"La photosynthèse produit du dioxygène. · التركيب الضوئي ينتج ثنائي الأكسجين.",hint:"Un tison s'y rallume. · عود ثقاب متوهج يشتعل فيه."}],title:"التركيب الضوئي · Photosynthèse de l'élodée",cols:[{l:'d (cm)'},{l:'Bulles/min'}],x:0,y:1,row:function(){if(!S.rec||!S.na||!S.on||S.d<15||S.steady<5)return null;var r=S.rec;S.rec=null;return[r[0],r[1]]}});</script><script src="./ui.js"></script></body></html>
