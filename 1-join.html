@@ -38,6 +38,10 @@ input:focus,select:focus{outline:2px solid #f6d9b4;border-color:var(--o)}
 <a class="guest" id="g" href="./index.html">تصفح بدون حساب</a>
 <div class="note" id="n">هذه الصفحة للاختيار فقط. إنشاء الحسابات وتسجيل الدخول غير متوفرين بعد، وكل المحتوى مفتوح بدون حساب.</div>
 </div></div>
+<div class="view" id="v3"><button class="back" id="bk3" type="button">&#8592;</button><h2 class="ftitle" id="c_t"></h2><p class="sub" id="c_s"></p>
+<button class="btn" id="c_have" type="button" style="margin-top:18px"></button>
+<button class="btn" id="c_reg" type="button" style="margin-top:12px;background:#fff;color:var(--b);border:2px solid var(--b)"></button>
+<p class="sw"><a id="c_code" href="./doroos.html"></a></p></div>
 <div class="view" id="v2"><button class="back" id="bk" type="button">&#8592;</button>
 <h2 class="ftitle" id="ft"></h2><p class="sub" id="fs"></p>
 <form id="su" autocomplete="off"><div class="g2"><div><label><span data-k="fn"></span> <i>*</i></label><input name="fn" required></div><div><label><span data-k="ln"></span> <i>*</i></label><input name="ln" required></div></div>
@@ -57,10 +61,10 @@ function setL(l){const x=T[l];document.documentElement.lang=l;document.documentE
 document.getElementById('bar').onclick=()=>setL('ar');document.getElementById('bfr').onclick=()=>setL('fr');
 let l0='fr';try{l0=localStorage.getItem('lang')||'fr'}catch(e){}setL(l0);
 
-const F={ar:{sj:'المادة',lv:'المستويات',pick:'اختر',s_ar:'اللغة العربية',s_fr:'اللغة الفرنسية',s_en:'اللغة الإنجليزية',s_ma:'الرياضيات',s_ph:'الفيزياء والكيمياء',s_sv:'علوم الحياة والأرض',s_is:'التربية الإسلامية',l_1:'الأولى إعدادي',l_2:'الثانية إعدادي',l_3:'الثالثة إعدادي',fn:'الاسم الشخصي',ln:'الاسم العائلي',gd:'الجنس',gm:'ذكر',gf:'أنثى',bd:'تاريخ الازدياد',em:'البريد الإلكتروني',ph:'رقم الهاتف',ct:'المدينة',pw:'كلمة السر',tm:'أقبل شروط الاستعمال وسياسة الخصوصية',al:'عندك حساب؟',su:'إنشاء حساب',si:'تسجيل الدخول',s1:'أدخل معلوماتك لإنشاء حساب',s2:'أدخل بريدك الإلكتروني',b1:'التسجيل كتلميذ',b2:'التسجيل كأستاذ',b3:'دخول',na:'ليس عندك حساب؟',n2:'هذا الشكل فقط. لا يتم إرسال أو حفظ أي شيء على خادم، ولا نطلب كلمة سر ولا رقم هاتف ولا تاريخ ازدياد. يحفظ فقط اسمك ودورك في هذا المتصفح لتحية بسيطة.',bad:'املأ الحقول المطلوبة',nf:'لا يوجد ملف محلي بهذا البريد في هذا المتصفح'},
-fr:{sj:'Matière',lv:'Niveaux',pick:'Sélectionner',s_ar:'Arabe',s_fr:'Français',s_en:'Anglais',s_ma:'Mathématiques',s_ph:'Physique-chimie',s_sv:'SVT',s_is:'Éducation islamique',l_1:'1ère année collège',l_2:'2ème année collège',l_3:'3ème année collège',fn:'Prénom',ln:'Nom de famille',gd:'Genre',gm:'Homme',gf:'Femme',bd:'Date de naissance',em:'Email',ph:'Numéro de téléphone',ct:'Ville',pw:'Mot de passe',tm:"J'accepte les conditions d'utilisation et la politique de confidentialité",al:'Vous avez déjà un compte ?',su:'Créer un compte',si:'Se connecter',s1:'Entrez vos informations pour créer un compte',s2:'Entrez votre email',b1:"S'inscrire en tant qu'élève",b2:"S'inscrire en tant qu'enseignant",b3:'Entrer',na:"Pas encore de compte ?",n2:"Maquette visuelle seulement. Rien n'est envoyé ni enregistré sur un serveur, et on ne demande ni mot de passe, ni téléphone, ni date de naissance. Seuls votre prénom et votre rôle sont gardés dans ce navigateur pour un simple message d'accueil.",bad:'Remplissez les champs obligatoires',nf:'Aucun profil local avec cet email dans ce navigateur'}};
+const F={ar:{sj:'المادة',lv:'المستويات',pick:'اختر',s_ar:'اللغة العربية',s_fr:'اللغة الفرنسية',s_en:'اللغة الإنجليزية',s_ma:'الرياضيات',s_ph:'الفيزياء والكيمياء',s_sv:'علوم الحياة والأرض',s_is:'التربية الإسلامية',l_1:'الأولى إعدادي',l_2:'الثانية إعدادي',l_3:'الثالثة إعدادي',fn:'الاسم الشخصي',ln:'الاسم العائلي',gd:'الجنس',gm:'ذكر',gf:'أنثى',bd:'تاريخ الازدياد',em:'البريد الإلكتروني',ph:'رقم الهاتف',ct:'المدينة',pw:'كلمة السر',tm:'أقبل شروط الاستعمال وسياسة الخصوصية',al:'عندك حساب؟',c_t:'مرحبا',c_s:'اختر ما يناسبك',c_have:'عندي حساب',c_reg:'التسجيل الآن',c_code:'الدخول بكود من الأستاذ',su:'إنشاء حساب',si:'تسجيل الدخول',s1:'أدخل معلوماتك لإنشاء حساب',s2:'أدخل بريدك الإلكتروني',b1:'التسجيل كتلميذ',b2:'التسجيل كأستاذ',b3:'دخول',na:'ليس عندك حساب؟',n2:'هذا الشكل فقط. لا يتم إرسال أو حفظ أي شيء على خادم، ولا نطلب كلمة سر ولا رقم هاتف ولا تاريخ ازدياد. يحفظ فقط اسمك ودورك في هذا المتصفح لتحية بسيطة.',bad:'املأ الحقول المطلوبة',nf:'لا يوجد ملف محلي بهذا البريد في هذا المتصفح'},
+fr:{sj:'Matière',lv:'Niveaux',pick:'Sélectionner',s_ar:'Arabe',s_fr:'Français',s_en:'Anglais',s_ma:'Mathématiques',s_ph:'Physique-chimie',s_sv:'SVT',s_is:'Éducation islamique',l_1:'1ère année collège',l_2:'2ème année collège',l_3:'3ème année collège',fn:'Prénom',ln:'Nom de famille',gd:'Genre',gm:'Homme',gf:'Femme',bd:'Date de naissance',em:'Email',ph:'Numéro de téléphone',ct:'Ville',pw:'Mot de passe',tm:"J'accepte les conditions d'utilisation et la politique de confidentialité",al:'Vous avez déjà un compte ?',c_t:'Bienvenue',c_s:'Choisissez ce qui vous convient',c_have:"J'ai déjà un compte",c_reg:"S'inscrire maintenant",c_code:"Se connecter avec un code de l'enseignant",su:'Créer un compte',si:'Se connecter',s1:'Entrez vos informations pour créer un compte',s2:'Entrez votre email',b1:"S'inscrire en tant qu'élève",b2:"S'inscrire en tant qu'enseignant",b3:'Entrer',na:"Pas encore de compte ?",n2:"Maquette visuelle seulement. Rien n'est envoyé ni enregistré sur un serveur, et on ne demande ni mot de passe, ni téléphone, ni date de naissance. Seuls votre prénom et votre rôle sont gardés dans ce navigateur pour un simple message d'accueil.",bad:'Remplissez les champs obligatoires',nf:'Aucun profil local avec cet email dans ce navigateur'}};
 let role='student',mode='su',L='ar';
-function paint(){const x=F[L];document.querySelectorAll('[data-k]').forEach(e=>e.textContent=x[e.dataset.k]);
+function paint(){const x=F[L];['c_t','c_s','c_have','c_reg','c_code'].forEach(k=>document.getElementById(k).textContent=x[k]);document.querySelectorAll('[data-k]').forEach(e=>e.textContent=x[e.dataset.k]);
 document.getElementById('ft').textContent=mode=='su'?x.su:x.si;document.getElementById('fs').textContent=mode=='su'?x.s1:x.s2;
 document.getElementById('sb').textContent=mode=='su'?(role=='teacher'?x.b2:x.b1):x.b3;
 document.getElementById('sl').textContent=mode=='su'?x.si:x.su;document.querySelector('.sw span').textContent=mode=='su'?x.al:x.na;
@@ -69,15 +73,15 @@ const f=document.getElementById('su');f.querySelectorAll('input,select,label.chk
 f.querySelectorAll('.g2').forEach(g=>g.style.display=mode=='su'?'':'none');f.elements.fn.required=f.elements.ln.required=mode=='su';
 document.getElementById('tf').style.display=(mode=='su'&&role=='teacher')?'':'none';f.elements.sj.required=(mode=='su'&&role=='teacher');f.querySelector('.chk').style.display=mode=='su'?'':'none';f.querySelector('.chk input').required=mode=='su';}
 const _s=setL;setL=function(l){L=l;_s(l);paint()};
-function show(v){document.getElementById('v1').classList.toggle('on',v==1);document.getElementById('v2').classList.toggle('on',v==2)}
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{role=c.dataset.r;mode='su';paint();show(2)});
-document.getElementById('bk').onclick=()=>show(1);
+function show(v){for(let i=1;i<4;i++)document.getElementById('v'+i).classList.toggle('on',v==i)}
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{role=c.dataset.r;paint();show(3)});
+document.getElementById('bk').onclick=()=>show(3);document.getElementById('bk3').onclick=()=>show(1);document.getElementById('c_have').onclick=()=>{mode='si';paint();show(2)};document.getElementById('c_reg').onclick=()=>{mode='su';paint();show(2)};
 document.getElementById('sl').onclick=()=>{mode=mode=='su'?'si':'su';document.getElementById('er').textContent='';paint()};
 document.getElementById('su').onsubmit=e=>{e.preventDefault();const f=e.target,x=F[L];
 try{if(mode=='su'){localStorage.setItem('profile',JSON.stringify({fn:f.fn.value,role,em:f.em.value,sj:f.sj.value,lv:f.lv.value}))}
 else{const p=JSON.parse(localStorage.getItem('profile')||'null');if(!p||p.em!==f.em.value){document.getElementById('er').textContent=x.nf;return}}}catch(_){}
 location.href='./index.html'};
 setL(l0);
-if(location.hash=='#teacher'||location.hash=='#student'){role=location.hash.slice(1);paint();show(2)}
+if(location.hash=='#teacher'||location.hash=='#student'){role=location.hash.slice(1);paint();show(3)}
 if(location.hash=='#signin'){mode='si';paint();show(2)}
 </script><script src="./ui.js"></script></body></html>
