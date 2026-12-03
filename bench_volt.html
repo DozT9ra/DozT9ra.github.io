@@ -1,0 +1,89 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paillasse : tension aux bornes d'une lampe | المختبر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css">
+<style>.st{list-style:none;margin:0;padding:0}.st li{padding:7px 10px;border-radius:10px;margin-bottom:5px;background:#f3f6fc;font-size:13px;border:1.5px solid transparent}.st li.cur{border-color:#2d6ae3;background:#eaf1ff;font-weight:700}.st li.dn{background:#e6f6ec;color:#0a8f4d}.st li.dn:before{content:"✔ "}#sc{touch-action:none;user-select:none}.pr{cursor:grab}</style></head><body>
+<header><a href="./lab.html">← Laboratoire · → المختبر</a><h1>Paillasse : tension aux bornes d'une lampe</h1><p>Glisse les sondes sur les bornes. Attention aux erreurs : elles ont des conséquences. · اسحب المسبارين إلى النقط. الأخطاء لها عواقب.</p></header>
+<main><div class="grid"><div class="card">
+<svg id="sc" viewBox="0 0 420 360">
+<defs><radialGradient id="gl"><stop offset="0" stop-color="#fff6a8" stop-opacity="1"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient><linearGradient id="bt" x1="0" x2="1"><stop offset="0" stop-color="#2b3a5c"/><stop offset="1" stop-color="#4a5c86"/></linearGradient></defs>
+<rect width="420" height="360" rx="16" fill="#e9eef8"/>
+<g fill="none" stroke="#7a879f" stroke-width="3"><path d="M65 72V50H100M65 112V130H250M250 130V130M100 50H140M190 50H250M250 50H320V68M320 112V130H250"/></g>
+<rect x="38" y="72" width="54" height="40" rx="6" fill="url(#bt)"/><rect x="52" y="66" width="12" height="6" fill="#999"/><text x="65" y="97" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" id="bU">4.5 V</text><text x="46" y="86" fill="#ff8a8a" font-size="12" font-weight="800">+</text><text x="46" y="108" fill="#9bc2ff" font-size="12" font-weight="800">−</text>
+<g id="sw" style="cursor:pointer"><circle cx="140" cy="50" r="4" fill="#333"/><circle cx="190" cy="50" r="4" fill="#333"/><line id="swl" x1="140" y1="50" x2="186" y2="30" stroke="#13294f" stroke-width="5" stroke-linecap="round"/><rect x="130" y="28" width="70" height="40" fill="transparent"/></g>
+<circle id="halo" cx="320" cy="90" r="46" fill="url(#gl)" opacity="0"/>
+<g id="lamp"><circle cx="320" cy="90" r="24" fill="#fff" fill-opacity=".55" stroke="#8e9bb8" stroke-width="2"/><path id="fil" d="M312 108l4-14 4 10 4-14 4 18" fill="none" stroke="#555" stroke-width="2"/><rect x="308" y="108" width="24" height="9" rx="2" fill="#8e9bb8"/></g>
+<text x="352" y="118" font-size="10" fill="#6a7a99">6 V</text>
+<g id="sock"></g>
+<rect x="110" y="172" width="200" height="148" rx="16" fill="#f5c518" stroke="#b8920a" stroke-width="3"/>
+<rect x="128" y="184" width="164" height="50" rx="8" fill="#c8d8b8" stroke="#33402a" stroke-width="3"/><text id="lcd" x="284" y="222" text-anchor="end" font-family="monospace" font-size="34" font-weight="700" fill="#1d2a14">    </text><text id="lcu" x="136" y="198" font-size="10" fill="#1d2a14">V=</text>
+<circle cx="210" cy="272" r="26" fill="#2b2b2b" stroke="#111" stroke-width="3"/><line id="dl" x1="210" y1="272" x2="210" y2="250" stroke="#fff" stroke-width="4" stroke-linecap="round" style="transform-origin:210px 272px;transition:transform .3s"/>
+<text x="210" y="244" font-size="9" text-anchor="middle" fill="#333">OFF</text><text x="172" y="262" font-size="9" fill="#333">V=</text><text x="236" y="262" font-size="9" fill="#333">A=</text>
+<circle cx="150" cy="306" r="9" fill="#a11" stroke="#400" stroke-width="2"/><circle cx="270" cy="306" r="9" fill="#222" stroke="#000" stroke-width="2"/><text x="150" y="292" font-size="9" text-anchor="middle" fill="#400">V</text><text x="270" y="292" font-size="9" text-anchor="middle" fill="#000">COM</text>
+<path id="cr" fill="none" stroke="#c22" stroke-width="3"/><path id="cb" fill="none" stroke="#222" stroke-width="3"/>
+<g id="pr" class="pr"><circle cx="0" cy="0" r="16" fill="transparent"/><path d="M0 0l-3 -12h6z" fill="#c22"/><rect x="-4" y="-26" width="8" height="16" rx="3" fill="#c22"/></g>
+<g id="pb" class="pr"><circle cx="0" cy="0" r="16" fill="transparent"/><path d="M0 0l-3 -12h6z" fill="#222"/><rect x="-4" y="-26" width="8" height="16" rx="3" fill="#222"/></g>
+<text id="fz" x="210" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#d03030"></text>
+</svg>
+<div class="seg" style="margin-top:8px"><button id="bsw" class="on">Interrupteur : ouvert · القاطعة : مفتوحة</button></div></div>
+<div class="card"><h2>Protocole · البروتوكول</h2><ol class="st" id="st"><li>Mettre l'appareil sur V= calibre 20 V. · ضع الجهاز على V= والميزان 20 V.</li><li>Brancher en dérivation : sonde rouge sur L1, noire sur L2. · ركّب على التوازي: الأحمر على L1 والأسود على L2.</li><li>Fermer l'interrupteur. · أغلق القاطعة.</li><li>Lire la valeur et l'enregistrer. · اقرأ القيمة وسجّلها.</li></ol>
+<h2 style="margin-top:12px">Pile · العمود</h2><div class="seg" id="sU"><button data-v="3">3 V</button><button data-v="4.5" class="on">4,5 V</button><button data-v="6">6 V</button><button data-v="9">9 V</button></div>
+<h2 style="margin-top:12px">Sélecteur · المبدّل</h2><div class="seg" id="sM"><button data-v="O" class="on">OFF</button><button data-v="V">V=</button><button data-v="A">A=</button></div>
+<h2 style="margin-top:12px">Calibre · الميزان</h2><div class="seg" id="sR"><button data-v="20" class="on">20 V</button><button data-v="2">2 V</button></div>
+<div class="seg" style="margin-top:12px"><button id="fu">Changer le fusible · غيّر الفتيلة</button><button id="lp">Changer la lampe · غيّر المصباح</button></div>
+<p class="note">Valeurs illustratives, lecture avec petite incertitude. Non vérifié avec le manuel ou l'enseignant. · القيم توضيحية مع شك صغير في القراءة، لم تُراجَع مع الكتاب أو الأستاذ.</p></div></div></main>
+<script>
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+var S={U:4.5,mode:'O',R:20,sw:0,fuse:0,burn:0,t0:0,disp:'',shown:null,best:0,flag:[0,0,0,0]};
+var N={P:[100,50],L1:[250,50],L2:[250,130],M:[100,130]};
+var sk=$('sock');for(var k in N){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',N[k][0]);c.setAttribute('cy',N[k][1]);c.setAttribute('r',7);c.setAttribute('fill','#fff');c.setAttribute('stroke','#13294f');c.setAttribute('stroke-width','2.5');sk.appendChild(c);var t=document.createElementNS(NS,'text');t.setAttribute('x',N[k][0]+(k=='P'||k=='M'?-12:12));t.setAttribute('y',N[k][1]+4);t.setAttribute('font-size','11');t.setAttribute('font-weight','800');t.setAttribute('fill','#13294f');t.setAttribute('text-anchor',k=='P'||k=='M'?'end':'start');t.textContent=k=='P'?'P(+)':k=='M'?'N(−)':k;sk.appendChild(t)}
+var J={r:[150,306],b:[270,306]},tip={r:[40,300],b:[380,300]},at={r:null,b:null};
+function cab(id,j,p){var mx=(j[0]+p[0])/2,my=Math.max(j[1],p[1])+28;$(id).setAttribute('d','M'+j[0]+' '+j[1]+'Q'+mx+' '+my+' '+p[0]+' '+(p[1]-10))}
+function place(){['r','b'].forEach(function(k){var e=$(k=='r'?'pr':'pb');e.setAttribute('transform','translate('+tip[k][0]+' '+tip[k][1]+')');cab(k=='r'?'cr':'cb',J[k],tip[k])})}
+function drag(k){var e=$(k=='r'?'pr':'pb'),sv=$('sc');function pt(ev){var p=sv.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())}
+e.addEventListener('pointerdown',function(ev){ev.preventDefault();e.setPointerCapture(ev.pointerId);e._d=1});
+e.addEventListener('pointermove',function(ev){if(!e._d)return;var p=pt(ev);tip[k]=[Math.max(8,Math.min(412,p.x)),Math.max(20,Math.min(350,p.y))];at[k]=null;place()});
+e.addEventListener('pointerup',function(){e._d=0;var best=null,bd=34;for(var n in N){var d=Math.hypot(N[n][0]-tip[k][0],N[n][1]-tip[k][1]);if(d<bd){bd=d;best=n}}if(best){at[k]=best;tip[k]=[N[best][0],N[best][1]];place()}})}
+drag('r');drag('b');place();
+function seg(id,f){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.className=''});b.className='on';f(b.dataset.v)}})}
+seg('sU',function(v){S.U=+v;$('bU').textContent=(S.U+'').replace('.',',')+' V'});seg('sM',function(v){S.mode=v;$('dl').style.transform='rotate('+(v=='O'?0:v=='V'?-55:55)+'deg)'});seg('sR',function(v){S.R=+v});
+function tog(){S.sw=S.sw?0:1;S.t0=Date.now();$('swl').setAttribute('y2',S.sw?50:30);$('swl').setAttribute('x2',S.sw?186:186);$('bsw').innerHTML=S.sw?'Interrupteur : fermé · القاطعة : مغلقة':'Interrupteur : ouvert · القاطعة : مفتوحة'}
+$('sw').onclick=tog;$('bsw').onclick=tog;
+$('fu').onclick=function(){S.fuse=0};$('lp').onclick=function(){S.burn=0;S.t0=Date.now()};
+function Ut(){return S.sw&&!S.burn?S.U*0.95:S.U}
+function pot(n){var u=Ut();return n=='P'?u:n=='L1'?(S.sw?u:0):0}
+function volt(){if(!at.r||!at.b)return null;return pot(at.r)-pot(at.b)}
+function gauss(){return(Math.random()+Math.random()+Math.random()-1.5)/1.5}
+function tick(){
+ var cur=S.sw&&!S.burn&&!S.fuse2;var u=Ut();
+ // lamp
+ if(S.sw&&!S.burn&&S.U>6.5&&Date.now()-S.t0>2500){S.burn=1}
+ var br=S.sw&&!S.burn?Math.min(1,Math.max(0,(u-1)/5)):0;$('halo').setAttribute('opacity',br.toFixed(2));$('fil').setAttribute('stroke',br>0?'#ff9b00':S.burn?'#222':'#555');
+ // fuse
+ var v=volt(),both=at.r&&at.b&&at.r!=at.b;
+ if(S.mode=='A'&&!S.fuse&&both&&Math.abs(v)>0.3){S.fuse=1}
+ $('fz').textContent=S.fuse?'FUSIBLE GRILLÉ · الفتيلة احترقت':'';
+ var txt='',unit=S.mode=='A'?'A=':S.mode=='V'?'V=':'';$('lcu').textContent=unit;S.shown=null;
+ if(S.mode=='O')txt='';else if(S.fuse&&S.mode=='A')txt='0.00';
+ else if(S.mode=='A')txt='0.00';
+ else if(v==null||!both)txt=S.R==2?'0.000':'0.00';
+ else{var m=v*(1+0.002*gauss())+(S.R==2?0.001:0.01)*Math.round(gauss()*1.2);var dg=S.R==2?3:2;if(Math.abs(v)>S.R){txt='OL'}else{txt=m.toFixed(dg);S.shown=m}}
+ $('lcd').textContent=txt;S.disp=txt;
+ // steps
+ var f=S.flag;if(S.mode=='V'&&S.R==20)f[0]=1;
+ var cor=at.r=='L1'&&at.b=='L2';f[1]=cor?1:0;if(cor&&S.sw&&f[0])f[2]=1;if(!cor)f[2]=0;
+ var li=$('st').children,cu=-1;for(var i=0;i<4;i++){li[i].className=f[i]?'dn':'';if(!f[i]&&cu<0){cu=i;li[i].className='cur'}}
+}
+setInterval(tick,450);tick();
+window.__fb=function(){var v=volt(),both=at.r&&at.b&&at.r!=at.b;
+ if(S.fuse)return{t:'bad',m:"Fusible grillé : en mode ampèremètre (A=), brancher l'appareil en dérivation crée un court-circuit. L'ampèremètre se met en série, jamais aux bornes d'un dipôle. Change le fusible, puis choisis V=. · احترقت الفتيلة: الأمبيرمتر يوضع على التسلسل لا على التوازي لأنه يحدث دارة قصيرة. غيّر الفتيلة ثم اختر V=."};
+ if(S.burn)return{t:'bad',m:"Lampe grillée : la tension de la pile ("+S.U+" V) dépasse la tension nominale (6 V). Change la lampe et choisis 6 V ou moins. · احترق المصباح: توتر العمود أكبر من التوتر الاسمي (6 V). غيّر المصباح واختر 6 V أو أقل."};
+ if(S.mode=='O')return{t:'info',m:"L'appareil est éteint. Tourne le sélecteur sur V= pour mesurer une tension. · الجهاز مطفأ. أدر المبدّل إلى V= لقياس التوتر."};
+ if(S.mode=='A')return{t:'info',m:"A= sert à mesurer une intensité. Pour une tension, choisis V=. · A= لقياس الشدة. لقياس التوتر اختر V=."};
+ if(!at.r||!at.b)return{t:'info',m:"Branche les deux sondes sur des bornes : glisse-les jusqu'à un point blanc. · ركّب المسبارين: اسحبهما إلى نقطتين بيضاوين."};
+ if(!both)return{t:'info',m:"Les deux sondes sont sur la même borne : la tension mesurée est nulle. · المسباران على نفس النقطة فالتوتر منعدم."};
+ if(S.disp=='OL')return{t:'bad',m:"Dépassement : le calibre "+S.R+" V est trop petit (OL). Choisis un calibre plus grand. · تجاوز: الميزان "+S.R+" V صغير جدا. اختر ميزانا أكبر."};
+ if(v<-0.05)return{t:'bad',m:"Valeur négative : la sonde rouge (V) doit aller vers le potentiel le plus élevé (côté +). Inverse les sondes. · قيمة سالبة: المسبار الأحمر يوضع نحو الجهد الأعلى (جهة +). بدّل المسبارين."};
+ if(at.r=='L1'&&at.b=='L2'&&!S.sw)return{t:'info',m:"Interrupteur ouvert : aucun courant ne passe, donc la tension aux bornes de la lampe est 0. Ferme l'interrupteur. · القاطعة مفتوحة: لا يمر تيار فالتوتر بين مربطي المصباح منعدم. أغلق القاطعة."};
+ if(S.shown!=null&&Math.abs(v)<S.R*0.1&&Math.abs(v)>0.05)return{t:'info',m:"L'écart est faible par rapport au calibre : un calibre plus petit (2 V) donne une lecture plus précise. · القراءة صغيرة مقارنة بالميزان، ميزان أصغر يعطي دقة أكبر."};
+ if(at.r=='L1'&&at.b=='L2'&&S.sw)return{t:'ok',m:"Bon montage : voltmètre en dérivation aux bornes de la lampe. La tension lue est un peu plus petite que celle de la pile à vide, à cause de la résistance interne de la pile. · تركيب صحيح: الفولطمتر على التوازي مع المصباح. القيمة أصغر قليلا من توتر العمود بسبب مقاومته الداخلية."};
+ return{t:'info',m:"Mesure entre "+at.r+" et "+at.b+" : "+S.disp+" V. Compare avec les autres points du circuit. · قياس بين "+at.r+" و "+at.b+": "+S.disp+" V. قارن مع نقط أخرى."}};
+</script><script src="./lab.js"></script><script>LabKit.init({id:'bench_volt',fb:function(){return window.__fb()},quiz:[{q:"Avec l'interrupteur fermé, entre quelles bornes mesure-t-on la tension de la lampe ? · والقاطعة مغلقة، بين أي نقطتين نقيس توتر المصباح؟",o:["L1 et L2","P et L1"],a:0,why:"Le voltmètre se place en dérivation aux bornes du dipôle. · يوضع الفولطمتر على التوازي مع ثنائي القطب.",hint:"La lampe est entre L1 et L2. · المصباح بين L1 و L2."},{q:"Que lit-on entre P et N quand l'interrupteur est ouvert ? · ماذا نقرأ بين P و N والقاطعة مفتوحة؟",o:["0 V","environ la tension de la pile · تقريبا توتر العمود"],a:1,why:"Sans courant, il n'y a pas de chute dans la pile. · بدون تيار لا يوجد انخفاض داخل العمود.",hint:"Essaie-le sur la paillasse. · جرّبه."}],title:'تركيب فولطمتر · Paillasse voltmètre',cols:[{l:'Bornes'},{l:'Calibre'},{l:'Lecture (V)'}],row:function(){if(S.mode!='V'||S.shown==null||!at.r||!at.b)return null;return[at.r+'→'+at.b,S.R+' V',S.disp]}});</script><script src="./ui.js"></script></body></html>
