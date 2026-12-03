@@ -1,0 +1,138 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paillasse de chimie 3D | المختبر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css">
+<style>.st{list-style:none;margin:0;padding:0}.st li{padding:7px 10px;border-radius:10px;margin-bottom:5px;background:#f3f6fc;font-size:13px;border:1.5px solid transparent}.st li.cur{border-color:#2d6ae3;background:#eaf1ff;font-weight:700}.st li.dn{background:#e6f6ec;color:#0a8f4d}.st li.dn:before{content:"✔ "}.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rg button{padding:8px 4px;border-radius:12px;border:1.5px solid #d4ddf0;background:#fff;color:#1b2a47;font:600 12px inherit;cursor:pointer}.rg button.s{background:#fff7e6;border-color:#f0c36a}.rg button:active{background:#13294f;color:#fff}</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body>
+<header><a href="./lab.html">← Laboratoire · → المختبر</a><h1>Paillasse de chimie en 3D</h1><p>Prends des réactifs sur l'étagère, ajoute-les dans le flacon et observe. Expérience virtuelle, au niveau du programme. · خذ المواد من الرف وأضفها للدورق ولاحظ. تجربة افتراضية بمستوى المقرر.</p></header>
+<main><div class="grid"><div class="card">
+<div id="c3" style="height:320px;border-radius:16px;overflow:hidden;background:#dfe7f5;touch-action:none"></div><p class="note" style="margin:4px 0 0">Glisse pour tourner, pince pour zoomer. · اسحب للتدوير وقرّب بإصبعين للتكبير.</p><svg id="sc" viewBox="0 0 420 320" style="display:none">
+<defs><clipPath id="fl"><path d="M170 100V150L125 270Q120 290 140 290H280Q300 290 295 270L250 150V100Z"/></clipPath><radialGradient id="fg"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient></defs>
+<rect width="420" height="320" rx="16" fill="#e9eef8"/><rect y="292" width="420" height="28" fill="#c9b99a"/>
+<g clip-path="url(#fl)"><rect id="lq" x="100" y="260" width="220" height="40" fill="#cfe8ff" opacity=".85"/><rect id="pp" x="100" y="280" width="220" height="0" fill="#fff"/><g id="bb"></g></g>
+<path d="M170 100V150L125 270Q120 290 140 290H280Q300 290 295 270L250 150V100Z" fill="none" stroke="#5b6b88" stroke-width="4"/><rect x="164" y="94" width="92" height="8" rx="3" fill="#5b6b88"/>
+<g id="th"><rect x="330" y="120" width="10" height="150" rx="5" fill="#fff" stroke="#555" stroke-width="2"/><rect id="mc" x="333" y="250" width="4" height="20" fill="#d03030"/><text id="tt" x="335" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#13294f">20°C</text></g>
+<circle id="fb" cx="210" cy="215" r="0" fill="url(#fg)"/><path id="fm" d="M60 290C50 260 70 250 60 225C85 245 90 270 80 290Z" fill="#ff9d00" opacity="0"/><text id="fx2" x="210" y="30" text-anchor="middle" font-size="22" font-weight="800" fill="#d03030"></text>
+<circle id="gg" cx="40" cy="40" r="0" fill="#fff59a"/><text id="gm" x="22" y="44" font-size="10" fill="#13294f">🥽</text>
+</svg>
+<div class="seg" style="margin-top:8px"><button id="gb">Lunettes : non · النظارات: لا</button><button id="cl">Nettoyer · نظّف</button></div></div>
+<div class="card"><h2>Protocole · البروتوكول</h2><ol class="st" id="st"><li>Mettre les lunettes de protection. · ضع نظارات الوقاية.</li><li>Ajouter un premier réactif dans le flacon. · أضف مادة أولى للدورق.</li><li>Ajouter un deuxième réactif et observer. · أضف مادة ثانية ولاحظ.</li><li>Faire le test d'identification (flamme, eau de chaux, précipité). · أنجز اختبار التعرف.</li></ol>
+<h2 style="margin-top:12px">Liquides · السوائل</h2><div class="rg" id="rl"></div>
+<h2 style="margin-top:12px">Solides · الصلبة</h2><div class="rg" id="rs"></div>
+<h2 style="margin-top:12px">Tests et flamme · الاختبارات واللهب</h2><div class="rg" id="rt"></div>
+<p class="note">Chaque ajout = environ 5 mL ou une petite portion. Simulation virtuelle au niveau du programme, non vérifiée avec le manuel ou l'enseignant. · كل إضافة ≈ 5 mL أو حصة صغيرة. محاكاة افتراضية بمستوى المقرر لم تُراجَع مع الكتاب أو الأستاذ.</p></div></div></main>
+<script>
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+var LQ=[['HCl','HCl dilué · HCl مخفف'],['NaOH','NaOH dilué · NaOH مخفف'],['CuSO4','CuSO₄'],['FeSO4','FeSO₄'],['FeCl3','FeCl₃'],['NaCl','NaCl'],['AgNO3','AgNO₃'],['BaCl2','BaCl₂'],['Eau','Eau · ماء'],['BBT','BBT · أزرق البروموتيمول'],['PHPH','Phénolphtaléine · الفينول فتالين'],['Chaux','Eau de chaux · ماء الجير']];
+var SO=[['Zn','Zinc · زنك'],['Mg','Magnésium · مغنيزيوم'],['Fe','Fer · حديد'],['Cu','Cuivre · نحاس'],['CaCO3','CaCO₃ · كربونات الكالسيوم'],['Na','Sodium (très petit morceau) · صوديوم']];
+var TS=[['pop','Test à l\'allumette (gaz recueilli) · اختبار عود الثقاب'],['lime','Gaz dans l\'eau de chaux · الغاز في ماء الجير'],['near','Flamme près du flacon · لهب قرب الدورق'],['mgb','Brûler un ruban de Mg · احرق شريط Mg'],['eth','Brûler de l\'éthanol · احرق الإيثانول'],['ext','Éteindre (couvercle) · أطفئ']];
+function mk(id,arr,f){var h='';arr.forEach(function(a){h+='<button data-k="'+a[0]+'">'+a[1]+'</button>'});$(id).innerHTML=h;$(id).querySelectorAll('button').forEach(function(b){b.onclick=function(){f(b.dataset.k)}})}
+var S={c:{},gog:0,gas:0,h2:0,co2:0,T:20,Tt:20,ppt:null,pc:0,msg:null,ev:{},flame:0,eth:0,boom:0,spill:0,fl:[0,0,0,0],used:{}};
+function n(k){return S.c[k]||0}
+function tot(){var t=0;for(var k in S.c)t+=S.c[k];return t}
+function say(t,m){S.msg={t:t,m:m}}
+function reset(){S.c={};S.gas=0;S.h2=0;S.co2=0;S.Tt=20;S.ppt=null;S.pc=0;S.flame=0;S.eth=0;S.boom=0;S.spill=0;S.msg=null;S.used={}}
+$('cl').onclick=reset;$('gb').onclick=function(){S.gog=S.gog?0:1;$('gb').innerHTML=S.gog?'Lunettes : oui · النظارات: نعم':'Lunettes : non · النظارات: لا';if(S.gog)S.fl[0]=1};
+function flash(w){S.boom=14;$('fx2').textContent=w}
+function add(k){
+ if(S.boom>0&&0)return;
+ var solid=SO.some(function(a){return a[0]==k});
+ if(tot()>=8){S.spill=1;say('bad',"Débordement : le flacon est plein (8 portions max). Ne remplis jamais un flacon à ras bord : tu perds de la matière et tu risques des projections. Nettoie et recommence avec moins. · فاض الدورق: لا تملأه حتى الحافة. نظّف وأعد بكمية أقل.");return}
+ S.c[k]=n(k)+1;S.fl[1]=1;S.spill=0;
+ // sodium
+ if(k=='Na'){
+  if(n('HCl')>0){flash('EXPLOSION · انفجار');say('bad',"Erreur : le sodium dans un acide réagit beaucoup plus violemment qu'avec l'eau. Jamais de sodium avec un acide. Le sodium se manipule seulement avec l'eau, en très petite quantité, derrière un écran et avec des lunettes. · خطأ: الصوديوم مع حمض تفاعله عنيف جدا. يستعمل فقط مع الماء وبكمية صغيرة جدا ونظارات.");S.Tt=50;S.gas=14;S.h2=1;return}
+  if(n('Na')>1){flash('PROJECTION · قذف');S.gas=20;S.h2=1;S.Tt=55;say('bad',"Trop de sodium : la réaction est trop vive, ça projette de la soude et peut enflammer le dihydrogène. Une seule très petite portion, jamais plus. · كمية كبيرة من الصوديوم: تفاعل عنيف وقذف. حصة صغيرة جدا فقط.");S.fl[2]=1;return}
+  if(n('Eau')>0){S.gas=14;S.h2=1;S.Tt=34;S.fl[2]=1;if(!S.gog){flash('PROJECTION · قذف');say('bad',"Sans lunettes : une goutte de soude projetée dans l'œil est grave. Mets toujours les lunettes avant de commencer. · بدون نظارات: قطرة من الصودا في العين خطيرة. ضع النظارات دائما.");return}
+   say('ok',"Démonstration virtuelle : le sodium glisse sur l'eau, dégage du dihydrogène, la solution devient basique (la phénolphtaléine la rosirait). 2Na + 2H₂O → 2Na⁺ + 2OH⁻ + H₂. Réaction vive, réservée à l'enseignant dans la réalité. · عرض افتراضي: الصوديوم ينزلق على الماء ويحرر ثنائي الهيدروجين ويصبح المحلول أساسيا. 2Na + 2H₂O → 2Na⁺ + 2OH⁻ + H₂. تفاعل عنيف ينجزه الأستاذ فقط.");return}
+  say('info',"Le sodium n'est pas utilisé seul. Ajoute d'abord de l'eau. · لا يستعمل الصوديوم وحده. أضف الماء أولا.");return}
+ // metals + acid
+ var met=['Zn','Mg','Fe'].filter(function(m){return n(m)>0})[0];
+ if((k=='HCl'||['Zn','Mg','Fe'].indexOf(k)>-1)&&met&&n('HCl')>0){S.gas=met=='Mg'?16:met=='Zn'?12:8;S.h2=1;S.Tt=Math.max(S.Tt,met=='Mg'?38:28);S.fl[2]=1;
+  var eq={Zn:'Zn + 2H⁺ → Zn²⁺ + H₂',Mg:'Mg + 2H⁺ → Mg²⁺ + H₂',Fe:'Fe + 2H⁺ → Fe²⁺ + H₂'}[met];
+  say('ok',"Des bulles se forment : le métal est attaqué par l'acide et dégage du dihydrogène. "+eq+". Pour identifier le gaz : recueille-le puis approche une allumette (test de l'allumette). Jamais de flamme près du flacon. · تتكون فقاعات: الفلز يُهاجم بالحمض ويتحرر ثنائي الهيدروجين. "+eq+". للتعرف عليه اجمعه ثم قرّب عود ثقاب. لا لهب قرب الدورق.");return}
+ if(k=='Cu'&&n('HCl')>0||k=='HCl'&&n('Cu')>0&&!met){say('info',"Pas de réaction visible : le cuivre n'est pas attaqué par l'acide chlorhydrique dilué. Tous les métaux ne réagissent pas avec les acides. · لا يوجد تفاعل: النحاس لا يتفاعل مع حمض الهيدروكلوريك المخفف. ليست كل الفلزات تتفاعل مع الأحماض.");return}
+ if((k=='CaCO3'||k=='HCl')&&n('CaCO3')>0&&n('HCl')>0){S.gas=12;S.co2=1;S.fl[2]=1;say('ok',"Effervescence : du dioxyde de carbone se dégage. CaCO₃ + 2H⁺ → Ca²⁺ + CO₂ + H₂O. Fais passer le gaz dans l'eau de chaux : elle se trouble. · فوران: يتحرر ثنائي أكسيد الكربون. CaCO₃ + 2H⁺ → Ca²⁺ + CO₂ + H₂O. مرّر الغاز في ماء الجير فيتعكر.");return}
+ // neutralisation
+ if(n('HCl')>0&&n('NaOH')>0&&(k=='HCl'||k=='NaOH')){S.Tt=Math.max(S.Tt,26);S.fl[2]=1}
+ // precipitates
+ var base=n('NaOH')-n('HCl');
+ var ion=n('CuSO4')>0?'cu':n('FeCl3')>0?'f3':n('FeSO4')>0?'f2':null;
+ if(ion&&base>0&&n('NaOH')>0){S.ppt=ion=='cu'?'#4a7bd8':ion=='f2'?'#7aa56a':'#b0612b';S.pc=Math.min(60,20*base);S.fl[2]=1;S.fl[3]=1;
+  var t={cu:["Précipité bleu : ions Cu²⁺. Cu²⁺ + 2OH⁻ → Cu(OH)₂","راسب أزرق: أيونات Cu²⁺."],f2:["Précipité vert : ions Fe²⁺. Fe²⁺ + 2OH⁻ → Fe(OH)₂","راسب أخضر: أيونات Fe²⁺."],f3:["Précipité rouille (brun-orangé) : ions Fe³⁺. Fe³⁺ + 3OH⁻ → Fe(OH)₃","راسب بني محمر: أيونات Fe³⁺."]}[ion];say('ok',t[0]+" · "+t[1]);return}
+ if(n('NaOH')>0&&n('HCl')>0&&ion&&base<=0&&(k=='NaOH'||k=='HCl')){say('info',"Pas de précipité : l'acide a neutralisé la soude (H⁺ + OH⁻ → H₂O). Il faut plus de NaOH que d'HCl. · لا راسب: الحمض عادل الصودا. يجب NaOH أكثر من HCl.");return}
+ var cl=n('FeCl3')+n('NaCl')+n('HCl')>0,so=n('CuSO4')+n('FeSO4')>0;
+ if(n('AgNO3')>0&&cl&&(k=='AgNO3'||k=='FeCl3'||k=='NaCl'||k=='HCl')){S.ppt='#f4f4f4';S.pc=36;S.fl[3]=1;S.fl[2]=1;say('ok',"Précipité blanc qui noircit à la lumière : ions chlorure Cl⁻. Ag⁺ + Cl⁻ → AgCl. · راسب أبيض يسودّ بالضوء: أيونات الكلورور Cl⁻. Ag⁺ + Cl⁻ → AgCl.");return}
+ if(n('BaCl2')>0&&so&&(k=='BaCl2'||k=='CuSO4'||k=='FeSO4')){S.ppt='#f4f4f4';S.pc=36;S.fl[3]=1;S.fl[2]=1;say('ok',"Précipité blanc : ions sulfate SO₄²⁻. Ba²⁺ + SO₄²⁻ → BaSO₄. · راسب أبيض: أيونات الكبريتات SO₄²⁻. Ba²⁺ + SO₄²⁻ → BaSO₄.");return}
+ if(k=='BBT'||k=='PHPH'){say('info',"Indicateur coloré ajouté : sa couleur dépend de l'acidité. BBT : jaune en acide, vert neutre, bleu en base. Phénolphtaléine : incolore sauf en milieu basique (rose). · الكاشف يتغير لونه حسب الحموضة.");return}
+ if(k=='HCl'||k=='NaOH'){say('info',"Ajouté. Ajoute maintenant un second réactif. Attention : on ajoute toujours l'acide dans l'eau, jamais l'inverse avec un acide concentré. · أضيف. أضف الآن مادة ثانية.");return}
+ say('info',"Ajouté dans le flacon. Combine avec un autre réactif et observe. · أُضيف للدورق. اجمعه مع مادة أخرى ولاحظ.");
+}
+mk('rl',LQ,add);mk('rs',SO,add);
+mk('rt',TS,function(k){
+ if(k=='pop'){S.fl[3]=S.h2&&S.gas>0?1:S.fl[3];if(S.h2&&S.gas>0){if(!S.gog){flash('POP !');say('bad',"Sans lunettes : même un petit « pop » demande des lunettes. Mets-les. · بدون نظارات. ضعها.");return}flash('POP !');S.used.pop=1;say('ok',"Petite détonation « pop » : c'est le test du dihydrogène. 2H₂ + O₂ → 2H₂O. · فرقعة صغيرة: هذا اختبار ثنائي الهيدروجين. 2H₂ + O₂ → 2H₂O.");S.h2=0}else say('info',"Pas de dihydrogène à tester maintenant. · لا يوجد ثنائي الهيدروجين للاختبار.")}
+ if(k=='lime'){if(S.co2&&S.gas>0){S.ppt='#e9e9e9';S.pc=28;S.fl[3]=1;say('ok',"L'eau de chaux se trouble : le gaz est du CO₂. Ca²⁺ + 2OH⁻ + CO₂ → CaCO₃ + H₂O. · ماء الجير يتعكر: الغاز هو CO₂.")}else say('info',"Pas de CO₂ à tester. Fais réagir CaCO₃ avec HCl. · لا يوجد CO₂. اجعل CaCO₃ يتفاعل مع HCl.")}
+ if(k=='near'){if(S.gas>0&&S.h2){flash('DÉTONATION · فرقعة قوية');S.eth=0;say('bad',"Erreur grave : flamme près du flacon pendant le dégagement de H₂. Le mélange dihydrogène-air peut exploser et casser la verrerie. Il faut éloigner toute flamme, recueillir un peu de gaz dans un tube à essai, puis le tester à distance. · خطأ خطير: لهب قرب الدورق أثناء تحرر H₂ قد يسبب انفجارا. ابعد اللهب واجمع الغاز في أنبوب واختبره بعيدا.")}else say('info',"Pas de gaz inflammable ici. Reste prudent : la flamme se tient loin des flacons. · لا غاز قابل للاشتعال هنا. أبعد اللهب عن الدوارق.")}
+ if(k=='mgb'){if(!S.gog){flash('ÉBLOUISSEMENT · انبهار');say('bad',"Sans lunettes : la flamme du magnésium est très éblouissante. Ne la regarde pas directement et porte des lunettes. · بدون نظارات: ضوء Mg ساطع جدا. لا تنظر إليه مباشرة.");return}S.flame=14;S.fl[2]=1;S.fl[3]=1;S.Tt=Math.max(S.Tt,25);say('ok',"Combustion du magnésium : flamme blanche éclatante et poudre blanche d'oxyde de magnésium. 2Mg + O₂ → 2MgO. C'est une oxydation. · احتراق المغنيزيوم: لهب أبيض ساطع ومسحوق أبيض MgO. 2Mg + O₂ → 2MgO.")}
+ if(k=='eth'){if(S.eth){say('bad',"Erreur : ne verse pas d'éthanol sur une flamme. Éteins avec le couvercle. · لا تصب الإيثانول على لهب. أطفئ بالغطاء.");flash('FEU · حريق');return}S.eth=1;S.fl[2]=1;S.fl[3]=1;say('ok',"Combustion de l'éthanol : flamme bleu pâle, buée et CO₂. C₂H₆O + 3O₂ → 2CO₂ + 3H₂O. Éteins avec un couvercle. · احتراق الإيثانول: لهب أزرق باهت. C₂H₆O + 3O₂ → 2CO₂ + 3H₂O. أطفئ بالغطاء.")}
+ if(k=='ext'){S.eth=0;S.flame=0;say('info',"Éteint : sans dioxygène, la combustion s'arrête. · انطفأ: بدون ثنائي الأكسجين يتوقف الاحتراق.")}
+});
+function liqCol(){var a=n('HCl'),b=n('NaOH'),col='#cfe8ff';
+ if(n('CuSO4'))col='#59a8ff';else if(n('FeCl3'))col='#e3b64a';else if(n('FeSO4'))col='#c4dfa8';
+ if(!n('CuSO4')&&!n('FeCl3')&&!n('FeSO4')){var d=a-b;if(n('BBT'))col=d>0?'#e6d73a':d==0?'#3aa876':'#2f64d0';else if(n('PHPH')&&d<0)col='#e0489b'}
+ if(n('Na')&&n('Eau')&&n('PHPH'))col='#e0489b';return col}
+function tick(){var t=tot(),h=Math.min(1,t/8)*140;
+ $('lq').setAttribute('y',290-h);$('lq').setAttribute('height',h+2);$('lq').setAttribute('fill',liqCol());$('lq').setAttribute('opacity',t?0.85:0);
+ $('pp').setAttribute('fill',S.ppt||'#fff');$('pp').setAttribute('height',S.ppt?S.pc/1.1:0);$('pp').setAttribute('y',290-(S.ppt?S.pc/1.1:0));
+ if(S.T<S.Tt)S.T=Math.min(S.Tt,S.T+2);else S.T=Math.max(20,S.T-0.5);if(S.Tt>20)S.Tt=Math.max(20,S.Tt-0.6);
+ $('tt').textContent=Math.round(S.T)+'°C';var mh=20+(S.T-20)*2.2;$('mc').setAttribute('y',270-mh);$('mc').setAttribute('height',mh);
+ var b=$('bb');b.innerHTML='';if(S.gas>0){for(var i=0;i<Math.min(12,S.gas);i++){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',140+Math.random()*140);c.setAttribute('cy',290-Math.random()*h);c.setAttribute('r',1.5+Math.random()*3);c.setAttribute('fill','#fff');c.setAttribute('opacity','.85');b.appendChild(c)}S.gas-=1}
+ var fl=S.flame>0||S.eth;$('fm').setAttribute('opacity',fl?0.95:0);$('fm').setAttribute('fill',S.eth?'#6aa8ff':'#fffbe0');if(S.flame>0)S.flame--;
+ $('fb').setAttribute('r',S.boom>0?60:0);if(S.boom>0){S.boom--;if(!S.boom)$('fx2').textContent=''}
+ var f=S.fl,li=$('st').children,cu=-1;f[0]=S.gog?1:f[0];for(var i=0;i<4;i++){li[i].className=f[i]?'dn':'';if(!f[i]&&cu<0){cu=i;li[i].className='cur'}}}
+setInterval(tick,350);tick();
+window.__fb=function(){if(!S.gog&&tot()==0)return{t:'info',m:"Avant tout : mets les lunettes de protection (bouton sous le flacon). Les réactifs peuvent éclabousser. · قبل كل شيء ضع نظارات الوقاية. المواد قد تتطاير."};
+ if(!S.gog&&S.msg&&S.msg.t=='ok')return{t:'info',m:"Tu n'as pas mis les lunettes : mets-les avant d'aller plus loin. "+S.msg.m};
+ return S.msg}
+</script><script type="module">
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+try{
+var host=document.getElementById('c3'),W=Math.min(host.getBoundingClientRect().width||340,window.innerWidth-28),Hh=320;
+var r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});if(!r.getContext())throw 1;
+r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(W,Hh,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(r.domElement);r.domElement.style.touchAction='none';r.domElement.style.width='100%';r.domElement.style.height='100%';r.domElement.style.display='block';
+var sc=new THREE.Scene();sc.background=new THREE.Color(0xdfe7f5);sc.fog=new THREE.Fog(0xdfe7f5,12,26);
+var cam=new THREE.PerspectiveCamera(42,W/Hh,0.1,60);cam.position.set(0,3.4,9.6);
+var ct=new OrbitControls(cam,r.domElement);ct.target.set(0,1.5,0);ct.enableDamping=true;ct.minDistance=4;ct.maxDistance=13;ct.maxPolarAngle=Math.PI/2.05;ct.update();
+sc.add(new THREE.HemisphereLight(0xffffff,0xb9c4d8,0.85));
+var dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(4,8,5);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);dl.shadow.camera.left=-6;dl.shadow.camera.right=6;dl.shadow.camera.top=6;dl.shadow.camera.bottom=-6;sc.add(dl);
+var tb=new THREE.Mesh(new THREE.BoxGeometry(12,0.4,7),new THREE.MeshStandardMaterial({color:0xc9b99a,roughness:.8}));tb.position.y=-0.2;tb.receiveShadow=true;sc.add(tb);
+function prof(h){var p=[];var n=14;for(var i=0;i<=n;i++){var y=h*i/n;p.push(new THREE.Vector2(y<=2.2?1.4-1.0*(y/2.2):0.4,y))}return p}
+var glassPts=[new THREE.Vector2(0.02,0.0),new THREE.Vector2(1.4,0.0),new THREE.Vector2(0.42,2.2),new THREE.Vector2(0.42,3.1),new THREE.Vector2(0.5,3.2)];
+var gl=new THREE.Mesh(new THREE.LatheGeometry(glassPts,40),new THREE.MeshPhongMaterial({color:0xcfe8ff,transparent:true,opacity:.28,shininess:120,specular:0xffffff,side:THREE.DoubleSide,depthWrite:false}));gl.position.y=0.02;gl.castShadow=true;sc.add(gl);
+var lmat=new THREE.MeshPhongMaterial({color:0xcfe8ff,transparent:true,opacity:.88,shininess:80,side:THREE.DoubleSide});
+var lq=new THREE.Mesh(new THREE.LatheGeometry(prof(0.1),32),lmat);lq.position.y=0.05;sc.add(lq);var lh=-1;
+var pm=new THREE.MeshPhongMaterial({color:0xffffff}),pp=new THREE.Mesh(new THREE.CylinderGeometry(1.32,1.32,1,32),pm);pp.position.y=0.06;pp.visible=false;sc.add(pp);
+var bm=new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.75,shininess:100}),bs=[];for(var i=0;i<46;i++){var b=new THREE.Mesh(new THREE.SphereGeometry(1,8,6),bm);b.visible=false;b.userData={t:0};sc.add(b);bs.push(b)}
+var th=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,3,12),new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.5}));th.position.set(-2.6,1.5,0);th.castShadow=true;sc.add(th);
+var mc=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,1,10),new THREE.MeshBasicMaterial({color:0xd03030}));mc.position.set(-2.6,0.5,0);sc.add(mc);
+var cap=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.6,0.25,20),new THREE.MeshStandardMaterial({color:0x777f8f}));cap.position.set(2.7,0.12,0.4);cap.castShadow=true;sc.add(cap);
+var fm=new THREE.MeshBasicMaterial({color:0xffe9a0,transparent:true,opacity:.9}),fl=new THREE.Mesh(new THREE.ConeGeometry(0.32,1.2,14),fm);fl.position.set(2.7,0.85,0.4);fl.visible=false;sc.add(fl);
+var fli=new THREE.PointLight(0xffd070,0,8);fli.position.set(2.7,1.2,0.4);sc.add(fli);
+var bo=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),new THREE.MeshBasicMaterial({color:0xffc040,transparent:true,opacity:.7}));bo.visible=false;bo.position.set(0,1.6,0);sc.add(bo);
+var bi=new THREE.PointLight(0xffa020,0,14);bi.position.set(0,2,0);sc.add(bi);
+function frame(){
+ var S=window.S;if(!S){return}
+ var t=tot(),hy=Math.min(1,t/8)*2.0;
+ if(Math.abs(hy-lh)>0.01){lq.geometry.dispose();lq.geometry=new THREE.LatheGeometry(prof(Math.max(hy,0.001)),32);lh=hy}
+ lq.visible=t>0;lmat.color.set(liqCol());
+ var ph=S.ppt?S.pc/1.1/90:0;pp.visible=!!S.ppt;if(S.ppt){pm.color.set(S.ppt);pp.scale.y=Math.max(0.05,ph*1.6);pp.position.y=0.05+pp.scale.y/2}
+ var Tm=Math.max(0,(S.T-20)/40);mc.scale.y=0.4+Tm*2.4;mc.position.y=0.05+mc.scale.y/2;
+ // bubbles
+ if(S.gas>0){var k=0;for(var i=0;i<bs.length&&k<2;i++){var b=bs[i];if(!b.visible){var a=Math.random()*6.28,rr=Math.random()*0.8;b.position.set(Math.cos(a)*rr,0.15,Math.sin(a)*rr);var sz=0.04+Math.random()*0.07;b.scale.setScalar(sz);b.visible=true;k++}}}
+ bs.forEach(function(b){if(b.visible){b.position.y+=0.045;b.position.x+=(Math.random()-.5)*0.01;if(b.position.y>Math.max(hy,0.3)+0.05)b.visible=false}});
+ var fire=!!(S.flame>0||S.eth);fl.visible=fire;if(fire){fm.color.set(S.eth?0x7ab0ff:0xfffbe8);var f=1+Math.random()*0.35;fl.scale.set(1+Math.random()*.15,f,1+Math.random()*.15);fl.position.y=0.25+0.6*f;fli.intensity=S.eth?1.2:4;fli.color.set(S.eth?0x7ab0ff:0xffffff)}else fli.intensity=0;
+ var bm2=S.boom>0;bo.visible=bm2;bi.intensity=bm2?8:0;if(bm2){var s=0.6+(14-S.boom)*0.18;bo.scale.setScalar(s);bo.material.opacity=Math.max(0,S.boom/14*.7)}
+ ct.update();r.render(sc,cam)}
+window.__frame=frame;window.__dbg=function(){return JSON.stringify({v:fl.visible,fire:(S.flame>0||S.eth),cap:cap.visible})};
+(function loop(){frame();requestAnimationFrame(loop)})();
+addEventListener('resize',function(){var w=Math.min(host.getBoundingClientRect().width,innerWidth-28);r.setSize(w,Hh,false);cam.aspect=w/Hh;cam.updateProjectionMatrix()});
+window.__ok3d=1;
+}catch(e){document.getElementById('c3').style.display='none';document.getElementById('sc').style.display='';}
+</script><script src="./lab.js"></script><script>LabKit.init({id:'bench_chem3d',fb:function(){return window.__fb()},quiz:[{q:"Le zinc dans l'acide chlorhydrique dégage un gaz. Lequel et comment l'identifier ? · الزنك في حمض الهيدروكلوريك يحرر غازا. ما هو وكيف نتعرف عليه؟",o:["H₂, petit « pop » à l'allumette · H₂ وفرقعة عند عود الثقاب","CO₂, trouble l'eau de chaux · CO₂ يعكر ماء الجير"],a:0,why:"Un métal attaqué par un acide dégage du dihydrogène. · الفلز يحرر ثنائي الهيدروجين مع الحمض.",hint:"Essaie Zn + HCl puis le test à l'allumette. · جرّب Zn + HCl."},{q:"Un précipité vert avec NaOH indique : · راسب أخضر مع NaOH يدل على:",o:["Fe²⁺","Cu²⁺"],a:0,why:"Cu²⁺ donne un précipité bleu, Fe³⁺ un précipité rouille. · Cu²⁺ أزرق وFe³⁺ بني محمر.",hint:"Compare avec les trois solutions. · قارن بين المحاليل الثلاثة."}],title:'مختبر الكيمياء · Paillasse de chimie'});</script><script src="./ui.js"></script></body></html>
