@@ -1,0 +1,35 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Génétique | SVT</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css"></head><body>
+<header><a href="./lab.html">← Laboratoire · → المختبر</a><h1>Croisement monohybride (Mendel) · التزاوج أحادي الصفة (مندل)</h1><p>Choisis les génotypes des parents, remplis l'échiquier et compare avec un tirage. · اختر الطرز الوراثية للأبوين وأكمل شبكة التزاوج وقارنها بسحب عشوائي.</p></header>
+<main><div class="grid"><div class="card"><h2>Parent 1 · الأب 1</h2><div class="seg" id="p1"><button data-v="AA">AA</button><button data-v="Aa" class="on">Aa</button><button data-v="aa">aa</button></div>
+<h2 style="margin-top:10px">Parent 2 · الأب 2</h2><div class="seg" id="p2"><button data-v="AA">AA</button><button data-v="Aa" class="on">Aa</button><button data-v="aa">aa</button></div>
+<p class="note">A : graine jaune (dominant) · a : graine verte (récessif) · A: بذرة صفراء (سائد) · a: بذرة خضراء (متنح)</p>
+<div class="seg" style="margin-top:8px" id="md"><button data-v="show" class="on">Je regarde · أشاهد</button><button data-v="play">Je complète · أُكمل</button></div>
+<div id="pun" style="margin-top:10px"></div><div class="seg" style="margin-top:8px"><button id="chk" style="display:none">Vérifier · تحقق</button></div></div>
+<div class="card"><div class="res" id="res"></div><h2 style="margin-top:14px">Tirage de 100 descendants · سحب 100 فرد</h2><div class="seg"><button id="rnd" class="on">Tirer au sort · سحب عشوائي</button></div><div id="bars" style="margin-top:8px"></div><p class="note">Contenu d'entraînement, non vérifié avec le manuel ou l'enseignant. · محتوى تدريبي لم يُراجَع مع الكتاب المدرسي أو الأستاذ.</p></div></div></main>
+<script>
+var $=function(i){return document.getElementById(i)};function P(a,b){return a+' · '+b}
+var g1='Aa',g2='Aa',mode='show',pick=[null,null,null,null];
+function gam(g){return g=='AA'?['A','A']:g=='aa'?['a','a']:['A','a']}
+function norm(x,y){return x==y?x+y:'Aa'}
+function cells(){var a=gam(g1),b=gam(g2);return[norm(a[0],b[0]),norm(a[0],b[1]),norm(a[1],b[0]),norm(a[1],b[1])]}
+function ph(g){return g.indexOf('A')>=0}
+function dot(g,sz){return '<span style="display:inline-block;width:'+sz+'px;height:'+sz+'px;border-radius:50%;background:'+(ph(g)?'#f2c81c':'#5aa84a')+';border:2px solid #13294f;vertical-align:middle"></span>'}
+function render(){var a=gam(g1),b=gam(g2),c=cells(),h='<table class="lkt" style="margin:auto"><tr><th></th><th>'+b[0]+'</th><th>'+b[1]+'</th></tr>';
+ for(var r=0;r<2;r++){h+='<tr><th>'+a[r]+'</th>';for(var k=0;k<2;k++){var i=r*2+k;
+  if(mode=='show')h+='<td style="font-size:15px;padding:10px">'+c[i]+'<br>'+dot(c[i],18)+'</td>';
+  else h+='<td style="padding:6px"><select data-i="'+i+'" class="pk"><option value="">?</option><option>AA</option><option>Aa</option><option>aa</option></select></td>'}h+='</tr>'}
+ $('pun').innerHTML=h+'</table>';
+ document.querySelectorAll('.pk').forEach(function(s){s.value=pick[+s.dataset.i]||'';s.onchange=function(){pick[+s.dataset.i]=s.value||null;s.style.background='';fb=null}});
+ $('chk').style.display=mode=='play'?'':'none';
+ var n={AA:0,Aa:0,aa:0};c.forEach(function(x){n[x]++});var y=n.AA+n.Aa;
+ $('res').innerHTML='<div>'+P('Gamètes du parent 1 :','أمشاج الأب 1 :')+' <b>'+a.join(' , ')+'</b></div><div>'+P('Gamètes du parent 2 :','أمشاج الأب 2 :')+' <b>'+b.join(' , ')+'</b></div><div style="margin-top:8px">'+P('Génotypes :','الطرز الوراثية :')+' <b>'+n.AA+' AA : '+n.Aa+' Aa : '+n.aa+' aa</b></div><div>'+P('Phénotypes :','الطرز الشكلية :')+' <b>'+P((y*25)+' % jaunes , '+((4-y)*25)+' % vertes',(y*25)+' % صفراء ، '+((4-y)*25)+' % خضراء')+'</b></div>';
+ window.__m={g1:g1,g2:g2,y:y,c:c};$('bars').innerHTML=''}
+var fb=null;
+function bind(id,f){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.className=''});b.className='on';f(b.dataset.v);pick=[null,null,null,null];fb=null;render()}})}
+bind('p1',function(v){g1=v});bind('p2',function(v){g2=v});bind('md',function(v){mode=v});
+$('chk').onclick=function(){var c=cells(),bad=0,empty=0;document.querySelectorAll('.pk').forEach(function(s){var i=+s.dataset.i;if(!pick[i]){empty++;s.style.background='#fff3cd';return}var ok=pick[i]==c[i];if(!ok)bad++;s.style.background=ok?'#d6f5df':'#fde0e0'});
+ fb=empty?{t:'info',m:P('Complète les 4 cases avant de vérifier.','أكمل الخانات الأربع قبل التحقق.')}:bad?{t:'bad',m:P(bad+' case(s) fausse(s). Chaque case = un gamète du parent 1 + un gamète du parent 2 (écris A avant a).','خانات خاطئة: '+bad+'. كل خانة = مشيج من الأب 1 + مشيج من الأب 2 (اكتب A قبل a).')}:{t:'ok',m:P('Bravo, l\'échiquier est correct !','أحسنت، شبكة التزاوج صحيحة!')}};
+$('rnd').onclick=function(){var c=cells(),y=0;for(var i=0;i<100;i++){if(ph(c[Math.floor(Math.random()*4)]))y++}
+ var th=window.__m.y*25;$('bars').innerHTML='<div>'+P('Jaunes','صفراء')+' : <b>'+y+'</b> ('+P('théorie','النظري')+' '+th+')</div><div style="background:#eee;border-radius:8px;height:16px"><div style="width:'+y+'%;background:#f2c81c;height:16px;border-radius:8px"></div></div><div style="margin-top:6px">'+P('Vertes','خضراء')+' : <b>'+(100-y)+'</b> ('+P('théorie','النظري')+' '+(100-th)+')</div><div style="background:#eee;border-radius:8px;height:16px"><div style="width:'+(100-y)+'%;background:#5aa84a;height:16px;border-radius:8px"></div></div><p class="note">'+P('Le hasard fait varier les résultats : les proportions théoriques ne sont respectées que sur de grands nombres.','الصدفة تغيّر النتائج: النسب النظرية لا تتحقق إلا مع أعداد كبيرة.')+'</p>'};
+render();
+</script><script src="./lab.js"></script><script>LabKit.init({id:'mendel',fb:function(){return fb},quiz:[{q:"Aa × Aa : quelle proportion de graines vertes ? · Aa × Aa : ما نسبة البذور الخضراء؟",o:["0 %", "25 %", "50 %", "75 %"],a:1,why:"Seul le génotype aa est vert : 1 case sur 4. · الطراز aa وحده أخضر: خانة من أربع.",hint:"Compte les cases aa dans l'échiquier : une seule sur quatre. · عُدّ خانات aa."},{q:"AA × aa : les descendants sont … · AA × aa: الأفراد الناتجون …",o:["tous Aa, tous jaunes · كلهم Aa صفراء", "moitié jaunes, moitié verts · نصفهم أصفر ونصفهم أخضر"],a:0,why:"Chaque descendant reçoit A d'un parent et a de l'autre : Aa, jaune (A est dominant). · كل فرد يتلقى A وa فهو Aa أصفر.",hint:"Un parent ne donne que A, l'autre que a : tous les descendants sont Aa. · أحد الأبوين يعطي A فقط والآخر a فقط."},{q:"Aa × aa : proportion de graines jaunes ? · Aa × aa: نسبة البذور الصفراء؟",o:["25 %", "50 %", "100 %"],a:1,why:"Deux cases Aa (jaunes) et deux cases aa (vertes). · خانتان Aa وخانتان aa.",hint:"Dessine l'échiquier : A/a en ligne, a/a en colonne. · ارسم الشبكة."}],title:'Croisement monohybride'});</script><script src="./ui.js"></script></body></html>

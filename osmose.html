@@ -1,0 +1,46 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Osmose | SVT</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css"></head><body>
+<header><a href="./lab.html">← Laboratoire · → المختبر</a><h1>Osmose : cellule dans une solution · التناضح: خلية في محلول</h1><p>Fais varier la concentration et observe l'eau entrer ou sortir. · غيّر التركيز ولاحظ دخول الماء وخروجه.</p></header>
+<main><div class="grid"><div class="card"><svg viewBox="0 0 420 270" id="sv"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2d6ae3"/></marker></defs>
+<rect x="0" y="0" width="420" height="270" rx="14" id="bg" fill="#e6f1fb"/><g id="cell"></g><g id="arrs"></g><text x="210" y="258" text-anchor="middle" font-size="13" fill="#13294f" id="cap"></text></svg></div>
+<div class="card"><h2>Type de cellule · نوع الخلية</h2><div class="seg" id="tp"><button data-v="v" class="on">Cellule végétale · خلية نباتية</button><button data-v="a">Globule rouge · كرية دموية حمراء</button></div>
+<h2 style="margin-top:12px">Concentration de la solution (cellule = 1,0) · تركيز المحلول (الخلية = 1,0)</h2><input type="range" id="c" min="0" max="2" step="0.1" value="1"><div id="cv" style="text-align:center;font-weight:700"></div>
+<div class="seg" style="margin-top:8px" id="pre"><button data-v="0">Eau distillée · ماء مقطر</button><button data-v="1">Isotonique · متساوي التوتر</button><button data-v="1.8">Très salée · مالحة جدا</button></div>
+<div class="res" style="margin-top:14px" id="res"></div><p class="note">Contenu d'entraînement, non vérifié avec le manuel ou l'enseignant. · محتوى تدريبي لم يُراجَع مع الكتاب المدرسي أو الأستاذ.</p></div></div></main>
+<script>
+var $=function(i){return document.getElementById(i)};function P(a,b){return a+' · '+b}
+var typ='v',cur=1,tgt=1;
+function target(C){return C<=1?1+0.12*(1-C):1-0.3*(C-1)}
+function state(){var C=+$('c').value,v=target(C);return{C:C,v:v}}
+function wob(cx,cy,r,amp,n,ph){var d='';for(var i=0;i<=72;i++){var a=i/72*Math.PI*2,rr=r+amp*Math.sin(a*n+ph);d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return d+'Z'}
+var ph=0;
+function draw(){ph+=0.05;var C=+$('c').value,g='',a='';var bg=$('bg');bg.setAttribute('fill',C<0.9?'#dff1fb':C>1.1?'#f6e7c8':'#e6f1fb');
+ if(typ=='v'){var wall=cur>1?1+(cur-1)*0.5:1,pr=cur>1?wall:cur,W=150*wall,H=100*wall;
+  g+='<rect x="'+(210-W/2)+'" y="'+(125-H/2)+'" width="'+W+'" height="'+H+'" rx="14" fill="none" stroke="#2f8f4e" stroke-width="7"/>';
+  var pw=150*pr-8,ph2=100*pr-8;g+='<rect x="'+(210-pw/2)+'" y="'+(125-ph2/2)+'" width="'+pw+'" height="'+ph2+'" rx="'+(12*pr)+'" fill="#d7f0dc" stroke="#13294f" stroke-width="2"/>';
+  g+='<ellipse cx="210" cy="125" rx="'+(pw*0.32)+'" ry="'+(ph2*0.3)+'" fill="#bfe3f5" stroke="#6aa6d6"/><circle cx="'+(210-pw*0.4)+'" cy="'+(125-ph2*0.22)+'" r="6" fill="#7a5aa6"/>';
+  g+='<text x="'+(210+pw*0.0)+'" y="'+(125+4)+'" text-anchor="middle" font-size="11" fill="#13294f">'+P('vacuole','فجوة')+'</text>';
+  g+='<text x="'+(210+W/2+4)+'" y="'+(125-H/2+10)+'" font-size="10" fill="#2f8f4e">'+P('paroi','جدار')+'</text>';
+ }else{var r=52*cur,amp=cur<0.85?(0.85-cur)*28:0;
+  if(+$('c').value<0.4){g+='<path d="'+wob(210,125,r*1.0,3,5,ph)+'" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="6 6"/><text x="210" y="130" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">'+P('éclate !','تنفجر!')+'</text>'}
+  else{g+='<path d="'+wob(210,125,r,amp,9,0)+'" fill="#e7776b" stroke="#8e2a22" stroke-width="3"/><circle cx="210" cy="125" r="'+(r*0.3)+'" fill="#c95a4f" opacity=".6"/>'}}
+ $('cell').innerHTML=g;
+ var d=C<0.95?1:C>1.05?-1:0,n=d?4:0;for(var i=0;i<n;i++){var ang=i/n*Math.PI*2+0.4,R1=110,R2=84,x1=210+R1*Math.cos(ang),y1=125+R1*Math.sin(ang)*0.8,x2=210+R2*Math.cos(ang),y2=125+R2*Math.sin(ang)*0.8;if(d<0){var t=x1;x1=x2;x2=t;t=y1;y1=y2;y2=t}
+  a+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#2d6ae3" stroke-width="3" marker-end="url(#ah)" stroke-dasharray="6 4" stroke-dashoffset="'+(-ph*30)+'"/>'}
+ $('arrs').innerHTML=a}
+function info(){var s=state(),C=s.C,v=target(C);$('cv').textContent='C = '+C.toFixed(1);var res;
+ var vp=(v*100).toFixed(0);
+ if(typ=='v'){if(C<0.95)res=P('Milieu hypotonique : l\'eau entre dans la vacuole (osmose). La cellule devient turgescente, la paroi la retient.','وسط ناقص التوتر: يدخل الماء إلى الفجوة (التناضح) فتنتفخ الخلية ويمنعها الجدار من الانفجار.');
+  else if(C>1.05)res=P('Milieu hypertonique : l\'eau sort de la vacuole. Le cytoplasme se rétracte et se décolle de la paroi : c\'est la plasmolyse.','وسط مفرط التوتر: يخرج الماء من الفجوة فينكمش الهيولى ويبتعد عن الجدار: إنه التبلزم.');
+  else res=P('Milieu isotonique : autant d\'eau entre que sort. Le volume ne change pas.','وسط متساوي التوتر: يدخل من الماء بقدر ما يخرج فلا يتغير الحجم.')}
+ else{if(C<0.4)res=P('Pas de paroi pour résister : le globule rouge gonfle puis éclate (hémolyse).','لا جدار يقاوم: تنتفخ الكرية الحمراء ثم تنفجر.');
+  else if(C<0.95)res=P('Milieu hypotonique : le globule rouge gonfle.','وسط ناقص التوتر: تنتفخ الكرية الحمراء.');
+  else if(C>1.05)res=P('Milieu hypertonique : le globule rouge perd de l\'eau et se ratatine (crénelé).','وسط مفرط التوتر: تفقد الكرية الماء وتنكمش وتصبح مسننة.');
+  else res=P('Milieu isotonique : le globule rouge garde sa forme.','وسط متساوي التوتر: تحافظ الكرية على شكلها.')}
+ $('res').innerHTML='<div>'+P('Volume de la cellule :','حجم الخلية :')+' <b>'+vp+' %</b></div><div style="margin-top:6px">'+res+'</div>';
+ $('cap').textContent=C<0.95?P('Hypotonique','ناقص التوتر'):C>1.05?P('Hypertonique','مفرط التوتر'):P('Isotonique','متساوي التوتر');
+ window.__s={C:C,v:v}}
+function loop(){var t=target(+$('c').value);cur+=(t-cur)*0.08;draw();requestAnimationFrame(loop)}
+$('c').oninput=info;document.querySelectorAll('#pre button').forEach(function(b){b.onclick=function(){$('c').value=b.dataset.v;info()}});
+document.querySelectorAll('#tp button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tp button').forEach(function(x){x.className=''});b.className='on';typ=b.dataset.v;info()}});
+info();loop();
+</script><script src="./lab.js"></script><script>LabKit.init({id:'osmose',fb:function(){var s=window.__s;if(!s)return null;if(typ=='a'&&s.C<0.4)return{t:'bad',m:P('Attention : sans paroi, la cellule animale ne résiste pas à l\'entrée d\'eau dans un milieu presque pur. Augmente la concentration.','انتبه: بدون جدار لا تقاوم الخلية الحيوانية دخول الماء في وسط شبه نقي. ارفع التركيز.')};if(typ=='v'&&s.C>1.5)return{t:'info',m:P('Plasmolyse forte. Si on remet la cellule dans l\'eau, elle peut redevenir turgescente (si elle est encore vivante).','تبلزم قوي. إذا أعدنا الخلية إلى الماء قد تنتفخ من جديد (إن كانت لا تزال حية).')};return null},quiz:[{q:"Une cellule végétale dans l'eau distillée : l'eau … · خلية نباتية في ماء مقطر: الماء …",o:["sort de la cellule · يخرج من الخلية", "entre dans la cellule · يدخل إلى الخلية"],a:1,why:"L'eau passe du milieu le moins concentré vers la vacuole, plus concentrée : la cellule devient turgescente. · ينتقل الماء نحو الفجوة الأكثر تركيزا فتنتفخ الخلية.",hint:"Pense au sens : l'eau va vers le milieu le plus concentré en solutés. · يتجه الماء نحو الوسط الأكثر تركيزا."},{q:"Dans une solution très salée, une cellule végétale subit … · في محلول مالح جدا تعاني الخلية النباتية من …",o:["la turgescence · الانتفاخ", "la plasmolyse · التبلزم"],a:1,why:"L'eau sort de la vacuole : le cytoplasme se décolle de la paroi. · يخرج الماء فينفصل الهيولى عن الجدار.",hint:"La turgescence a lieu quand l'eau entre, pas quand elle sort. · الانتفاخ يحدث عند دخول الماء."},{q:"Un globule rouge dans l'eau pure … · كرية دموية حمراء في ماء نقي …",o:["éclate · تنفجر", "reste intact · تبقى سليمة"],a:0,why:"Il n'a pas de paroi : il gonfle jusqu'à éclater (hémolyse). · لا جدار لها فتنتفخ حتى تنفجر.",hint:"Contrairement à la cellule végétale, il n'a pas de paroi rigide. · ليس لها جدار صلب."}],title:'Osmose',cols:[{l:'Cellule · الخلية'},{l:'C'},{l:'Volume (%) · الحجم (%)'},{l:'État · الحالة'}],x:1,y:2,row:function(){var s=window.__s;return[typ=='v'?'végétale':'animale',s.C.toFixed(1),(s.v*100).toFixed(0),s.C<0.95?'turgescente':s.C>1.05?'plasmolysée':'normale']}});</script><script src="./ui.js"></script></body></html>
