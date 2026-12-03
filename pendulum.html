@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pendule simple | المختبر</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css"></head><body>
+<header><a href="./lab.html">← المختبر</a><h1>Le pendule simple</h1><p>Étudie la période en changeant la longueur, la masse et l'angle. · دراسة دور النواس البسيط</p></header>
+<main><div class="grid"><div class="card"><svg viewBox="0 0 420 300"><line x1="140" y1="14" x2="280" y2="14" stroke="#5b6b88" stroke-width="6"/><line id="rod" x1="210" y1="14" x2="210" y2="200" stroke="#13294f" stroke-width="2"/><circle id="bob" cx="210" cy="200" r="14" fill="#e8780c" stroke="#13294f" stroke-width="2"/><path id="arc" d="" fill="none" stroke="#c9d4ea" stroke-dasharray="4 4"/></svg>
+<div class="seg" style="margin-top:6px" id="ctl"><button data-v="go" class="on">Lancer</button><button data-v="stop">Arrêter</button></div></div>
+<div class="card"><h2>Longueur l : <span id="lv"></span> m</h2><input type="range" id="L" min="0.2" max="1.5" step="0.05" value="0.8">
+<h2 style="margin-top:10px">Masse m : <span id="mv"></span> g</h2><input type="range" id="m" min="50" max="500" step="50" value="100">
+<h2 style="margin-top:10px">Angle initial θ₀ : <span id="av"></span>°</h2><input type="range" id="A" min="5" max="60" step="5" value="15">
+<div class="res" style="margin-top:14px" id="res"></div><p class="note">g = 9,8 m/s². Contenu d'entraînement, non vérifié avec le manuel ou l'enseignant.</p></div></div></main>
+<script>
+var $=function(i){return document.getElementById(i)},g=9.8,th,w,run=1,last=0,t0=null,Tm=0,cross=[];
+function reset(){var A=+$('A').value*Math.PI/180;th=A;w=0;cross=[];Tm=0;t0=null}
+['L','m','A'].forEach(function(i){$(i).oninput=function(){reset();info()}});
+document.querySelectorAll('#ctl button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#ctl button').forEach(function(x){x.className=''});b.className='on';run=b.dataset.v=='go';if(run)reset()}});
+function info(){var L=+$('L').value;$('lv').textContent=L.toFixed(2);$('mv').textContent=$('m').value;$('av').textContent=$('A').value;
+var T0=2*Math.PI*Math.sqrt(L/g);$('res').innerHTML='<div>Période mesurée : <b>'+(Tm?Tm.toFixed(2)+' s':'…')+'</b></div><div>Formule (petits angles) : T₀ = 2π√(l/g) = <b>'+T0.toFixed(2)+' s</b></div><div style="margin-top:6px;font-size:13px">La période ne dépend pas de la masse. Elle augmente avec la longueur. Pour de petits angles (θ₀ ≤ 20° environ), elle ne dépend presque pas de l\'angle.</div>'}
+function draw(){var L=+$('L').value,px=L*170+20,x=210+px*Math.sin(th),y=14+px*Math.cos(th);$('rod').setAttribute('x2',x);$('rod').setAttribute('y2',y);$('bob').setAttribute('cx',x);$('bob').setAttribute('cy',y);$('bob').setAttribute('r',8+$('m').value/50)}
+var T=0;function step(ts){var dt=Math.min(0.03,(ts-last)/1000||0);last=ts;if(run){var L=+$('L').value,n=10;for(var i=0;i<n;i++){var h=dt/n,a=-g/L*Math.sin(th);var pth=th;w+=a*h;th+=w*h;T+=h;if(pth<0&&th>=0||pth>0&&th<=0){cross.push(T);if(cross.length>=3){Tm=cross[cross.length-1]-cross[cross.length-3];info()}}}}draw();requestAnimationFrame(step)}
+reset();info();requestAnimationFrame(step);
+</script><script src="./ui.js"></script></body></html>

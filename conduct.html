@@ -1,0 +1,50 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Courant dans les solides et les liquides | المختبر</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css"></head><body>
+<header><a href="./lab.html">← المختبر</a><h1>Le courant électrique dans les solides et les liquides</h1><p>Teste un matériau ou un liquide entre les deux bornes. · هل يمر التيار الكهربائي؟</p></header>
+<main><div class="grid"><div class="card"><svg viewBox="0 0 420 260" id="sv">
+<path id="wire" d="M60 60H360V200H250M170 200H60Z" fill="none" stroke="#5b6b88" stroke-width="4"/>
+<rect x="30" y="100" width="60" height="22" fill="#fff" stroke="#13294f" stroke-width="3" transform="translate(-0 0)"/><text x="60" y="140" text-anchor="middle" font-size="12" fill="#13294f">pile</text>
+<circle id="lamp" cx="360" cy="130" r="20" fill="#e5e7eb" stroke="#5b6b88" stroke-width="3"/><path d="M346 116l28 28M374 116l-28 28" stroke="#5b6b88" stroke-width="2"/>
+<g id="ray" opacity="0" stroke="#f5b400" stroke-width="3"><path d="M360 96v-12M386 106l9-8M394 130h12M386 154l9 8M334 106l-9-8"/></g>
+<g id="swg" style="cursor:pointer"><line x1="150" y1="60" x2="200" y2="60" stroke="#13294f" stroke-width="5" id="swl"/><circle cx="150" cy="60" r="5" fill="#13294f"/><circle cx="200" cy="60" r="5" fill="#13294f"/></g><text x="175" y="46" font-size="12" text-anchor="middle" fill="#13294f">K</text>
+<g id="sample"></g><g id="dots"></g></svg><div id="kbtn" class="seg" style="margin-top:6px"><button data-v="0">Ouvrir K</button><button data-v="1" class="on">Fermer K</button></div></div>
+<div class="card"><h2>1. Choisir un solide</h2><div class="seg" id="sol"></div><h2 style="margin-top:12px">2. Ou un liquide</h2><div class="seg" id="liq"></div><div class="res" style="margin-top:14px" id="res"></div>
+<p class="note">Contenu d'entraînement, non vérifié avec le manuel ou l'enseignant.</p></div></div></main>
+<script>
+var M=[
+['s','Cuivre',1,'#c97b3a','Métal : il contient des électrons libres qui se déplacent. Le courant est un déplacement d\'électrons.'],
+['s','Aluminium',1,'#b9c2cf','Métal : électrons libres, il conduit le courant.'],
+['s','Fer',1,'#7b8794','Métal : électrons libres, il conduit le courant.'],
+['s','Graphite',1,'#3b3b3b','Le graphite (mine de crayon) n\'est pas un métal mais il conduit : il contient des électrons mobiles.'],
+['s','Bois',0,'#b98a55','Isolant : pas de charges libres capables de se déplacer. La lampe reste éteinte.'],
+['s','Plastique',0,'#4aa3df','Isolant : pas de charges libres. La lampe reste éteinte.'],
+['s','Verre',0,'#bfe3ee','Isolant : pas de charges libres. La lampe reste éteinte.'],
+['s','Caoutchouc',0,'#555','Isolant : c\'est pourquoi on l\'utilise pour gainer les fils.'],
+['l','Eau distillée',0,'#d9f0fb','Eau pure : presque pas d\'ions, elle ne conduit pratiquement pas le courant.'],
+['l','Eau salée',1,'#cfeaf7','Le sel dissous donne des ions Na⁺ et Cl⁻ qui se déplacent : le courant est un déplacement d\'ions.'],
+['l','Eau sucrée',0,'#e8f4d9','Le sucre se dissout en molécules neutres, sans ions : pas de courant.'],
+['l','Eau du robinet',.4,'#dff1fb','Elle contient un peu de sels minéraux dissous (ions) : elle conduit faiblement, la lampe brille peu.'],
+['l','Jus de citron',1,'#f8f3a6','Solution acide qui contient des ions : elle conduit le courant.']
+];
+var cur=M[0],K=1,$=function(i){return document.getElementById(i)};
+M.forEach(function(m,i){var b=document.createElement('button');b.textContent=m[1];b.onclick=function(){cur=m;sel();draw()};b.dataset.i=i;$(m[0]=='s'?'sol':'liq').appendChild(b)});
+document.querySelectorAll('#kbtn button').forEach(function(b){b.onclick=function(){K=+b.dataset.v;document.querySelectorAll('#kbtn button').forEach(function(x){x.className=''});b.className='on';draw()}});
+function sel(){document.querySelectorAll('#sol button,#liq button').forEach(function(b){b.className=M[b.dataset.i]==cur?'on':''})}
+function draw(){var s=cur[0]=='s',c=cur[3],I=K?cur[2]:0;
+$('swl').setAttribute('y2',K?60:40);$('swl').setAttribute('x2',K?200:195);
+$('sample').innerHTML=s?'<rect x="170" y="190" width="80" height="20" rx="3" fill="'+c+'" stroke="#13294f" stroke-width="2"/><circle cx="170" cy="200" r="6" fill="#13294f"/><circle cx="250" cy="200" r="6" fill="#13294f"/>':'<path d="M150 170V230H270V170" fill="'+c+'" fill-opacity=".8" stroke="#13294f" stroke-width="3"/><rect x="185" y="160" width="12" height="55" fill="#5b6b88"/><rect x="223" y="160" width="12" height="55" fill="#5b6b88"/><path d="M191 160V150M229 160V150" stroke="#5b6b88" stroke-width="3"/>';
+var l=$('lamp');l.setAttribute('fill',I>0?'rgba(255,214,64,'+(0.35+0.65*I)+')':'#e5e7eb');$('ray').setAttribute('opacity',I>0?I:0);
+var t=cur[2]==1?'<span class="ok">Le courant passe : la lampe brille.</span>':cur[2]==0?'<span class="bad">Le courant ne passe pas : la lampe est éteinte.</span>':'<span class="warn">Le courant passe faiblement : la lampe brille peu.</span>';
+if(!K)t='<span class="warn">K est ouvert : le circuit est ouvert, aucun courant (même avec un conducteur).</span>';
+$('res').innerHTML='<div><b>'+cur[1]+'</b> ('+(s?'solide':'liquide')+')</div><div style="margin:6px 0">'+t+'</div><div>'+cur[4]+'</div>'+(I>0?'<div style="margin-top:6px">Porteurs de charges : <b>'+(s?'électrons libres':'ions positifs et négatifs')+'</b>.</div>':'')}
+// animation
+var ns='http://www.w3.org/2000/svg',dots=$('dots'),W=[[60,60],[360,60],[360,200],[250,200]],W2=[[170,200],[60,200],[60,60]],pts=[],P=[];
+function seg(a,b,n){for(var i=0;i<n;i++)P.push([a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n])}
+seg([60,60],[360,60],15);seg([360,60],[360,200],7);seg([360,200],[250,200],5);seg([170,200],[60,200],5);seg([60,200],[60,60],7);
+var D=[];P.forEach(function(){var c=document.createElementNS(ns,'circle');c.setAttribute('r',3);c.setAttribute('fill','#2d6ae3');dots.appendChild(c);D.push(c)});
+var ions=[];for(var i=0;i<10;i++){var c=document.createElementNS(ns,'circle');c.setAttribute('r',5);dots.appendChild(c);ions.push([c,i%2])}
+var ph=0;(function tick(){ph=(ph+0.25)%1;var on=K&&cur[2]>0;
+D.forEach(function(c,i){var a=P[i],b=P[(i+1)%P.length],x=a[0]+(b[0]-a[0])*ph,y=a[1]+(b[1]-a[1])*ph;c.setAttribute('cx',x);c.setAttribute('cy',y);c.style.display=on?'':'none'});
+var s=cur[0]=='s';ions.forEach(function(o,i){var c=o[0];c.style.display=on&&!s?'':'none';if(!on||s)return;var x=o[1]?(188+((i*13+ph*40)%44)):(232-((i*13+ph*40)%44));c.setAttribute('cx',x);c.setAttribute('cy',188+((i*9)%32));c.setAttribute('fill',o[1]?'#e0524d':'#1fa873')});
+requestAnimationFrame(tick)})();
+sel();draw();
+</script><script src="./ui.js"></script></body></html>

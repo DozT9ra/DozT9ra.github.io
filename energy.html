@@ -1,0 +1,31 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conversions d'énergie | المختبر</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="lab.css">
+<style>.ch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:13px}.bx{padding:6px 10px;border-radius:10px;font-weight:700;border:1.5px solid #d4ddf0;background:#f7f9fd}.bx.on{background:#fff3cd;border-color:#f5b400}.ar{color:#6a7a99}@keyframes sp{to{transform:rotate(360deg)}}@keyframes bb{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-30px);opacity:0}}</style></head><body>
+<header><a href="./lab.html">← المختبر</a><h1>Conversions d'énergie dans un circuit</h1><p>Ferme l'interrupteur et observe le récepteur. · تحولات الطاقة في دارة كهربائية</p></header>
+<main><div class="grid"><div class="card"><svg viewBox="0 0 420 250">
+<rect x="40" y="50" width="340" height="150" fill="none" stroke="#5b6b88" stroke-width="4"/>
+<rect x="30" y="105" width="20" height="40" fill="#fff" stroke="#13294f" stroke-width="3"/><text x="60" y="130" font-size="12" fill="#13294f">pile</text>
+<line id="sw" x1="150" y1="50" x2="200" y2="50" stroke="#13294f" stroke-width="5"/><circle cx="150" cy="50" r="5" fill="#13294f"/><circle cx="200" cy="50" r="5" fill="#13294f"/><text x="175" y="38" text-anchor="middle" font-size="12" fill="#13294f">K</text>
+<g id="rc"></g></svg>
+<div class="seg" id="kb" style="margin-top:6px"><button data-v="0" class="on">K ouvert</button><button data-v="1">K fermé</button></div>
+<div class="ch" id="chain"></div></div>
+<div class="card"><h2>Choisir le récepteur</h2><div class="seg" id="rs"><button data-v="l" class="on">Lampe</button><button data-v="m">Moteur</button><button data-v="e">Électrolyseur</button><button data-v="r">Résistance chauffante</button></div>
+<div class="res" style="margin-top:14px" id="res"></div><p class="note">Contenu d'entraînement, non vérifié avec le manuel ou l'enseignant.</p></div></div></main>
+<script>
+var K=0,R='l',$=function(i){return document.getElementById(i)};
+var INF={l:['Lampe','lumineuse','thermique (chaleur)','La lampe transforme l\'énergie électrique en énergie lumineuse, mais une partie est perdue sous forme de chaleur.'],
+m:['Moteur','mécanique','thermique (chaleur)','Le moteur transforme l\'énergie électrique en énergie mécanique (rotation), avec un peu de chaleur.'],
+e:['Électrolyseur','chimique','thermique (chaleur)','L\'électrolyseur transforme l\'énergie électrique en énergie chimique (décomposition de la solution), avec un peu de chaleur.'],
+r:['Résistance chauffante','thermique (chaleur)',null,'La résistance transforme toute l\'énergie électrique reçue en chaleur : c\'est l\'effet Joule.']};
+function pick(id,f){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.className=''});b.className='on';f(b.dataset.v);draw()}})}
+pick('kb',function(v){K=+v});pick('rs',function(v){R=v});
+function draw(){$('sw').setAttribute('y2',K?50:30);var g='';
+if(R=='l')g='<circle cx="330" cy="125" r="24" fill="'+(K?'#ffe066':'#e5e7eb')+'" stroke="#5b6b88" stroke-width="3"/><path d="M313 108l34 34M347 108l-34 34" stroke="#5b6b88" stroke-width="2"/>'+(K?'<g stroke="#f5b400" stroke-width="3"><path d="M330 90v-12M360 100l9-8M370 125h12M360 150l9 8M300 100l-9-8M290 125h-12M300 150l-9 8"/></g>':'');
+if(R=='m')g='<circle cx="330" cy="125" r="26" fill="#fff" stroke="#5b6b88" stroke-width="3"/><text x="330" y="132" text-anchor="middle" font-size="20" font-weight="800" fill="#13294f">M</text><g style="transform-origin:330px 125px;'+(K?'animation:sp 1s linear infinite':'')+'"><path d="M330 105v-14" stroke="#d03030" stroke-width="4"/></g>';
+if(R=='e')g='<path d="M290 100V170H370V100" fill="#bfe3f7" stroke="#13294f" stroke-width="3"/><rect x="305" y="85" width="9" height="60" fill="#5b6b88"/><rect x="346" y="85" width="9" height="60" fill="#5b6b88"/>'+(K?'<circle cx="309" cy="130" r="3" fill="#fff" style="animation:bb 1s infinite"/><circle cx="350" cy="140" r="3" fill="#fff" style="animation:bb 1.3s infinite"/><circle cx="352" cy="120" r="3" fill="#fff" style="animation:bb .9s infinite"/>':'');
+if(R=='r')g='<path d="M330 80l-14 10 28 10-28 10 28 10-28 10 14 10" fill="none" stroke="'+(K?'#e0402a':'#7b8794')+'" stroke-width="5"/>'+(K?'<g stroke="#f08a1c" stroke-width="3"><path d="M360 100q8 8 0 16M372 100q8 8 0 16"/></g>':'');
+$('rc').innerHTML=g;var i=INF[R];
+var cls=function(on,t){return '<span class="bx'+(on?' on':'')+'">'+t+'</span>'};
+$('chain').innerHTML=cls(K,'Pile : énergie chimique')+'<span class="ar">→</span>'+cls(K,'énergie électrique')+'<span class="ar">→</span>'+cls(K,i[0]+' : '+i[1]+(i[2]?' + '+i[2]:''));
+$('res').innerHTML=K?'<div><b>'+i[0]+'</b></div><div style="margin:6px 0">'+i[3]+'</div><div>La pile, elle, transforme de l\'énergie chimique en énergie électrique : c\'est le <b>générateur</b>. Le <b>récepteur</b> reçoit l\'énergie électrique et la transforme.</div>':'<span class="warn">L\'interrupteur K est ouvert : pas de courant, aucune conversion d\'énergie. Ferme K.</span>'}
+draw();
+</script><script src="./ui.js"></script></body></html>
