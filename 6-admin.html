@@ -141,6 +141,16 @@ details summary{cursor:pointer;font-weight:700;font-size:16px}
         <button onclick="saveLesson()">سجل الدرس</button>
       </details>
     </div>
+
+    <div class="card">
+      <details>
+        <summary>الصفحات المكتوبة (الدروس، التمارين والأوراق الجهوية)</summary>
+        <p class="sub" style="margin-top:8px">كل المحتوى المكتوب ديال الموقع، بلا حساب الصلاحيات. كليكي على شوف باش تحل الصفحة فطاب جديد.</p>
+        <input id="pageSearch" type="search" placeholder="قلّب على صفحة..." oninput="renderPages()" style="margin-bottom:6px">
+        <p class="sub" id="pageCount"></p>
+        <div style="overflow-x:auto"><table id="pageTable"></table></div>
+      </details>
+    </div>
   </div>
 </div>
 
@@ -153,7 +163,7 @@ const LEVELS = [['primary','الابتدائي'],['level_1ac','1 إعدادي (1
 const EXTRAS = [['languages','اللغات'],['regional_3ac','الجهوي 3AC'],['regional_1bac','الجهوي 1BAC']];
 const LVKEYS = LEVELS.map(x => x[0]);
 const LABEL = Object.fromEntries(LEVELS.concat(EXTRAS));
-let accounts = [], lessons = [], lastCode = '', ntype = 'pupil';
+let accounts = [], lessons = [], pages = [], lastCode = '', ntype = 'pupil';
 
 function $(id){ return document.getElementById(id) }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) }
@@ -205,10 +215,11 @@ function showPanel(){
 }
 
 async function refresh(){
-  const [a, l] = await Promise.all([pay.rpc('admin_list_accounts'), pay.rpc('admin_list_lessons')]);
+  const [a, l, pg] = await Promise.all([pay.rpc('admin_list_accounts'), pay.rpc('admin_list_lessons'), pay.rpc('admin_list_pages')]);
   accounts = (a.data && a.data.accounts) || [];
   lessons = ((l.data && l.data.lessons) || []).filter(x => x.subject !== 'access');
-  renderAccounts(); renderLessons(); loadEvents();
+  pages = (pg.data && pg.data.pages) || [];
+  renderAccounts(); renderLessons(); renderPages(); loadEvents();
 }
 
 function showCode(email, code){
@@ -371,6 +382,36 @@ async function playAdmin(i){
   v.src = data.url;
   v.style.display = 'block';
   v.scrollIntoView({ behavior: 'smooth' });
+}
+
+function renderPages(){
+  const q = ($('pageSearch') ? $('pageSearch').value : '').trim().toLowerCase();
+  const t = $('pageTable');
+  const shown = pages.filter(p => !q || (p.name + ' ' + (p.title||'') + ' ' + p.perm_key).toLowerCase().includes(q));
+  $('pageCount').textContent = shown.length + ' صفحة من أصل ' + pages.length;
+  if(!shown.length){ t.innerHTML = '<tr><td class="small">ما كاين حتى صفحة.</td></tr>'; return }
+  let html = '<tr><th>الصفحة</th><th>العنوان</th><th>الصلاحية</th><th></th></tr>';
+  shown.forEach(p => {
+    const i = pages.indexOf(p);
+    html += '<tr><td dir="ltr">' + esc(p.name) + '</td><td>' + esc(p.title || '') + '</td>'
+      + '<td><span class="badge">' + esc(LABEL[p.perm_key] || p.perm_key) + '</span></td>'
+      + '<td><button class="sm" onclick="playPageAdmin(' + i + ')">شوف</button></td></tr>';
+  });
+  t.innerHTML = html;
+}
+
+async function playPageAdmin(i){
+  const p = pages[i];
+  const { data: sd } = await sb.auth.getSession();
+  const jwt = sd && sd.session ? sd.session.access_token : '';
+  const r = await fetch(SUPA_URL + '/functions/v1/play', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + jwt },
+    body: JSON.stringify({ page: p.name })
+  });
+  const data = await r.json();
+  if(!data.ok){ alert('ما قدرناش نجيبو الصفحة (' + (data.error || 'خطأ') + ')'); return }
+  window.open(data.url, '_blank');
 }
 
 function renderLessons(){
