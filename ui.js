@@ -5,3 +5,8 @@ function th(t){if(t=="dark")r.setAttribute("data-t","dark");else r.removeAttribu
 var b=d.createElement("button");b.id="nbtn";b.type="button";b.setAttribute("aria-label","Mode nuit / الوضع الليلي");b.onclick=function(){th(r.getAttribute("data-t")=="dark"?"light":"dark")};
 function add(){d.body.appendChild(b);var t;try{t=localStorage.getItem("9s_theme")}catch(e){}th(t=="dark"?"dark":"light")}
 if(d.body)add();else d.addEventListener("DOMContentLoaded",add)})();
+
+(function(){var d=document;function go(){var g=d.getElementById("langs");if(!g)return;var ar=/اللغة العربية|التربية الإسلامية|الفلسفة|الاجتماعيات/.test(d.title);var p;try{p=localStorage.getItem("9s_lang")}catch(e){}
+var want=ar?"ar":(p=="ar"||p=="da"?"ar":"fr");var cur=d.documentElement.lang;var b=g.querySelector('[data-l="'+want+'"]');if(b&&cur!=want)b.click();
+if(!ar)g.addEventListener("click",function(e){var l=e.target&&e.target.dataset&&e.target.dataset.l;if(l)try{localStorage.setItem("9s_lang",l)}catch(x){}})}
+if(d.readyState=="loading")d.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});else setTimeout(go,0)})();
