@@ -116,6 +116,7 @@ details summary{cursor:pointer;font-weight:700;font-size:16px}
         <summary>الفيديوهات</summary>
         <p class="sub" style="margin-top:8px">الفيديو كيتزاد فـSupabase (Storage &gt; videos) ماشي من هنا. من بعد سجل الدرس هنا بنفس اسم الملف.</p>
         <div style="overflow-x:auto"><table id="lessonTable"></table></div>
+        <video id="adminPlayer" controls controlsList="nodownload" style="display:none;width:100%;max-width:760px;margin-top:10px;border-radius:10px"></video>
         <div class="sec" style="margin-top:16px">زيد / بدل درس</div>
         <div class="row">
           <div><label class="l">المعرف (حروف لاتينية بلا فراغات)</label><input id="lid" dir="ltr" placeholder="maths-1ac-l1"></div>
@@ -334,6 +335,23 @@ async function delAcc(i){
   refresh();
 }
 
+async function playAdmin(i){
+  const l = lessons[i];
+  const { data: sd } = await sb.auth.getSession();
+  const jwt = sd && sd.session ? sd.session.access_token : '';
+  const r = await fetch(SUPA_URL + '/functions/v1/play', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + jwt },
+    body: JSON.stringify({ lesson_id: l.id })
+  });
+  const data = await r.json();
+  const v = $('adminPlayer');
+  if(!data.ok){ v.style.display = 'none'; alert('ما قدرناش نجيبو الفيديو (' + (data.error || 'خطأ') + ')'); return }
+  v.src = data.url;
+  v.style.display = 'block';
+  v.scrollIntoView({ behavior: 'smooth' });
+}
+
 function renderLessons(){
   const t = $('lessonTable');
   if(!lessons.length){ t.innerHTML = '<tr><td class="small">ما كاين حتى درس.</td></tr>'; return }
@@ -342,7 +360,8 @@ function renderLessons(){
     html += '<tr><td dir="ltr">' + esc(l.id) + '</td><td>' + esc(l.title) + '</td>'
       + '<td dir="ltr" class="small">' + esc(l.storage_path) + '</td>'
       + '<td><span class="badge ' + (l.active ? 'g' : 'r') + '">' + (l.active ? 'مفعل' : 'مخبي') + '</span></td>'
-      + '<td style="white-space:nowrap"><button class="sm ghost" onclick="toggleLesson(' + i + ')">' + (l.active ? 'خبي' : 'فعل') + '</button> '
+      + '<td style="white-space:nowrap"><button class="sm" onclick="playAdmin(' + i + ')">شوف</button> '
+      + '<button class="sm ghost" onclick="toggleLesson(' + i + ')">' + (l.active ? 'خبي' : 'فعل') + '</button> '
       + '<button class="sm danger" onclick="delLesson(' + i + ')">مسح</button></td></tr>';
   });
   t.innerHTML = html;
