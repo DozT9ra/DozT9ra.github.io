@@ -28,4 +28,4 @@ var cls=function(on,t){return '<span class="bx'+(on?' on':'')+'">'+t+'</span>'};
 $('chain').innerHTML=cls(K,'Pile : énergie chimique')+'<span class="ar">→</span>'+cls(K,'énergie électrique')+'<span class="ar">→</span>'+cls(K,i[0]+' : '+i[1]+(i[2]?' + '+i[2]:''));
 $('res').innerHTML=K?'<div><b>'+i[0]+'</b></div><div style="margin:6px 0">'+i[3]+'</div><div>La pile, elle, transforme de l\'énergie chimique en énergie électrique : c\'est le <b>générateur</b>. Le <b>récepteur</b> reçoit l\'énergie électrique et la transforme.</div>':'<span class="warn">L\'interrupteur K est ouvert : pas de courant, aucune conversion d\'énergie. Ferme K.</span>'}
 draw();
-</script><script src="./ui.js"></script></body></html>
+</script><script src="./lab.js"></script><script>LabKit.init({id:'energy',title:'تحولات الطاقة · Conversions d\'énergie',cols:[{l:'Récepteur'},{l:'K'},{l:'Énergie reçue'},{l:'Énergie obtenue'}],row:function(){var i=INF[R];return[i[0],K?'fermé':'ouvert',K?'électrique':'—',K?i[1]+(i[2]?' + '+i[2]:''):'—']}});</script><script src="./ui.js"></script></body></html>

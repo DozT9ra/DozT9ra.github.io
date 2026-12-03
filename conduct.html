@@ -47,4 +47,4 @@ D.forEach(function(c,i){var a=P[i],b=P[(i+1)%P.length],x=a[0]+(b[0]-a[0])*ph,y=a
 var s=cur[0]=='s';ions.forEach(function(o,i){var c=o[0];c.style.display=on&&!s?'':'none';if(!on||s)return;var x=o[1]?(188+((i*13+ph*40)%44)):(232-((i*13+ph*40)%44));c.setAttribute('cx',x);c.setAttribute('cy',188+((i*9)%32));c.setAttribute('fill',o[1]?'#e0524d':'#1fa873')});
 requestAnimationFrame(tick)})();
 sel();draw();
-</script><script src="./ui.js"></script></body></html>
+</script><script src="./lab.js"></script><script>LabKit.init({id:'conduct',title:'التيار في الأجسام الصلبة والسوائل · Courant dans solides et liquides',cols:[{l:'Matériau'},{l:'État'},{l:'Lampe'},{l:'Porteurs'}],row:function(){var s=cur[0]=='s';return[cur[1],s?'solide':'liquide',!K?'K ouvert':cur[2]==1?'brille':cur[2]==0?'éteinte':'faible',cur[2]>0?(s?'électrons':'ions'):'—']}});</script><script src="./ui.js"></script></body></html>

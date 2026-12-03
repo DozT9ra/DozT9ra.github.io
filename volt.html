@@ -35,6 +35,6 @@ if(an){ n=st.ok?Math.min(100,U/C*100):0; var deg=-(0.39*180)+n/100*(0.78*180);$(
  if(!st.ok)html='<span class="warn">Branchement inversé : l\'afficheur indique une valeur négative ('+(-U).toFixed(2)+' V). Pas de danger pour un appareil numérique.</span>';
  else if(over)html='<span class="warn">Dépassement du calibre (OL) : choisir un calibre supérieur.</span>';else html='<span class="ok">Mesure correcte</span>';
  html+='<hr style="border:0;border-top:1px solid #34456a"><div>Calibre C = <b>'+C+' V</b> · Valeur affichée : <b>'+(over&&st.ok?'OL':shown+' V')+'</b></div>';}
-$('res').innerHTML=html}
+window.__last={U:U,C:C,an:an,n:an?n:null,meas:(st.ok&&!over)?(an?C*n/N:U):null};$('res').innerHTML=html}
 draw();
-</script><script src="./ui.js"></script></body></html>
+</script><script src="./lab.js"></script><script>LabKit.init({id:'volt',title:'قياس التوتر بالفولطمتر · Mesure de la tension',cols:[{l:'U pile (V)'},{l:'Calibre C (V)'},{l:'n (div)'},{l:'U mesurée (V)'}],x:0,y:3,row:function(){var s=window.__last;if(!s)return null;return[s.U.toFixed(1),s.C,s.n==null?'—':s.n.toFixed(1),s.meas==null?'—':s.meas.toFixed(2)]}});</script><script src="./ui.js"></script></body></html>
