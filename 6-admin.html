@@ -78,6 +78,15 @@ details summary{cursor:pointer;font-weight:700;font-size:16px}
   </div>
 
   <div id="panel" style="display:none">
+    <div class="card">
+      <details>
+        <summary>كلمة السر ديالي</summary>
+        <p class="sub" style="margin-top:8px">بدل كلمة السر ديال حساب الأدمين ديالك هنا.</p>
+        <input id="mypass" type="password" dir="ltr" autocomplete="new-password" placeholder="كلمة السر الجديدة">
+        <div class="msg" id="mypassMsg"></div>
+        <button onclick="changeMyPass()" style="margin-top:6px">بدل كلمة السر</button>
+      </details>
+    </div>
     <div class="card" id="evCard" style="display:none">
       <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">الإشعارات</h2><button class="sm ghost" onclick="markSeen()">علّم الكل كمقروء</button></div>
       <div id="evList" style="margin-top:8px"></div>
@@ -333,6 +342,18 @@ async function delAcc(i){
   if(!confirm('تمسح الحساب ' + a.email + ' نهائيا؟')) return;
   await pay.rpc('admin_delete_account', { p_account: a.id });
   refresh();
+}
+
+async function changeMyPass(){
+  const p = $('mypass').value;
+  const msg = $('mypassMsg');
+  msg.style.color = '';
+  if(!p || p.length < 6){ msg.textContent = 'كلمة السر خاصها 6 أحرف على الأقل.'; return }
+  const { error } = await sb.auth.updateUser({ password: p });
+  if(error){ msg.textContent = 'وقع مشكل. عاود من جديد.'; return }
+  msg.style.color = 'green';
+  msg.textContent = 'تبدلات كلمة السر بنجاح.';
+  $('mypass').value = '';
 }
 
 async function playAdmin(i){
