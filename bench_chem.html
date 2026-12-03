@@ -3,15 +3,15 @@
 <style>.st{list-style:none;margin:0;padding:0}.st li{padding:7px 10px;border-radius:10px;margin-bottom:5px;background:#f3f6fc;font-size:13px;border:1.5px solid transparent}.st li.cur{border-color:#2d6ae3;background:#eaf1ff;font-weight:700}.st li.dn{background:#e6f6ec;color:#0a8f4d}.st li.dn:before{content:"✔ "}.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rg button{padding:8px 4px;border-radius:12px;border:1.5px solid #d4ddf0;background:#fff;color:#1b2a47;font:600 12px inherit;cursor:pointer}.rg button.s{background:#fff7e6;border-color:#f0c36a}.rg button:active{background:#13294f;color:#fff}</style></head><body>
 <header><a href="./lab.html">← Laboratoire · → المختبر</a><h1>Paillasse de chimie</h1><p>Prends des réactifs sur l'étagère, ajoute-les dans le flacon et observe. Expérience virtuelle, au niveau du programme. · خذ المواد من الرف وأضفها للدورق ولاحظ. تجربة افتراضية بمستوى المقرر.</p></header>
 <main><div class="grid"><div class="card">
-<svg id="sc" viewBox="0 0 420 320">
+<svg id="sc" viewBox="0 0 420 430">
 <defs><clipPath id="fl"><path d="M170 100V150L125 270Q120 290 140 290H280Q300 290 295 270L250 150V100Z"/></clipPath><radialGradient id="fg"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient></defs>
-<rect width="420" height="320" rx="16" fill="#e9eef8"/><rect y="292" width="420" height="28" fill="#c9b99a"/>
+<rect width="420" height="430" rx="16" fill="#e9eef8"/><rect y="392" width="420" height="38" fill="#c9b99a"/><g transform="translate(0,100)">
 <g clip-path="url(#fl)"><rect id="lq" x="100" y="260" width="220" height="40" fill="#cfe8ff" opacity=".85"/><rect id="pp" x="100" y="280" width="220" height="0" fill="#fff"/><g id="bb"></g></g>
 <path d="M170 100V150L125 270Q120 290 140 290H280Q300 290 295 270L250 150V100Z" fill="none" stroke="#5b6b88" stroke-width="4"/><rect x="164" y="94" width="92" height="8" rx="3" fill="#5b6b88"/>
 <g id="th"><rect x="330" y="120" width="10" height="150" rx="5" fill="#fff" stroke="#555" stroke-width="2"/><rect id="mc" x="333" y="250" width="4" height="20" fill="#d03030"/><text id="tt" x="335" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#13294f">20°C</text></g>
 <circle id="fb" cx="210" cy="215" r="0" fill="url(#fg)"/><path id="fm" d="M60 290C50 260 70 250 60 225C85 245 90 270 80 290Z" fill="#ff9d00" opacity="0"/><text id="fx2" x="210" y="30" text-anchor="middle" font-size="22" font-weight="800" fill="#d03030"></text>
 <circle id="gg" cx="40" cy="40" r="0" fill="#fff59a"/><text id="gm" x="22" y="44" font-size="10" fill="#13294f">🥽</text>
-</svg>
+</g></svg>
 <div class="seg" style="margin-top:8px"><button id="gb">Lunettes : non · النظارات: لا</button><button id="cl">Nettoyer · نظّف</button></div></div>
 <div class="card"><h2>Protocole · البروتوكول</h2><ol class="st" id="st"><li>Mettre les lunettes de protection. · ضع نظارات الوقاية.</li><li>Ajouter un premier réactif dans le flacon. · أضف مادة أولى للدورق.</li><li>Ajouter un deuxième réactif et observer. · أضف مادة ثانية ولاحظ.</li><li>Faire le test d'identification (flamme, eau de chaux, précipité). · أنجز اختبار التعرف.</li></ol>
 <h2 style="margin-top:12px">Liquides · السوائل</h2><div class="rg" id="rl"></div>
@@ -91,4 +91,60 @@ setInterval(tick,350);tick();
 window.__fb=function(){if(!S.gog&&tot()==0)return{t:'info',m:"Avant tout : mets les lunettes de protection (bouton sous le flacon). Les réactifs peuvent éclabousser. · قبل كل شيء ضع نظارات الوقاية. المواد قد تتطاير."};
  if(!S.gog&&S.msg&&S.msg.t=='ok')return{t:'info',m:"Tu n'as pas mis les lunettes : mets-les avant d'aller plus loin. "+S.msg.m};
  return S.msg}
+</script><script>(function(){
+var ITEMS=[['HCl','HCl','#dbefff',0],['NaOH','NaOH','#dbefff',0],['CuSO4','CuSO₄','#59a8ff',0],['FeSO4','FeSO₄','#c4dfa8',0],['FeCl3','FeCl₃','#e3b64a',0],['NaCl','NaCl','#dbefff',0],['AgNO3','AgNO₃','#dbefff',0],['BaCl2','BaCl₂','#dbefff',0],['Eau','H₂O','#bfe0ff',0],['Chaux','Ca(OH)₂','#eaf2ff',0],['BBT','BBT','#3aa876',1],['PHPH','Phph','#f3c6dc',1],['Zn','Zn','#9aa3b2',2],['Mg','Mg','#d9dde6',2],['Fe','Fe','#555b66',2],['Cu','Cu','#c7733a',2],['CaCO3','CaCO₃','#f4f4f0',2],['Na','Na','#cfd3d8',2]];
+var svg=document.getElementById('sc'),NS='http://www.w3.org/2000/svg',LANG=(function(){try{return localStorage.getItem('9s_lang')==='ar'?'ar':'fr'}catch(e){return'fr'}})();
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+var layer=el('g',{});
+[62,126].forEach(function(y){el('rect',{x:6,y:y,width:408,height:5,rx:2,fill:'#b2a283'},layer)});
+var B=[];ITEMS.forEach(function(it,i){var r=i<9?0:1,c=i<9?i:i-9,hx=32+c*45,hy=r?124:60;
+ var g=el('g',{},layer),sol=it[3]==2,dr=it[3]==1;g.style.cursor='grab';
+ el('rect',{x:-15,y:-42,width:30,height:42,rx:5,fill:'#e8f2ff',stroke:'#7a8aa8','stroke-width':1.5},g);
+ el('rect',{x:-13,y:sol?-16:-30,width:26,height:sol?16:30,rx:3,fill:it[2],opacity:sol?1:.9},g);
+ el('rect',{x:-6,y:-52,width:12,height:11,fill:'#e8f2ff',stroke:'#7a8aa8','stroke-width':1.5},g);
+ el('rect',{x:-8,y:-60,width:16,height:8,rx:2,fill:dr?'#222':sol?'#b8892e':'#2b3a5c'},g);
+ if(dr)el('circle',{cx:0,cy:-66,r:6,fill:'#c22'},g);
+ el('rect',{x:-13,y:-36,width:26,height:15,fill:'#fff',stroke:'#13294f','stroke-width':1},g);
+ var t=el('text',{x:0,y:-25,'text-anchor':'middle','font-size':it[1].length>4?7.5:9,'font-weight':800,fill:'#13294f'},g);t.textContent=it[1];
+ g._k=it[0];g._c=it[2];g._kind=it[3];g._h=[hx,hy];g._p=[hx,hy];g._a=0;g._tip=[0,-62];B.push(g);place(g)});
+function place(g){g.setAttribute('transform','translate('+g._p[0]+' '+g._p[1]+') rotate('+g._a+')')}
+var stream=el('line',{stroke:'#fff','stroke-width':4,'stroke-linecap':'round',opacity:0},layer);
+var gr=[];for(var i=0;i<30;i++){gr.push(el('circle',{r:2.5,fill:'#ccc',opacity:0},layer))}
+var sp=[];for(var i=0;i<16;i++){sp.push(el('circle',{r:1.8,fill:'#fff',opacity:0},layer))}
+var pud=el('ellipse',{cx:0,cy:394,rx:0,ry:3,fill:'#8fc4ff',opacity:.7},layer);
+var vol=document.createElement('div');vol.className='note';vol.style.cssText='margin:4px 0 0;font-weight:700;color:#13294f';svg.parentNode.insertBefore(vol,svg.nextSibling);
+var hint=document.createElement('p');hint.className='note';hint.style.margin='2px 0 0';hint.innerHTML='Glisse une bouteille vers le flacon, reste immobile pour verser (plus longtemps = plus de liquide). · اسحب قارورة نحو الدورق وتوقف لتصبّ (كلما طال الوقت زادت الكمية).';svg.parentNode.insertBefore(hint,svg.nextSibling);
+svg.style.touchAction='none';
+var drag=null,tgt=[0,0],still=0,pT=0,pn=0,dropT=0,spilled=0,pr=0;
+function pt(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(svg.getScreenCTM().inverse());return[q.x,q.y]}
+svg.addEventListener('pointerdown',function(e){var o=e.target;while(o&&o!==svg&&!o._k)o=o.parentNode;if(!o||!o._k)return;e.preventDefault();svg.setPointerCapture(e.pointerId);layer.appendChild(o);drag=o;still=0;pT=0;pn=0;dropT=0;spilled=0;var q=pt(e);tgt=[q[0],q[1]]});
+svg.addEventListener('pointermove',function(e){if(!drag)return;var q=pt(e);var x=Math.max(20,Math.min(400,q[0])),y=Math.max(80,Math.min(380,q[1]));if(Math.hypot(x-271,y-195)<85){x=271;y=195}tgt=[x,y]});
+function up(){drag=null}svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+var cl=document.getElementById('cl');if(cl)cl.addEventListener('click',function(){pr=0;pud.setAttribute('rx',0)});
+function free(a){for(var i=0;i<a.length;i++)if(a[i].getAttribute('opacity')==0)return a[i]}
+var spd=[],gv=[];
+window.__pour=function(dt){
+ var t=tot(),h=Math.min(1,t/8)*140,surf=390-h;
+ vol.textContent=(LANG=='ar'?'الحجم في الدورق : ':'Volume dans le flacon : ')+(t*5)+' mL / 40 mL';
+ B.forEach(function(g){if(g===drag)return;g._p[0]+=(g._h[0]-g._p[0])*0.2;g._p[1]+=(g._h[1]-g._p[1])*0.2;g._a*=0.8;place(g)});
+ stream.setAttribute('opacity',0);
+ gr.forEach(function(c,i){if(c.getAttribute('opacity')>0){gv[i]+=14*dt;var y=+c.getAttribute('cy')+gv[i]*dt*60;c.setAttribute('cy',y);if(y>c._f)c.setAttribute('opacity',0)}});
+ sp.forEach(function(c,i){if(c.getAttribute('opacity')>0){var s=spd[i];s[1]+=0.35;c.setAttribute('cx',+c.getAttribute('cx')+s[0]);c.setAttribute('cy',+c.getAttribute('cy')+s[1]);if(s[1]>3)c.setAttribute('opacity',0)}});
+ if(!drag)return;var g=drag,mv=Math.hypot(g._p[0]-tgt[0],g._p[1]-tgt[1]);g._p[0]+=(tgt[0]-g._p[0])*0.35;g._p[1]+=(tgt[1]-g._p[1])*0.35;
+ if(mv>2)still=0;else still+=dt;
+ var want=still>0.35?(g._kind==1?-135:-100):0;g._a+=(want-g._a)*0.18;place(g);
+ if(g._a>-70)return;
+ var a=g._a*Math.PI/180,tx=g._p[0]-g._tip[1]*Math.sin(a),ty=g._p[1]+g._tip[1]*Math.cos(a);
+ var over=Math.hypot(tx-210,ty-188)<40,floor=over?surf:392;
+ if(g._kind==0){stream.setAttribute('x1',tx);stream.setAttribute('y1',ty);stream.setAttribute('x2',tx);stream.setAttribute('y2',floor);stream.setAttribute('stroke',g._c);stream.setAttribute('opacity',.9);
+  if(Math.random()<.8){var s=free(sp);if(s){var i=sp.indexOf(s);s.setAttribute('cx',tx);s.setAttribute('cy',floor-2);s.setAttribute('fill',g._c);s.setAttribute('opacity',.9);spd[i]=[(Math.random()-.5)*3,-2-Math.random()*2]}}}
+ else{dropT+=dt;if(dropT>(g._kind==1?0.35:0.06)){dropT=0;var c=free(gr);if(c){var i=gr.indexOf(c);c.setAttribute('cx',tx+(Math.random()-.5)*4);c.setAttribute('cy',ty+4);c.setAttribute('fill',g._c);c.setAttribute('r',g._kind==1?3:2+Math.random()*1.5);c.setAttribute('opacity',1);c._f=floor;gv[i]=0}}}
+ pT+=dt;
+ if(over){if(g._kind==1){if(pn==0&&pT>0.4){pn=1;pT=0;add(g._k)}}else if(pT>(pn==0?0.25:0.7)){pT=0;pn++;add(g._k)}}
+ else{pr=Math.min(60,pr+0.5);pud.setAttribute('cx',tx);pud.setAttribute('rx',pr);pud.setAttribute('fill',g._c);if(!spilled&&pT>0.5){spilled=1;say('bad',"Déversement : le liquide ou le solide est tombé à côté du flacon. Approche le goulot du flacon avant d'incliner, verse lentement et essuie. · انسكب المحتوى خارج الدورق. قرّب عنق القارورة من فوهة الدورق قبل الإمالة وصبّ ببطء.")}}
+};
+var lt=performance.now();setInterval(function(){var n=performance.now(),dt=window.__fdt||Math.min(0.05,(n-lt)/1000);lt=n;window.__pour(dt)},33);
+window.__simDrag=function(k){var g=B.filter(function(b){return b._k==k})[0];layer.appendChild(g);drag=g;still=1;tgt=[271,195];g._p=[271,195];g._a=-100};
+['rl','rs'].forEach(function(i){var e=document.getElementById(i);var h=e.previousElementSibling;e.style.display='none';if(h)h.style.display='none'});
+})();
 </script><script src="./lab.js"></script><script>LabKit.init({id:'bench_chem',fb:function(){return window.__fb()},quiz:[{q:"Le zinc dans l'acide chlorhydrique dégage un gaz. Lequel et comment l'identifier ? · الزنك في حمض الهيدروكلوريك يحرر غازا. ما هو وكيف نتعرف عليه؟",o:["H₂, petit « pop » à l'allumette · H₂ وفرقعة عند عود الثقاب","CO₂, trouble l'eau de chaux · CO₂ يعكر ماء الجير"],a:0,why:"Un métal attaqué par un acide dégage du dihydrogène. · الفلز يحرر ثنائي الهيدروجين مع الحمض.",hint:"Essaie Zn + HCl puis le test à l'allumette. · جرّب Zn + HCl."},{q:"Un précipité vert avec NaOH indique : · راسب أخضر مع NaOH يدل على:",o:["Fe²⁺","Cu²⁺"],a:0,why:"Cu²⁺ donne un précipité bleu, Fe³⁺ un précipité rouille. · Cu²⁺ أزرق وFe³⁺ بني محمر.",hint:"Compare avec les trois solutions. · قارن بين المحاليل الثلاثة."}],title:'مختبر الكيمياء · Paillasse de chimie'});</script><script src="./ui.js"></script></body></html>
