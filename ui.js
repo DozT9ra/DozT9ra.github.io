@@ -86,7 +86,7 @@ var css=[
 '.ftr .fin{border-top:1px solid rgba(255,255,255,.15);margin-top:16px;padding-top:12px;font-size:12.5px;color:#9fb2d4;text-align:center}',
 '.ftr .fin .crew{display:block;margin-top:5px;color:#8ba0c6}',
 /* desktop layout */
-'@media (min-width:960px){'
+'@media (min-width:960px) and (hover:hover) and (pointer:fine){'
 +'.wrap{max-width:1080px}'
 +'header.top{max-width:1080px;text-align:start;padding:46px 28px 0;min-height:620px}'
 +'header.top .pdc{margin-inline:0}'
