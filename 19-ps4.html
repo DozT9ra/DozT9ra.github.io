@@ -1,0 +1,76 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الاجتماعيات - الرابع ابتدائي · 9raSmart</title><link rel="icon" type="image/png" href="./3-owl192.png"><link rel="apple-touch-icon" href="./3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1;--ok:#e3f6e8;--okb:#1c9a4a;--bad:#fde8e8;--badb:#d23b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+body[dir=ltr]{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{height:34px;width:34px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+h1{font-size:20px;max-width:860px;margin:14px auto 2px}.sub{font-size:13px;opacity:.9;max-width:860px;margin:0 auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px}
+select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:inherit}
+.tabs{display:flex;gap:8px;margin-top:10px}.tabs button{flex:1;padding:10px 6px;border:1px solid var(--bd);background:#f1f4fa;border-radius:12px;font:inherit;font-size:13px;cursor:pointer;color:inherit}
+.tabs button.on{background:var(--o);color:#fff;border-color:var(--o);font-weight:700}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;border:1px solid var(--b);color:var(--b);background:#fff;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}
+.lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.lesson>button{width:100%;display:flex;justify-content:space-between;padding:13px;border:0;background:#fff7ee;color:var(--b);font:inherit;font-weight:700;cursor:pointer}
+.lesson ul{padding:10px 30px 14px;font-size:14px}.lesson li{margin:6px 0}
+.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}.l2{background:#fde8e8;color:#b02a2a}
+.qt{font-weight:700;margin-bottom:10px}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:10px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:14.5px;cursor:pointer;color:inherit}
+.opt:disabled{cursor:default}.opt.ok{background:var(--ok);border-color:var(--okb);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:13.5px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
+.soon{padding:30px 10px;text-align:center;color:#5a6a8a}
+footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
+[data-l=fr]{display:none!important}</style></head><body>
+<header><div class="top"><a class="brand" href="./"><img src="./3-owl192.png" alt=""><span id="brand">9raSmart</span></a><div class="langs" id="langs"><button data-l="ar" class="on">العربية</button><button data-l="fr">Français</button></div></div>
+<h1 id="h1"></h1><p class="sub" id="sub"></p></header>
+<div class="wrap"><div class="panel"><select id="ls"></select><div class="tabs"><button id="t1" class="on"></button><button id="t2"></button></div><div class="acts"><button id="show"></button><button id="reset"></button></div></div>
+<div id="app"></div></div>
+<footer id="foot"></footer>
+<script>
+const SVT={data:{},add(n,d){this.data[n]=d}};
+SVT.add(1,{notes:{ar:["نتعرف على تاريخ أسرتنا من الوثائق كعقود الازدياد ومن شهادات الأهل.","الخط الزمني يساعدنا على ترتيب الأحداث من الأقدم إلى الأحدث.","شجرة العائلة تبين الأجداد والآباء والأبناء عبر الأجيال."],fr:[]},qs:[{q:["من الوثائق التي تساعدنا على معرفة تاريخ الأسرة ...","من الوثائق التي تساعدنا على معرفة تاريخ الأسرة ..."],o:[["عقد الازدياد","عقد الازدياد"],["لعبة","لعبة"],["قصة مصورة","قصة مصورة"],["حقيبة","حقيبة"]],e:["الوثائق الرسمية كعقد الازدياد مصدر لمعرفة تاريخ الأسرة.","الوثائق الرسمية كعقد الازدياد مصدر لمعرفة تاريخ الأسرة."]},{q:["الخط الزمني يستعمل لـ ...","الخط الزمني يستعمل لـ ..."],o:[["ترتيب الأحداث زمنيا","ترتيب الأحداث زمنيا"],["الرسم فقط","الرسم فقط"],["الزينة","الزينة"],["الحساب","الحساب"]],e:["الخط الزمني يرتب الأحداث من الأقدم إلى الأحدث.","الخط الزمني يرتب الأحداث من الأقدم إلى الأحدث."]},{q:["شجرة العائلة تبين ...","شجرة العائلة تبين ..."],o:[["أفراد العائلة عبر الأجيال","أفراد العائلة عبر الأجيال"],["أشجار الغابة","أشجار الغابة"],["خريطة المدينة","خريطة المدينة"],["أوقات الحصص","أوقات الحصص"]],e:["شجرة العائلة تبين الأجداد والآباء والأبناء.","شجرة العائلة تبين الأجداد والآباء والأبناء."]},{q:["من مصادر معرفة تاريخ الأسرة ...","من مصادر معرفة تاريخ الأسرة ..."],o:[["شهادات الأهل والأجداد","شهادات الأهل والأجداد"],["التخمين","التخمين"],["الأحلام","الأحلام"],["الإشاعات","الإشاعات"]],e:["شهادات الأهل مصدر حي لتاريخ الأسرة.","شهادات الأهل مصدر حي لتاريخ الأسرة."]},{q:["في الخط الزمني نرتب الأحداث من ...","في الخط الزمني نرتب الأحداث من ..."],o:[["الأقدم إلى الأحدث","الأقدم إلى الأحدث"],["الأحدث إلى الأقدم دائما","الأحدث إلى الأقدم دائما"],["عشوائيا","عشوائيا"],["حسب الحروف","حسب الحروف"]],e:["الترتيب الزمني يبدأ بالأقدم.","الترتيب الزمني يبدأ بالأقدم."]}]});
+SVT.add(2,{notes:{ar:["المشهد هو ما نراه من عناصر طبيعية وبشرية حولنا.","أتموقع في المشهد باستعمال الاتجاهات: الشمال والجنوب والشرق والغرب.","نصف المشهد ونرسم له مخططا بسيطا."],fr:[]},qs:[{q:["يتكون المشهد من عناصر ...","يتكون المشهد من عناصر ..."],o:[["طبيعية وبشرية","طبيعية وبشرية"],["فضائية فقط","فضائية فقط"],["خيالية","خيالية"],["لا شيء","لا شيء"]],e:["المشهد يجمع عناصر طبيعية وبشرية.","المشهد يجمع عناصر طبيعية وبشرية."]},{q:["من الاتجاهات الأساسية ...","من الاتجاهات الأساسية ..."],o:[["الشمال والجنوب والشرق والغرب","الشمال والجنوب والشرق والغرب"],["اليمين واليسار فقط","اليمين واليسار فقط"],["فوق وتحت","فوق وتحت"],["الأمام والخلف","الأمام والخلف"]],e:["الاتجاهات الأربع: شمال، جنوب، شرق، غرب.","الاتجاهات الأربع: شمال، جنوب، شرق، غرب."]},{q:["الجبال والأنهار عناصر ...","الجبال والأنهار عناصر ..."],o:[["طبيعية","طبيعية"],["بشرية","بشرية"],["صناعية","صناعية"],["غير موجودة","غير موجودة"]],e:["الجبال والأنهار من صنع الطبيعة.","الجبال والأنهار من صنع الطبيعة."]},{q:["المدارس والطرق عناصر ...","المدارس والطرق عناصر ..."],o:[["بشرية","بشرية"],["طبيعية","طبيعية"],["فلكية","فلكية"],["وهمية","وهمية"]],e:["المدارس والطرق من إنجاز الإنسان.","المدارس والطرق من إنجاز الإنسان."]},{q:["لوصف مشهد والتموقع فيه نستعمل ...","لوصف مشهد والتموقع فيه نستعمل ..."],o:[["الملاحظة والاتجاهات","الملاحظة والاتجاهات"],["التخمين","التخمين"],["النوم","النوم"],["التجاهل","التجاهل"]],e:["الوصف يعتمد الملاحظة وتحديد الاتجاهات.","الوصف يعتمد الملاحظة وتحديد الاتجاهات."]}]});
+SVT.add(3,{notes:{ar:["من رموز الوطن: العلم الوطني والنشيد الوطني والشعار.","علم المغرب أحمر تتوسطه نجمة خضراء خماسية.","النشيد الوطني هو النشيد الشريف، ونحترم رموز وطننا."],fr:[]},qs:[{q:["لون علم المغرب ...","لون علم المغرب ..."],o:[["أحمر","أحمر"],["أزرق","أزرق"],["أخضر بالكامل","أخضر بالكامل"],["أصفر","أصفر"]],e:["علم المغرب أحمر تتوسطه نجمة خضراء.","علم المغرب أحمر تتوسطه نجمة خضراء."]},{q:["تتوسط علم المغرب نجمة ...","تتوسط علم المغرب نجمة ..."],o:[["خضراء خماسية","خضراء خماسية"],["بيضاء سداسية","بيضاء سداسية"],["حمراء ثلاثية","حمراء ثلاثية"],["صفراء رباعية","صفراء رباعية"]],e:["النجمة الخماسية الخضراء من رموز العلم المغربي.","النجمة الخماسية الخضراء من رموز العلم المغربي."]},{q:["النشيد الوطني المغربي يسمى ...","النشيد الوطني المغربي يسمى ..."],o:[["النشيد الشريف","النشيد الشريف"],["نشيد الأطفال","نشيد الأطفال"],["أغنية شعبية","أغنية شعبية"],["موال","موال"]],e:["النشيد الشريف هو النشيد الوطني للمغرب.","النشيد الشريف هو النشيد الوطني للمغرب."]},{q:["من رموز الوطن ...","من رموز الوطن ..."],o:[["العلم والنشيد والشعار","العلم والنشيد والشعار"],["الكرة","الكرة"],["السيارة","السيارة"],["الهاتف","الهاتف"]],e:["العلم والنشيد والشعار رموز السيادة الوطنية.","العلم والنشيد والشعار رموز السيادة الوطنية."]},{q:["تجاه رموز وطننا نتحلى بـ ...","تجاه رموز وطننا نتحلى بـ ..."],o:[["الاحترام","الاحترام"],["اللامبالاة","اللامبالاة"],["السخرية","السخرية"],["النسيان","النسيان"]],e:["احترام الرموز الوطنية من المواطنة.","احترام الرموز الوطنية من المواطنة."]}]});
+
+
+const T={ar:{dir:'rtl',h1:"الاجتماعيات - الرابع ابتدائي",sub:'أسئلة تدريب مع شرح الدروس. ليست امتحانات رسمية.',les:'شرح الدرس',p1:'القسم 1',p2:'القسم 2',show:'إظهار الأجوبة',reset:'إعادة المحاولة',score:'النتيجة',q:'السؤال',lv:['سهل','متوسط','تحدي'],why:'التعليل: ',soon:'هذا الدرس قريبا',foot:'9raSmart · تدريب للتلاميذ. الأسئلة من إنجازنا وليست من أوراق رسمية.'},
+fr:{dir:'ltr',h1:"الاجتماعيات - 4e primaire",sub:'Questions d\'entraînement avec résumé de leçon. Pas des examens officiels.',les:'Résumé de la leçon',p1:'Partie 1',p2:'Partie 2',show:'Voir les réponses',reset:'Recommencer',score:'Score',q:'Question',lv:['Facile','Moyen','Défi'],why:'Explication : ',soon:'Leçon bientôt disponible',foot:'9raSmart · entraînement pour les élèves. Questions originales, pas des sujets officiels.'}};
+const LES=[["تاريخ أسرتي: الوثائق والخط الزمني", "تاريخ أسرتي: الوثائق والخط الزمني", "تاريخ أسرتي: الوثائق والخط الزمني"],["أصف مشهدا وأتموقع فيه", "أصف مشهدا وأتموقع فيه", "أصف مشهدا وأتموقع فيه"],["رموز وطني: العلم والنشيد والشعار", "رموز وطني: العلم والنشيد والشعار", "رموز وطني: العلم والنشيد والشعار"]];
+const LI={ar:0,fr:1,en:2};let lang='ar',les=1,part=1,picked={},shown=false,lopen=true;
+const $=id=>document.getElementById(id);
+function Q(q,o,e){return{q,o,e}}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const cache={};
+function prep(n){if(cache[n])return cache[n];const d=SVT.data[n];if(!d)return null;
+cache[n]=d.qs.map((x,i)=>{const r=rng(n*1000+i*7+3);const idx=[0,1,2,3];for(let k=3;k>0;k--){const j=Math.floor(r()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]]}return{q:x.q,e:x.e,opts:idx.map(j=>x.o[j]),a:idx.indexOf(0)}});return cache[n]}
+const tx=(v)=>Array.isArray(v)?v[LI[lang]]:v;
+function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.body.dir=t.dir;
+$('h1').textContent=t.h1;$('sub').textContent=t.sub;$('t1').textContent=t.p1;$('t2').textContent=t.p2;$('show').textContent=t.show;$('reset').textContent=t.reset;$('foot').textContent=t.foot;
+$('brand').textContent=lang=='ar'?'9raSmart':'9raSmart';
+$('t1').className=part==1?'on':'';$('t2').className=part==2?'on':'';
+$('ls').innerHTML=LES.map((l,i)=>`<option value="${i+1}"${SVT.data[i+1]?'':' disabled'}${i+1==les?' selected':''}>${i+1}. ${l[LI[lang]]}${SVT.data[i+1]?'':' ('+(lang=='ar'?'قريبا':lang=='fr'?'bientôt':'soon')+')'}</option>`).join('');
+const qs=prep(les),app=$('app');if(!qs){app.innerHTML='<div class="soon">'+t.soon+'</div>';return}
+const d=SVT.data[les],sl=qs.slice((part-1)*20,part*20);$('t2').style.display=$('t1').style.display=qs.length>20?'':'none';let sc=0;sl.forEach((x,k)=>{if(picked[les+'_'+((part-1)*20+k)]===x.a)sc++});
+let h=`<div class="lesson"><button onclick="tg()"><span>${t.les}: ${LES[les-1][LI[lang]]}</span><span>${lopen?'▲':'▼'}</span></button>${lopen?'<ul>'+d.notes[lang].map(n=>'<li>'+n+'</li>').join('')+'</ul>':''}</div>`;
+h+=`<div class="score"><span>${LES[les-1][LI[lang]]}</span><span class="badge">${t.score}: ${sc} / ${sl.length}</span></div>`;
+sl.forEach((x,k)=>{const n=(part-1)*20+k,key=les+'_'+n,p=picked[key],done=shown||p!==undefined,lv=n<qs.length*0.35?0:n<qs.length*0.7?1:2;
+h+=`<div class="q"><div class="qh"><span>${t.q} ${n+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${tx(x.q)}</div>`+x.opts.map((o,i)=>`<button class="opt${done&&i==x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick('${key}',${i})"><span>${'ABCD'[i]}.</span><span>${tx(o)}</span></button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${tx(x.e)}</div></div>`});
+app.innerHTML=h}
+function tg(){lopen=!lopen;render()}
+function pick(k,i){picked[k]=i;render()}
+$('ls').onchange=e=>{les=+e.target.value;part=1;picked={};shown=false;render();scrollTo(0,0)};
+$('t1').onclick=()=>{part=1;picked={};shown=false;render()};$('t2').onclick=()=>{part=2;picked={};shown=false;render()};
+$('show').onclick=()=>{shown=true;render()};$('reset').onclick=()=>{picked={};shown=false;render()};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;[...$('langs').children].forEach(b=>b.className=b.dataset.l==l?'on':'');render()};
+render();
+</script><script src="./ui.js?v=9s3"></script></body></html>
