@@ -42,4 +42,4 @@ fr:{dir:'ltr',h:'Rejoindre 9raSmart',s:'Entrez avec votre code, ou demandez-en u
 function setL(l){const x=T[l];document.documentElement.lang=l;document.documentElement.dir=x.dir;for(const k of['h','s','b1','d1','b2','d2','g'])document.getElementById(k).textContent=x[k];document.getElementById('bar').classList.toggle('on',l=='ar');document.getElementById('bfr').classList.toggle('on',l=='fr');try{localStorage.setItem('9s_lang',l);localStorage.setItem('lang',l)}catch(e){}}
 document.getElementById('bar').onclick=()=>setL('ar');document.getElementById('bfr').onclick=()=>setL('fr');
 let l0='fr';try{const v=localStorage.getItem('9s_lang');if(v=='ar'||v=='da')l0='ar'}catch(e){}setL(l0);
-</script><script src="./ui.js?v=9s4"></script></body></html>
+</script><script src="./ui.js?v=9s5"></script></body></html>
