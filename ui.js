@@ -26,7 +26,18 @@ var css=[
 /* lab cards */
 '.c{display:flex!important;align-items:center;gap:12px;border-radius:20px!important;border-bottom:3px solid #dbe4f5!important;transition:transform .1s}.c:active{transform:translateY(2px)}.c i{flex:none;width:46px;height:46px;border-radius:14px;background:#eef3ff;display:flex!important;align-items:center;justify-content:center}.c b{font-size:15px!important;line-height:1.45}',
 /* fab */
-'#s9wa{position:fixed;right:14px;bottom:16px;z-index:99998;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1a9c4c,0 10px 20px rgba(0,0,0,.2);text-decoration:none}#s9wa:active{transform:translateY(3px);box-shadow:0 1px 0 #1a9c4c}#s9wa svg{width:30px;height:30px;fill:#fff}'
+'#s9wa{position:fixed;right:14px;bottom:16px;z-index:99998;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1a9c4c,0 10px 20px rgba(0,0,0,.2);text-decoration:none}#s9wa:active{transform:translateY(3px);box-shadow:0 1px 0 #1a9c4c}#s9wa svg{width:30px;height:30px;fill:#fff}',
+/* director card */
+'.pdc{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e2e8f4;border-bottom-width:3px;border-radius:18px;padding:10px 14px;margin:0 auto 14px;max-width:360px;box-shadow:0 4px 14px rgba(11,42,107,.06);color:#0f1b3a;text-decoration:none;transition:transform .1s}',
+'.pdc:active{transform:translateY(2px)}',
+'.pdc img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px #DF7102;flex:none}',
+'.pdc .pdt{flex:1;min-width:0;text-align:start}',
+'.pdc .pdt i{display:block;font-size:12px;color:#8a93a8;font-weight:600}',
+'.pdc .pdt b{display:block;font-size:15.5px;color:#012D76}',
+'.pdc .pdl2{display:flex;align-items:center;gap:3px;color:#DF7102;font-size:13px;font-weight:700;flex:none}',
+'[dir=rtl] .pdc .pdl2 svg{transform:scaleX(-1)}',
+'html[data-t=dark] .pdc{background:#18233a;border-color:#2c3a58}',
+'#s9pd{margin:14px auto 4px}'
 ].join('\n');
 var s=d.createElement('style');s.id='s9p';s.textContent=css;(d.head||d.documentElement).appendChild(s);
 var p=location.pathname;
@@ -36,6 +47,13 @@ if(/(^\/$|\/index\.html$|hub\.html$|teachers\.html$|1-join\.html$)/.test(p)){
   function lab(){a.setAttribute('aria-label',d.documentElement.lang=='fr'?'Demander un code sur WhatsApp':'طلب كود عبر واتساب');a.title=a.getAttribute('aria-label')}
   lab();new MutationObserver(lab).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});d.body.appendChild(a)}
  if(d.body)mk();else d.addEventListener('DOMContentLoaded',mk)}
+if(/hub\.html$/.test(p)){
+ var tries=0;
+ function hd(){var t=d.getElementById('s9pd');if(t)return;var w=d.querySelector('.wrap');if(!w){if(++tries<15)return setTimeout(hd,400);return}
+  var a=d.createElement('div');a.id='s9pd';a.className='pdc';
+  a.innerHTML='<img src="./ayoub.jpg" alt="أيوب بنعبيد" width="52" height="52"><span class="pdt"><i>مدير المشروع</i><b>أيوب بنعبيد</b></span><span class="pdl2"><i>كلمة المدير</i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  w.parentNode.insertBefore(a,w)}
+ if(d.readyState=='loading')d.addEventListener('DOMContentLoaded',function(){setTimeout(hd,300)});else setTimeout(hd,300)}
 })();
 (function(){var d=document,r=d.documentElement;if(d.getElementById("bd"))return;
 var s=d.createElement("style");s.textContent='html[data-t=dark]{filter:invert(1) hue-rotate(180deg);background:#fff}html[data-t=dark] img,html[data-t=dark] video,html[data-t=dark] canvas,html[data-t=dark] iframe{filter:invert(1) hue-rotate(180deg)}#nbtn{position:fixed;bottom:12px;left:12px;z-index:99999;width:34px;height:34px;border-radius:50%;border:1px solid #c9a24b;background:#fff;color:#0b2a6b;font:700 16px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:.9;padding:0;line-height:1}';
