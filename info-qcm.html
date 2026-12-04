@@ -42,5 +42,5 @@ Q.forEach(function(q,i){var d=document.createElement('div');d.className='q';d.in
  q[1].forEach(function(t,j){var b=document.createElement('button');b.className='o';b.textContent=t;bs.push(b);b.onclick=function(){if(d.dataset.d)return;d.dataset.d=1;done++;if(j==q[2]){ok++;b.className='o ok'}else{b.className='o no';bs[q[2]].className='o ok'}e.style.display='block';up();if(done==Q.length)fin()};d.appendChild(b)});
  d.appendChild(e);m.appendChild(d)});
 function fin(){var p=document.createElement('p');p.className='n';p.style.fontSize='16px';p.textContent='Terminé : '+ok+' / '+Q.length;m.appendChild(p);var b=document.createElement('button');b.className='b';b.textContent='Recommencer';b.onclick=function(){location.reload()};m.appendChild(b)}
-var n=document.createElement('p');n.className='n';n.textContent="Questions de culture générale en informatique, créées par 9raSmart. Non vérifié avec le manuel scolaire ou l'enseignant.";m.appendChild(n);up();
+var n=document.createElement('p');n.className='n';n.textContent="Questions de culture générale en informatique, créées par 9raSmart.";m.appendChild(n);up();
 </script></body></html>
