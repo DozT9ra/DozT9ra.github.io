@@ -14,7 +14,7 @@
 <h2 style="margin-top:12px">Branchement</h2><div class="seg" id="s2"><button data-v="1" class="on">Correct (+ sur V)</button><button data-v="0">Inversé (+ sur COM)</button></div>
 <h2 style="margin-top:12px">Calibre C</h2><div class="seg" id="s3"><button data-v="20" class="on">20 V</button><button data-v="10">10 V</button><button data-v="2">2 V</button></div>
 <div class="res" style="margin-top:14px" id="res"></div>
-<p class="note">Rappel : le voltmètre se branche en dérivation, borne V côté (+) de la pile. Contenu d'entraînement, non vérifié avec le manuel ou l'enseignant.</p></div></div></main>
+<p class="note">Rappel : le voltmètre se branche en dérivation, borne V côté (+) de la pile.</p></div></div></main>
 <script>
 var st={t:'a',ok:1,C:20},$=function(i){return document.getElementById(i)};
 function seg(id,k,f){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.className=''});b.className='on';st[k]=f(b.dataset.v);draw()}})}
