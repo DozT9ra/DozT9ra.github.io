@@ -8,7 +8,7 @@
 <div class="card"><h2>Température du bain · درجة حرارة الحمام</h2><input type="range" id="T" min="0" max="100" step="1" value="37"><div id="Tv" style="text-align:center;font-weight:700"></div>
 <h2 style="margin-top:10px">pH · الرقم الهيدروجيني</h2><input type="range" id="pH" min="2" max="12" step="0.5" value="7"><div id="pv" style="text-align:center;font-weight:700"></div>
 <h2 style="margin-top:10px">Temps écoulé (min) · الزمن المنقضي (د)</h2><input type="range" id="t" min="0" max="10" step="0.5" value="5"><div id="tv" style="text-align:center;font-weight:700"></div>
-<div class="res" style="margin-top:14px" id="res"></div><p class="note">Contenu d'entraînement, non vérifié avec le manuel ou l'enseignant. · محتوى تدريبي لم يُراجَع مع الكتاب المدرسي أو الأستاذ.</p></div></div></main>
+<div class="res" style="margin-top:14px" id="res"></div></div></div></main>
 <script>
 var $=function(i){return document.getElementById(i)};function P(a,b){return a+' · '+b}
 function act(T,pH){var f=T<=37?Math.exp(-Math.pow((T-37)/16,2)):(T>=65?0:Math.exp(-Math.pow((T-37)/9,2)));var g=Math.exp(-Math.pow((pH-7)/1.8,2));return f*g}
