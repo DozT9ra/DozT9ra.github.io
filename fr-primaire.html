@@ -1,0 +1,46 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Français primaire · QCM · 9raSmart</title><link rel="icon" type="image/png" href="./3-owl192.png">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#13203b;line-height:1.6;padding-bottom:40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}
+header a{color:#fff;font-size:14px}h1{font-size:20px;margin-top:10px}header p{font-size:13px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:0 12px}.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:12px}
+.q h3{font-size:16px;margin-bottom:8px}.q small{color:#5b6785}.o{display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:#fff;font:inherit;cursor:pointer}
+.o.ok{background:#e3f6e8;border-color:#1c9a4a}.o.no{background:#fde8e8;border-color:#d23b3b}.e{margin-top:8px;font-size:14px;color:#33415f;display:none}
+#sc{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--bd);padding:8px 14px;font-weight:700;color:var(--b);z-index:5;text-align:center}
+.n{margin:18px 0;font-size:13px;color:#5b6785;text-align:center}.b{display:block;margin:14px auto;padding:10px 22px;border:0;border-radius:999px;background:var(--o);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+</style></head><body>
+<header><a href="./index.html">← 9raSmart</a><h1>Français · Primaire · QCM</h1><p>Entraînez-vous : choisissez une réponse, la correction s'affiche tout de suite.</p></header>
+<div id="sc"></div><main id="m"></main>
+<script>
+var Q=[
+["Combien y a-t-il de voyelles dans l'alphabet français ?",["4","6","8"],1,"Les voyelles sont a, e, i, o, u, y : six lettres."],
+["Quelle lettre est une consonne ?",["a","m","o"],1,"« m » est une consonne. « a » et « o » sont des voyelles."],
+["Quel mot est écrit correctement ?",["maison","mayson","mèson"],0,"On écrit « maison »."],
+["Choisis l'article : ___ chat",["la","le","les"],1,"« chat » est masculin singulier : le chat."],
+["Choisis l'article : ___ fleurs",["le","la","les"],2,"« fleurs » est au pluriel : les fleurs."],
+["Quel est le féminin de « un élève » ?",["une élève","un élève","une élèvé"],0,"On dit une élève (le nom ne change pas)."],
+["Quel est le pluriel de « un livre » ?",["des livre","des livres","des livrent"],1,"En général, on ajoute un « s » : des livres."],
+["Quel est le pluriel de « un cheval » ?",["des chevals","des chevaux","des chevales"],1,"Cheval fait chevaux au pluriel."],
+["Complète : Je ___ un élève.",["suis","es","est"],0,"Avec « je », on dit « je suis » (verbe être)."],
+["Complète : Tu ___ un livre.",["ai","as","a"],1,"Avec « tu », on dit « tu as » (verbe avoir)."],
+["Complète : Nous ___ à l'école.",["allons","va","vont"],0,"Avec « nous », on dit « nous allons » (verbe aller)."],
+["Quelle phrase est une question ?",["Il pleut.","Quelle heure est-il ?","Ferme la porte."],1,"Une question se termine par un point d'interrogation."],
+["Quel signe termine une phrase qui donne un ordre ou exprime une émotion forte ?",["Le point d'exclamation !","La virgule ,","Les deux-points :"],0,"Le point d'exclamation (!) marque un ordre ou une émotion."],
+["Quel mot commence par une majuscule ?",["lundi","Maroc","table"],1,"Les noms de pays prennent une majuscule : le Maroc."],
+["Quel est le contraire de « grand » ?",["petit","gros","long"],0,"Le contraire de grand est petit."],
+["Quel mot est un verbe ?",["manger","pomme","rouge"],0,"« manger » est un verbe : il dit une action."],
+["Quel mot est un adjectif ?",["courir","belle","table"],1,"« belle » décrit un nom : c'est un adjectif."],
+["Combien de syllabes dans « bonjour » ?",["1","2","3"],1,"bon-jour : 2 syllabes."],
+["Quel accent y a-t-il sur le « e » de « école » ?",["Aucun","Accent aigu (é)","Accent grave (è)"],1,"On écrit « école » avec le « é » (accent aigu)."],
+["Quel mot est au singulier ?",["des arbres","un arbre","les arbres"],1,"« un arbre » est au singulier."]
+];
+var m=document.getElementById('m'),sc=document.getElementById('sc'),ok=0,done=0;
+function up(){sc.textContent='Score : '+ok+' / '+done+'  (sur '+Q.length+')'}
+Q.forEach(function(q,i){var d=document.createElement('div');d.className='q';d.innerHTML='<small>Question '+(i+1)+'</small><h3></h3>';d.querySelector('h3').textContent=q[0];
+ var e=document.createElement('div');e.className='e';e.textContent=q[3];var bs=[];
+ q[1].forEach(function(t,j){var b=document.createElement('button');b.className='o';b.textContent=t;bs.push(b);b.onclick=function(){if(d.dataset.d)return;d.dataset.d=1;done++;if(j==q[2]){ok++;b.className='o ok'}else{b.className='o no';bs[q[2]].className='o ok'}e.style.display='block';up();if(done==Q.length)fin()};d.appendChild(b)});
+ d.appendChild(e);m.appendChild(d)});
+function fin(){var p=document.createElement('p');p.className='n';p.style.fontSize='16px';p.textContent='Terminé : '+ok+' / '+Q.length;m.appendChild(p);var b=document.createElement('button');b.className='b';b.textContent='Recommencer';b.onclick=function(){location.reload()};m.appendChild(b)}
+var n=document.createElement('p');n.className='n';n.textContent="Contenu d'entraînement créé par 9raSmart. Non vérifié avec le manuel scolaire ou l'enseignant.";m.appendChild(n);up();
+</script></body></html>
