@@ -128,3 +128,5 @@ if(/hub\.html$/.test(p)){
   w.parentNode.insertBefore(a,w)}
  if(d.readyState=='loading')d.addEventListener('DOMContentLoaded',function(){setTimeout(hd,300)});else setTimeout(hd,300)}
 })();
+
+;(function(){var s=document.createElement("script");s.src="./nav.js?v=9s3";document.head.appendChild(s)})();
