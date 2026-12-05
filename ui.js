@@ -140,4 +140,4 @@ var want=ar?"ar":(p=="ar"||p=="da"?"ar":"fr");var cur=d.documentElement.lang;var
 if(!ar)g.addEventListener("click",function(e){var l=e.target&&e.target.dataset&&e.target.dataset.l;if(l)try{localStorage.setItem("9s_lang",l)}catch(x){}})}
 if(d.readyState=="loading")d.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});else setTimeout(go,0)})();
 
-;(function(){var s=document.createElement("script");s.src="./nav.js?v=9n3";document.head.appendChild(s)})();
+;(function(){var s=document.createElement("script");s.src="./nav.js?v=9n4";document.head.appendChild(s)})();

@@ -3,8 +3,8 @@ if(document.getElementById('n9nav'))return;
 if(/snap|scratch/i.test(location.pathname))return;
 var WA='https://wa.me/212693929716';
 var S={
-fr:{home:'Accueil',p:'Primaire',m:'Collège',h:'Lycée',lg:'Langues',lab:'Laboratoire',t:'Espace enseignants',dir:'Mot du directeur',co:'Connexion',ins:'Inscription',srch:'Rechercher une leçon ...',go:'Chercher',lvl:'Niveaux',more:'Pages',ct:'Contact',av:'Avis des utilisateurs',menu:'Menu',dark:'Mode nuit'},
-ar:{home:'الرئيسية',p:'الابتدائي',m:'الإعدادي',h:'الثانوي',lg:'اللغات',lab:'المختبر',t:'فضاء الأساتذة',dir:'كلمة المدير',co:'عندي كود',ins:'اطلب كودك',srch:'قلب على درس ...',go:'قلب',lvl:'المستويات',more:'صفحات',ct:'تواصل معنا',av:'آراء المستخدمين',menu:'القائمة',dark:'الوضع الليلي'}};
+fr:{home:'Accueil',p:'Primaire',m:'Collège',h:'Lycée',lg:'Langues',lab:'Laboratoire',t:'Espace enseignants',d:'Connexion',st:'Élève',te:'Enseignant',dir:'Mot du directeur',co:'Connexion',ins:'Inscription',srch:'Rechercher une leçon ...',go:'Chercher',lvl:'Niveaux',more:'Pages',ct:'Contact',av:'Avis des utilisateurs',menu:'Menu',dark:'Mode nuit'},
+ar:{home:'الرئيسية',p:'الابتدائي',m:'الإعدادي',h:'الثانوي',lg:'اللغات',lab:'المختبر',t:'فضاء الأساتذة',d:'الدخول',st:'تلميذ',te:'أستاذ',dir:'كلمة المدير',co:'عندي كود',ins:'اطلب كودك',srch:'قلب على درس ...',go:'قلب',lvl:'المستويات',more:'صفحات',ct:'تواصل معنا',av:'آراء المستخدمين',menu:'القائمة',dark:'الوضع الليلي'}};
 function cur(){return document.documentElement.lang=='fr'?'fr':'ar'}
 var css='#n9nav{position:sticky;top:0;z-index:999;background:#fff;box-shadow:0 2px 14px rgba(11,42,107,.08);font-family:Cairo,system-ui,sans-serif;direction:inherit}'
 +'#n9nav *{box-sizing:border-box}'
@@ -22,7 +22,7 @@ var css='#n9nav{position:sticky;top:0;z-index:999;background:#fff;box-shadow:0 2
 +'.n9f input{flex:1;padding:11px 14px;border:2px solid #d7e0f0;border-radius:12px;font-family:inherit;font-size:15px}'
 +'.n9f button{background:#f97316;color:#fff;border:0;border-radius:12px;width:52px;display:flex;align-items:center;justify-content:center;cursor:pointer}'
 +'.n9tg{display:flex;gap:8px;margin-bottom:10px;align-items:stretch}'
-+'.n9tg button{flex:1;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #d7e0f0;border-radius:12px;background:#fff;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;font-weight:700;font-size:17px;line-height:1;color:#12357a;cursor:pointer;overflow:visible}'
++'.n9tg button{flex:1;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #d7e0f0;border-radius:12px;background:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;font-weight:700;font-size:17px;line-height:1;color:#12357a;cursor:pointer;overflow:visible}'
 +'.n9tg button.on{background:#f97316;border-color:#f97316;color:#fff}'
 +'#n9nav details{border-bottom:1px solid #eef2f9}'
 +'#n9nav summary{cursor:pointer;font-weight:800;color:#0b2a6b;padding:12px 4px;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:15.5px}'
@@ -50,9 +50,10 @@ function render(h){
  p.innerHTML='<div class="n9btns"><a class="n9co2" href="./1-join.html">'+t.co+'</a><a class="n9ins2" href="'+WA+'" target="_blank" rel="noopener">'+t.ins+'</a></div>'
  +'<form class="n9f" action="./index.html" method="get"><input name="q" type="search" placeholder="'+t.srch+'" aria-label="'+t.srch+'"><button type="submit" aria-label="'+t.go+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>'
  +'<div class="n9tg"><button type="button" data-sl="ar" class="'+(lg=='ar'?'on':'')+'">ع</button><button type="button" data-sl="da" class="'+(lg=='da'?'on':'')+'">دج</button><button type="button" data-sl="fr" class="'+(lg=='fr'?'on':'')+'" style="font-size:15px">FR</button><button type="button" data-st="1" aria-label="'+t.dark+'" title="'+t.dark+'">'+(th=='dark'?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>')+'</button></div>'
+ +'<details><summary>'+t.d+'</summary><a href="./doroos.html">'+t.st+'</a><a href="./teachers.html">'+t.te+'</a></details>'
  +'<details><summary>'+t.lvl+'</summary><a href="./hub.html#p">'+t.p+'</a><a href="./hub.html#m">'+t.m+'</a><a href="./hub.html#h">'+t.h+'</a></details>'
  +'<details><summary>'+t.lg+'</summary><a href="./learn/">'+t.lg+'</a></details>'
- +'<details><summary>'+t.more+'</summary><a href="./lab.html">'+t.lab+'</a><a href="./teachers.html">'+t.t+'</a><a href="./index.html#pd">'+t.dir+'</a><a href="./index.html#reviews">'+t.av+'</a><a href="./index.html#contact">'+t.ct+'</a><a href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a></details>';
+ +'<details><summary>'+t.more+'</summary><a href="./lab.html">'+t.lab+'</a><a href="./index.html#pd">'+t.dir+'</a><a href="./index.html#reviews">'+t.av+'</a><a href="./index.html#contact">'+t.ct+'</a><a href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a></details>';
  h.querySelector('.n9bg').setAttribute('aria-label',t.menu);
  p.querySelectorAll('[data-sl]').forEach(function(b){b.onclick=function(){setLang(b.getAttribute('data-sl'))}});
  p.querySelector('[data-st]').onclick=function(){var r=document.documentElement;setTheme(r.getAttribute('data-t')=='dark'?'light':'dark')};
