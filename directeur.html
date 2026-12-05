@@ -1,0 +1,44 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mot du directeur · 9raSmart</title><link rel="icon" type="image/png" href="./3-owl192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Cairo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(#eef3fc 0,#f8f9fc 300px);color:#13203b;line-height:1.7;min-height:100vh;padding-bottom:48px}
+header{position:relative;background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:14px 14px 26px;border-radius:0 0 24px 24px;overflow:hidden}
+header::before{content:"";position:absolute;inset-inline-end:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08)}
+header::after{content:"";position:absolute;inset-inline-end:46px;bottom:-60px;width:90px;height:90px;border-radius:50%;background:rgba(223,113,2,.3)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.back{color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.lg{direction:ltr;display:flex;border:1px solid rgba(255,255,255,.45);border-radius:99px;overflow:hidden;height:28px}
+.lg button{border:0;min-width:34px;padding:0 10px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.lg button.on{background:var(--o);color:#fff}
+.who{position:relative;z-index:1;text-align:center;margin-top:14px}
+.who img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.25)}
+.who b{display:block;font-size:19px;margin-top:8px}
+.who i{display:block;font-style:normal;font-size:13px;opacity:.9}
+main{max-width:640px;margin:0 auto;padding:0 14px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:22px;box-shadow:0 8px 24px rgba(11,42,107,.07);padding:20px 18px;margin-top:18px}
+h1{font-size:21px;color:var(--b);text-align:center;margin-bottom:12px}
+h1::after{content:"";display:block;width:52px;height:3px;border-radius:3px;background:var(--o);margin:8px auto 0}
+.word p{margin-bottom:12px;font-size:16px}
+.word p:last-child{margin-bottom:0}
+.sig{text-align:end;font-weight:700;color:var(--b);margin-top:14px}
+footer{text-align:center;color:#5b6785;font-size:13px;margin-top:26px}
+</style></head><body>
+<header><div class="bar"><a class="back" href="./index.html" data-k="back">← Accueil</a><span class="lg"><button type="button" data-l="ar">ع</button><button type="button" data-l="fr" class="on">FR</button></span></div>
+<div class="who"><img src="./ayoub.jpg" alt="Ayoub Benabid" width="96" height="96"><b>Ayoub Benabid</b><i data-k="role">Directeur du projet</i></div></header>
+<main><div class="card"><h1 data-k="t">Mot du directeur</h1><div class="word" id="word"></div><p class="sig" data-k="sig">Ayoub Benabid</p></div>
+<footer>9raSmart</footer></main>
+<script>
+var T={fr:{dir:'ltr',lang:'fr',back:'← Accueil',role:'Directeur du projet',t:'Mot du directeur',sig:'Ayoub Benabid',title:'Mot du directeur · 9raSmart',w:""},
+ar:{dir:'rtl',lang:'ar',back:'الرئيسية →',role:'مدير المشروع',t:'كلمة المدير',sig:'أيوب بنعبيد',title:'كلمة المدير · 9raSmart',w:""}};
+/* W-AR-TEXT / W-FR-TEXT : le texte du directeur sera inséré ici, tel quel, dès réception. */
+function lang(l){var x=T[l]||T.fr;document.documentElement.dir=x.dir;document.documentElement.lang=x.lang;document.title=x.title;
+ document.querySelectorAll('[data-k]').forEach(function(e){var k=e.dataset.k;if(x[k]!=null)e.textContent=x[k]});
+ document.querySelectorAll('.lg button').forEach(function(b){b.className=b.dataset.l==l?'on':''});
+ var w=document.getElementById('word');w.innerHTML='';
+ if(x.w){x.w.split(/\n\n+/).forEach(function(par){var p=document.createElement('p');p.textContent=par;w.appendChild(p)})}
+ document.querySelector('.sig').style.display=x.w?'block':'none';
+ try{localStorage.setItem('9s_lang',l)}catch(e){}}
+document.querySelectorAll('.lg button').forEach(function(b){b.onclick=function(){lang(b.dataset.l)}});
+(function(){var l;try{l=localStorage.getItem('9s_lang')}catch(e){}lang(l=='ar'?'ar':'fr')})();
+</script></body></html>
