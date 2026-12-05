@@ -20,7 +20,7 @@ select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;fon
 .lesson{margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
 .lesson>button{width:100%;display:flex;justify-content:space-between;padding:13px;border:0;background:#fff7ee;color:var(--b);font:inherit;font-weight:700;cursor:pointer}
 .lesson ul{padding:10px 30px 14px;font-size:14px}.lesson li{margin:6px 0}
-.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
+.vid{margin:0 0 12px}.vid video{width:100%;border-radius:14px;background:#000;box-shadow:0 6px 18px rgba(11,42,107,.12)}.score{display:flex;justify-content:space-between;margin:14px 2px 4px;font-weight:700;font-size:14px}.score .badge{background:var(--b);color:#fff;padding:2px 12px;border-radius:999px}
 .q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
 .qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#5a6a8a}.lv{padding:1px 10px;border-radius:999px;font-weight:700}
 .l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}.l2{background:#fde8e8;color:#b02a2a}
@@ -45,6 +45,7 @@ SVT.add(4,{"notes":{"ar":["المربع أربعة أضلاع متساوية. ا
 const T={ar:{dir:'rtl',h1:"الرياضيات - الثاني ابتدائي",sub:'أسئلة تدريب مع شرح الدروس. ليست امتحانات رسمية.',les:'شرح الدرس',p1:'القسم 1',p2:'القسم 2',show:'إظهار الأجوبة',reset:'إعادة المحاولة',score:'النتيجة',q:'السؤال',lv:['سهل','متوسط','تحدي'],why:'التعليل: ',soon:'هذا الدرس قريبا',foot:'9raSmart · تدريب للتلاميذ. الأسئلة من إنجازنا وليست من أوراق رسمية.'},
 fr:{dir:'ltr',h1:"Mathématiques - 2e primaire",sub:'Questions d\'entraînement avec résumé de leçon. Pas des examens officiels.',les:'Résumé de la leçon',p1:'Partie 1',p2:'Partie 2',show:'Voir les réponses',reset:'Recommencer',score:'Score',q:'Question',lv:['Facile','Moyen','Défi'],why:'Explication : ',soon:'Leçon bientôt disponible',foot:'9raSmart · entraînement pour les élèves. Questions originales, pas des sujets officiels.'}};
 const LES=[["الأعداد إلى 999","Les nombres jusqu'à 999","Les nombres jusqu'à 999"],["الجمع والطرح","L'addition et la soustraction","L'addition et la soustraction"],["جدول الضرب","La table de multiplication","La table de multiplication"],["الأشكال والزمن","Les formes et le temps","Les formes et le temps"]];
+const VID={1:'./vid-4-pm2-nombres.mp4',2:'./vid-4-pm2-addition.mp4',3:'./vid-4-pm2-multiplication.mp4',4:'./vid-4-pm2-formes.mp4'};
 const LI={ar:0,fr:1,en:2};let lang='fr',les=1,part=1,picked={},shown=false,lopen=true;
 const $=id=>document.getElementById(id);
 function Q(q,o,e){return{q,o,e}}
@@ -60,7 +61,7 @@ $('t1').className=part==1?'on':'';$('t2').className=part==2?'on':'';
 $('ls').innerHTML=LES.map((l,i)=>`<option value="${i+1}"${SVT.data[i+1]?'':' disabled'}${i+1==les?' selected':''}>${i+1}. ${l[LI[lang]]}${SVT.data[i+1]?'':' ('+(lang=='ar'?'قريبا':lang=='fr'?'bientôt':'soon')+')'}</option>`).join('');
 const qs=prep(les),app=$('app');if(!qs){app.innerHTML='<div class="soon">'+t.soon+'</div>';return}
 const d=SVT.data[les],sl=qs.slice((part-1)*20,part*20);$('t2').style.display=$('t1').style.display=qs.length>20?'':'none';let sc=0;sl.forEach((x,k)=>{if(picked[les+'_'+((part-1)*20+k)]===x.a)sc++});
-let h=`<div class="lesson"><button onclick="tg()"><span>${t.les}: ${LES[les-1][LI[lang]]}</span><span>${lopen?'▲':'▼'}</span></button>${lopen?'<ul>'+d.notes[lang].map(n=>'<li>'+n+'</li>').join('')+'</ul>':''}</div>`;
+let h=(VID[les]?`<div class="vid"><video controls preload="none" playsinline src="${VID[les]}"></video></div>`:'')+`<div class="lesson"><button onclick="tg()"><span>${t.les}: ${LES[les-1][LI[lang]]}</span><span>${lopen?'▲':'▼'}</span></button>${lopen?'<ul>'+d.notes[lang].map(n=>'<li>'+n+'</li>').join('')+'</ul>':''}</div>`;
 h+=`<div class="score"><span>${LES[les-1][LI[lang]]}</span><span class="badge">${t.score}: ${sc} / ${sl.length}</span></div>`;
 sl.forEach((x,k)=>{const n=(part-1)*20+k,key=les+'_'+n,p=picked[key],done=shown||p!==undefined,lv=n<qs.length*0.35?0:n<qs.length*0.7?1:2;
 h+=`<div class="q"><div class="qh"><span>${t.q} ${n+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${tx(x.q)}</div>`+x.opts.map((o,i)=>`<button class="opt${done&&i==x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick('${key}',${i})"><span>${'ABCD'[i]}.</span><span>${tx(o)}</span></button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${tx(x.e)}</div></div>`});
