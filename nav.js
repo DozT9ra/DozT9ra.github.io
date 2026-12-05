@@ -1,6 +1,7 @@
 (function(){
 if(document.getElementById('n9nav'))return;
 if(/snap|scratch/i.test(location.pathname))return;
+if(/\/(index\.html)?$/.test(location.pathname))return;
 var WA='https://wa.me/212693929716';
 var S={
 fr:{home:'Accueil',p:'Primaire',m:'Collège',h:'Lycée',lg:'Langues',lab:'Laboratoire',t:'Espace enseignants',d:'Connexion',st:'Élève',te:'Enseignant',dir:'Mot du directeur',co:'Connexion',ins:'Inscription',srch:'Rechercher une leçon ...',go:'Chercher',lvl:'Niveaux',more:'Pages',ct:'Contact',av:'Avis des utilisateurs',menu:'Menu',dark:'Mode nuit'},

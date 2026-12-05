@@ -129,4 +129,4 @@ if(/hub\.html$/.test(p)){
  if(d.readyState=='loading')d.addEventListener('DOMContentLoaded',function(){setTimeout(hd,300)});else setTimeout(hd,300)}
 })();
 
-;(function(){var s=document.createElement("script");s.src="./nav.js?v=9n5";document.head.appendChild(s)})();
+;(function(){var s=document.createElement("script");s.src="./nav.js?v=9n6";document.head.appendChild(s)})();

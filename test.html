@@ -457,4 +457,4 @@ const msg=t=="d"?(weak.length?"نقترح البدء بمراجعة: <b>"+weak.j
 $("res").innerHTML=`<div class="res"><div style="font-size:22px;font-weight:700;color:var(--b)">${sc} / ${items.length} (${pct}%)</div>${Object.entries(by).map(([s,v])=>`<div>${s}: ${v[0]} / ${v[1]}</div><div class="bar"><i style="width:${v[0]/v[1]*100}%"></i></div>`).join("")}<p>${msg}</p>${wl.size?`<div style="text-align:right;margin:12px 0"><b>الدروس لي خاصك تراجع:</b><ul style="padding-inline-start:18px;line-height:2">${[...wl.values()].map(([f,n])=>`<li><a href="./page.html?p=${f}${n?"#lesson="+n:""}">${n?LN[f][n-1]:"كل دروس "+({ar:"العربية",math:"الرياضيات",fr:"Français",svt:"علوم الحياة والأرض",en:"English",phy:"الفيزياء",hg:"الاجتماعيات",isl:"التربية الإسلامية"}[f.replace(".html","").split("-").pop()]||"هذه المادة")}</a></li>`).join("")}</ul><small>الروابط تفتح الدروس لمن عنده دخول لهذا المستوى.</small></div>`:""}<p><a href="./">الرجوع إلى الصفحة الرئيسية لاختيار التدريب</a></p></div>`;
 $("res").scrollIntoView({behavior:"smooth"})}
 draw();
-</script><script src="./ui.js?v=9s8"></script></body></html>
+</script><script src="./ui.js?v=9s9"></script></body></html>
