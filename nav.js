@@ -53,7 +53,7 @@ function render(h){
  +'<details><summary>'+t.d+'</summary><a href="./doroos.html">'+t.st+'</a><a href="./teachers.html">'+t.te+'</a></details>'
  +'<details><summary>'+t.lvl+'</summary><a href="./hub.html#p">'+t.p+'</a><a href="./hub.html#m">'+t.m+'</a><a href="./hub.html#h">'+t.h+'</a></details>'
  +'<details><summary>'+t.lg+'</summary><a href="./learn/">'+t.lg+'</a></details>'
- +'<details><summary>'+t.more+'</summary><a href="./lab.html">'+t.lab+'</a><a href="./index.html#pd">'+t.dir+'</a><a href="./index.html#reviews">'+t.av+'</a><a href="./index.html#contact">'+t.ct+'</a><a href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a></details>';
+ +'<details><summary>'+t.more+'</summary><a href="./lab.html">'+t.lab+'</a><a href="./directeur.html">'+t.dir+'</a><a href="./index.html#reviews">'+t.av+'</a><a href="./index.html#contact">'+t.ct+'</a><a href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a></details>';
  h.querySelector('.n9bg').setAttribute('aria-label',t.menu);
  p.querySelectorAll('[data-sl]').forEach(function(b){b.onclick=function(){setLang(b.getAttribute('data-sl'))}});
  p.querySelector('[data-st]').onclick=function(){var r=document.documentElement;setTheme(r.getAttribute('data-t')=='dark'?'light':'dark')};
