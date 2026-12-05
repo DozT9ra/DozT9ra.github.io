@@ -30,7 +30,7 @@ select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;fon
 .ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:13.5px;border-inline-start:4px solid var(--o)}.ex.show{display:block}
 .soon{padding:30px 10px;text-align:center;color:#5a6a8a}
 footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5a6a8a;text-align:center}
-[data-l=fr]{display:none!important}</style></head><body>
+[data-l=fr]{display:none!important}.vid{margin:0 0 12px}.vid video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 6px 18px rgba(11,42,107,.12)}</style></head><body>
 <header><div class="top"><a class="brand" href="./"><img src="./3-owl192.png" alt=""><span id="brand">9raSmart</span></a><div class="langs" id="langs"><button data-l="ar">العربية</button><button data-l="fr" class="on">Français</button></div></div>
 <h1 id="h1"></h1><p class="sub" id="sub"></p></header>
 <div class="wrap"><div class="panel"><select id="ls"></select><div class="tabs"><button id="t1" class="on"></button><button id="t2"></button></div><div class="acts"><button id="show"></button><button id="reset"></button></div></div>
@@ -45,6 +45,7 @@ SVT.add(4,{"notes":{"ar":["نستعمل: أكبر من، أصغر من، يسا�
 const T={ar:{dir:'rtl',h1:"الرياضيات - الأول ابتدائي",sub:'أسئلة تدريب مع شرح الدروس. ليست امتحانات رسمية.',les:'شرح الدرس',p1:'القسم 1',p2:'القسم 2',show:'إظهار الأجوبة',reset:'إعادة المحاولة',score:'النتيجة',q:'السؤال',lv:['سهل','متوسط','تحدي'],why:'التعليل: ',soon:'هذا الدرس قريبا',foot:'9raSmart · تدريب للتلاميذ. الأسئلة من إنجازنا وليست من أوراق رسمية.'},
 fr:{dir:'ltr',h1:"Mathématiques - 1re primaire",sub:'Questions d\'entraînement avec résumé de leçon. Pas des examens officiels.',les:'Résumé de la leçon',p1:'Partie 1',p2:'Partie 2',show:'Voir les réponses',reset:'Recommencer',score:'Score',q:'Question',lv:['Facile','Moyen','Défi'],why:'Explication : ',soon:'Leçon bientôt disponible',foot:'9raSmart · entraînement pour les élèves. Questions originales, pas des sujets officiels.'}};
 const LES=[["الأعداد من 0 إلى 20","Les nombres de 0 à 20","Les nombres de 0 à 20"],["الجمع إلى 20","L'addition jusqu'à 20","L'addition jusqu'à 20"],["الأشكال","Les formes","Les formes"],["المقارنة والمواقع","La comparaison et les positions","La comparaison et les positions"]];
+const VID={1:'./vid-5-pm1-nombres.mp4',2:'./vid-5-pm1-addition.mp4',3:'./vid-5-pm1-formes.mp4',4:'./vid-5-pm1-comparer.mp4'};
 const LI={ar:0,fr:1,en:2};let lang='fr',les=1,part=1,picked={},shown=false,lopen=true;
 const $=id=>document.getElementById(id);
 function Q(q,o,e){return{q,o,e}}
@@ -60,7 +61,7 @@ $('t1').className=part==1?'on':'';$('t2').className=part==2?'on':'';
 $('ls').innerHTML=LES.map((l,i)=>`<option value="${i+1}"${SVT.data[i+1]?'':' disabled'}${i+1==les?' selected':''}>${i+1}. ${l[LI[lang]]}${SVT.data[i+1]?'':' ('+(lang=='ar'?'قريبا':lang=='fr'?'bientôt':'soon')+')'}</option>`).join('');
 const qs=prep(les),app=$('app');if(!qs){app.innerHTML='<div class="soon">'+t.soon+'</div>';return}
 const d=SVT.data[les],sl=qs.slice((part-1)*20,part*20);$('t2').style.display=$('t1').style.display=qs.length>20?'':'none';let sc=0;sl.forEach((x,k)=>{if(picked[les+'_'+((part-1)*20+k)]===x.a)sc++});
-let h=`<div class="lesson"><button onclick="tg()"><span>${t.les}: ${LES[les-1][LI[lang]]}</span><span>${lopen?'▲':'▼'}</span></button>${lopen?'<ul>'+d.notes[lang].map(n=>'<li>'+n+'</li>').join('')+'</ul>':''}</div>`;
+let h=(VID[les]?`<div class="vid"><video controls preload="none" playsinline src="${VID[les]}"></video></div>`:'')+`<div class="lesson"><button onclick="tg()"><span>${t.les}: ${LES[les-1][LI[lang]]}</span><span>${lopen?'▲':'▼'}</span></button>${lopen?'<ul>'+d.notes[lang].map(n=>'<li>'+n+'</li>').join('')+'</ul>':''}</div>`;
 h+=`<div class="score"><span>${LES[les-1][LI[lang]]}</span><span class="badge">${t.score}: ${sc} / ${sl.length}</span></div>`;
 sl.forEach((x,k)=>{const n=(part-1)*20+k,key=les+'_'+n,p=picked[key],done=shown||p!==undefined,lv=n<qs.length*0.35?0:n<qs.length*0.7?1:2;
 h+=`<div class="q"><div class="qh"><span>${t.q} ${n+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt">${tx(x.q)}</div>`+x.opts.map((o,i)=>`<button class="opt${done&&i==x.a?' ok':p===i?' no':''}" ${done?'disabled':''} onclick="pick('${key}',${i})"><span>${'ABCD'[i]}.</span><span>${tx(o)}</span></button>`).join('')+`<div class="ex${done?' show':''}"><b>${t.why}</b>${tx(x.e)}</div></div>`});
