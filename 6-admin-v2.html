@@ -69,7 +69,7 @@ details summary{cursor:pointer;font-weight:700;font-size:16px}
 </style>
 <script src="./frui.js"></script></head>
 <body>
-<div class="top"><div class="in"><img src="./3-owl192.png" alt=""><h1>لوحة إدارة 9raSmart</h1><button class="ghost sm" id="bell" onclick="toggleEvents()" style="display:none;position:relative">🔔<span id="bellN" class="bn" style="display:none"></span></button><button class="ghost sm" id="outBtn" onclick="signOut()" style="display:none">خروج</button></div></div>
+<div class="top"><div class="in"><img src="./3-owl192.png" alt=""><h1>لوحة إدارة 9raSmart</h1><button class="ghost sm" id="infoBtn" onclick="toggleInfo()" style="display:none">⚙️</button><button class="ghost sm" id="bell" onclick="toggleEvents()" style="display:none;position:relative">🔔<span id="bellN" class="bn" style="display:none"></span></button><button class="ghost sm" id="outBtn" onclick="signOut()" style="display:none">خروج</button></div></div>
 <div class="wrap">
 
   <div class="card" id="loginCard">
@@ -84,7 +84,7 @@ details summary{cursor:pointer;font-weight:700;font-size:16px}
   </div>
 
   <div id="panel" style="display:none">
-    <div class="card">
+    <div class="card" id="infoCard" style="display:none">
       <h2>⚙️ المعلومات</h2>
       <p class="sub">هنا تقدر تبدل المعلومات ديال حساب الأدمين ديالك: الاسم، الإيميل وكلمة السر.</p>
       <label class="l">الاسم</label>
@@ -233,7 +233,7 @@ async function login(){
 function showPanel(){
   $('loginCard').style.display = 'none';
   $('panel').style.display = 'block';
-  $('outBtn').style.display = 'block'; $('bell').style.display = 'block';
+  $('outBtn').style.display = 'block'; $('bell').style.display = 'block'; $('infoBtn').style.display = 'block';
   loadEvents(); setInterval(loadEvents, 30000);
   $('nExtras').innerHTML = extrasHTML('nex', []);
   setType('pupil');
@@ -300,6 +300,11 @@ async function loadEvents(){
 function renderEvents(){
   const s = seenId();
   $('evList').innerHTML = events.length ? events.map(e => '<div class="ev' + (e.id > s ? ' new' : '') + '"><div><span dir="ltr">' + esc(e.email) + '</span> · ' + esc(EVT[e.kind] || e.kind) + '</div><small>' + new Date(e.ts).toLocaleString('ar-MA', { dateStyle:'short', timeStyle:'short' }) + '</small></div>').join('') : '<p class="small">ما كاين حتى إشعار.</p>';
+}
+function toggleInfo(){
+  const c = $('infoCard'); const open = c.style.display !== 'block';
+  c.style.display = open ? 'block' : 'none';
+  if(open) window.scrollTo(0, 0);
 }
 function toggleEvents(){
   const c = $('evCard'); const open = c.style.display !== 'block';
