@@ -118,7 +118,7 @@ var D={
 "لا توجد دروس.": "Aucune leçon.",
 "الملف": "Fichier",
 "الحالة": "Statut",
-"مفعّل": "Activé",
+"مفعّل": "Actif",
 "مخفي": "Masqué",
 "إخفاء": "Masquer",
 "تفعيل": "Activer",
@@ -140,7 +140,15 @@ var D={
 "الحسابات النشطة": "Actifs",
 ". يجب أن يؤكد بريده الإلكتروني من الرسالة التي وصلته قبل أول دخول.": ". Il doit confirmer son e-mail depuis le message reçu avant sa première connexion.",
 "تمت إضافة المسؤول: ": "Administrateur ajouté : ",
-"تم حذف المسؤول: ": "Administrateur retiré : "
+"تم حذف المسؤول: ": "Administrateur retiré : ",
+"المحتوى": "Contenu",
+"اختر مستوى لتصفّح كل ما هو منشور فيه، وتعديله أو حذفه.": "Choisissez un niveau pour parcourir tout ce qui y est publié, le modifier ou le supprimer.",
+"أخرى": "Autres",
+"رجوع": "Retour",
+"تعديل": "Modifier",
+"إلغاء": "Annuler",
+"الصفحات المكتوبة": "Pages écrites",
+"تعديل أو حذف الصفحات المكتوبة غير متاح بعد من هذه اللوحة.": "La modification ou la suppression des pages écrites n'est pas encore disponible depuis ce panneau."
 };
 var keys=Object.keys(D).sort(function(a,b){return b.length-a.length});
 var lang='fr';try{var s=localStorage.getItem('9s_lang');if(s==='ar'||s==='da')lang='ar'}catch(e){}
