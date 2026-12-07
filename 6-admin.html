@@ -200,6 +200,7 @@ details summary::-webkit-details-marker{display:none}
       <p class="sub">اختر مستوى لتصفّح كل ما هو منشور فيه، وتعديله أو حذفه.</p>
       <div class="lvgrid" id="lvGrid"></div>
       <div id="lvDetail" style="display:none"></div>
+      <video id="cPlayer" controls playsinline controlsList="nodownload" style="display:none;width:100%;max-width:760px;margin-top:12px;border-radius:12px;background:#000"></video>
       <div class="msg" id="contentMsg"></div>
     </div>
 
@@ -364,7 +365,7 @@ function openLv(k,keep){
   if(ps.length) h+='<p class="small">تعديل أو حذف الصفحات المكتوبة غير متاح بعد من هذه اللوحة.</p>';
   $('lvDetail').innerHTML=h; $('lvDetail').style.display='block'; $('lvGrid').style.display='none';
 }
-function closeLv(){curLv=null;editId=null;$('lvDetail').style.display='none';$('lvGrid').style.display='grid'}
+function closeLv(){const cp=$('cPlayer');if(cp){cp.pause();cp.removeAttribute('src');cp.style.display='none'}curLv=null;editId=null;$('lvDetail').style.display='none';$('lvGrid').style.display='grid'}
 async function saveEdit(i){
   const l=lessons[i], t=$('ce_t').value.trim(), p=$('ce_p').value.trim();
   if(!t||!p){ $('contentMsg').textContent='يرجى إدخال المعرّف والعنوان واسم الملف.'; return }
@@ -615,7 +616,9 @@ async function playAdmin(i){
     body: JSON.stringify({ lesson_id: l.id })
   });
   const data = await r.json();
-  const v = $('adminPlayer');
+  const inContent = curLv !== null;
+  const v = inContent ? $('cPlayer') : $('adminPlayer');
+  if(!inContent){ const d = v.closest('details'); if(d) d.open = true }
   if(!data.ok){ v.style.display = 'none'; alert('تعذر تحميل الفيديو (' + (data.error || 'error') + ')'); return }
   v.src = data.url;
   v.style.display = 'block';
