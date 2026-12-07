@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة الإدارة | 9raSmart</title>
 <link rel="icon" type="image/png" href="./3-owl192.png">
+<link rel="manifest" href="./admin.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="9raSmart Admin">
+<link rel="apple-touch-icon" href="./6-admin-icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
@@ -63,7 +69,7 @@ details summary{cursor:pointer;font-weight:700;font-size:16px}
 </style>
 <script src="./frui.js"></script></head>
 <body>
-<div class="top"><div class="in"><img src="./3-owl192.png" alt=""><h1>لوحة إدارة 9raSmart</h1><button class="ghost sm" id="bell" onclick="toggleEvents()" style="display:none;position:relative">🔔<span id="bellN" class="bn" style="display:none"></span></button><button class="ghost sm" id="outBtn" onclick="signOut()" style="display:none">خروج</button></div></div>
+<div class="top"><div class="in"><img src="./3-owl192.png" alt=""><h1>لوحة إدارة 9raSmart</h1><button class="ghost sm" id="infoBtn" onclick="toggleInfo()" style="display:none">⚙️</button><button class="ghost sm" id="bell" onclick="toggleEvents()" style="display:none;position:relative">🔔<span id="bellN" class="bn" style="display:none"></span></button><button class="ghost sm" id="outBtn" onclick="signOut()" style="display:none">خروج</button></div></div>
 <div class="wrap">
 
   <div class="card" id="loginCard">
@@ -78,14 +84,34 @@ details summary{cursor:pointer;font-weight:700;font-size:16px}
   </div>
 
   <div id="panel" style="display:none">
+    <div class="card" id="infoCard" style="display:none">
+      <h2>⚙️ المعلومات</h2>
+      <p class="sub">هنا تقدر تبدل المعلومات ديال حساب الأدمين ديالك: الاسم، الإيميل وكلمة السر.</p>
+      <label class="l">الاسم</label>
+      <input id="myname" type="text">
+      <div class="msg" id="mynameMsg"></div>
+      <button class="sm" onclick="saveMyName()">سجل الاسم</button>
+      <label class="l" style="margin-top:16px">الإيميل</label>
+      <input id="myemail" type="email" dir="ltr" autocomplete="username">
+      <div class="msg" id="myemailMsg"></div>
+      <button class="sm" onclick="saveMyEmail()">سجل الإيميل</button>
+      <div class="sec" style="margin-top:16px">كلمة السر</div>
+      <input id="mypass" type="password" dir="ltr" autocomplete="new-password" placeholder="كلمة السر الجديدة">
+      <input id="mypass2" type="password" dir="ltr" autocomplete="new-password" placeholder="عاود كلمة السر الجديدة" style="margin-top:8px">
+      <div class="msg" id="mypassMsg"></div>
+      <button class="sm" onclick="changeMyPass()" style="margin-top:6px">بدل كلمة السر</button>
+    </div>
     <div class="card">
-      <details>
-        <summary>كلمة السر ديالي</summary>
-        <p class="sub" style="margin-top:8px">بدل كلمة السر ديال حساب الأدمين ديالك هنا.</p>
-        <input id="mypass" type="password" dir="ltr" autocomplete="new-password" placeholder="كلمة السر الجديدة">
-        <div class="msg" id="mypassMsg"></div>
-        <button onclick="changeMyPass()" style="margin-top:6px">بدل كلمة السر</button>
-      </details>
+      <h2>الأدمين</h2>
+      <p class="sub">زيد أدمين آخر يقدر يدخل لهاد اللوحة، ولا حيد أدمين. الأدمين الجديد كتوصلو رسالة تأكيد فالإيميل ديالو، خاصو يأكدها قبل أول دخول.</p>
+      <div id="admList"></div>
+      <div class="sec" style="margin-top:14px">زيد أدمين</div>
+      <div class="row">
+        <div><label class="l">الإيميل</label><input id="adem" type="email" dir="ltr" autocomplete="off"></div>
+        <div><label class="l">كلمة السر</label><input id="adpass" type="password" dir="ltr" autocomplete="new-password"></div>
+      </div>
+      <div class="msg" id="admMsg"></div>
+      <button onclick="addAdmin()" style="margin-top:6px">زيد أدمين</button>
     </div>
     <div class="card" id="evCard" style="display:none">
       <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">الإشعارات</h2><button class="sm ghost" onclick="markSeen()">علّم الكل كمقروء</button></div>
@@ -163,7 +189,7 @@ const LEVELS = [['primary','الابتدائي'],['level_1ac','1 إعدادي (1
 const EXTRAS = [['languages','اللغات'],['regional_3ac','الجهوي 3AC'],['regional_1bac','الجهوي 1BAC']];
 const LVKEYS = LEVELS.map(x => x[0]);
 const LABEL = Object.fromEntries(LEVELS.concat(EXTRAS));
-let accounts = [], lessons = [], pages = [], lastCode = '', ntype = 'pupil';
+let accounts = [], lessons = [], pages = [], lastCode = '', ntype = 'pupil', myUid = '', admins = [];
 
 function $(id){ return document.getElementById(id) }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) }
@@ -207,10 +233,16 @@ async function login(){
 function showPanel(){
   $('loginCard').style.display = 'none';
   $('panel').style.display = 'block';
-  $('outBtn').style.display = 'block'; $('bell').style.display = 'block';
+  $('outBtn').style.display = 'block'; $('bell').style.display = 'block'; $('infoBtn').style.display = 'block';
   loadEvents(); setInterval(loadEvents, 30000);
   $('nExtras').innerHTML = extrasHTML('nex', []);
   setType('pupil');
+  sb.auth.getUser().then(({ data }) => {
+    const u = data && data.user;
+    myUid = u ? u.id : '';
+    if(u){ $('myemail').value = u.email || ''; $('myname').value = (u.user_metadata && u.user_metadata.name) || ''; }
+    loadAdmins();
+  });
   refresh();
 }
 
@@ -268,6 +300,11 @@ async function loadEvents(){
 function renderEvents(){
   const s = seenId();
   $('evList').innerHTML = events.length ? events.map(e => '<div class="ev' + (e.id > s ? ' new' : '') + '"><div><span dir="ltr">' + esc(e.email) + '</span> · ' + esc(EVT[e.kind] || e.kind) + '</div><small>' + new Date(e.ts).toLocaleString('ar-MA', { dateStyle:'short', timeStyle:'short' }) + '</small></div>').join('') : '<p class="small">ما كاين حتى إشعار.</p>';
+}
+function toggleInfo(){
+  const c = $('infoCard'); const open = c.style.display !== 'block';
+  c.style.display = open ? 'block' : 'none';
+  if(open) window.scrollTo(0, 0);
 }
 function toggleEvents(){
   const c = $('evCard'); const open = c.style.display !== 'block';
@@ -355,16 +392,84 @@ async function delAcc(i){
   refresh();
 }
 
+async function saveMyName(){
+  const n = $('myname').value.trim();
+  const msg = $('mynameMsg');
+  msg.style.color = ''; msg.textContent = '';
+  const { error } = await sb.auth.updateUser({ data: { name: n } });
+  if(error){ msg.textContent = 'ما تسجلش. عاود.'; return }
+  msg.style.color = 'green'; msg.textContent = 'تسجل الاسم.';
+}
+async function saveMyEmail(){
+  const e = $('myemail').value.trim();
+  const msg = $('myemailMsg');
+  msg.style.color = ''; msg.textContent = '';
+  if(!e || !/^\S+@\S+\.\S+$/.test(e)){ msg.textContent = 'عمر إيميل صحيح.'; return }
+  const { error } = await sb.auth.updateUser({ email: e });
+  if(error){ msg.textContent = 'ما تبدلش الإيميل. عاود.'; return }
+  msg.style.color = 'green';
+  msg.textContent = 'غادي توصل رسالة تأكيد للإيميل الجديد. كليكي على الرابط فيها باش يتبدل نهائيا.';
+}
 async function changeMyPass(){
-  const p = $('mypass').value;
+  const p = $('mypass').value, p2 = $('mypass2').value;
   const msg = $('mypassMsg');
   msg.style.color = '';
   if(!p || p.length < 6){ msg.textContent = 'كلمة السر خاصها 6 أحرف على الأقل.'; return }
+  if(p !== p2){ msg.textContent = 'كلمات السر ما متطابقينش.'; return }
   const { error } = await sb.auth.updateUser({ password: p });
   if(error){ msg.textContent = 'وقع مشكل. عاود من جديد.'; return }
   msg.style.color = 'green';
   msg.textContent = 'تبدلات كلمة السر بنجاح.';
-  $('mypass').value = '';
+  $('mypass').value = ''; $('mypass2').value = '';
+}
+
+async function loadAdmins(){
+  const { data } = await pay.rpc('admin_list_admins');
+  admins = (data && data.ok) ? (data.admins || []) : [];
+  renderAdmins();
+}
+function renderAdmins(){
+  const box = $('admList');
+  if(!admins.length){ box.innerHTML = '<p class="small">ما كاين حتى أدمين.</p>'; return }
+  box.innerHTML = admins.map(a => '<div class="ev"><div><span dir="ltr">' + esc(a.email) + '</span>'
+    + (a.user_id === myUid ? ' <span class="badge g">نتا</span>' : '') + '</div>'
+    + (a.user_id === myUid ? '' : '<button class="sm danger" onclick="removeAdmin(\'' + a.user_id + '\')">حيد</button>')
+    + '</div>').join('');
+}
+async function addAdmin(){
+  const email = $('adem').value.trim();
+  const pass = $('adpass').value;
+  const msg = $('admMsg');
+  msg.style.color = ''; msg.textContent = '';
+  if(!email){ msg.textContent = 'عمر الإيميل.'; return }
+  if(!pass || pass.length < 6){ msg.textContent = 'كلمة السر خاصها 6 أحرف على الأقل.'; return }
+  msg.textContent = 'كنصاوبو الحساب...';
+  const tmp = supabase.createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+  const { error } = await tmp.auth.signUp({ email, password: pass });
+  if(error && !/already/i.test(error.message || '')){ msg.textContent = 'وقع مشكل فإنشاء الحساب. عاود.'; return }
+  const { data } = await pay.rpc('admin_add_admin', { p_email: email });
+  if(!data || !data.ok){
+    msg.textContent = data && data.error === 'already_admin' ? 'هاد الإيميل أدمين من قبل.'
+      : data && data.error === 'no_user' ? 'الحساب ما تخلقش. عاود.'
+      : 'وقع مشكل. عاود.';
+    return;
+  }
+  msg.style.color = 'green';
+  msg.textContent = 'تزاد ' + email + ' كأدمين. خاصو يأكد الإيميل ديالو من الرسالة اللي توصلو قبل أول دخول.';
+  $('adem').value = ''; $('adpass').value = '';
+  loadAdmins();
+}
+async function removeAdmin(uid){
+  const a = admins.find(x => x.user_id === uid);
+  if(!a) return;
+  if(!confirm('تحيد ' + a.email + ' من الأدمين؟ ما غاديش يقدر يدخل للوحة.')) return;
+  const { data } = await pay.rpc('admin_remove_admin', { p_user: uid });
+  const msg = $('admMsg');
+  msg.style.color = ''; msg.textContent = '';
+  if(!data || !data.ok){ msg.textContent = data && data.error === 'cant_remove_self' ? 'ما تقدرش تحيد راسك.' : 'ما تحيدش. عاود.'; return }
+  msg.style.color = 'green';
+  msg.textContent = 'تحيد ' + a.email + ' من الأدمين.';
+  loadAdmins();
 }
 
 async function playAdmin(i){
