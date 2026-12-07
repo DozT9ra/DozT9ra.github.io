@@ -148,7 +148,16 @@ var D={
 "تعديل": "Modifier",
 "إلغاء": "Annuler",
 "الصفحات المكتوبة": "Pages écrites",
-"تعديل أو حذف الصفحات المكتوبة غير متاح بعد من هذه اللوحة.": "La modification ou la suppression des pages écrites n'est pas encore disponible depuis ce panneau."
+"تعديل أو حذف الصفحات المكتوبة غير متاح بعد من هذه اللوحة.": "La modification ou la suppression des pages écrites n'est pas encore disponible depuis ce panneau.",
+"تأكيد": "Confirmer",
+"جار التحميل...": "Chargement...",
+"افتح الفيديو": "Ouvrir la vidéo",
+"افتح الصفحة": "Ouvrir la page",
+"انتهت الجلسة. أعد تسجيل الدخول.": "Session expirée. Reconnectez-vous.",
+"تعذر الاتصال بالخادم (": "Connexion au serveur impossible (",
+"تعذر تشغيل الفيديو. الملف غير موجود أو غير مدعوم.": "Lecture impossible. Fichier introuvable ou non pris en charge.",
+"تعذر تحميل الفيديو (": "Impossible de charger la vidéo (",
+"تعذر تحميل الصفحة (": "Impossible de charger la page ("
 };
 var keys=Object.keys(D).sort(function(a,b){return b.length-a.length});
 var lang='fr';try{var s=localStorage.getItem('9s_lang');if(s==='ar'||s==='da')lang='ar'}catch(e){}
