@@ -85,12 +85,21 @@ details summary{cursor:pointer;font-weight:700;font-size:16px}
 
   <div id="panel" style="display:none">
     <div class="card">
-      <h2>كلمة السر ديالي</h2>
-      <p class="sub">بدل كلمة السر ديال حساب الأدمين ديالك هنا.</p>
+      <h2>⚙️ المعلومات</h2>
+      <p class="sub">هنا تقدر تبدل المعلومات ديال حساب الأدمين ديالك: الاسم، الإيميل وكلمة السر.</p>
+      <label class="l">الاسم</label>
+      <input id="myname" type="text">
+      <div class="msg" id="mynameMsg"></div>
+      <button class="sm" onclick="saveMyName()">سجل الاسم</button>
+      <label class="l" style="margin-top:16px">الإيميل</label>
+      <input id="myemail" type="email" dir="ltr" autocomplete="username">
+      <div class="msg" id="myemailMsg"></div>
+      <button class="sm" onclick="saveMyEmail()">سجل الإيميل</button>
+      <div class="sec" style="margin-top:16px">كلمة السر</div>
       <input id="mypass" type="password" dir="ltr" autocomplete="new-password" placeholder="كلمة السر الجديدة">
       <input id="mypass2" type="password" dir="ltr" autocomplete="new-password" placeholder="عاود كلمة السر الجديدة" style="margin-top:8px">
       <div class="msg" id="mypassMsg"></div>
-      <button onclick="changeMyPass()" style="margin-top:6px">بدل كلمة السر</button>
+      <button class="sm" onclick="changeMyPass()" style="margin-top:6px">بدل كلمة السر</button>
     </div>
     <div class="card">
       <h2>الأدمين</h2>
@@ -228,7 +237,12 @@ function showPanel(){
   loadEvents(); setInterval(loadEvents, 30000);
   $('nExtras').innerHTML = extrasHTML('nex', []);
   setType('pupil');
-  sb.auth.getUser().then(({ data }) => { myUid = data && data.user ? data.user.id : ''; loadAdmins(); });
+  sb.auth.getUser().then(({ data }) => {
+    const u = data && data.user;
+    myUid = u ? u.id : '';
+    if(u){ $('myemail').value = u.email || ''; $('myname').value = (u.user_metadata && u.user_metadata.name) || ''; }
+    loadAdmins();
+  });
   refresh();
 }
 
@@ -373,6 +387,24 @@ async function delAcc(i){
   refresh();
 }
 
+async function saveMyName(){
+  const n = $('myname').value.trim();
+  const msg = $('mynameMsg');
+  msg.style.color = ''; msg.textContent = '';
+  const { error } = await sb.auth.updateUser({ data: { name: n } });
+  if(error){ msg.textContent = 'ما تسجلش. عاود.'; return }
+  msg.style.color = 'green'; msg.textContent = 'تسجل الاسم.';
+}
+async function saveMyEmail(){
+  const e = $('myemail').value.trim();
+  const msg = $('myemailMsg');
+  msg.style.color = ''; msg.textContent = '';
+  if(!e || !/^\S+@\S+\.\S+$/.test(e)){ msg.textContent = 'عمر إيميل صحيح.'; return }
+  const { error } = await sb.auth.updateUser({ email: e });
+  if(error){ msg.textContent = 'ما تبدلش الإيميل. عاود.'; return }
+  msg.style.color = 'green';
+  msg.textContent = 'غادي توصل رسالة تأكيد للإيميل الجديد. كليكي على الرابط فيها باش يتبدل نهائيا.';
+}
 async function changeMyPass(){
   const p = $('mypass').value, p2 = $('mypass2').value;
   const msg = $('mypassMsg');
