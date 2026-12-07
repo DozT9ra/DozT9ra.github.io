@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة الإدارة | 9raSmart</title>
-<script src="./6-admin-i18n.js"></script>
+<script src="./6-admin-i18n.js?v=4"></script>
 <link rel="icon" type="image/png" href="./3-owl192.png">
 <link rel="manifest" href="./admin.webmanifest">
 <meta name="theme-color" content="#2563eb">
@@ -96,6 +96,11 @@ details summary::-webkit-details-marker{display:none}
 #panel .grid2>.card{margin-bottom:0}
 @media(max-width:820px){#panel .grid2{grid-template-columns:1fr}#panel .grid2>.card{margin-bottom:18px}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.wrap{padding:12px 12px 40px}.card{padding:16px;border-radius:18px}.top h1{font-size:16px}#loginCard{margin-top:4vh}}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.lvc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;background:#fff;color:var(--tx);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:none;font-weight:700;font-size:14px;min-height:0}
+.lvc .lic{width:38px;height:38px;border-radius:12px}.lvc .lic svg{width:22px;height:22px}.lvc small{color:var(--mut);font-weight:500;font-size:12px}
+.lvh{display:flex;align-items:center;gap:10px;margin:14px 0 6px}.lvh .lic{width:38px;height:38px;border-radius:12px}.lvh b{font-size:17px;flex:1}
+.eform{display:grid;gap:8px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
 .lic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);flex:none}
 .lic svg{width:15px;height:15px}
 .chip{padding:6px 14px 6px 8px}.chip.on .lic{background:var(--c);color:#fff}
@@ -188,6 +193,14 @@ details summary::-webkit-details-marker{display:none}
       <input id="search" type="search" placeholder="ابحث بالبريد الإلكتروني أو الاسم أو المستوى أو النوع..." oninput="renderAccounts()" style="margin-bottom:6px"><p class="sub" id="accCount"></p>
       <div id="accList"></div>
       <div class="msg" id="accMsg"></div>
+    </div>
+
+    <div class="card" id="contentCard">
+      <h2>المحتوى</h2>
+      <p class="sub">اختر مستوى لتصفّح كل ما هو منشور فيه، وتعديله أو حذفه.</p>
+      <div class="lvgrid" id="lvGrid"></div>
+      <div id="lvDetail" style="display:none"></div>
+      <div class="msg" id="contentMsg"></div>
     </div>
 
     <div class="card">
@@ -304,12 +317,67 @@ function showPanel(){
   refresh();
 }
 
+
+function lvKeyOf(l){const s=String(l.level||'').toLowerCase().replace(/\s/g,'');if(!s)return '';
+  const k=LVKEYS.concat(['languages','regional_3ac','regional_1bac']).find(k=>k===s||k==='level_'+s||k.replace('level_','')===s);
+  return k||(s==='primary'||s==='ابتدائي'?'primary':s)}
+let curLv=null, editId=null;
+function renderContent(){
+  const g=$('lvGrid'); if(!g)return;
+  const keys=Object.keys(LVICON);
+  g.innerHTML=keys.map(k=>{const v=lessons.filter(l=>lvKeyOf(l)===k).length,p=pages.filter(x=>x.perm_key===k).length;
+    return '<button class="lvc" onclick="openLv(\''+k+'\')">'+lvIcon(k)+'<span>'+esc(LABEL[k]||k)+'</span><small>'+v+(FRL?' vidéo(s) · ':' فيديو · ')+p+(FRL?' page(s)':' صفحة')+'</small></button>'}).join('');
+  const other=lessons.filter(l=>!keys.includes(lvKeyOf(l))).length;
+  if(other) g.innerHTML+='<button class="lvc" onclick="openLv(\'__other\')"><span>أخرى</span><small>'+other+(FRL?' vidéo(s)':' فيديو')+'</small></button>';
+  if(curLv) openLv(curLv,true);
+}
+function openLv(k,keep){
+  curLv=k; if(!keep) editId=null;
+  const keys=Object.keys(LVICON);
+  const vs=lessons.filter(l=>k==='__other'?!keys.includes(lvKeyOf(l)):lvKeyOf(l)===k);
+  const ps=pages.filter(p=>p.perm_key===k);
+  let h='<div class="lvh">'+(k==='__other'?'':lvIcon(k))+'<b>'+esc(k==='__other'?'أخرى':(LABEL[k]||k))+'</b><button class="sm ghost" onclick="closeLv()">رجوع</button></div>';
+  h+='<div class="sec">فيديوهات</div>';
+  if(!vs.length) h+='<p class="small">لا توجد دروس.</p>';
+  vs.forEach(l=>{
+    const i=lessons.indexOf(l);
+    if(editId===l.id){
+      h+='<div class="eform"><label class="l">العنوان</label><input id="ce_t" value="'+esc(l.title)+'">'
+       +'<label class="l">المادة</label><input id="ce_s" dir="ltr" value="'+esc(l.subject)+'">'
+       +'<label class="l">اسم الملف في Storage</label><input id="ce_p" dir="ltr" value="'+esc(l.storage_path)+'">'
+       +'<label class="l">الترتيب</label><input id="ce_o" type="number" value="'+esc(l.sort||0)+'">'
+       +'<div><button class="sm" onclick="saveEdit('+i+')">حفظ</button> <button class="sm ghost" onclick="editId=null;openLv(curLv,true)">إلغاء</button></div></div>';
+    } else {
+      h+='<div class="eform" style="background:#fff"><div><b>'+esc(l.title)+'</b> <span class="badge '+(l.active?'g':'r')+'">'+(l.active?'مفعّل':'مخفي')+'</span></div>'
+       +'<div class="small" dir="ltr">'+esc(l.id)+' · '+esc(l.subject||'')+' · '+esc(l.storage_path||'')+'</div>'
+       +'<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="sm" onclick="playAdmin('+i+')">عرض</button>'
+       +'<button class="sm ghost" onclick="editId=\''+esc(l.id)+'\';openLv(curLv,true)">تعديل</button>'
+       +'<button class="sm ghost" onclick="toggleLesson('+i+')">'+(l.active?'إخفاء':'تفعيل')+'</button>'
+       +'<button class="sm danger" onclick="delLesson('+i+')">حذف</button></div></div>';
+    }
+  });
+  h+='<div class="sec" style="margin-top:14px">الصفحات المكتوبة</div>';
+  if(!ps.length) h+='<p class="small">لا توجد صفحات.</p>';
+  ps.forEach(p=>{const i=pages.indexOf(p);
+    h+='<div class="eform" style="background:#fff"><div><b>'+esc(p.title||p.name)+'</b></div><div class="small" dir="ltr">'+esc(p.name)+'</div>'
+     +'<div><button class="sm" onclick="playPageAdmin('+i+')">عرض</button></div></div>'});
+  if(ps.length) h+='<p class="small">تعديل أو حذف الصفحات المكتوبة غير متاح بعد من هذه اللوحة.</p>';
+  $('lvDetail').innerHTML=h; $('lvDetail').style.display='block'; $('lvGrid').style.display='none';
+}
+function closeLv(){curLv=null;editId=null;$('lvDetail').style.display='none';$('lvGrid').style.display='grid'}
+async function saveEdit(i){
+  const l=lessons[i], t=$('ce_t').value.trim(), p=$('ce_p').value.trim();
+  if(!t||!p){ $('contentMsg').textContent='يرجى إدخال المعرّف والعنوان واسم الملف.'; return }
+  $('contentMsg').textContent='';
+  await pay.rpc('admin_upsert_lesson',{p_id:l.id,p_level:l.level,p_subject:$('ce_s').value.trim(),p_title:t,p_path:p,p_active:l.active,p_sort:parseInt($('ce_o').value||'0',10)});
+  editId=null; refresh();
+}
 async function refresh(){
   const [a, l, pg] = await Promise.all([pay.rpc('admin_list_accounts'), pay.rpc('admin_list_lessons'), pay.rpc('admin_list_pages')]);
   accounts = (a.data && a.data.accounts) || [];
   lessons = ((l.data && l.data.lessons) || []).filter(x => x.subject !== 'access');
   pages = (pg.data && pg.data.pages) || [];
-  renderAccounts(); renderLessons(); renderPages(); loadEvents();
+  renderAccounts(); renderLessons(); renderPages(); renderContent(); loadEvents();
 }
 
 function showCode(email, code){
