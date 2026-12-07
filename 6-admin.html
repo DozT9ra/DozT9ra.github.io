@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة الإدارة | 9raSmart</title>
-<script src="./6-admin-i18n.js?v=4"></script>
+<script src="./6-admin-i18n.js?v=5"></script>
 <link rel="icon" type="image/png" href="./3-owl192.png">
 <link rel="manifest" href="./admin.webmanifest">
 <meta name="theme-color" content="#2563eb">
@@ -200,8 +200,10 @@ details summary::-webkit-details-marker{display:none}
       <p class="sub">اختر مستوى لتصفّح كل ما هو منشور فيه، وتعديله أو حذفه.</p>
       <div class="lvgrid" id="lvGrid"></div>
       <div id="lvDetail" style="display:none"></div>
+      <div id="vStatus" class="msg" style="display:none"></div>
       <video id="cPlayer" controls playsinline controlsList="nodownload" style="display:none;width:100%;max-width:760px;margin-top:12px;border-radius:12px;background:#000"></video>
       <div class="msg" id="contentMsg"></div>
+      <p class="small" dir="ltr" style="opacity:.5;margin-top:8px">build 5</p>
     </div>
 
     <div class="card">
@@ -209,6 +211,7 @@ details summary::-webkit-details-marker{display:none}
         <summary>الفيديوهات</summary>
         <p class="sub" style="margin-top:8px">يُرفع الفيديو في Supabase (Storage &gt; videos) وليس من هنا. بعد ذلك سجّل الدرس هنا بنفس اسم الملف.</p>
         <div style="overflow-x:auto"><table id="lessonTable"></table></div>
+        <div id="vStatus2" class="msg" style="display:none"></div>
         <video id="adminPlayer" controls controlsList="nodownload" style="display:none;width:100%;max-width:760px;margin-top:10px;border-radius:10px"></video>
         <div class="sec" style="margin-top:16px">إضافة / تعديل درس</div>
         <div class="row">
@@ -508,7 +511,7 @@ async function savePerm(i){
 
 async function resetAcc(i){
   const a = accounts[i];
-  if(!confirm('إنشاء رمز جديد لـ ' + a.email + '؟ سيتم حظر الجهاز القديم.')) return;
+  if(!(await uiConfirm('إنشاء رمز جديد لـ ' + a.email + '؟ سيتم حظر الجهاز القديم.'))) return;
   const { data } = await pay.rpc('admin_reset_account', { p_account: a.id });
   if(data && data.ok){ showCode(a.email, data.code) }
   refresh();
@@ -521,7 +524,7 @@ async function setStatus(i, s){
 
 async function delAcc(i){
   const a = accounts[i];
-  if(!confirm('هل تريد حذف الحساب ' + a.email + ' نهائيا؟')) return;
+  if(!(await uiConfirm('هل تريد حذف الحساب ' + a.email + ' نهائيا?'))) return;
   await pay.rpc('admin_delete_account', { p_account: a.id });
   refresh();
 }
@@ -596,7 +599,7 @@ async function addAdmin(){
 async function removeAdmin(uid){
   const a = admins.find(x => x.user_id === uid);
   if(!a) return;
-  if(!confirm('هل تريد حذف ' + a.email + ' من المسؤولين؟ لن يتمكن من الدخول إلى اللوحة.')) return;
+  if(!(await uiConfirm('هل تريد حذف ' + a.email + ' من المسؤولين؟ لن يتمكن من الدخول إلى اللوحة.'))) return;
   const { data } = await pay.rpc('admin_remove_admin', { p_user: uid });
   const msg = $('admMsg');
   msg.style.color = ''; msg.textContent = '';
@@ -606,23 +609,57 @@ async function removeAdmin(uid){
   loadAdmins();
 }
 
-async function playAdmin(i){
-  const l = lessons[i];
-  const { data: sd } = await sb.auth.getSession();
-  const jwt = sd && sd.session ? sd.session.access_token : '';
-  const r = await fetch(SUPA_URL + '/functions/v1/play', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + jwt },
-    body: JSON.stringify({ lesson_id: l.id })
+function uiConfirm(msg){
+  return new Promise(function(res){
+    const o=document.createElement('div');
+    o.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px';
+    o.innerHTML='<div style="background:#fff;border-radius:18px;padding:20px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)"><p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#111827">'+esc(msg)+'</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="sm ghost" id="ucNo">إلغاء</button><button class="sm danger" id="ucYes">تأكيد</button></div></div>';
+    document.body.appendChild(o);
+    const done=function(v){ o.remove(); res(v) };
+    o.querySelector('#ucNo').onclick=function(){ done(false) };
+    o.querySelector('#ucYes').onclick=function(){ done(true) };
   });
-  const data = await r.json();
-  const inContent = curLv !== null;
-  const v = inContent ? $('cPlayer') : $('adminPlayer');
-  if(!inContent){ const d = v.closest('details'); if(d) d.open = true }
-  if(!data.ok){ v.style.display = 'none'; alert('تعذر تحميل الفيديو (' + (data.error || 'error') + ')'); return }
-  v.src = data.url;
-  v.style.display = 'block';
-  v.scrollIntoView({ behavior: 'smooth' });
+}
+function vStat(inC,txt,err,link){
+  const e=$(inC?'vStatus':'vStatus2'); if(!e)return;
+  if(!txt){e.style.display='none';e.innerHTML='';return}
+  e.style.display='block'; e.style.color=err?'#b91c1c':'#1d4ed8'; e.style.fontWeight='700';
+  e.innerHTML=esc(txt)+(link?' <a href="'+esc(link)+'" style="color:#1d4ed8;text-decoration:underline">افتح الفيديو</a>':'');
+  try{e.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}
+}
+async function playAdmin(i){
+  const l=lessons[i], inC=curLv!==null;
+  const v=inC?$('cPlayer'):$('adminPlayer');
+  if(!inC){ const d=v.closest('details'); if(d) d.open=true }
+  try{ v.pause() }catch(_){}
+  v.style.display='none';
+  vStat(inC,'جار التحميل...',false);
+  let data=null, status=0;
+  try{
+    const { data: sd } = await sb.auth.getSession();
+    const jwt = sd && sd.session ? sd.session.access_token : '';
+    if(!jwt){ vStat(inC,'انتهت الجلسة. أعد تسجيل الدخول.',true); return }
+    const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),25000);
+    const r = await fetch(SUPA_URL + '/functions/v1/play', {
+      method:'POST', signal:ctl.signal,
+      headers:{ 'Content-Type':'application/json', 'apikey':SUPA_KEY, 'Authorization':'Bearer ' + jwt },
+      body: JSON.stringify({ lesson_id: l.id })
+    });
+    clearTimeout(tm); status=r.status;
+    try{ data=await r.json() }catch(_){ data=null }
+  }catch(e){
+    vStat(inC,'تعذر الاتصال بالخادم (' + (e && e.name==='AbortError' ? 'timeout' : (e && e.message) || 'error') + ')',true); return
+  }
+  if(!data || !data.ok || !data.url){
+    vStat(inC,'تعذر تحميل الفيديو (' + ((data && data.error) || ('HTTP ' + status)) + ')',true); return
+  }
+  v.onerror=function(){ vStat(inC,'تعذر تشغيل الفيديو. الملف غير موجود أو غير مدعوم.',true,data.url) };
+  v.onloadeddata=function(){ vStat(inC,'',false) };
+  v.setAttribute('playsinline',''); v.controls=true;
+  v.src=data.url; v.style.display='block'; v.load();
+  try{ v.scrollIntoView({behavior:'smooth',block:'center'}) }catch(_){}
+  vStat(inC,'جار التحميل...',false);
+  try{ const p=v.play(); if(p&&p.catch) p.catch(function(){}) }catch(_){}
 }
 
 function renderPages(){
@@ -642,17 +679,24 @@ function renderPages(){
 }
 
 async function playPageAdmin(i){
-  const p = pages[i];
-  const { data: sd } = await sb.auth.getSession();
-  const jwt = sd && sd.session ? sd.session.access_token : '';
-  const r = await fetch(SUPA_URL + '/functions/v1/play', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + jwt },
-    body: JSON.stringify({ page: p.name })
-  });
-  const data = await r.json();
-  if(!data.ok){ alert('تعذر تحميل الصفحة (' + (data.error || 'error') + ')'); return }
-  window.open(data.url, '_blank');
+  const p=pages[i], inC=curLv!==null;
+  vStat(inC,'جار التحميل...',false);
+  let data=null, status=0;
+  try{
+    const { data: sd } = await sb.auth.getSession();
+    const jwt = sd && sd.session ? sd.session.access_token : '';
+    const r = await fetch(SUPA_URL + '/functions/v1/play', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'apikey':SUPA_KEY, 'Authorization':'Bearer ' + jwt },
+      body: JSON.stringify({ page: p.name })
+    });
+    status=r.status; try{ data=await r.json() }catch(_){ data=null }
+  }catch(e){ vStat(inC,'تعذر الاتصال بالخادم (' + ((e && e.message) || 'error') + ')',true); return }
+  if(!data || !data.ok || !data.url){ vStat(inC,'تعذر تحميل الصفحة (' + ((data && data.error) || ('HTTP ' + status)) + ')',true); return }
+  const e=$(inC?'vStatus':'vStatus2');
+  e.style.display='block'; e.style.color='#1d4ed8'; e.style.fontWeight='700';
+  e.innerHTML='<a href="'+esc(data.url)+'" style="color:#1d4ed8;text-decoration:underline">افتح الصفحة</a>';
+  try{e.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}
 }
 
 function renderLessons(){
@@ -688,7 +732,7 @@ async function toggleLesson(i){
   refresh();
 }
 async function delLesson(i){
-  if(!confirm('هل تريد حذف الدرس ' + lessons[i].id + '؟')) return;
+  if(!(await uiConfirm('هل تريد حذف الدرس ' + lessons[i].id + '?'))) return;
   await pay.rpc('admin_delete_lesson', { p_id: lessons[i].id });
   refresh();
 }
