@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة الإدارة | 9raSmart</title>
-<script src="./6-admin-i18n.js?v=5"></script>
+<script src="./6-admin-i18n.js?v=6"></script>
 <link rel="icon" type="image/png" href="./3-owl192.png">
 <link rel="manifest" href="./admin.webmanifest">
 <meta name="theme-color" content="#2563eb">
@@ -50,7 +50,7 @@ button.full{width:100%}
 .seg{display:flex;background:#eef2f7;border-radius:14px;padding:4px;gap:4px}
 .seg button{flex:1;background:transparent;color:var(--mut);min-height:42px;box-shadow:none}
 .seg button.on{background:#fff;color:var(--b);box-shadow:0 2px 8px rgba(15,23,42,.12)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.stg{grid-column:1/-1;flex:0 0 100%;width:100%;font-weight:800;font-size:13px;color:#1f3a8a;margin:8px 0 0;padding-bottom:4px;border-bottom:2px solid #dbe5f7}.stg:first-child{margin-top:0}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #dbe3ef;border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer;background:#fff;user-select:none;transition:.15s}
 .chip:hover{border-color:var(--b)}
 .chip input{display:none}
@@ -203,7 +203,7 @@ details summary::-webkit-details-marker{display:none}
       <div id="vStatus" class="msg" style="display:none"></div>
       <video id="cPlayer" controls playsinline controlsList="nodownload" style="display:none;width:100%;max-width:760px;margin-top:12px;border-radius:12px;background:#000"></video>
       <div class="msg" id="contentMsg"></div>
-      <p class="small" dir="ltr" style="opacity:.5;margin-top:8px">build 5</p>
+      <p class="small" dir="ltr" style="opacity:.5;margin-top:8px">build 6</p>
     </div>
 
     <div class="card">
@@ -247,6 +247,7 @@ const SUPA_KEY = 'sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
 const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
 const pay = sb.schema('pay');
 const LEVELS = [['primary','الابتدائي'],['level_1ac','1 إعدادي (1AC)'],['level_2ac','2 إعدادي (2AC)'],['level_3ac','3 إعدادي (3AC)'],['level_tc','جذع مشترك (TC)'],['level_1bac','أولى باك (1BAC)'],['level_2bac','ثانية باك (2BAC)']];
+const STAGES=[['المرحلة الابتدائية',['primary']],['المرحلة الإعدادية',['level_1ac','level_2ac','level_3ac','regional_3ac']],['المرحلة الثانوية',['level_tc','level_1bac','level_2bac','regional_1bac']],['اللغات',['languages']]];
 const EXTRAS = [['languages','اللغات'],['regional_3ac','الجهوي 3AC'],['regional_1bac','الجهوي 1BAC']];
 
 const SVG={
@@ -277,7 +278,10 @@ function chipChange(inp){
   box.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.querySelector('input').checked));
 }
 function levelsHTML(group, type, sel){
-  return LEVELS.map(x => chipHTML(group, x[0], x[1], type, sel.includes(x[0]))).join('');
+  return STAGES.map(st => {
+    const items = LEVELS.filter(x => st[1].includes(x[0]));
+    return items.length ? '<div class="stg">' + st[0] + '</div>' + items.map(x => chipHTML(group, x[0], x[1], type, sel.includes(x[0]))).join('') : '';
+  }).join('');
 }
 function extrasHTML(group, sel){
   return EXTRAS.map(x => chipHTML(group, x[0], x[1], 'checkbox', sel.includes(x[0]))).join('');
@@ -329,10 +333,11 @@ let curLv=null, editId=null;
 function renderContent(){
   const g=$('lvGrid'); if(!g)return;
   const keys=Object.keys(LVICON);
-  g.innerHTML=keys.map(k=>{const v=lessons.filter(l=>lvKeyOf(l)===k).length,p=pages.filter(x=>x.perm_key===k).length;
-    return '<button class="lvc" onclick="openLv(\''+k+'\')">'+lvIcon(k)+'<span>'+esc(LABEL[k]||k)+'</span><small>'+v+(FRL?' vidéo(s) · ':' فيديو · ')+p+(FRL?' page(s)':' صفحة')+'</small></button>'}).join('');
+  const card=k=>{const v=lessons.filter(l=>lvKeyOf(l)===k).length,p=pages.filter(x=>x.perm_key===k).length;
+    return '<button class="lvc" onclick="openLv(\''+k+'\')">'+lvIcon(k)+'<span>'+esc(LABEL[k]||k)+'</span><small>'+v+(FRL?' vidéo(s) · ':' فيديو · ')+p+(FRL?' page(s)':' صفحة')+'</small></button>'};
+  g.innerHTML=STAGES.map(st=>'<div class="stg">'+st[0]+'</div>'+st[1].filter(k=>keys.includes(k)).map(card).join('')).join('');
   const other=lessons.filter(l=>!keys.includes(lvKeyOf(l))).length;
-  if(other) g.innerHTML+='<button class="lvc" onclick="openLv(\'__other\')"><span>أخرى</span><small>'+other+(FRL?' vidéo(s)':' فيديو')+'</small></button>';
+  if(other) g.innerHTML+='<div class="stg">أخرى</div><button class="lvc" onclick="openLv(\'__other\')"><span>أخرى</span><small>'+other+(FRL?' vidéo(s)':' فيديو')+'</small></button>';
   if(curLv) openLv(curLv,true);
 }
 function openLv(k,keep){
