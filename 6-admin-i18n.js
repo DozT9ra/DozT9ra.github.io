@@ -189,7 +189,7 @@ var D={
 "تعذر الاتصال بالخادم (": "Connexion au serveur impossible (",
 "تعذر تشغيل الفيديو. الملف غير موجود أو غير مدعوم.": "Lecture impossible. Fichier introuvable ou non pris en charge.",
 "تعذر تحميل الفيديو (": "Impossible de charger la vidéo (",
-"تعذر تحميل الصفحة (": "Impossible de charger la page ("
+"تعذر تحميل الصفحة (": "Impossible de charger la page (",
 "محتوى الأساتذة الحالي": "Contenu enseignants actuel",
 "إدارة وصول الأساتذة إلى «محتوى الأساتذة» (أوراق العمل، صفحة الأنشطة، ونسخ الأستاذ من الكتب المدرسية). يُمنح هذا الوصول تلقائيا عند إنشاء حساب أستاذ جديد.": "Gérez ici l'accès des enseignants au contenu enseignants (fiches, page Activités et versions enseignant des manuels scolaires). Cet accès est accordé automatiquement à la création d'un compte enseignant.",
 "لا توجد حسابات أساتذة بعد. أنشئ حساب أستاذ من بطاقة «حساب جديد».": "Aucun compte enseignant pour l'instant. Créez un compte enseignant depuis la carte « Nouveau compte ».",
