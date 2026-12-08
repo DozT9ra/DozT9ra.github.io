@@ -190,6 +190,17 @@ var D={
 "تعذر تشغيل الفيديو. الملف غير موجود أو غير مدعوم.": "Lecture impossible. Fichier introuvable ou non pris en charge.",
 "تعذر تحميل الفيديو (": "Impossible de charger la vidéo (",
 "تعذر تحميل الصفحة (": "Impossible de charger la page ("
+"محتوى الأساتذة الحالي": "Contenu enseignants actuel",
+"إدارة وصول الأساتذة إلى «محتوى الأساتذة» (أوراق العمل، صفحة الأنشطة، ونسخ الأستاذ من الكتب المدرسية). يُمنح هذا الوصول تلقائيا عند إنشاء حساب أستاذ جديد.": "Gérez ici l'accès des enseignants au contenu enseignants (fiches, page Activités et versions enseignant des manuels scolaires). Cet accès est accordé automatiquement à la création d'un compte enseignant.",
+"لا توجد حسابات أساتذة بعد. أنشئ حساب أستاذ من بطاقة «حساب جديد».": "Aucun compte enseignant pour l'instant. Créez un compte enseignant depuis la carte « Nouveau compte ».",
+"محتوى الأساتذة: مفعّل": "Contenu enseignants : activé",
+"محتوى الأساتذة: غير مفعّل": "Contenu enseignants : désactivé",
+"إيقاف محتوى الأساتذة": "Désactiver le contenu enseignants",
+"تفعيل محتوى الأساتذة": "Activer le contenu enseignants",
+"أوراق العمل:": "Fiches :",
+"الكتب المدرسية (نسخة الأستاذ):": "Manuels scolaires (version enseignant) :",
+"صفحة الأنشطة: منشورة": "Page Activités : publiée",
+"صفحة الأنشطة: غير منشورة": "Page Activités : non publiée",
 };
 var keys=Object.keys(D).sort(function(a,b){return b.length-a.length});
 var lang='fr';try{var s=localStorage.getItem('9s_lang');if(s==='ar'||s==='da')lang='ar'}catch(e){}
