@@ -10,7 +10,7 @@
   const m=document.getElementById('m');
   let FR=true;try{FR=localStorage.getItem('9s_lang')!=='ar'}catch(e){}
   if(!FR)m.textContent='جارٍ تحميل الصفحة…';
-  const fail=t=>{m.innerHTML=t+'<br><br><a href="doroos.html">'+(FR?'Retour à la connexion':'العودة إلى تسجيل الدخول')+'</a>'};
+  const fail=t=>{m.dir=FR?'ltr':'rtl';m.style.direction=FR?'ltr':'rtl';m.innerHTML=t+'<br><br><a href="doroos.html">'+(FR?'Retour à la connexion':'العودة إلى تسجيل الدخول')+'</a>'};
   let s=null; try{s=JSON.parse(localStorage.getItem('pay_session')||'null')}catch(e){}
   const name=new URLSearchParams(location.search).get('p');
   if(!s||!name) return fail(FR?"Connecte-toi d'abord avec ton e-mail et ton code.":'يجب أن تدخل بالرمز أولا.');
