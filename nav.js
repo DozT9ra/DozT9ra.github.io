@@ -5,7 +5,7 @@ if(/\/(index\.html)?$/.test(location.pathname))return;
 var WA='https://wa.me/212693929716';
 var S={
 fr:{home:'Accueil',p:'Primaire',m:'Collège',h:'Lycée',lg:'Langues',lab:'Laboratoire',t:'Espace enseignants',d:'Connexion',st:'Élève',te:'Enseignant',dir:'Mot du directeur',co:'Connexion',ins:'Inscription',srch:'Rechercher une leçon ...',go:'Chercher',lvl:'Niveaux',more:'Pages',ct:'Contact',av:'Avis des utilisateurs',menu:'Menu',dark:'Mode nuit'},
-ar:{home:'الرئيسية',p:'الابتدائي',m:'الإعدادي',h:'الثانوي',lg:'اللغات',lab:'المختبر',t:'فضاء الأساتذة',d:'الدخول',st:'تلميذ',te:'أستاذ',dir:'كلمة المدير',co:'عندي كود',ins:'اطلب كودك',srch:'قلب على درس ...',go:'قلب',lvl:'المستويات',more:'صفحات',ct:'تواصل معنا',av:'آراء المستخدمين',menu:'القائمة',dark:'الوضع الليلي'}};
+ar:{home:'الرئيسية',p:'الابتدائي',m:'الإعدادي',h:'الثانوي',lg:'اللغات',lab:'المختبر',t:'فضاء الأساتذة',d:'الدخول',st:'تلميذ',te:'أستاذ',dir:'كلمة المدير',co:'لدي كود',ins:'اطلب كودك',srch:'قلب على درس ...',go:'قلب',lvl:'المستويات',more:'صفحات',ct:'تواصل معنا',av:'آراء المستخدمين',menu:'القائمة',dark:'الوضع الليلي'}};
 function cur(){return document.documentElement.lang=='fr'?'fr':'ar'}
 var css='#n9nav{position:sticky;top:0;z-index:999;background:#fff;box-shadow:0 2px 14px rgba(11,42,107,.08);font-family:Cairo,system-ui,sans-serif;direction:inherit}'
 +'#n9nav *{box-sizing:border-box}'
