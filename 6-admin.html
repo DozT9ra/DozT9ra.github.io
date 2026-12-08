@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة الإدارة | 9raSmart</title>
-<script src="./6-admin-i18n.js?v=6"></script>
+<script src="./6-admin-i18n.js?v=7"></script>
 <link rel="icon" type="image/png" href="./3-owl192.png">
 <link rel="manifest" href="./admin.webmanifest">
 <meta name="theme-color" content="#2563eb">
@@ -50,7 +50,7 @@ button.full{width:100%}
 .seg{display:flex;background:#eef2f7;border-radius:14px;padding:4px;gap:4px}
 .seg button{flex:1;background:transparent;color:var(--mut);min-height:42px;box-shadow:none}
 .seg button.on{background:#fff;color:var(--b);box-shadow:0 2px 8px rgba(15,23,42,.12)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.stg{grid-column:1/-1;flex:0 0 100%;width:100%;font-weight:800;font-size:13px;color:#1f3a8a;margin:8px 0 0;padding-bottom:4px;border-bottom:2px solid #dbe5f7}.stg:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.stg{grid-column:1/-1;flex:0 0 100%;width:100%;font-weight:800;font-size:13px;color:#1f3a8a;margin:8px 0 0;padding-bottom:4px;border-bottom:2px solid #dbe5f7}.stg:first-child{margin-top:0}#ce_b{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#f8fafc;color:inherit}.stg2{grid-column:1/-1;flex:0 0 100%;font-weight:800;font-size:13px;color:#334155;margin:8px 0 0;padding-inline-start:8px;border-inline-start:4px solid var(--or)}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #dbe3ef;border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer;background:#fff;user-select:none;transition:.15s}
 .chip:hover{border-color:var(--b)}
 .chip input{display:none}
@@ -203,7 +203,7 @@ details summary::-webkit-details-marker{display:none}
       <div id="vStatus" class="msg" style="display:none"></div>
       <video id="cPlayer" controls playsinline controlsList="nodownload" style="display:none;width:100%;max-width:760px;margin-top:12px;border-radius:12px;background:#000"></video>
       <div class="msg" id="contentMsg"></div>
-      <p class="small" dir="ltr" style="opacity:.5;margin-top:8px">build 6</p>
+      <p class="small" dir="ltr" style="opacity:.5;margin-top:8px">build 7</p>
     </div>
 
     <div class="card">
@@ -248,6 +248,10 @@ const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
 const pay = sb.schema('pay');
 const LEVELS = [['primary','الابتدائي'],['level_1ac','1 إعدادي (1AC)'],['level_2ac','2 إعدادي (2AC)'],['level_3ac','3 إعدادي (3AC)'],['level_tc','جذع مشترك (TC)'],['level_1bac','أولى باك (1BAC)'],['level_2bac','ثانية باك (2BAC)']];
 const STAGES=[['المرحلة الابتدائية',['primary']],['المرحلة الإعدادية',['level_1ac','level_2ac','level_3ac','regional_3ac']],['المرحلة الثانوية',['level_tc','level_1bac','level_2bac','regional_1bac']],['اللغات',['languages']]];
+const BRANCHES={level_1bac:[['sciexp','العلوم التجريبية'],['scimath','العلوم الرياضية'],['lettres','الآداب والعلوم الإنسانية'],['eco','العلوم الاقتصادية والتدبير']],level_2bac:[['sma','العلوم الرياضية (أ)'],['smb','العلوم الرياضية (ب)'],['spc','العلوم الفيزيائية (PC)'],['svt','علوم الحياة والأرض (SVT)'],['eco','العلوم الاقتصادية'],['lettres','الآداب والعلوم الإنسانية']]};
+const BRKEYS=[].concat(...Object.keys(BRANCHES).map(p=>BRANCHES[p].map(b=>p+'.'+b[0])));
+const BRLABEL=Object.fromEntries([].concat(...Object.keys(BRANCHES).map(p=>BRANCHES[p].map(b=>[p+'.'+b[0],b[1]]))));
+const GENERAL='عام (غير محدد)';
 const EXTRAS = [['languages','اللغات'],['regional_3ac','الجهوي 3AC'],['regional_1bac','الجهوي 1BAC']];
 
 const SVG={
@@ -260,10 +264,11 @@ const SVG={
  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/>'
 };
 const LVICON={primary:['pencil','#f97316'],level_1ac:['book','#2563eb'],level_2ac:['book','#059669'],level_3ac:['book','#7c3aed'],level_tc:['compass','#0891b2'],level_1bac:['cap','#db2777'],level_2bac:['award','#d97706'],languages:['globe','#0d9488'],regional_3ac:['file','#7c3aed'],regional_1bac:['file','#db2777']};
-function lvIcon(k){const i=LVICON[k];if(!i)return '';return '<i class="lic" style="--c:'+i[1]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+SVG[i[0]]+'</svg></i>'}
+function lvIcon(k){const i=LVICON[k]||LVICON[String(k).split('.')[0]];if(!i)return '';return '<i class="lic" style="--c:'+i[1]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+SVG[i[0]]+'</svg></i>'}
 const FRL=(function(){try{const v=localStorage.getItem('9s_lang');return !(v==='ar'||v==='da')}catch(e){return true}})();
 const LVKEYS = LEVELS.map(x => x[0]);
-const LABEL = Object.fromEntries(LEVELS.concat(EXTRAS));
+const LABEL = Object.assign(Object.fromEntries(LEVELS.concat(EXTRAS)),BRLABEL);
+const ALLKEYS = Object.keys(LVICON).concat(BRKEYS);
 let accounts = [], lessons = [], pages = [], lastCode = '', ntype = 'pupil', myUid = '', admins = [];
 
 function $(id){ return document.getElementById(id) }
@@ -327,25 +332,30 @@ function showPanel(){
 
 
 function lvKeyOf(l){const s=String(l.level||'').toLowerCase().replace(/\s/g,'');if(!s)return '';
+  const mb=s.match(/^(?:level_)?(1bac|2bac)[.\-_:]([a-z]+)$/);if(mb&&BRANCHES['level_'+mb[1]]&&BRANCHES['level_'+mb[1]].some(b=>b[0]===mb[2]))return 'level_'+mb[1]+'.'+mb[2];
   const k=LVKEYS.concat(['languages','regional_3ac','regional_1bac']).find(k=>k===s||k==='level_'+s||k.replace('level_','')===s);
   return k||(s==='primary'||s==='ابتدائي'?'primary':s)}
 let curLv=null, editId=null;
 function renderContent(){
   const g=$('lvGrid'); if(!g)return;
-  const keys=Object.keys(LVICON);
+  const keys=ALLKEYS;
   const card=k=>{const v=lessons.filter(l=>lvKeyOf(l)===k).length,p=pages.filter(x=>x.perm_key===k).length;
     return '<button class="lvc" onclick="openLv(\''+k+'\')">'+lvIcon(k)+'<span>'+esc(LABEL[k]||k)+'</span><small>'+v+(FRL?' vidéo(s) · ':' فيديو · ')+p+(FRL?' page(s)':' صفحة')+'</small></button>'};
-  g.innerHTML=STAGES.map(st=>'<div class="stg">'+st[0]+'</div>'+st[1].filter(k=>keys.includes(k)).map(card).join('')).join('');
+  const cardOf=k=>(k==='level_1bac'||k==='level_2bac')?card(k).replace('<span>'+esc(LABEL[k])+'</span>','<span>'+GENERAL+'</span>'):card(k);
+  const stageHTML=st=>(st.__r=0,0)||st[1].filter(k=>keys.includes(k)).map(k=>{
+    if(BRANCHES[k]) return '<div class="stg2">'+esc(LABEL[k])+'</div>'+[k].concat(BRANCHES[k].map(b=>k+'.'+b[0])).map(cardOf).join('');
+    return (String(k).indexOf('regional_')===0&&!st.__r?(st.__r=1,'<div class="stg2">الامتحانات الجهوية</div>'):'')+card(k)}).join('');
+  g.innerHTML=STAGES.map(st=>'<div class="stg">'+st[0]+'</div>'+stageHTML(st)).join('');
   const other=lessons.filter(l=>!keys.includes(lvKeyOf(l))).length;
   if(other) g.innerHTML+='<div class="stg">أخرى</div><button class="lvc" onclick="openLv(\'__other\')"><span>أخرى</span><small>'+other+(FRL?' vidéo(s)':' فيديو')+'</small></button>';
   if(curLv) openLv(curLv,true);
 }
 function openLv(k,keep){
   curLv=k; if(!keep) editId=null;
-  const keys=Object.keys(LVICON);
+  const keys=ALLKEYS;
   const vs=lessons.filter(l=>k==='__other'?!keys.includes(lvKeyOf(l)):lvKeyOf(l)===k);
   const ps=pages.filter(p=>p.perm_key===k);
-  let h='<div class="lvh">'+(k==='__other'?'':lvIcon(k))+'<b>'+esc(k==='__other'?'أخرى':(LABEL[k]||k))+'</b><button class="sm ghost" onclick="closeLv()">رجوع</button></div>';
+  let h='<div class="lvh">'+(k==='__other'?'':lvIcon(k))+'<b>'+esc(k==='__other'?'أخرى':(k==='level_1bac'||k==='level_2bac'?LABEL[k]+' · '+GENERAL:(BRLABEL[k]?LABEL[k.split('.')[0]]+' · '+BRLABEL[k]:(LABEL[k]||k))))+'</b><button class="sm ghost" onclick="closeLv()">رجوع</button></div>';
   h+='<div class="sec">فيديوهات</div>';
   if(!vs.length) h+='<p class="small">لا توجد دروس.</p>';
   vs.forEach(l=>{
@@ -354,6 +364,7 @@ function openLv(k,keep){
       h+='<div class="eform"><label class="l">العنوان</label><input id="ce_t" value="'+esc(l.title)+'">'
        +'<label class="l">المادة</label><input id="ce_s" dir="ltr" value="'+esc(l.subject)+'">'
        +'<label class="l">اسم الملف في Storage</label><input id="ce_p" dir="ltr" value="'+esc(l.storage_path)+'">'
+       +(BRANCHES[lvKeyOf(l).split('.')[0]]?'<label class="l">الشعبة</label><select id="ce_b"><option value="">'+GENERAL+'</option>'+BRANCHES[lvKeyOf(l).split('.')[0]].map(b=>'<option value="'+b[0]+'"'+(lvKeyOf(l)===lvKeyOf(l).split('.')[0]+'.'+b[0]?' selected':'')+'>'+esc(b[1])+'</option>').join('')+'</select>':'')
        +'<label class="l">الترتيب</label><input id="ce_o" type="number" value="'+esc(l.sort||0)+'">'
        +'<div><button class="sm" onclick="saveEdit('+i+')">حفظ</button> <button class="sm ghost" onclick="editId=null;openLv(curLv,true)">إلغاء</button></div></div>';
     } else {
@@ -378,7 +389,8 @@ async function saveEdit(i){
   const l=lessons[i], t=$('ce_t').value.trim(), p=$('ce_p').value.trim();
   if(!t||!p){ $('contentMsg').textContent='يرجى إدخال المعرّف والعنوان واسم الملف.'; return }
   $('contentMsg').textContent='';
-  await pay.rpc('admin_upsert_lesson',{p_id:l.id,p_level:l.level,p_subject:$('ce_s').value.trim(),p_title:t,p_path:p,p_active:l.active,p_sort:parseInt($('ce_o').value||'0',10)});
+  let nl=l.level;const sb=$('ce_b');if(sb){const base=lvKeyOf(l).split('.')[0],cur=lvKeyOf(l).split('.')[1]||'';if(sb.value!==cur)nl=sb.value?base+'.'+sb.value:base}
+  await pay.rpc('admin_upsert_lesson',{p_id:l.id,p_level:nl,p_subject:$('ce_s').value.trim(),p_title:t,p_path:p,p_active:l.active,p_sort:parseInt($('ce_o').value||'0',10)});
   editId=null; refresh();
 }
 async function refresh(){
