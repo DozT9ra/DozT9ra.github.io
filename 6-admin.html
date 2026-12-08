@@ -249,7 +249,7 @@ const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
 const pay = sb.schema('pay');
 const LEVELS = [['primary','الابتدائي'],['level_1ac','1 إعدادي (1AC)'],['level_2ac','2 إعدادي (2AC)'],['level_3ac','3 إعدادي (3AC)'],['level_tc','جذع مشترك (TC)'],['level_1bac','أولى باك (1BAC)'],['level_2bac','ثانية باك (2BAC)']];
 const STAGES=[['المرحلة الابتدائية',['primary']],['المرحلة الإعدادية',['level_1ac','level_2ac','level_3ac','regional_3ac']],['المرحلة الثانوية',['level_tc','level_1bac','level_2bac','regional_1bac']],['اللغات',['languages']]];
-const BRANCHES={level_1bac:[['sciexp','العلوم التجريبية'],['scimath','العلوم الرياضية'],['lettres','الآداب والعلوم الإنسانية'],['eco','العلوم الاقتصادية والتدبير']],level_2bac:[['sma','العلوم الرياضية (أ)'],['smb','العلوم الرياضية (ب)'],['spc','العلوم الفيزيائية (PC)'],['svt','علوم الحياة والأرض (SVT)'],['eco','العلوم الاقتصادية'],['lettres','الآداب والعلوم الإنسانية']]};
+const BRANCHES={level_tc:[['tcs','جذع مشترك علمي'],['tclsh','جذع مشترك آداب وعلوم إنسانية'],['tct','جذع مشترك تكنولوجي']],level_1bac:[['sciexp','العلوم التجريبية'],['scimath','العلوم الرياضية'],['lettres','الآداب والعلوم الإنسانية'],['eco','العلوم الاقتصادية والتدبير']],level_2bac:[['sma','العلوم الرياضية (أ)'],['smb','العلوم الرياضية (ب)'],['spc','العلوم الفيزيائية (PC)'],['svt','علوم الحياة والأرض (SVT)'],['eco','العلوم الاقتصادية'],['lettres','الآداب والعلوم الإنسانية']]};
 const BRKEYS=[].concat(...Object.keys(BRANCHES).map(p=>BRANCHES[p].map(b=>p+'.'+b[0])));
 const BRLABEL=Object.fromEntries([].concat(...Object.keys(BRANCHES).map(p=>BRANCHES[p].map(b=>[p+'.'+b[0],b[1]]))));
 const GENERAL='عام (غير محدد)';
@@ -345,7 +345,7 @@ function showPanel(){
 
 
 function lvKeyOf(l){const s=String(l.level||'').toLowerCase().replace(/\s/g,'');if(!s)return '';
-  const mb=s.match(/^(?:level_)?(1bac|2bac)[.\-_:]([a-z]+)$/);if(mb&&BRANCHES['level_'+mb[1]]&&BRANCHES['level_'+mb[1]].some(b=>b[0]===mb[2]))return 'level_'+mb[1]+'.'+mb[2];
+  const mb=s.match(/^(?:level_)?(tc|1bac|2bac)[.\-_:]([a-z]+)$/);if(mb&&BRANCHES['level_'+mb[1]]&&BRANCHES['level_'+mb[1]].some(b=>b[0]===mb[2]))return 'level_'+mb[1]+'.'+mb[2];
   const k=LVKEYS.concat(['languages','regional_3ac','regional_1bac']).find(k=>k===s||k==='level_'+s||k.replace('level_','')===s);
   return k||(s==='primary'||s==='ابتدائي'?'primary':s)}
 let curLv=null, editId=null;
@@ -354,7 +354,7 @@ function renderContent(){
   const keys=ALLKEYS;
   const card=k=>{const v=lessons.filter(l=>lvKeyOf(l)===k).length,p=pages.filter(x=>x.perm_key===k).length;
     return '<button class="lvc" onclick="openLv(\''+k+'\')">'+lvIcon(k)+'<span>'+esc(LABEL[k]||k)+'</span><small>'+v+(FRL?' vidéo(s) · ':' فيديو · ')+p+(FRL?' page(s)':' صفحة')+'</small></button>'};
-  const cardOf=k=>(k==='level_1bac'||k==='level_2bac')?card(k).replace('<span>'+esc(LABEL[k])+'</span>','<span>'+GENERAL+'</span>'):card(k);
+  const cardOf=k=>(k==='level_tc'||k==='level_1bac'||k==='level_2bac')?card(k).replace('<span>'+esc(LABEL[k])+'</span>','<span>'+GENERAL+'</span>'):card(k);
   const stageHTML=st=>(st.__r=0,0)||st[1].filter(k=>keys.includes(k)).map(k=>{
     if(BRANCHES[k]) return '<div class="stg2">'+esc(LABEL[k])+'</div>'+[k].concat(BRANCHES[k].map(b=>k+'.'+b[0])).map(cardOf).join('');
     return (String(k).indexOf('regional_')===0&&!st.__r?(st.__r=1,'<div class="stg2">الامتحانات الجهوية</div>'):'')+card(k)}).join('');
@@ -368,7 +368,7 @@ function openLv(k,keep){
   const keys=ALLKEYS;
   const vs=lessons.filter(l=>k==='__other'?!keys.includes(lvKeyOf(l)):lvKeyOf(l)===k);
   const ps=pages.filter(p=>p.perm_key===k);
-  let h='<div class="lvh">'+(k==='__other'?'':lvIcon(k))+'<b>'+esc(k==='__other'?'أخرى':(k==='level_1bac'||k==='level_2bac'?LABEL[k]+' · '+GENERAL:(BRLABEL[k]?LABEL[k.split('.')[0]]+' · '+BRLABEL[k]:(LABEL[k]||k))))+'</b><button class="sm ghost" onclick="closeLv()">رجوع</button></div>';
+  let h='<div class="lvh">'+(k==='__other'?'':lvIcon(k))+'<b>'+esc(k==='__other'?'أخرى':(k==='level_tc'||k==='level_1bac'||k==='level_2bac'?LABEL[k]+' · '+GENERAL:(BRLABEL[k]?LABEL[k.split('.')[0]]+' · '+BRLABEL[k]:(LABEL[k]||k))))+'</b><button class="sm ghost" onclick="closeLv()">رجوع</button></div>';
   h+='<div class="sec">فيديوهات</div>';
   if(!vs.length) h+='<p class="small">لا توجد دروس.</p>';
   vs.forEach(l=>{
