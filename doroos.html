@@ -39,13 +39,24 @@ body{background:linear-gradient(180deg,#e8f0ff 0,#f6f7fb 340px)}
 input{padding:13px 14px;border-radius:13px;background:#f8faff;border:1.5px solid #d6e0f5}input:focus{outline:0;border-color:var(--b);background:#fff}
 #loginCard button{background:linear-gradient(135deg,#2563eb,#1a46b8);border-radius:14px;padding:14px 18px;font-weight:800;font-size:16px;box-shadow:0 8px 18px rgba(37,99,235,.28)}
 .tinfo{background:#fff;border-radius:22px;padding:18px 18px 8px;margin-bottom:14px;box-shadow:0 10px 30px rgba(11,42,107,.08)}.tinfo h2{font-size:18px;color:#0b2a6b;margin:0 0 8px}.tinfo p{font-size:14px;color:#445;line-height:1.8;margin:0 0 10px}.tinfo ul{margin:0 0 10px;padding-inline-start:18px;font-size:14px;line-height:1.9}
+#n9nav{display:none!important}
+body{background:radial-gradient(circle at 12% 0,#cfe0ff 0,transparent 42%),radial-gradient(circle at 100% 8%,#ffe9a8 0,transparent 36%),linear-gradient(180deg,#eef4ff 0,#f6f7fb 420px);min-height:100vh}
+.top{background:#fff;border-radius:999px;padding:7px 14px 7px 8px;box-shadow:0 6px 18px rgba(11,42,107,.08);width:max-content;margin:0 auto 6px}
+.hero img{width:150px;height:150px}
+.hero h1{font-size:25px}
+.card{border-top:5px solid #fbbf24}
+.card h2{color:#0b2a6b;font-weight:800;font-size:19px}
+label{font-weight:700;color:#445}
+#loginCard button:active{transform:scale(.98)}
+.tinfo{border-top:5px solid #2563eb;margin-top:14px}
+.tinfo ul{list-style:none;padding:0}.tinfo li{position:relative;padding-inline-start:26px;margin-bottom:4px}.tinfo li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+.tinfo .tm{font-weight:700;color:#0b2a6b}.cmail,.tinfo .tm a{direction:ltr}.cmail{text-align:center;margin:16px 0 4px;font-size:13px}.cmail a,.tinfo .tm a{color:#2563eb;text-decoration:none;font-weight:700}
 </style>
 <script src="./frui.js"></script></head>
 <body>
 <div class="wrap">
   <div class="top"><img src="./t9-owl-orig.png" alt="" width="34" height="34"><span>9raSmart</span></div>
   <div class="hero"><img src="./t9-owl-orig.png" alt="9raSmart" width="128" height="128"><h1 id="ttl">دروسي الخاصة</h1></div>
-  <div class="tinfo" id="tInfo" style="display:none"></div>
 
   <div class="card" id="loginCard">
     <h2>الدخول بالكود</h2>
@@ -69,11 +80,13 @@ input{padding:13px 14px;border-radius:13px;background:#f8faff;border:1.5px solid
     <div class="msg" id="listMsg"></div>
     <video id="player" controls controlsList="nodownload" style="display:none"></video>
   </div>
+  <div class="tinfo" id="tInfo" style="display:none"></div>
+  <div class="cmail"><a href="mailto:contact@9rasmart.com">contact@9rasmart.com</a></div>
 </div>
 
 <script>(function(){var T=new URLSearchParams(location.search).get('r')==='teacher';if(!T)return;var L='fr';try{L=localStorage.getItem('9s_lang')||'fr'}catch(e){}
 var AR={"h1": "ركّز على التدريس… واترك لنا إعداد المحتوى", "hs": "9raSmart، شريكك الرقمي نحو تجربة تدريس أكثر سهولة واحترافية.", "hp": "نعلم أن إعداد الدروس والأنشطة والتمارين يستغرق الكثير من وقت الأستاذ وجهده. لذلك جاءت 9raSmart لتوفير محتوى تعليمي جاهز للاستخدام، يساعد الأستاذ على التركيز على رسالته الأساسية: التدريس والإبداع وتحقيق التفوق لدى تلاميذه.", "a2": "كل ما يحتاجه الأستاذ في مكان واحد", "a2p": "محتوى تربوي رقمي منظم، مصمم لتسهيل العمل اليومي داخل الفصل الدراسي، ومواكبة احتياجات الأستاذ في مختلف مراحل التدريس.", "l1": "📚 دروس ومحتويات تعليمية جاهزة.", "l2": "📝 تمارين وأنشطة تربوية.", "l3": "📊 وسائل تعليمية رقمية.", "l4": "🎯 موارد تساعد على التقويم والدعم.", "l5": "💻 محتويات قابلة للاستثمار داخل الفصل الدراسي.", "l6": "⏳ توفير الوقت والجهد في إعداد الحصص."},FR={"h1": "Concentrez-vous sur l'enseignement… et laissez-nous préparer le contenu", "hs": "9raSmart, votre partenaire numérique vers une expérience d'enseignement plus simple et plus professionnelle.", "hp": "Nous savons que préparer les cours, les activités et les exercices demande beaucoup de temps et d'efforts à l'enseignant. 9raSmart a donc été créée pour fournir un contenu pédagogique prêt à l'emploi, qui aide l'enseignant à se concentrer sur sa mission essentielle : enseigner, innover et mener ses élèves vers l'excellence.", "a2": "Tout ce dont l'enseignant a besoin, au même endroit", "a2p": "Un contenu pédagogique numérique organisé, conçu pour faciliter le travail quotidien en classe et répondre aux besoins de l'enseignant à toutes les étapes de l'enseignement.", "l1": "📚 Des cours et des contenus pédagogiques prêts à l'emploi.", "l2": "📝 Des exercices et des activités pédagogiques.", "l3": "📊 Des supports pédagogiques numériques.", "l4": "🎯 Des ressources pour l'évaluation et le soutien.", "l5": "💻 Des contenus exploitables en classe.", "l6": "⏳ Un gain de temps et d'efforts dans la préparation des séances."},D=L==='ar'?AR:FR;document.getElementById('ttl').textContent=L==='ar'?'فضاء الأساتذة':'Espace enseignants';
-var h='<h2>'+D.h1+'</h2><p>'+D.hs+'</p><p>'+D.hp+'</p><h2>'+D.a2+'</h2><p>'+D.a2p+'</p><ul>'+['l1','l2','l3','l4','l5','l6'].map(function(k){return '<li>'+D[k]+'</li>'}).join('')+'</ul>';
+var h='<h2>'+D.h1+'</h2><p>'+D.hs+'</p><p>'+D.hp+'</p><h2>'+D.a2+'</h2><p>'+D.a2p+'</p><ul>'+['l1','l2','l3','l4','l5','l6'].map(function(k){return '<li>'+D[k].replace(/^\S+\s/,'')+'</li>'}).join('')+'</ul><p class="tm">'+(L==='ar'?'للتواصل':'Contact')+' : <a href="mailto:contact@9rasmart.com">contact@9rasmart.com</a></p>';
 var b=document.getElementById('tInfo');b.innerHTML=h;b.style.display='block';document.title=(L==='ar'?'فضاء الأساتذة':'Espace enseignants')+' | 9raSmart'})();</script><script>
 const BRL={sciexp:'العلوم التجريبية',scimath:'العلوم الرياضية',lettres:'الآداب والعلوم الإنسانية',eco:'العلوم الاقتصادية',sma:'العلوم الرياضية (أ)',smb:'العلوم الرياضية (ب)',spc:'العلوم الفيزيائية (PC)',svt:'علوم الحياة والأرض (SVT)',tcs:'علمي',tcsfr:'علمي، خيار فرنسية',tclsh:'آداب وعلوم إنسانية',tct:'تكنولوجي',st:'العلوم والتكنولوجيات',arts:'الفنون التطبيقية',orig:'التعليم الأصيل',agro:'العلوم الزراعية',ste:'العلوم والتكنولوجيات الكهربائية',stm:'العلوم والتكنولوجيات الميكانيكية',gestion:'علوم التدبير المحاسباتي',humaines:'العلوم الإنسانية'};
 function lvLabel(v){const m=String(v||'').toLowerCase().match(/^(?:level_)?(tc|1bac|2bac)[.\-_:]([a-z]+)$/);if(!m||!BRL[m[2]])return v;return (m[1]==='tc'?'جذع مشترك':m[1]==='1bac'?'أولى باك':'ثانية باك')+' · '+(m[1]==='2bac'&&m[2]==='lettres'?'الآداب':BRL[m[2]])}
