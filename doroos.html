@@ -145,18 +145,15 @@ const ERRS = {
 fr:{no_account:"Cet e-mail n'est pas inscrit. Contacte ton enseignant.",bad_code:"Code incorrect. Vérifie-le et réessaie.",code_used:"Ce code a déjà été utilisé.",code_expired:"Ce code a expiré. Demande un nouveau code à ton enseignant.",device_locked:"Ce compte est ouvert sur un autre appareil. Contacte ton enseignant pour un nouveau code.",disabled:"Ce compte est suspendu. Contacte ton enseignant.",no_session:"La session a expiré. Connecte-toi à nouveau avec ton code.",not_allowed:"Cette leçon n'est pas activée sur ton compte.",fill:"Remplis l'e-mail et le code.",generic:"Une erreur est survenue. Réessaie.",novid:"Impossible de charger la vidéo.",relogin:"Une erreur est survenue. Reconnecte-toi."},
 ar:{no_account:"هذا البريد الإلكتروني غير مسجل. تواصل مع الأستاذ.",bad_code:"الرمز غير صحيح. تأكد منه وأعد المحاولة.",code_used:"تم استعمال هذا الرمز من قبل.",code_expired:"انتهت صلاحية هذا الرمز. اطلب رمزا جديدا من الأستاذ.",device_locked:"هذا الحساب مفتوح على جهاز آخر. تواصل مع الأستاذ ليمنحك رمزا جديدا.",disabled:"هذا الحساب موقوف. تواصل مع الأستاذ.",no_session:"انتهت الجلسة. سجل الدخول من جديد بالرمز.",not_allowed:"هذا الدرس غير مفعل في حسابك.",fill:"أدخل البريد الإلكتروني والرمز.",generic:"حدث خطأ. أعد المحاولة.",novid:"تعذر تحميل الفيديو.",relogin:"حدث خطأ. أعد تسجيل الدخول."}};
 const I18N={
-fr:{hi:"Salut 👋",sub:"Heureux de te revoir ! Tes cours, tes vidéos et tes livres t'attendent.",cta:"▶ Commencer",f1:"Vidéos",f2:"Exercices",f3:"Livres",f4:"Extra",sSub:"Mes matières",sVid:"Mes vidéos",sBook:"Mes livres",sExtra:"Extra",x1:"Labo virtuel",x2:"Test diagnostique",ct:"Contact",watch:"Regarder",out:"Déconnexion",liT:"Connexion par code",liE:"E-mail inscrit",liC:"Le code donné par ton enseignant",liB:"Entrer",liN:"Le code fonctionne une seule fois et sur un seul appareil. Pour changer d'appareil, demande un nouveau code à ton enseignant.",demo:"Aperçu : la vidéo se lancera ici une fois connecté."},
-ar:{hi:"أهلاً بك 👋",sub:"سعداء بعودتك! دروسك وفيديوهاتك وكتبك في انتظارك.",cta:"▶ لنبدأ",f1:"الفيديوهات",f2:"التمارين",f3:"الكتب",f4:"المزيد",sSub:"موادي",sVid:"فيديوهاتي",sBook:"كتبي",sExtra:"المزيد",x1:"المختبر الافتراضي",x2:"الاختبار التشخيصي",ct:"للتواصل",watch:"مشاهدة",out:"خروج",liT:"الدخول بالرمز",liE:"البريد الإلكتروني المسجل",liC:"الرمز الذي سلمه لك الأستاذ",liB:"دخول",liN:"يعمل الرمز مرة واحدة وعلى جهاز واحد. إذا أردت تغيير الجهاز، تواصل مع الأستاذ ليمنحك رمزا جديدا.",demo:"معاينة: سيعمل الفيديو هنا بعد تسجيل الدخول."}};
+fr:{hi:"Salut 👋",sub:"Heureux de te revoir ! Tes cours, tes vidéos et tes livres t'attendent.",cta:"▶ Commencer",f1:"Vidéos",f2:"Exercices",f3:"Livres",f4:"Extra",sSub:"Mes matières",sVid:"Mes vidéos",sBook:"Mes livres",sExtra:"Extra",x1:"Labo virtuel",x2:"Test diagnostique",ct:"Contact",watch:"Regarder",out:"Déconnexion",liT:"Connexion par code",liE:"E-mail inscrit",liC:"Le code donné par ton enseignant",liB:"Entrer",liN:"Le code fonctionne une seule fois et sur un seul appareil. Pour changer d'appareil, demande un nouveau code à ton enseignant."},
+ar:{hi:"أهلاً بك 👋",sub:"سعداء بعودتك! دروسك وفيديوهاتك وكتبك في انتظارك.",cta:"▶ لنبدأ",f1:"الفيديوهات",f2:"التمارين",f3:"الكتب",f4:"المزيد",sSub:"موادي",sVid:"فيديوهاتي",sBook:"كتبي",sExtra:"المزيد",x1:"المختبر الافتراضي",x2:"الاختبار التشخيصي",ct:"للتواصل",watch:"مشاهدة",out:"خروج",liT:"الدخول بالرمز",liE:"البريد الإلكتروني المسجل",liC:"الرمز الذي سلمه لك الأستاذ",liB:"دخول",liN:"يعمل الرمز مرة واحدة وعلى جهاز واحد. إذا أردت تغيير الجهاز، تواصل مع الأستاذ ليمنحك رمزا جديدا."}};
 let LANG='fr';
 function T(k){return I18N[LANG][k]||k}
 function ER(k){return (ERRS[LANG]&&ERRS[LANG][k])||ERRS.fr[k]||k}
 const SICON=[['math','📐','#e8f0ff'],['phys','⚗️','#e8f0ff'],['svt','🧬','#e9f9ee'],['isl','🕌','#fdf3e0'],['ar','🖋️','#fdeee0'],['fr','📖','#eef0ff'],['en','🔤','#e8f6ff'],['hist','🌍','#fff4e0'],['ict','💻','#eef3fa']];
 function sicon(name){const n=String(name).toLowerCase();for(const [k,e,bg] of SICON){if(n.includes('-'+k)||n.includes(k))return[e,bg]}return['📚','#eef3fa']}
-const DEMO_LESSONS=[];
-const DEMO_PAGES=[];
 function sess(){ try{return JSON.parse(localStorage.getItem('pay_session')||'null')}catch(e){return null} }
 function saveSess(s){ localStorage.setItem('pay_session', JSON.stringify(s)) }
-function isDemo(s){return s&&s.token==='demo'}
 function go(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'})}
 function applyLang(l){LANG=l;try{localStorage.setItem('9s_lang',l)}catch(e){}
   document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
@@ -189,8 +186,7 @@ async function showList(){
   document.getElementById('outBtn').style.display='block';
   document.getElementById('hMail').textContent=s.email+(s.role==='teacher'?(LANG==='ar'?' (أستاذ)':' (enseignant)'):'');
   let lessons,pages;
-  if(isDemo(s)){lessons=DEMO_LESSONS;pages=DEMO_PAGES}
-  else{
+  {
     const r1=await pay.rpc('my_lessons',{p_token:s.token});
     if(r1.error||!r1.data||!r1.data.ok){document.getElementById('listMsg').textContent=ER((r1.data&&r1.data.error))||ER('relogin');if(r1.data&&r1.data.error==='no_session')logout();return}
     lessons=r1.data.lessons||[];
@@ -216,7 +212,6 @@ async function play(lessonId){
   const s=sess();
   const msg=document.getElementById('listMsg');
   msg.textContent='';
-  if(isDemo(s)){msg.style.color='#1a56e0';msg.textContent=T('demo');return}
   msg.style.color='#b91c1c';
   const r=await fetch(SUPA_URL+'/functions/v1/play',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPA_KEY},body:JSON.stringify({token:s.token,lesson_id:lessonId})});
   const data=await r.json();
