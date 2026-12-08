@@ -10,7 +10,7 @@ var D={
 "المعرف (حروف لاتينية بلا فراغات)":"Identifiant (lettres latines, sans espaces)","اسم الملف فـStorage":"Nom du fichier dans Storage",
 "تلميذ":"Élève","أستاذ":"Enseignant","تلميذ pupil":"Élève (pupil)","أستاذ teacher":"Enseignant (teacher)",
 "خدام":"Actif","خدام active":"Actif (active)","موقوف":"Suspendu","موقوف disabled":"Suspendu (disabled)","مفعل":"Activé","مخبي":"Masqué",
-"فعل":"Activer","وقف":"Suspendre","خبي":"Masquer","شوف":"Voir","مسح":"Supprimer","سجل":"Enregistrer","رجع":"Retour","من":"de",
+"فعل":"Activer","وقف":"Suspendre","خبي":"Masquer","شوف":"Voir","مشاهدة":"Voir","مسح":"Supprimer","سجل":"Enregistrer","رجع":"Retour","من":"de",
 "سجل الدرس":"Enregistrer la leçon","زيد / بدل درس":"Ajouter / modifier une leçon","تمسح الدرس":"Supprimer la leçon","تمسح الحساب":"Supprimer le compte","نهائيا؟":"définitivement ?","؟":" ?",
 "إعدادي (1AC)":"Collège (1AC)","إعدادي (2AC)":"Collège (2AC)","إعدادي (3AC)":"Collège (3AC)","1 إعدادي (1AC)":"1re année collège (1AC)","2 إعدادي (2AC)":"2e année collège (2AC)","3 إعدادي (3AC)":"3e année collège (3AC)",
 "الابتدائي":"Primaire","جذع مشترك (TC)":"Tronc commun (TC)","أولى باك (1BAC)":"1re Bac (1BAC)","ثانية باك (2BAC)":"2e Bac (2BAC)","الجهوي 1BAC":"Régional 1BAC","الجهوي 3AC":"Régional 3AC","بلا مستوى":"Sans niveau",
@@ -34,15 +34,15 @@ var D={
 "ما تسجلش. عاود.":"Échec de l'enregistrement. Réessayez.","وقع مشكل.":"Un problème est survenu.","وقع مشكل. عاود من جديد.":"Un problème est survenu. Réessayez.","خطأ":"Erreur",
 "ما قدرناش نجيبو الصفحة (":"Impossible de charger la page (","ما قدرناش نجيبو الفيديو (":"Impossible de charger la vidéo (",
 "(أستاذ)":"(enseignant)","الإيميل المسجل":"E-mail enregistré","الجلسة سالات. دخل من جديد بالكود.":"La session a expiré. Reconnectez-vous avec le code.","الدخول بالكود":"Connexion par code",
-"الدروس ديالك":"Vos leçons","الكود غلط. تأكد منو وعاود.":"Code incorrect. Vérifiez-le et réessayez.",
-"الكود كيخدم مرة وحدة وعلى جهاز واحد. إلا بغيتي تبدل الجهاز، تواصل مع الأستاذ باش يعطيك كود جديد.":"Le code fonctionne une seule fois et sur un seul appareil. Pour changer d'appareil, contactez l'enseignant afin d'obtenir un nouveau code.",
+"دروسك":"Vos leçons","الكود غلط. تأكد منه وأعد المحاولة.":"Code incorrect. Vérifiez-le et réessayez.",
+"الكود يعمل مرة واحدة وعلى جهاز واحد. إذا أردت تغيير الجهاز، تواصل مع الأستاذ ليمنحك رمزا جديدا.":"Le code fonctionne une seule fois et sur un seul appareil. Pour changer d'appareil, contactez l'enseignant afin d'obtenir un nouveau code.",
 "الكود لي عطاوك":"Le code qui vous a été donné","دروسي | 9raSmart":"Mes leçons | 9raSmart","دروسي":"Mes leçons","دروسي الخاصة":"Mes leçons privées",
 "عمر الإيميل والكود.":"Remplissez l'e-mail et le code.","ما قدرناش نجيبو الفيديو.":"Impossible de charger la vidéo.",
-"هاد الإيميل ما مسجلش. تواصل مع الأستاذ.":"Cet e-mail n'est pas enregistré. Contactez l'enseignant.",
-"هاد الحساب مفتوح فجهاز آخر. تواصل مع الأستاذ باش يعاود ليك الكود.":"Ce compte est ouvert sur un autre appareil. Contactez l'enseignant pour obtenir un nouveau code.",
-"هاد الحساب موقوف. تواصل مع الأستاذ.":"Ce compte est suspendu. Contactez l'enseignant.","هاد الدرس ما مفعلش فحسابك.":"Cette leçon n'est pas activée sur votre compte.",
-"هاد الكود تستعمل من قبل.":"Ce code a déjà été utilisé.","هاد الكود سالا الصلاحية ديالو. طلب كود جديد من الأستاذ.":"Ce code a expiré. Demandez un nouveau code à l'enseignant.",
-"وقع مشكل. عاود الدخول.":"Un problème est survenu. Reconnectez-vous.","وقع مشكل. عاود.":"Un problème est survenu. Réessayez."
+"هذا البريد الإلكتروني غير مسجل. تواصل مع الأستاذ..":"Cet e-mail n'est pas enregistré. Contactez l'enseignant.",
+"هذا الحساب مفتوح على جهاز آخر. تواصل مع الأستاذ ليعيد لك الرمز.":"Ce compte est ouvert sur un autre appareil. Contactez l'enseignant pour obtenir un nouveau code.",
+"هذا الحساب موقوف. تواصل مع الأستاذ.":"Ce compte est suspendu. Contactez l'enseignant.","هذا الدرس غير مفعّل في حسابك.":"Cette leçon n'est pas activée sur votre compte.",
+"تم استعمال هذا الرمز من قبل.":"Ce code a déjà été utilisé.","انتهت صلاحية هذا الرمز. اطلب رمزا جديدا من الأستاذ.":"Ce code a expiré. Demandez un nouveau code à l'enseignant.",
+"حدث خطأ. أعد تسجيل الدخول.":"Un problème est survenu. Reconnectez-vous.","حدث خطأ. أعد المحاولة.":"Un problème est survenu. Réessayez."
 };
 var keys=Object.keys(D).sort(function(a,b){return b.length-a.length});
 var lang='fr';try{var s=localStorage.getItem('9s_lang');if(s==='ar'||s==='da')lang='ar'}catch(e){}
