@@ -139,7 +139,7 @@ footer{margin-top:26px;background:#fff;border-top:1px solid var(--line);padding:
 </div></section>
 
 <footer id="contact"><div class="wrap"><img src="./t9-logo-full.png" alt="9raSmart قرا سمارت" width="120" height="120" style="display:block;margin:0 auto 14px;width:120px;height:120px;object-fit:contain">
-<div class="fl"><a href="./doroos.html?v=3" data-k="fa"></a><a href="./teachers.html" data-k="fb"></a><a href="./lab.html" data-k="nav3"></a><a href="./test.html" data-k="lv5"></a><a href="./directeur.html" data-k="fd"></a></div>
+<div class="fl"><a href="./doroos.html?v=3" data-k="fa"></a><a href="./teachers.html" data-k="fb"></a><a href="./page.html?p=jod-index.html">Jodadat · جذاذات</a><a href="./lab.html" data-k="nav3"></a><a href="./test.html" data-k="lv5"></a><a href="./directeur.html" data-k="fd"></a></div>
 <div><a href="https://wa.me/212693929716" target="_blank" rel="noopener">WhatsApp 0693929716</a> · <a href="mailto:contact@9rasmart.com">contact@9rasmart.com</a></div>
 <p data-k="fn" style="margin:10px 0 0"></p>
 </div></footer>
@@ -156,5 +156,5 @@ document.getElementById('lg').onclick=function(){lang=lang==='fr'?'ar':'fr';try{
 apply();
 </script><script>(function(){var b=document.getElementById('chb');if(!b)return;function open(e){e.preventDefault();b.classList.add('on')}function close(){b.classList.remove('on')}
 var PUB=['index.html','home-preview.html','index-new.html','doroos.html','1-join.html','test.html','directeur.html','teachers.html'];
-document.querySelectorAll('a[href]').forEach(function(a){if(b.contains(a))return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(https?:|mailto:|tel:)/.test(h))return;var f=h.replace(/^\.\//,'').split(/[?#]/)[0].toLowerCase();if(PUB.indexOf(f)>-1&&f!=='doroos.html'&&f!=='1-join.html')return;if(a.closest('.fl')&&(f==='teachers.html'||f==='doroos.html'))return;if(f==='1-join.html'&&!a.classList.contains('b2'))return;if(f==='doroos.html'&&!a.classList.contains('b1'))return;a.addEventListener('click',open)});
+document.querySelectorAll('a[href]').forEach(function(a){if(b.contains(a))return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(https?:|mailto:|tel:)/.test(h))return;var f=h.replace(/^\.\//,'').split(/[?#]/)[0].toLowerCase();if(f==='page.html')return;if(PUB.indexOf(f)>-1&&f!=='doroos.html'&&f!=='1-join.html')return;if(a.closest('.fl')&&(f==='teachers.html'||f==='doroos.html'))return;if(f==='1-join.html'&&!a.classList.contains('b2'))return;if(f==='doroos.html'&&!a.classList.contains('b1'))return;a.addEventListener('click',open)});
 document.getElementById('chx').addEventListener('click',close);b.addEventListener('click',function(e){if(e.target===b)close()});})();</script></body></html>
