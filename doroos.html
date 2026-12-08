@@ -80,6 +80,15 @@ input:focus{outline:0;border-color:var(--blue);background:#fff}
 .tinfo .tm{font-weight:700;color:var(--navy)}
 .tinfo .tm a{color:var(--blue);text-decoration:none;direction:ltr;display:inline-block}
 #n9nav{display:none!important}
+
+@media(min-width:900px){
+.wrap{max-width:1100px;padding:24px 24px 48px}
+.hero{border-radius:32px}
+.feats{gap:14px;margin:22px 0 8px}
+.subj{grid-template-columns:repeat(5,1fr);gap:14px}
+.rows{grid-template-columns:repeat(2,1fr);gap:14px}
+#loginCard{max-width:520px;margin:24px auto}
+}
 </style>
 <script src="./frui.js"></script></head>
 <body>
@@ -163,6 +172,7 @@ function applyLang(l){LANG=l;try{localStorage.setItem('9s_lang',l)}catch(e){}
   document.getElementById('hSub').textContent=T('sub');
   document.getElementById('hCta').textContent=T('cta');
   document.getElementById('outBtn').textContent='✕ '+T('out');
+  document.querySelectorAll('.wp').forEach(b=>b.textContent=T('watch'));
   document.title=(l==='ar'?'دروسي':'Mes cours')+' | 9raSmart'}
 document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>applyLang(b.dataset.l));
 async function redeem(){
@@ -205,7 +215,7 @@ function renderAll(lessons,pages){
   lessons.forEach(l=>{const d=document.createElement('div');d.className='lrow';d.innerHTML='<span class="pi">▶</span><span class="tx"><span class="t"></span><br><span class="m"></span></span>';d.querySelector('.t').textContent=l.title;d.querySelector('.m').textContent=lvLabel(l.level)+' · '+l.subject;const b=document.createElement('button');b.className='wp';b.textContent=T('watch');b.onclick=()=>play(l.id);d.appendChild(b);lx.appendChild(d)});
   document.getElementById('nVid').textContent=lessons.length;
   const bx=document.getElementById('books');bx.innerHTML='';
-  books.forEach(p=>{const a=document.createElement('a');a.className='lrow book';a.href='page.html?p='+encodeURIComponent(p.name);a.innerHTML='<span class="pi">📕</span><span class="tx"><span class="t"></span></span>';a.querySelector('.t').textContent=p.title||p.name;bx.appendChild(a)});
+  books.forEach(p=>{const a=document.createElement('a');a.className='lrow book';a.href='page.html?p='+encodeURIComponent(p.name);a.innerHTML='<span class="pi">📕</span><span class="tx"><span class="t"></span></span>';const tt=a.querySelector('.t');tt.dir='auto';tt.textContent=p.title||p.name;bx.appendChild(a)});
   document.getElementById('nBook').textContent=books.length;
 }
 async function play(lessonId){
