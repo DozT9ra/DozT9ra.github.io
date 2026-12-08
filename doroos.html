@@ -60,6 +60,9 @@ video{width:100%;border-radius:10px;margin-top:14px;background:#000}
 </div>
 
 <script>
+const BRL={sciexp:'العلوم التجريبية',scimath:'العلوم الرياضية',lettres:'الآداب والعلوم الإنسانية',eco:'العلوم الاقتصادية',sma:'العلوم الرياضية (أ)',smb:'العلوم الرياضية (ب)',spc:'العلوم الفيزيائية (PC)',svt:'علوم الحياة والأرض (SVT)'};
+function lvLabel(v){const m=String(v||'').toLowerCase().match(/^(?:level_)?(1bac|2bac)[.\-_:]([a-z]+)$/);if(!m||!BRL[m[2]])return v;return (m[1]==='1bac'?'أولى باك':'ثانية باك')+' · '+BRL[m[2]]}
+
 const SUPA_URL = 'https://gcsopaaztaksghkaoqvm.supabase.co';
 const SUPA_KEY = 'sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
 const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
@@ -112,7 +115,7 @@ async function showList(){
     d.className = 'lesson';
     d.innerHTML = '<div><div class="t"></div><div class="m"></div></div>';
     d.querySelector('.t').textContent = l.title;
-    d.querySelector('.m').textContent = l.level + ' · ' + l.subject;
+    d.querySelector('.m').textContent = lvLabel(l.level) + ' · ' + l.subject;
     const b = document.createElement('button');
     b.textContent = 'شوف';
     b.onclick = () => play(l.id);
