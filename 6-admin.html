@@ -189,6 +189,15 @@ details summary::-webkit-details-marker{display:none}
     </div>
     </div>
 
+    <div class="card" id="teachersCard">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;vertical-align:-3px;color:#db2777"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg> الأساتذة</h2>
+      <p class="sub">إدارة وصول الأساتذة إلى «محتوى الأساتذة» (أوراق العمل، صفحة الأنشطة، ونسخ الأستاذ من الكتب المدرسية). يُمنح هذا الوصول تلقائيا عند إنشاء حساب أستاذ جديد.</p>
+      <div id="tchList"></div>
+      <div class="msg" id="tchMsg"></div>
+      <div class="sec" style="margin-top:14px">محتوى الأساتذة الحالي</div>
+      <div id="tchContent"></div>
+    </div>
+
     <div class="card">
       <h2>الحسابات</h2>
       <input id="search" type="search" placeholder="ابحث بالبريد الإلكتروني أو الاسم أو المستوى أو النوع..." oninput="renderAccounts()" style="margin-bottom:6px"><p class="sub" id="accCount"></p>
@@ -204,7 +213,7 @@ details summary::-webkit-details-marker{display:none}
       <div id="vStatus" class="msg" style="display:none"></div>
       <video id="cPlayer" controls playsinline controlsList="nodownload" style="display:none;width:100%;max-width:760px;margin-top:12px;border-radius:12px;background:#000"></video>
       <div class="msg" id="contentMsg"></div>
-      <p class="small" dir="ltr" style="opacity:.5;margin-top:8px">build 7</p>
+      <p class="small" dir="ltr" style="opacity:.5;margin-top:8px">build 8</p>
     </div>
 
     <div class="card">
@@ -411,7 +420,7 @@ async function refresh(){
   accounts = (a.data && a.data.accounts) || [];
   lessons = ((l.data && l.data.lessons) || []).filter(x => x.subject !== 'access');
   pages = (pg.data && pg.data.pages) || [];
-  renderAccounts(); renderLessons(); renderPages(); renderContent(); loadEvents();
+  renderAccounts(); renderTeachers(); renderLessons(); renderPages(); renderContent(); loadEvents();
 }
 
 function showCode(email, code){
@@ -438,7 +447,7 @@ async function createAccount(){
   if(!data || !data.ok){ msg.textContent = data && data.error === 'email_exists' ? 'هذا البريد الإلكتروني مسجل من قبل.' : 'حدث خطأ.'; return }
   const acc = (await pay.rpc('admin_list_accounts')).data.accounts.find(a => a.email.toLowerCase() === email.toLowerCase());
   if(acc){
-    const r = await pay.rpc('admin_set_entitlements', { p_account: acc.id, p_lessons: lv.concat(ex, ntype === 'pupil' ? (trk ? [trk] : []) : allBranchKeys(lv)) });
+    const r = await pay.rpc('admin_set_entitlements', { p_account: acc.id, p_lessons: lv.concat(ex, ntype === 'pupil' ? (trk ? [trk] : []) : allBranchKeys(lv).concat(['jodadat'])) });
     if(!r.data || !r.data.ok){ msg.textContent = 'تم إنشاء الحساب لكن لم تُحفظ المستويات. أعد المحاولة من قائمة الحسابات.' }
   }
   showCode(email, data.code);
@@ -485,6 +494,38 @@ function renderStats(){
   const a=accounts||[];
   $("stA").textContent=a.length;$("stB").textContent=a.filter(x=>x.status==="active").length;$("stC").textContent=a.filter(x=>x.role!=="teacher").length;$("stD").textContent=a.filter(x=>x.role==="teacher").length;
 }
+function renderTeachers(){
+  const box=$('tchList');if(!box)return;
+  const ts=(accounts||[]).map((a,i)=>[a,i]).filter(x=>x[0].role==='teacher');
+  if(!ts.length){box.innerHTML='<p class="small">لا توجد حسابات أساتذة بعد. أنشئ حساب أستاذ من بطاقة «حساب جديد».</p>';}
+  else box.innerHTML=ts.map(([a,i])=>{
+    const has=a.lessons.includes('jodadat');
+    return '<div class="acc"><div class="r1"><div><div class="em" dir="ltr">'+esc(a.email)+'</div>'
+      +(a.label?'<div class="small">'+esc(a.label)+'</div>':'')+'</div>'
+      +'<span class="badge '+(a.status==='active'?'g':'r')+'">'+(a.status==='active'?'نشط':'موقوف')+'</span></div>'
+      +'<div class="badges"><span class="badge '+(has?'g':'r')+'">'+(has?'محتوى الأساتذة: مفعّل':'محتوى الأساتذة: غير مفعّل')+'</span></div>'
+      +'<div class="acts"><button class="sm '+(has?'ghost':'')+'" onclick="toggleJod('+i+')">'+(has?'إيقاف محتوى الأساتذة':'تفعيل محتوى الأساتذة')+'</button></div></div>'
+  }).join('');
+  const tc=$('tchContent');
+  const jod=(pages||[]).filter(p=>p.perm_key==='jodadat');
+  const books=jod.filter(p=>/^livre-.*-ens\.pdf$/.test(p.name));
+  const act=jod.find(p=>p.name==='jod-act-index.html');
+  const sheets=jod.filter(p=>/\.html$/.test(p.name)&&p.name!=='jod-index.html'&&p.name!=='jod-act-index.html');
+  tc.innerHTML='<div class="badges">'
+    +'<span class="badge lvb">'+lvIcon('regional_3ac')+'أوراق العمل: '+sheets.length+'</span>'
+    +'<span class="badge lvb">'+lvIcon('regional_1bac')+'صفحة الأنشطة: '+(act?'منشورة':'غير منشورة')+'</span>'
+    +'<span class="badge lvb">'+lvIcon('level_1bac')+'الكتب المدرسية (نسخة الأستاذ): '+books.length+'</span></div>'
+    +(books.length?'<p class="small" style="margin-top:6px">'+books.map(b=>esc(b.title||b.name)).join(' · ')+'</p>':'');
+}
+async function toggleJod(i){
+  const a=accounts[i];const msg=$('tchMsg');
+  const has=a.lessons.includes('jodadat');
+  const ls=has?a.lessons.filter(k=>k!=='jodadat'):a.lessons.concat(['jodadat']);
+  const r=await pay.rpc('admin_set_entitlements',{p_account:a.id,p_lessons:ls});
+  if(!r.data||!r.data.ok){msg.textContent='لم يتم الحفظ. أعد المحاولة.';return}
+  msg.textContent='';refresh();
+}
+
 function renderAccounts(){
   renderStats();
   const box = $('accList');
@@ -540,7 +581,7 @@ async function savePerm(i){
   if(a.role === 'teacher' && lv.length < 1){ msg.textContent = 'اختر مستوى واحدا على الأقل.'; return }
   const trk = ($('ptr' + i)||{}).value || '';
   if(a.role !== 'teacher' && BRANCHES[lv[0]] && !trk){ msg.textContent = 'اختر شعبة التلميذ.'; return }
-  const r = await pay.rpc('admin_set_entitlements', { p_account: a.id, p_lessons: lv.concat(ex, vd, a.role === 'teacher' ? allBranchKeys(lv) : (trk ? [trk] : [])) });
+  const r = await pay.rpc('admin_set_entitlements', { p_account: a.id, p_lessons: lv.concat(ex, vd, a.lessons.filter(k=>k==='jodadat'), a.role === 'teacher' ? allBranchKeys(lv) : (trk ? [trk] : [])) });
   if(!r.data || !r.data.ok){ msg.textContent = 'لم يتم الحفظ. أعد المحاولة.'; return }
   refresh();
 }
