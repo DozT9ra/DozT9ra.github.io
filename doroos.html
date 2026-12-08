@@ -237,5 +237,27 @@ applyLang(L0==='ar'?'ar':'fr');
 
 if(sess())showList();
 </script>
-<script src="./ui.js?v=9s9"></script></body>
+<script src="./ui.js?v=9s9"></script><script>(function(){
+document.addEventListener('click',async function(e){
+  const a=e.target.closest&&e.target.closest('a.lrow.book');if(!a)return;
+  e.preventDefault();
+  const name=new URL(a.href,location.href).searchParams.get('p');
+  let s=null;try{s=JSON.parse(localStorage.getItem('pay_session')||'null')}catch(x){}
+  const FR=(function(){try{return localStorage.getItem('9s_lang')!=='ar'}catch(x){return true}})();
+  if(!s||!name){alert(FR?'Reconnecte-toi.':'أعد تسجيل الدخول.');return}
+  a.style.opacity='.6';
+  try{
+    const r=await fetch('https://gcsopaaztaksghkaoqvm.supabase.co/functions/v1/play',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU'},body:JSON.stringify({token:s.token,page:name})});
+    const d=await r.json();
+    if(!d.ok)throw 0;
+    const b=await (await fetch(d.url)).blob();
+    const u=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));
+    const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();
+    setTimeout(function(){URL.revokeObjectURL(u)},60000);
+  }catch(x){alert(FR?'Téléchargement impossible. Réessaie.':'تعذر التحميل. أعد المحاولة.')}
+  a.style.opacity='';
+});
+})();
+</script>
+</body>
 </html>
