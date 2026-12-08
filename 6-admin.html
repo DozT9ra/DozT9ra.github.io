@@ -163,6 +163,7 @@ details summary::-webkit-details-marker{display:none}
       <input id="nlabel">
       <div class="sec" style="margin-top:14px" id="lvTitle">المستوى (مستوى واحد فقط)</div>
       <div class="chips" id="nLevels"></div>
+      <div id="nTrack"></div>
       <div class="sec">إضافات (اختيارية)</div>
       <div class="chips" id="nExtras"></div>
       <div class="msg" id="createMsg"></div>
@@ -275,6 +276,17 @@ function $(id){ return document.getElementById(id) }
 document.addEventListener('DOMContentLoaded',()=>{try{renderStats()}catch(e){}});
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) }
 
+function trackHTML(id,lv,cur){
+  if(!BRANCHES[lv]) return '';
+  return '<label class="l">الشعبة (إلزامية)</label><select id="'+id+'"><option value="">— اختر الشعبة —</option>'
+    +BRANCHES[lv].map(b=>'<option value="'+lv+'.'+b[0]+'"'+(cur===lv+'.'+b[0]?' selected':'')+'>'+esc(b[1])+'</option>').join('')+'</select>';
+}
+function allBranchKeys(lvs){ return [].concat(...lvs.map(k=>BRANCHES[k]?BRANCHES[k].map(b=>k+'.'+b[0]):[])); }
+document.addEventListener('change',function(e){
+  const t=e.target; if(!t||t.type!=='radio') return;
+  if(t.name==='nlv'){ $('nTrack').innerHTML=ntype==='pupil'?trackHTML('ntr',t.value,''):''; }
+  else if(/^pl\d+$/.test(t.name)){ const d=$('pt'+t.name.slice(2)); if(d) d.innerHTML=trackHTML('ptr'+t.name.slice(2),t.value,''); }
+});
 function chipHTML(group, key, label, type, checked){
   return '<label class="chip' + (checked ? ' on' : '') + '"><input type="' + type + '" name="' + group + '" value="' + key + '"' + (checked ? ' checked' : '') + ' onchange="chipChange(this)">' + lvIcon(key) + '<span>' + esc(label) + '</span></label>';
 }
@@ -301,6 +313,7 @@ function setType(t){
   $('tTeacher').classList.toggle('on', t === 'teacher');
   $('lvTitle').textContent = t === 'pupil' ? 'المستوى (مستوى واحد فقط)' : 'المستويات (يمكن اختيار عدة مستويات)';
   $('nLevels').innerHTML = levelsHTML('nlv', t === 'pupil' ? 'radio' : 'checkbox', []);
+  $('nTrack').innerHTML = '';
 }
 
 async function login(){
@@ -419,11 +432,13 @@ async function createAccount(){
   const ex = picked($('nExtras'), 'nex');
   if(ntype === 'pupil' && lv.length !== 1){ msg.textContent = 'يجب أن يكون للتلميذ مستوى واحد.'; return }
   if(ntype === 'teacher' && lv.length < 1){ msg.textContent = 'اختر مستوى واحدا على الأقل.'; return }
+  const trk = ($('ntr')||{}).value || '';
+  if(ntype === 'pupil' && BRANCHES[lv[0]] && !trk){ msg.textContent = 'اختر شعبة التلميذ.'; return }
   const { data } = await pay.rpc('admin_create_account', { p_email: email, p_role: ntype, p_label: label });
   if(!data || !data.ok){ msg.textContent = data && data.error === 'email_exists' ? 'هذا البريد الإلكتروني مسجل من قبل.' : 'حدث خطأ.'; return }
   const acc = (await pay.rpc('admin_list_accounts')).data.accounts.find(a => a.email.toLowerCase() === email.toLowerCase());
   if(acc){
-    const r = await pay.rpc('admin_set_entitlements', { p_account: acc.id, p_lessons: lv.concat(ex) });
+    const r = await pay.rpc('admin_set_entitlements', { p_account: acc.id, p_lessons: lv.concat(ex, ntype === 'pupil' ? (trk ? [trk] : []) : allBranchKeys(lv)) });
     if(!r.data || !r.data.ok){ msg.textContent = 'تم إنشاء الحساب لكن لم تُحفظ المستويات. أعد المحاولة من قائمة الحسابات.' }
   }
   showCode(email, data.code);
@@ -483,7 +498,7 @@ function renderAccounts(){
   box.innerHTML = shown.map(([a, i]) => {
     const keys = a.lessons.filter(k => LABEL[k]);
     const vids = a.lessons.filter(k => !LABEL[k]);
-    const lvs = keys.filter(k => LVKEYS.includes(k)), exs = keys.filter(k => !LVKEYS.includes(k));
+    const lvs = keys.filter(k => LVKEYS.includes(k)), exs = keys.filter(k => !LVKEYS.includes(k) && !BRLABEL[k]), trkK = keys.find(k => BRLABEL[k]) || '';
     const t = a.role === 'teacher';
     return '<div class="acc"><div class="r1"><div><div class="em" dir="ltr">' + esc(a.email) + '</div>'
       + (a.label ? '<div class="small">' + esc(a.label) + '</div>' : '') + '</div>'
@@ -492,6 +507,7 @@ function renderAccounts(){
       + '<span class="badge">' + (a.has_session ? 'جهاز مرتبط' : 'لا يوجد جهاز مرتبط') + '</span>'
       + lvs.map(k => '<span class="badge lvb">' + lvIcon(k) + esc(LABEL[k]) + '</span>').join('')
       + exs.map(k => '<span class="badge lvb">' + lvIcon(k) + esc(LABEL[k]) + '</span>').join('')
+      + (trkK ? '<span class="badge lvb">' + esc(BRLABEL[trkK]) + '</span>' : '')
       + (!lvs.length ? '<span class="badge r">بدون مستوى</span>' : '') + '</div>'
       + '<div class="acts"><button class="sm ghost" onclick="togglePerm(' + i + ')">الصلاحيات</button>'
       + '<button class="sm" onclick="resetAcc(' + i + ')">رمز جديد</button>'
@@ -500,6 +516,7 @@ function renderAccounts(){
       + '<div class="perm" id="pm' + i + '">'
       + '<div class="sec">' + (t ? 'المستويات (عدة مستويات)' : 'المستوى (مستوى واحد فقط)') + '</div>'
       + '<div class="chips" id="pl' + i + '">' + levelsHTML('pl' + i, t ? 'checkbox' : 'radio', lvs) + '</div>'
+      + '<div id="pt' + i + '">' + (t ? '' : trackHTML('ptr' + i, lvs[0], trkK)) + '</div>'
       + '<div class="sec">إضافات</div><div class="chips" id="pe' + i + '">' + extrasHTML('pe' + i, exs) + '</div>'
       + (lessons.length ? '<div class="sec">فيديوهات</div><div class="chips" id="pv' + i + '">'
           + lessons.map(l => chipHTML('pv' + i, l.id, l.title, 'checkbox', vids.includes(l.id))).join('') + '</div>' : '')
@@ -521,7 +538,9 @@ async function savePerm(i){
   const msg = $('pmsg' + i);
   if(a.role !== 'teacher' && lv.length !== 1){ msg.textContent = 'يجب أن يكون للتلميذ مستوى واحد.'; return }
   if(a.role === 'teacher' && lv.length < 1){ msg.textContent = 'اختر مستوى واحدا على الأقل.'; return }
-  const r = await pay.rpc('admin_set_entitlements', { p_account: a.id, p_lessons: lv.concat(ex, vd) });
+  const trk = ($('ptr' + i)||{}).value || '';
+  if(a.role !== 'teacher' && BRANCHES[lv[0]] && !trk){ msg.textContent = 'اختر شعبة التلميذ.'; return }
+  const r = await pay.rpc('admin_set_entitlements', { p_account: a.id, p_lessons: lv.concat(ex, vd, a.role === 'teacher' ? allBranchKeys(lv) : (trk ? [trk] : [])) });
   if(!r.data || !r.data.ok){ msg.textContent = 'لم يتم الحفظ. أعد المحاولة.'; return }
   refresh();
 }
