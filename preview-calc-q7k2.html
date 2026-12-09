@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mathématiques - 1ère année collège · 9raSmart (aperçu calculatrice)</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#f6f8fc;color:#13203b;line-height:1.7}header{background:linear-gradient(135deg,#012D76,#0a4aa8);color:#fff;padding:16px 14px 20px;border-radius:0 0 22px 22px}.w{max-width:860px;margin:0 auto;padding:0 14px}.b{background:#fff;border:1px solid #e3e8f1;border-radius:20px;padding:14px;margin:14px 0}
+.lg{display:flex;gap:6px}.lg button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:5px 11px;border-radius:999px;cursor:pointer}.lg button.on{background:#fff;color:#012D76;font-weight:700}
+#nbtn{position:fixed;bottom:12px;left:12px;z-index:99999;width:34px;height:34px;border-radius:50%;border:1px solid #c9a24b;background:#fff;cursor:pointer}</style></head>
+<body><header><div class="w"><div class="lg" id="langs"><button data-l="fr" class="on">Français</button><button data-l="ar">العربية</button></div><h1>Mathématiques - 1ère année collège</h1><div>Aperçu : calculatrice scientifique (page de test, pas publiée)</div></div></header>
+<div class="w"><div class="b"><h3>Leçon : Puissances</h3><p>Calcule 2<sup>10</sup>, √144, sin 30°, 5! et 3,5 × 10<sup>4</sup>. Utilise la calculatrice (bouton bleu en bas à gauche).</p></div>
+<div class="b"><h3>Exercice</h3><p>Calculer (2+3)×4 − √16 ÷ 2.</p><input placeholder="Ta réponse" style="padding:8px;border:1px solid #ccd;border-radius:10px"></div></div>
+<button id="nbtn" aria-label="nuit">☾</button>
+<script>
+var g=document.getElementById('langs');g.addEventListener('click',function(e){var l=e.target.dataset&&e.target.dataset.l;if(!l)return;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';[].forEach.call(g.children,function(b){b.classList.toggle('on',b.dataset.l==l)})});
+document.getElementById('nbtn').onclick=function(){var r=document.documentElement;if(r.getAttribute('data-t')=='dark')r.removeAttribute('data-t');else r.setAttribute('data-t','dark')};
+</script>
+<script src="./calc.js?v=1"></script>
+</body></html>
