@@ -164,3 +164,4 @@ if(!ar)g.addEventListener("click",function(e){var l=e.target&&e.target.dataset&&
 if(d.readyState=="loading")d.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});else setTimeout(go,0)})();
 
 ;(function(){var s=document.createElement("script");s.src="./nav.js?v=9n6";document.head.appendChild(s)})();
+;(function(){var d=document;function go(){var t=d.title;if(/Math[ée]matiques|Physique-Chimie|رياضيات/.test(t)&&!/primaire|ابتدائي|Concours/i.test(t)){var s=d.createElement("script");s.src="./calc.js?v=1";d.head.appendChild(s)}}if(d.readyState=="loading")d.addEventListener("DOMContentLoaded",go);else go()})();
