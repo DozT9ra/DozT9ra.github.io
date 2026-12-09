@@ -1,3 +1,23 @@
+/* --- 9raSmart: one saved session per account, one active pointer on this device --- */
+window.S9S=(function(){
+  var MAP='pay_sessions',ACT='pay_active',MIR='pay_session';
+  function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  function wr(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function key(s){return String((s&&(s.email||s.key))||'account').toLowerCase()}
+  function map(){var m=rd(MAP);if(!m||typeof m!=='object'){m={};var o=rd(MIR);if(o&&o.token){m[key(o)]={token:o.token,email:o.email||key(o),role:o.role||'',at:Date.now()};wr(MAP,m);wr(ACT,key(o))}}return m}
+  function sync(){var m=map(),o=rd(MIR);if(o&&o.token){var f=false;Object.keys(m).forEach(function(k){if(m[k].token===o.token)f=true});if(!f){m[key(o)]={token:o.token,email:o.email||key(o),role:o.role||'',at:Date.now()};wr(MAP,m);wr(ACT,key(o))}}return m}
+  function activeKey(){var m=map(),k=rd(ACT);if(k&&m[k])return k;var ks=Object.keys(m);return ks.length?ks[0]:null}
+  function active(){var m=map(),k=activeKey();return k&&m[k]?m[k]:null}
+  function mirror(){var s=active();wr(MIR,s?{token:s.token,email:s.email,role:s.role}:null);return s}
+  function list(){var m=map();return Object.keys(m).map(function(k){return {key:k,email:m[k].email||k,role:m[k].role||'',token:m[k].token}})}
+  function clean(){try{sessionStorage.removeItem('9s_ok')}catch(e){}}
+  function save(s){if(!s||!s.token)return null;var m=map(),k=key(s);m[k]={token:s.token,email:s.email||k,role:s.role||'',at:Date.now()};wr(MAP,m);wr(ACT,k);mirror();clean();return k}
+  function setActive(k){var m=map();if(!m[k])return false;wr(ACT,k);mirror();clean();return true}
+  function drop(k){var m=map();k=k||activeKey();if(!k||!m[k]){mirror();return false}delete m[k];wr(MAP,Object.keys(m).length?m:null);var ks=Object.keys(m);wr(ACT,ks.length?ks[0]:null);mirror();clean();return true}
+  function dropToken(t){var m=map();Object.keys(m).forEach(function(k){if(m[k].token===t)delete m[k]});wr(MAP,Object.keys(m).length?m:null);var ks=Object.keys(m);wr(ACT,ks.length?ks[0]:null);mirror();clean()}
+  sync();mirror();
+  return {list:list,active:active,activeKey:activeKey,save:save,setActive:setActive,drop:drop,dropToken:dropToken,mirror:mirror};
+})();
 /* 9raSmart access gate: content pages open only with a valid pupil/teacher session. */
 (function(){
   var p=(location.pathname.split('/').pop()||'index.html').toLowerCase();
@@ -8,14 +28,14 @@
   var U='https://gcsopaaztaksghkaoqvm.supabase.co',K='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
   function out(){try{sessionStorage.removeItem('9s_ok')}catch(e){} location.replace('./doroos.html')}
   function show(){de.style.visibility=''}
-  var s=null;try{s=JSON.parse(localStorage.getItem('pay_session')||'null')}catch(e){}
+  var s=null;try{s=(window.S9S&&S9S.active())||JSON.parse(localStorage.getItem('pay_session')||'null')}catch(e){}
   if(!s||!s.token){out();return}
   try{var ok=JSON.parse(sessionStorage.getItem('9s_ok')||'null');if(ok&&ok.t===s.token&&Date.now()-ok.at<600000){show();return}}catch(e){}
   fetch(U+'/rest/v1/rpc/my_lessons',{method:'POST',headers:{'Content-Type':'application/json','apikey':K,'Authorization':'Bearer '+K,'Content-Profile':'pay','Accept-Profile':'pay'},body:JSON.stringify({p_token:s.token})})
    .then(function(r){return r.json()})
    .then(function(d){
      if(d&&d.ok){try{sessionStorage.setItem('9s_ok',JSON.stringify({t:s.token,at:Date.now()}))}catch(e){} show()}
-     else{try{localStorage.removeItem('pay_session')}catch(e){} out()}
+     else{try{if(window.S9S)S9S.dropToken(s.token);else localStorage.removeItem('pay_session')}catch(e){} out()}
    })
    .catch(function(){out()});
   setTimeout(function(){if(de.style.visibility==='hidden')out()},8000);
@@ -166,3 +186,59 @@ if(d.readyState=="loading")d.addEventListener("DOMContentLoaded",function(){setT
 ;(function(){var s=document.createElement("script");s.src="./nav.js?v=9n6";document.head.appendChild(s)})();
 ;(function(){var d=document;function go(){var t=d.title;if(/Math[ée]matiques|Physique-Chimie|رياضيات/.test(t)&&!/primaire|ابتدائي|Concours/i.test(t)){var s=d.createElement("script");s.src="./calc.js?v=1";d.head.appendChild(s)}}if(d.readyState=="loading")d.addEventListener("DOMContentLoaded",go);else go()})();
 ;(function(){var d=document;if(!d.querySelector('link[href*="moroc.css"]')){var l=d.createElement("link");l.rel="stylesheet";l.href="./moroc.css?v=6";d.head.appendChild(l)}})();
+
+/* --- doroos.html: several accounts on one device, one active at a time --- */
+(function(){
+  function has(){return !!document.getElementById('outBtn')}
+  window.sess=function(){try{return window.S9S.active()}catch(e){return null}};
+  window.saveSess=function(s){try{window.S9S.save(s)}catch(e){} setTimeout(paint,50)};
+  window.logout=function(){
+    var s=null;try{s=window.S9S.active()}catch(e){}
+    function fin(){try{window.S9S.drop()}catch(e){} location.reload()}
+    if(s&&s.token){
+      try{
+        fetch('https://gcsopaaztaksghkaoqvm.supabase.co/rest/v1/rpc/revoke_session',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU','Authorization':'Bearer sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU','Content-Profile':'pay','Accept-Profile':'pay'},body:JSON.stringify({p_token:s.token})}).then(fin,fin);
+        setTimeout(fin,2500);return;
+      }catch(e){}
+    }
+    fin();
+  };
+  function paint(){
+    var b=document.getElementById('swBtn');
+    if(!b){var o=document.getElementById('outBtn');if(!o)return;
+      b=document.createElement('button');b.id='swBtn';b.type='button';b.className='out';b.textContent='⇄';
+      b.title='تبديل الحساب / Changer de compte';b.onclick=swOpen;o.parentNode.insertBefore(b,o)}
+    var n=0;try{n=window.S9S.list().length}catch(e){}
+    b.style.display=n>1?'':'none';
+  }
+  window.paintSwitcher=paint;
+  function swOpen(){
+    var L=[];try{L=window.S9S.list()}catch(e){}
+    if(L.length<2)return;
+    var cur=null;try{cur=window.S9S.activeKey()}catch(e){}
+    var o=document.createElement('div');
+    o.style.cssText='position:fixed;inset:0;background:rgba(11,42,107,.45);z-index:99999;display:flex;align-items:flex-end;justify-content:center';
+    var h='<div style="background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:520px;padding:18px 16px 26px;direction:rtl;font-family:Cairo,system-ui,sans-serif">'
+      +'<b style="display:block;margin-bottom:4px;color:#0b2a6b;font-size:16px">تبديل الحساب</b>'
+      +'<small style="display:block;margin-bottom:12px;color:#5b6b88">Changer de compte</small>';
+    L.forEach(function(a){
+      h+='<button type="button" data-k="'+a.key+'" style="display:flex;width:100%;align-items:center;gap:10px;background:'+(a.key===cur?'#eef3ff':'#fff')+';border:1px solid #e1e9f7;border-radius:14px;padding:12px;margin-bottom:8px;font:inherit;text-align:right;cursor:pointer">'
+        +'<span style="flex:1;min-width:0"><b style="display:block;color:#0b2a6b;font-size:14px;overflow:hidden;text-overflow:ellipsis">'+a.email+'</b>'
+        +'<small style="color:#5b6b88">'+(a.role==='teacher'?'أستاذ · enseignant':'تلميذ · élève')+'</small></span>'
+        +(a.key===cur?'<span style="color:#1a56c4;font-weight:800">✓</span>':'<span style="color:#b9c6dd;font-weight:800">›</span>')+'</button>';
+    });
+    h+='<button type="button" id="swX" style="width:100%;background:none;border:0;color:#5b6b88;font:inherit;padding:12px;cursor:pointer">إغلاق · Fermer</button></div>';
+    o.innerHTML=h;document.body.appendChild(o);
+    o.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){try{window.S9S.setActive(b.getAttribute('data-k'))}catch(e){} location.reload()}});
+    var x=o.querySelector('#swX');if(x)x.onclick=function(){o.remove()};
+  }
+  function start(){
+    if(!has())return;
+    paint();setTimeout(paint,600);setTimeout(paint,1600);
+    var o=document.getElementById('outBtn');
+    if(o&&o.parentNode){
+      try{new MutationObserver(function(){paint()}).observe(o.parentNode,{attributes:true,childList:true,subtree:false})}catch(e){}
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
