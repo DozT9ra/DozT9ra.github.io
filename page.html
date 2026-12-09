@@ -20,7 +20,7 @@
     if(!d.ok){ if(d.error==='no_session'){localStorage.removeItem('pay_session');return fail(FR?'Session expirée. Reconnecte-toi.':'انتهت الجلسة. أعد تسجيل الدخول.')} return fail(FR?"Cette page n'est pas activée sur ton compte.":'هذه الصفحة غير مفعّلة في حسابك.') }
     const h=await (await fetch(d.url)).text();
     document.open(); document.write(h); document.close();
-    const as=document.createElement('script');as.src='./assistant.js?v=1';document.body.appendChild(as);
+    const as=document.createElement('script');as.src='./assistant.js?v=2';document.body.appendChild(as);
   }catch(e){ fail(FR?'Erreur de chargement. Réessaie.':'حدث خطأ أثناء التحميل. أعد المحاولة.') }
 })();
 </script><script src="./ui.js?v=9s9"></script></body></html>
