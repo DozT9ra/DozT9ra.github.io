@@ -4,8 +4,8 @@ if(window.__s9calc)return;window.__s9calc=1;
 var d=document,r=d.documentElement;
 function FR(){return r.lang!=='ar'}
 var T={
- title:['Calculatrice scientifique','آلة حاسبة علمية'],
- open:['Ouvrir la calculatrice','فتح الآلة الحاسبة'],
+ title:['9raSmart Calcule','9raSmart Calcule'],
+ open:['9raSmart Calcule','9raSmart Calcule'],
  close:['Fermer','إغلاق'],
  err:['Erreur','خطأ'],
  del:['Effacer le dernier caractère','حذف آخر رمز'],
@@ -188,6 +188,33 @@ function keydown(e){
  else if(k==='Enter'||k==='='){eq();e.preventDefault()}
  else if(k==='Backspace'){del();e.preventDefault()}
  else if(k==='Delete'){ac();e.preventDefault()}}
+/* ---------- per-lesson opt-in ----------
+   The button only shows on a lesson listed here (page title -> lesson numbers as ordered in the lesson menu).
+   A page can also opt a lesson in by putting data-calc on any element. */
+var MAP=[
+ ['Mathématiques - 1ère année collège',[1,5,6,15,17,18,19]],
+ ['Mathématiques - 2e année collège',[1,2,4,10,12,13,14]],
+ ['Exercices Mathématiques 3e année collège',[2,3,5,12]],
+ ['تمارين رياضيات الثالثة إعدادي',[2,3,5,12]],
+ ['Mathématiques - Tronc commun',[2]],
+ ['Mathématiques - 1ère année Bac',[3,4]],
+ ['Mathématiques - 2e année Bac',[1,2,4]],
+ ['Physique-Chimie - 1ère année collège',[3,4,5,6,19,20]],
+ ['Physique-Chimie - 2e année collège',[5,12,14,15]],
+ ['Physique-Chimie - 3e année collège',[10,14,15,16,17]],
+ ['Physique-Chimie - Tronc commun',[1,2,3]],
+ ['Physique-Chimie - 1ère année Bac',[1,2,3]],
+ ['Physique-Chimie - 2e année Bac',[1,2,3]]
+];
+function wanted(){
+ if(/preview-calc/.test(location.pathname)||d.querySelector('[data-calc]'))return true;
+ var ti=d.title,l=null;
+ for(var i=0;i<MAP.length;i++){if(ti.indexOf(MAP[i][0])>-1){l=MAP[i][1];break}}
+ if(!l)return false;
+ var sel=d.getElementById('ls')||d.querySelector('select.lesson-select')||d.querySelector('select');
+ if(!sel)return false;
+ return l.indexOf(sel.selectedIndex+1)>-1}
+function refresh(){var w=wanted();btn.style.display=w?'flex':'none';if(!w&&isOpen())setOpen(false)}
 function mount(){
  if(!d.body)return;
  d.head.appendChild(st);d.body.appendChild(box);d.body.appendChild(btn);
@@ -197,7 +224,7 @@ function mount(){
  box.querySelector('.g').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&b.dataset.k!==undefined)press(+b.dataset.k)});
  d.addEventListener('keydown',keydown);
  new MutationObserver(label).observe(r,{attributes:true,attributeFilter:['lang']});
- label()}
+ label();refresh();d.addEventListener('change',refresh,true);setInterval(refresh,700)}
 if(d.body)mount();else d.addEventListener('DOMContentLoaded',mount);
 window.__s9calc={eval:function(s,deg){var o=DEG;DEG=deg!==false;try{return evaluate(s)}finally{DEG=o}},fmt:fmt};
 })();
