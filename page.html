@@ -11,13 +11,13 @@
   let FR=true;try{FR=localStorage.getItem('9s_lang')!=='ar'}catch(e){}
   if(!FR)m.textContent='جارٍ تحميل الصفحة…';
   const fail=t=>{m.dir=FR?'ltr':'rtl';m.style.direction=FR?'ltr':'rtl';m.innerHTML=t+'<br><br><a href="doroos.html">'+(FR?'Retour à la connexion':'العودة إلى تسجيل الدخول')+'</a>'};
-  let s=null; try{s=JSON.parse(localStorage.getItem('pay_session')||'null')}catch(e){}
+  let s=null; try{s=(window.S9S&&window.S9S.active())||JSON.parse(localStorage.getItem('pay_session')||'null')}catch(e){}
   const name=new URLSearchParams(location.search).get('p');
   if(!s||!name) return fail(FR?"Connecte-toi d'abord avec ton e-mail et ton code.":'يجب أن تدخل بالرمز أولا.');
   try{
     const r=await fetch(SUPA_URL+'/functions/v1/play',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPA_KEY},body:JSON.stringify({token:s.token,page:name})});
     const d=await r.json();
-    if(!d.ok){ if(d.error==='no_session'){localStorage.removeItem('pay_session');return fail(FR?'Session expirée. Reconnecte-toi.':'انتهت الجلسة. أعد تسجيل الدخول.')} return fail(FR?"Cette page n'est pas activée sur ton compte.":'هذه الصفحة غير مفعّلة في حسابك.') }
+    if(!d.ok){ if(d.error==='no_session'){try{if(window.S9S)window.S9S.dropToken(s&&s.token);else localStorage.removeItem('pay_session')}catch(e){localStorage.removeItem('pay_session')};return fail(FR?'Session expirée. Reconnecte-toi.':'انتهت الجلسة. أعد تسجيل الدخول.')} return fail(FR?"Cette page n'est pas activée sur ton compte.":'هذه الصفحة غير مفعّلة في حسابك.') }
     const h=await (await fetch(d.url)).text();
     document.open(); document.write(h); document.close();
     const as=document.createElement('script');as.src='./assistant.js?v=2';document.body.appendChild(as);
