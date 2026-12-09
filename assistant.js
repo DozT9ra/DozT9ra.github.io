@@ -53,13 +53,13 @@
 
   var btn = document.createElement('button');
   btn.id = 'n9aBtn';
-  btn.innerHTML = '<span style="font-size:19px">🤖</span><span>' + T('btn') + '</span>';
+  btn.innerHTML = '<img src="./3-owl192.png" alt="" style="width:22px;height:22px"><span>' + T('btn') + '</span>';
 
   var box = document.createElement('div');
   box.id = 'n9aBox';
   box.dir = ar() ? 'rtl' : 'ltr';
   box.innerHTML =
-    '<div class="hd"><b>🤖 ' + T('title') + '</b><button type="button" aria-label="close">✕</button></div>' +
+    '<div class="hd"><b><img src="./3-owl192.png" alt="" style="width:24px;height:24px"> ' + T('title') + '</b><button type="button" aria-label="close">✕</button></div>' +
     '<div id="n9aLog"></div>' +
     '<div id="n9aFt"><input maxlength="500" placeholder="' + T('ph') + '"><button type="button">' + T('send') + '</button></div>' +
     '<div id="n9aLeft" style="display:none"></div>';
