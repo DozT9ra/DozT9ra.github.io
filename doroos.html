@@ -207,7 +207,9 @@ async function showList(){
   renderAll(lessons.filter(l=>String(l.subject).toLowerCase()!=='access'),pages);
 }
 function renderAll(lessons,pages){
-  const subs=pages.filter(p=>/\.html$/i.test(p.name));
+  const subsAll=pages.filter(p=>/\.html$/i.test(p.name));
+ const byK={};subsAll.forEach(p=>{const k=p.key||'';(byK[k]=byK[k]||[]).push(p)});
+ const subs=[];Object.keys(byK).forEach(k=>{const g=byK[k];if(g.length>12){const ix=g.find(p=>/(^|-)index\.html$/i.test(p.name));subs.push(ix||g[0])}else{for(let i=0;i<g.length;i++)subs.push(g[i])}});
   const books=pages.filter(p=>/\.pdf$/i.test(p.name));
   const sbx=document.getElementById('subjects');sbx.innerHTML='';
   subs.forEach(p=>{const[ic,bg]=sicon(p.name);const a=document.createElement('a');a.className='sbj';a.href='page.html?p='+encodeURIComponent(p.name);a.innerHTML='<span class="ri" style="background:'+bg+'">'+ic+'</span><span class="t"></span>';a.querySelector('.t').textContent=(p.title||p.name).replace(/\s*·\s*(الأولى|الثانية|الثالثة|جذع مشترك|أولى باك|ثانية باك)[^·]*$/,'');sbx.appendChild(a)});
