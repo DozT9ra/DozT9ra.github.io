@@ -51,7 +51,7 @@ section{padding:26px 0}
 h2{font-size:22px;color:var(--navy);margin:0 0 4px;font-weight:800}
 .lead{margin:0 0 14px;color:var(--mut);font-size:15px}
 .show{display:grid;gap:16px;align-items:center}
-@media(min-width:820px){.show{grid-template-columns:1fr 1fr}}
+@media(min-width:820px){.show{grid-template-columns:1fr;max-width:760px;margin:0 auto}}
 .player{position:relative;background:linear-gradient(135deg,#0b2a6b,#1a56c4);border-radius:22px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(11,42,107,.25);overflow:hidden}
 .player:before{content:"";position:absolute;width:55%;aspect-ratio:1;border-radius:50%;background:var(--yel);inset-inline-end:-10%;top:-25%;opacity:.95}
 .player img{position:absolute;height:88%;inset-inline-start:6%;bottom:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
@@ -108,22 +108,10 @@ footer{margin-top:26px;background:#fff;border-top:1px solid var(--line);padding:
 <h2 data-k="vt"></h2><p class="lead" data-k="vs"></p>
 <div class="show">
 <a class="player" href="./3-m1ac.html" aria-label="video"><img src="./t9-owl-orig.png" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="bar2"></span></a>
-<div class="ll">
-<a class="li" href="./3-m1ac.html"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span><span data-k="l1"></span><small data-k="l1s"></small></span></a>
-<a class="li" href="./3-phy1ac.html"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span><span data-k="l2"></span><small data-k="l2s"></small></span></a>
-<a class="li" href="./3-ar1ac.html"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span><span data-k="l3"></span><small data-k="l3s"></small></span></a>
-<a class="li" href="./3-isl1ac.html"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span><span data-k="l4"></span><small data-k="l4s"></small></span></a>
-</div></div>
+</div>
 </div></section>
 
-<section style="padding-top:4px"><div class="wrap">
-<h2 data-k="st"></h2><p class="lead" data-k="ss"></p>
-<div class="tiles">
-<a class="tile t1" href="./3-m1ac.html"><span class="ic2"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/></svg></span><b data-k="s1"></b><small data-k="s1s"></small></a>
-<a class="tile t2" href="./3-phy1ac.html"><span class="ic2"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></svg></span><b data-k="s2"></b><small data-k="s2s"></small></a>
-<a class="tile t3" href="./3-ar1ac.html"><span class="ic2"><svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><b data-k="s3"></b><small data-k="s3s"></small></a>
-<a class="tile t4" href="./3-isl1ac.html"><span class="ic2"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><b data-k="s4"></b><small data-k="s4s"></small></a>
-</div></div></section>
+
 
 <section style="padding-top:0"><div class="wrap">
 <h2 data-k="lt"></h2>
