@@ -13,7 +13,7 @@ label:hover{border-color:var(--o)}input{margin-inline-end:8px}
 .ok{background:var(--ok);border-color:var(--okb)}.bad{background:var(--bad);border-color:var(--badb)}
 button{background:var(--o);color:#fff;border:0;border-radius:12px;padding:11px 22px;font:700 16px Cairo;cursor:pointer;margin:10px 4px 10px 0}
 button.s{background:#fff;color:var(--b);border:1px solid var(--b)}
-.res{background:#fff;border:2px solid var(--o);border-radius:14px;padding:16px;margin:12px 0}.res b{color:var(--b)}
+.res{background:#fff;border:2px solid var(--o);border-radius:14px;padding:16px;margin:12px 0}.res b{color:var(--b)}.res .n{unicode-bidi:isolate;direction:ltr;display:inline-block}
 .bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--o)}
 .note{font-size:12.5px;color:#667;margin:18px 0;line-height:1.7}
 .tabs{display:flex;gap:8px;margin:0 0 12px}.tabs a{flex:1;text-align:center;padding:10px 6px;border-radius:99px;background:#fff;border:1.5px solid #d9e2f3;color:#0b2a6b;font-weight:700;text-decoration:none}.tabs a.on{background:#0b2a6b;color:#fff;border-color:#0b2a6b}
@@ -67,7 +67,7 @@ if(!g||!RZ[g]){
       var weak=Object.keys(by).filter(function(s2){return by[s2][0]/by[s2][1]<0.6});
       var pct=Math.round(sc/items.length*100);
       var msg=weak.length?"المواد التي تحتاج إلى مزيد من التدريب: <b>"+weak.join("، ")+"</b>.":"نتيجة جيدة في كل المواد المختبرة.";
-      $("res").innerHTML='<div class="res"><div style="font-size:22px;font-weight:700;color:var(--b)">'+sc+' / '+items.length+' ('+pct+'%)</div>'+Object.keys(by).map(function(s2){return '<div>'+s2+': '+by[s2][0]+' / '+by[s2][1]+'</div><div class="bar"><i style="width:'+(by[s2][0]/by[s2][1]*100)+'%"></i></div>'}).join("")+'<p>'+msg+'</p>'+(wl.length?'<div style="text-align:right;margin:12px 0"><b>الدروس التي يجب أن تراجعها:</b><ul style="padding-inline-start:18px;line-height:2">'+wl.map(function(m){var nm=(LN[m[0]]||[])[m[1]-1]||"";return '<li><a href="./page.html?p='+m[0]+(m[1]?"#lesson="+m[1]:"")+'">'+(nm||("كل دروس "+m[0]))+'</a></li>'}).join("")+'</ul></div>':"")+'</div>';
+      $("res").innerHTML='<div class="res"><div style="font-size:22px;font-weight:700;color:var(--b)">'<span class="n">'+sc+' / '+items.length+' ('+pct+'%)</span>'</div>'+Object.keys(by).map(function(s2){return '<div>'+s2+': '+'<span class="n">'+by[s2][0]+' / '+by[s2][1]+'</span>'+'</div><div class="bar"><i style="width:'+(by[s2][0]/by[s2][1]*100)+'%"></i></div>'}).join("")+'<p>'+msg+'</p>'+(wl.length?'<div style="text-align:right;margin:12px 0"><b>الدروس التي يجب أن تراجعها:</b><ul style="padding-inline-start:18px;line-height:2">'+wl.map(function(m){var nm=(LN[m[0]]||[])[m[1]-1]||"";return '<li><a href="./page.html?p='+m[0]+(m[1]?"#lesson="+m[1]:"")+'">'+(nm||("كل دروس "+m[0]))+'</a></li>'}).join("")+'</ul></div>':"")+'</div>';
       $("res").scrollIntoView({behavior:"smooth"});
     };
     draw();
