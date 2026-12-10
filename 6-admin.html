@@ -110,6 +110,12 @@ details summary::-webkit-details-marker{display:none}
 .top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .wrap{padding-top:26px}
 @media(max-width:520px){.top h1 small{display:none}.top h1{font-size:14px;white-space:normal;line-height:1.25}.top .in{gap:8px;padding:8px 12px}.top img{width:36px;height:36px}.top button.sm{padding:6px 10px}}
+
+#allCard select{width:100%;padding:12px 14px;border:1.5px solid #dbe3ef;border-radius:12px;font-size:15px;background:#f8fafc;font-family:inherit;color:inherit}
+#allCard .lvc.on{outline:2.5px solid var(--b);outline-offset:2px}
+#allList .acc{padding:12px}
+#allList .ttl{display:flex;gap:10px;align-items:flex-start}
+#allList .ttl b{font-size:14px}
 </style>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="./6-admin-icon-180.png">
@@ -221,12 +227,28 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
       <div id="vStatus" class="msg" style="display:none"></div>
       <video id="cPlayer" controls playsinline controlsList="nodownload" style="display:none;width:100%;max-width:760px;margin-top:12px;border-radius:12px;background:#000"></video>
       <div class="msg" id="contentMsg"></div>
-      <p class="small" dir="ltr" style="opacity:.5;margin-top:8px">build 8</p>
+      <p class="small" dir="ltr" style="opacity:.5;margin-top:8px">build 9</p>
     </div>
 
-    <div class="card">
-      <details>
-        <summary>الفيديوهات</summary>
+    <div class="card" id="allCard">
+      <div class="sec" style="margin-top:0">كل المحتوى</div>
+      <p class="sub" id="allIntro">كل نوع على حدة: اضغط على أيقونته لترى كل عناصره، وحالة كل عنصر (مفعّل أو مخفي).</p>
+      <div class="lvgrid" id="allTypes"></div>
+      <div id="allDetail" style="display:none">
+        <div class="lvh" id="allHead"></div>
+        <div class="lvgrid" id="allSubs"></div>
+        <div class="row" style="margin-top:10px">
+          <div><label class="l">البحث</label><input id="allSearch" type="search" placeholder="ابحث بالعنوان أو اسم الملف..." oninput="renderAll(true)"></div>
+          <div><label class="l">الحالة</label><select id="allState" onchange="renderAll(true)"><option value="">الكل</option><option value="1">مفعّل</option><option value="0">مخفي</option></select></div>
+        </div>
+        <p class="sub" id="allCount"></p>
+        <div id="allList"></div>
+        <button class="sm ghost" id="allMore" style="display:none" onclick="allMoreRows()">عرض المزيد</button>
+        <div class="msg" id="allStatus" style="display:none"></div>
+      </div>
+    </div>
+
+
         <p class="sub" style="margin-top:8px">يُرفع الفيديو في Supabase (Storage &gt; videos) وليس من هنا. بعد ذلك سجّل الدرس هنا بنفس اسم الملف.</p>
         <div style="overflow-x:auto"><table id="lessonTable"></table></div>
         <div id="vStatus2" class="msg" style="display:none"></div>
@@ -279,7 +301,10 @@ const SVG={
  cap:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
  award:'<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
  globe:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
- file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/>'
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/>',
+ play:'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+ sheet:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="13" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
+ layers:'<path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>'
 };
 const LVICON={primary:['pencil','#f97316'],level_1ac:['book','#2563eb'],level_2ac:['book','#059669'],level_3ac:['book','#7c3aed'],level_tc:['compass','#0891b2'],level_1bac:['cap','#db2777'],level_2bac:['award','#d97706'],languages:['globe','#0d9488'],regional_3ac:['file','#7c3aed'],regional_1bac:['file','#db2777']};
 function lvIcon(k){const i=LVICON[k]||LVICON[String(k).split('.')[0]];if(!i)return '';return '<i class="lic" style="--c:'+i[1]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+SVG[i[0]]+'</svg></i>'}
@@ -428,7 +453,7 @@ async function refresh(){
   accounts = (a.data && a.data.accounts) || [];
   lessons = ((l.data && l.data.lessons) || []).filter(x => x.subject !== 'access');
   pages = (pg.data && pg.data.pages) || [];
-  renderAccounts(); renderTeachers(); renderLessons(); renderPages(); renderContent(); loadEvents();
+  renderAccounts(); renderTeachers(); renderLessons(); renderPages(); renderAll(); renderContent(); loadEvents();
 }
 
 function showCode(email, code){
@@ -763,6 +788,99 @@ function renderPages(){
   t.innerHTML = html;
 }
 
+/* ===== كل المحتوى: نوع واحد في كل مرة ===== */
+const ALLTYPES=[['jod','أوراق العمل','sheet','#0d9488'],['video','الفيديوهات','play','#db2777'],['lesson','الدروس المكتوبة','file','#7c3aed'],['book','الكتب','book','#2563eb'],['exam','الامتحانات الجهوية','award','#d97706'],['other','أخرى','layers','#475569']];
+const SUBLABEL={ar:'العربية',fr:'الفرنسية',en:'الإنجليزية',philo:'الفلسفة',maths:'الرياضيات',math:'الرياضيات',pc:'الفيزياء والكيمياء',svt:'علوم الحياة والأرض',hist:'التاريخ والجغرافيا',isl:'التربية الإسلامية',islam:'التربية الإسلامية',info:'المعلوميات',ict:'المعلوميات',social:'الاجتماعيات',sc:'العلوم',ens:'نسخة الأستاذ'};
+const SUBICON={ar:['book','#0d9488'],fr:['globe','#2563eb'],en:['globe','#7c3aed'],philo:['compass','#0891b2'],maths:['pencil','#db2777'],math:['pencil','#db2777'],pc:['compass','#d97706'],svt:['compass','#059669'],hist:['globe','#b45309'],isl:['book','#166534'],info:['pencil','#475569'],social:['globe','#0f766e'],sc:['compass','#2563eb']};
+let allItems=[], allType='', allSub='', allShown=40;
+function lvName(k){return k==='jodadat'?'محتوى الأساتذة':(LABEL[k]||k||'—')}
+function gIco(g,c){return '<i class="lic" style="--c:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+SVG[g]+'</svg></i>'}
+function subIco(k){const i=SUBICON[k]||['book','#475569'];return gIco(i[0],i[1])}
+function allTypeOf(p){
+  if(/^livre-.*\.pdf$/i.test(p.name)) return 'book';
+  if(p.perm_key==='jodadat') return 'jod';
+  if(/^regional_/.test(p.perm_key)) return 'exam';
+  return 'lesson';
+}
+function allSubjOf(name){const m=String(name||'').match(/^jod-([a-z0-9]+)-/i);return m?m[1].toLowerCase():''}
+function bookSubjOf(name){const m=String(name||'').match(/^livre-([a-z0-9]+)-/i);return m?m[1].toLowerCase():''}
+function allBuild(){
+  const out=[];
+  (pages||[]).forEach(function(p,i){
+    const t=allTypeOf(p);
+    out.push({t:t,title:p.title||p.name,name:p.name,lv:p.perm_key,subj:(t==='jod'?allSubjOf(p.name):(t==='book'?bookSubjOf(p.name):'')),active:!!p.active,isPage:true,idx:i});
+  });
+  (lessons||[]).forEach(function(l,i){
+    if(l.subject==='access')return;
+    out.push({t:'video',title:l.title||l.id,name:l.storage_path||l.id,lv:lvKeyOf(l),subj:String(l.subject||'').toLowerCase(),active:!!l.active,isPage:false,idx:i});
+  });
+  return out;
+}
+function allGroup(r){
+  if(r.t==='jod'||r.t==='book') return r.subj||'other';
+  return r.lv||'other';
+}
+function groupLabel(k){return (k==='other'?'غير مصنّف':(SUBLABEL[k]||lvName(k)))}
+function groupIcon(k){return (SUBLABEL[k]?subIco(k):lvIcon(k))}
+function tile(icon,label,count,onclick,on){
+  return '<button class="lvc'+(on?' on':'')+'" onclick="'+onclick+'">'+icon+'<span>'+esc(label)+'</span><small>'+count+'</small></button>';
+}
+function allPick(k){
+  allType=(allType===k?'':k); allSub=''; allShown=40;
+  const d=$('allDetail'), t=$('allTypes');
+  if(d) d.style.display=allType?'block':'none';
+  if(t) t.style.display=allType?'none':'grid';
+  if(!allType){ const i=$('allIntro'); if(i) i.style.display='block'; }
+  renderAll(true);
+}
+function allPickSub(k){ allSub=(allSub===k?'':k); allShown=40; renderAll(true); }
+function renderAll(keep){
+  if(!$('allTypes')) return;
+  if(!keep) allShown=40;
+  allItems=allBuild();
+  const typeCounts={}; allItems.forEach(function(r){typeCounts[r.t]=(typeCounts[r.t]||0)+1});
+  if(!allType){
+    const intro=$('allIntro'); if(intro) intro.style.display='block';
+    $('allTypes').innerHTML=ALLTYPES.map(function(x){return tile(gIco(x[2],x[3]),x[1],typeCounts[x[0]]||0,"allPick('"+x[0]+"')",false)}).join('');
+    return;
+  }
+  const intro=$('allIntro'); if(intro) intro.style.display='none';
+  const T=ALLTYPES.filter(function(x){return x[0]===allType})[0]||ALLTYPES[5];
+  const mine=allItems.filter(function(r){return r.t===allType});
+  const groups={}; mine.forEach(function(r){const g=allGroup(r); groups[g]=(groups[g]||0)+1});
+  const gk=Object.keys(groups).sort(function(a,b){return String(groupLabel(a)).localeCompare(String(groupLabel(b)),'ar')});
+  $('allHead').innerHTML=gIco(T[2],T[3])+'<b>'+esc(T[1])+'</b><button class="sm ghost" onclick="allPick(\''+allType+'\')">رجوع</button>';
+  $('allSubs').innerHTML=gk.map(function(k){return tile(groupIcon(k),groupLabel(k),groups[k],"allPickSub('"+k+"')",allSub===k)}).join('');
+  const q=(($('allSearch')||{}).value||'').trim().toLowerCase();
+  const st=($('allState')||{}).value||'';
+  const list=mine.filter(function(r){return (!allSub||allGroup(r)===allSub)&&(!q||(r.title+' '+r.name).toLowerCase().indexOf(q)>=0)&&(st===''||String(r.active?1:0)===st)});
+  $('allCount').textContent=list.length+' عنصر · مفعّل '+list.filter(function(r){return r.active}).length+' · مخفي '+list.filter(function(r){return !r.active}).length;
+  const cap=Math.min(list.length,allShown);
+  $('allList').innerHTML=list.slice(0,cap).map(function(r){
+    return '<div class="acc"><div class="ttl">'+gIco(T[2],T[3])+'<div style="flex:1"><b>'+esc(r.title)+'</b>'
+      +'<div class="small" dir="ltr">'+esc(r.name)+'</div></div>'
+      +'<span class="badge '+(r.active?'g':'r')+'">'+(r.active?'مفعّل':'مخفي')+'</span></div>'
+      +'<div class="acts"><button class="sm" onclick="openAll('+(r.isPage?1:0)+','+r.idx+')">عرض</button>'
+      +'<span class="small">'+esc(groupLabel(allGroup(r)))+(r.subj&&allType!=='jod'&&allType!=='book'?' · '+esc(SUBLABEL[r.subj]||r.subj):'')+'</span></div></div>';
+  }).join('')||'<p class="small">لا يوجد محتوى بهذا الترشيح.</p>';
+  const more=$('allMore');
+  if(more){ if(list.length>cap){more.style.display='inline-block';more.textContent='عرض المزيد ('+(list.length-cap)+' متبقٍ)';} else more.style.display='none'; }
+}
+function allMoreRows(){ allShown+=60; renderAll(true); }
+async function openAll(isPage,idx){
+  const st=$('allStatus'); if(!st)return;
+  st.style.display='block'; st.style.color='#1d4ed8'; st.style.fontWeight='700'; st.textContent='جار التحميل...';
+  try{
+    const { data: sd } = await sb.auth.getSession();
+    const jwt = sd && sd.session ? sd.session.access_token : '';
+    if(!jwt){ st.style.color='#991b1b'; st.textContent='انتهت الجلسة. أعد تسجيل الدخول.'; return }
+    const body = isPage ? { page: pages[idx].name } : { lesson_id: lessons[idx].id };
+    const r = await fetch(SUPA_URL + '/functions/v1/play', { method:'POST', headers:{ 'Content-Type':'application/json', 'apikey':SUPA_KEY, 'Authorization':'Bearer '+jwt }, body: JSON.stringify(body) });
+    const d = await r.json().catch(function(){return null});
+    if(!d || !d.ok || !d.url){ st.style.color='#991b1b'; st.textContent='تعذر الفتح ('+((d&&d.error)||('HTTP '+r.status))+')'; return }
+    st.innerHTML='<a href="'+esc(d.url)+'" target="_blank" rel="noopener" style="color:#1d4ed8;text-decoration:underline">افتح المحتوى</a>';
+  }catch(e){ st.style.color='#991b1b'; st.textContent='تعذر الاتصال بالخادم'; }
+}
 async function playPageAdmin(i){
   const p=pages[i], inC=curLv!==null;
   vStat(inC,'جار التحميل...',false);
