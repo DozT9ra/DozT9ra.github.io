@@ -300,7 +300,7 @@ document.addEventListener('click',async function(e){
     hide('sec-vid');hide('sec-book');hide('sec-extra');
     var r=await pay.rpc('my_pages',{p_token:s.token});
     var pages=(r.data&&r.data.ok)?(r.data.pages||[]):[];
-    var jod=pages.filter(function(p){return /jod|jada|جذاذ/i.test(p.name+' '+(p.key||''))});
+    var jod=pages.filter(function(p){return !!p.subject&&/jod|jada|جذاذ/i.test(p.name+' '+(p.key||''))});
     var groups={};jod.forEach(function(p){var k=p.subject?labelOf(p.subject):(L2()==='ar'?'مواد أخرى':'Autres');(groups[k]=groups[k]||[]).push(p)});
     var bx=document.getElementById('subjects');bx.innerHTML='';
     document.getElementById('nSub').textContent=jod.length;
