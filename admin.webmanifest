@@ -1,16 +1,44 @@
 {
   "name": "9raSmart Admin",
-  "short_name": "9raSmart Admin",
-  "description": "لوحة إدارة 9raSmart",
+  "short_name": "9raSmart",
+  "description": "ÙÙØ­Ø© Ø¥Ø¯Ø§Ø±Ø© 9raSmart",
+  "id": "./6-admin.html",
   "start_url": "./6-admin.html",
-  "scope": "./6-admin.html",
+  "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
   "dir": "rtl",
   "lang": "ar",
   "background_color": "#f3f5fa",
   "theme_color": "#2563eb",
   "icons": [
-    { "src": "./6-admin-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./6-admin-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "./6-admin-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./6-admin-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./6-admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./6-admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
