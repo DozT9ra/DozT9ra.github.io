@@ -189,27 +189,41 @@ if(d.readyState=="loading")d.addEventListener("DOMContentLoaded",function(){setT
 
 /* --- doroos.html: several accounts on one device, one active at a time --- */
 (function(){
-  function has(){return !!document.getElementById('outBtn')}
+  function byId(id){return document.getElementById(id)}
   window.sess=function(){try{return window.S9S.active()}catch(e){return null}};
-  window.saveSess=function(s){try{window.S9S.save(s)}catch(e){} setTimeout(paint,50)};
+  window.saveSess=function(s){try{window.S9S.save(s)}catch(e){} setTimeout(paint,60)};
   window.logout=function(){
     var s=null;try{s=window.S9S.active()}catch(e){}
-    function fin(){try{window.S9S.drop()}catch(e){} location.reload()}
+    var done=false;
+    function fin(){if(done)return;done=true;try{window.S9S.drop()}catch(e){} location.reload()}
     if(s&&s.token){
       try{
         fetch('https://gcsopaaztaksghkaoqvm.supabase.co/rest/v1/rpc/revoke_session',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU','Authorization':'Bearer sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU','Content-Profile':'pay','Accept-Profile':'pay'},body:JSON.stringify({p_token:s.token})}).then(fin,fin);
-        setTimeout(fin,2500);return;
+        setTimeout(fin,3000);return;
       }catch(e){}
     }
     fin();
   };
+  function addOpen(){
+    var c=byId('loginCard'); if(!c) return;
+    c.style.display='block';
+    var e=byId('email'),k=byId('code'),m=byId('loginMsg');
+    if(e)e.value=''; if(k)k.value=''; if(m)m.textContent='';
+    try{c.scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}
+    if(e)setTimeout(function(){try{e.focus()}catch(x){}},450);
+  }
+  window.addAccount=addOpen;
   function paint(){
-    var b=document.getElementById('swBtn');
-    if(!b){var o=document.getElementById('outBtn');if(!o)return;
-      b=document.createElement('button');b.id='swBtn';b.type='button';b.className='out';b.textContent='⇄';
-      b.title='تبديل الحساب / Changer de compte';b.onclick=swOpen;o.parentNode.insertBefore(b,o)}
+    var o=byId('outBtn'); if(!o) return;
+    var b=byId('swBtn');
+    if(!b){b=document.createElement('button');b.id='swBtn';b.type='button';b.className='out';b.textContent='⇄';
+      b.title='تبديل الحساب / Changer de compte';b.onclick=function(){swOpen()};o.parentNode.insertBefore(b,o)}
+    var a=byId('addBtn');
+    if(!a){a=document.createElement('button');a.id='addBtn';a.type='button';a.className='out';a.textContent='+';
+      a.title='إضافة حساب / Ajouter un compte';a.onclick=addOpen;o.parentNode.insertBefore(a,o)}
     var n=0;try{n=window.S9S.list().length}catch(e){}
     b.style.display=n>1?'':'none';
+    a.style.display=(o.style.display!=='none')?'':'none';
   }
   window.paintSwitcher=paint;
   function swOpen(){
@@ -221,24 +235,24 @@ if(d.readyState=="loading")d.addEventListener("DOMContentLoaded",function(){setT
     var h='<div style="background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:520px;padding:18px 16px 26px;direction:rtl;font-family:Cairo,system-ui,sans-serif">'
       +'<b style="display:block;margin-bottom:4px;color:#0b2a6b;font-size:16px">تبديل الحساب</b>'
       +'<small style="display:block;margin-bottom:12px;color:#5b6b88">Changer de compte</small>';
-    L.forEach(function(a){
-      h+='<button type="button" data-k="'+a.key+'" style="display:flex;width:100%;align-items:center;gap:10px;background:'+(a.key===cur?'#eef3ff':'#fff')+';border:1px solid #e1e9f7;border-radius:14px;padding:12px;margin-bottom:8px;font:inherit;text-align:right;cursor:pointer">'
-        +'<span style="flex:1;min-width:0"><b style="display:block;color:#0b2a6b;font-size:14px;overflow:hidden;text-overflow:ellipsis">'+a.email+'</b>'
-        +'<small style="color:#5b6b88">'+(a.role==='teacher'?'أستاذ · enseignant':'تلميذ · élève')+'</small></span>'
-        +(a.key===cur?'<span style="color:#1a56c4;font-weight:800">✓</span>':'<span style="color:#b9c6dd;font-weight:800">›</span>')+'</button>';
+    L.forEach(function(x){
+      h+='<button type="button" data-k="'+x.key+'" style="display:flex;width:100%;align-items:center;gap:10px;background:'+(x.key===cur?'#eef3ff':'#fff')+';border:1px solid #e1e9f7;border-radius:14px;padding:12px;margin-bottom:8px;font:inherit;text-align:right;cursor:pointer">'
+        +'<span style="flex:1;min-width:0"><b style="display:block;color:#0b2a6b;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+x.email+'</b>'
+        +'<small style="color:#5b6b88">'+(x.role==='teacher'?'أستاذ · enseignant':'تلميذ · élève')+'</small></span>'
+        +(x.key===cur?'<span style="color:#1a56c4;font-weight:800">✓</span>':'<span style="color:#b9c6dd;font-weight:800">›</span>')+'</button>';
     });
+    h+='<button type="button" id="swAdd" style="width:100%;background:#fff;border:1px dashed #c7d6ee;border-radius:14px;padding:12px;margin-bottom:8px;font:inherit;color:#1a56c4;cursor:pointer">＋ إضافة حساب · Ajouter un compte</button>';
     h+='<button type="button" id="swX" style="width:100%;background:none;border:0;color:#5b6b88;font:inherit;padding:12px;cursor:pointer">إغلاق · Fermer</button></div>';
     o.innerHTML=h;document.body.appendChild(o);
-    o.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){try{window.S9S.setActive(b.getAttribute('data-k'))}catch(e){} location.reload()}});
-    var x=o.querySelector('#swX');if(x)x.onclick=function(){o.remove()};
+    o.querySelectorAll('button[data-k]').forEach(function(btn){btn.onclick=function(){try{window.S9S.setActive(btn.getAttribute('data-k'))}catch(e){} location.reload()}});
+    var xa=o.querySelector('#swAdd');if(xa)xa.onclick=function(){o.remove();addOpen()};
+    var xx=o.querySelector('#swX');if(xx)xx.onclick=function(){o.remove()};
   }
   function start(){
-    if(!has())return;
-    paint();setTimeout(paint,600);setTimeout(paint,1600);
-    var o=document.getElementById('outBtn');
-    if(o&&o.parentNode){
-      try{new MutationObserver(function(){paint()}).observe(o.parentNode,{attributes:true,childList:true,subtree:false})}catch(e){}
-    }
+    if(!byId('outBtn'))return;
+    paint();setTimeout(paint,600);setTimeout(paint,1600);setTimeout(paint,3000);
+    var o=byId('outBtn');
+    if(o&&o.parentNode){try{new MutationObserver(function(){paint()}).observe(o.parentNode,{attributes:true,childList:true})}catch(e){}}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
