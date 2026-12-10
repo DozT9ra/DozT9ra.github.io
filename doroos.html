@@ -320,7 +320,23 @@ document.addEventListener('click',async function(e){
   var oldRedeem=window.redeem;
   window.redeem=async function(){await oldRedeem();if(sess()&&sess().role==='teacher')showTeacher()};
   window.showList=showTeacher;
-  if(sess())showTeacher();
+  function isT(){try{var s=sess();return !!(s&&s.role==='teacher')}catch(e){return false}}
+  function arm(){
+    var bx=document.getElementById('subjects');if(!bx||bx.__sbjObs)return;
+    var t=null;
+    var obs=new MutationObserver(function(){
+      if(t)clearTimeout(t);
+      t=setTimeout(function(){
+        if(!isT())return;
+        if(bx.children.length&&!bx.querySelector('.sbjcard'))showTeacher();
+      },80);
+    });
+    obs.observe(bx,{childList:true,subtree:false});
+    bx.__sbjObs=obs;
+  }
+  function boot(){if(!isT())return;showTeacher();arm()}
+  if(document.readyState!=='loading')boot();else document.addEventListener('DOMContentLoaded',boot);
+  window.addEventListener('load',function(){setTimeout(function(){if(isT()&&!document.querySelector('.sbjcard'))showTeacher();arm()},300)});
 })();
 </script>
 
