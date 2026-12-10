@@ -2,7 +2,7 @@
 if(document.getElementById('n9nav'))return;
 if(/snap|scratch/i.test(location.pathname))return;
 if(/\/(index\.html)?$/.test(location.pathname))return;
-var WA='https://wa.me/212693929716';
+var WA='https://wa.me/212609838550';
 var S={
 fr:{home:'Accueil',p:'Primaire',m:'Collège',h:'Lycée',lg:'Langues',lab:'Laboratoire',t:'Espace enseignants',d:'Connexion',st:'Élève',te:'Enseignant',dir:'Mot du directeur',co:'Connexion',ins:'Inscription',srch:'Rechercher une leçon ...',go:'Chercher',lvl:'Niveaux',more:'Pages',ct:'Contact',av:'Avis des utilisateurs',menu:'Menu',dark:'Mode nuit'},
 ar:{home:'الرئيسية',p:'الابتدائي',m:'الإعدادي',h:'الثانوي',lg:'اللغات',lab:'المختبر',t:'فضاء الأساتذة',d:'الدخول',st:'تلميذ',te:'أستاذ',dir:'كلمة المدير',co:'لدي كود',ins:'اطلب كودك',srch:'قلب على درس ...',go:'قلب',lvl:'المستويات',more:'صفحات',ct:'تواصل معنا',av:'آراء المستخدمين',menu:'القائمة',dark:'الوضع الليلي'}};
