@@ -792,8 +792,8 @@ function renderPages(){
 
 /* ===== كل المحتوى: نوع واحد في كل مرة ===== */
 const ALLTYPES=[['jod','أوراق العمل','sheet','#0d9488'],['video','الفيديوهات','play','#db2777'],['lesson','الدروس المكتوبة','file','#7c3aed'],['book','الكتب','book','#2563eb'],['exam','الامتحانات الجهوية','award','#d97706'],['other','أخرى','layers','#475569']];
-const SUBLABEL={ar:'العربية',fr:'الفرنسية',en:'الإنجليزية',philo:'الفلسفة',maths:'الرياضيات',math:'الرياضيات',pc:'الفيزياء والكيمياء',svt:'علوم الحياة والأرض',hist:'التاريخ والجغرافيا',isl:'التربية الإسلامية',islam:'التربية الإسلامية',info:'المعلوميات',ict:'المعلوميات',social:'الاجتماعيات',sc:'العلوم',ens:'نسخة الأستاذ'};
-const SUBICON={ar:['book','#0d9488'],fr:['globe','#2563eb'],en:['globe','#7c3aed'],philo:['compass','#0891b2'],maths:['pencil','#db2777'],math:['pencil','#db2777'],pc:['compass','#d97706'],svt:['compass','#059669'],hist:['globe','#b45309'],isl:['book','#166534'],info:['pencil','#475569'],social:['globe','#0f766e'],sc:['compass','#2563eb']};
+const SUBLABEL={ar:'العربية',fr:'الفرنسية',en:'الإنجليزية',philo:'الفلسفة',maths:'الرياضيات',math:'الرياضيات',pc:'الفيزياء والكيمياء',svt:'علوم الحياة والأرض',hist:'التاريخ والجغرافيا',isl:'التربية الإسلامية',islam:'التربية الإسلامية',info:'المعلوميات',ict:'المعلوميات',social:'الاجتماعيات',sc:'العلوم',ens:'نسخة الأستاذ',act:'النشاط العلمي',is:'التربية الإسلامية',ma:'الرياضيات'};
+const SUBICON={ar:['book','#0d9488'],fr:['globe','#2563eb'],en:['globe','#7c3aed'],philo:['compass','#0891b2'],maths:['pencil','#db2777'],math:['pencil','#db2777'],pc:['compass','#d97706'],svt:['compass','#059669'],hist:['globe','#b45309'],isl:['book','#166534'],info:['pencil','#475569'],social:['globe','#0f766e'],sc:['compass','#2563eb'],act:['compass','#059669'],is:['book','#166534'],ma:['pencil','#db2777']};
 let allItems=[], allType='', allSub='', allShown=40;
 function lvName(k){return k==='jodadat'?'محتوى الأساتذة':(LABEL[k]||k||'—')}
 function gIco(g,c){return '<i class="lic" style="--c:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+SVG[g]+'</svg></i>'}
