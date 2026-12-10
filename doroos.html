@@ -263,5 +263,66 @@ document.addEventListener('click',async function(e){
 })();
 </script>
 <script src="./assistant.js?v=2"></script>
+<style>
+#tInfo{display:none!important}
+.sbjcard{background:#fff;border:1.5px solid #e6ecf7;border-radius:16px;padding:10px 12px;margin:10px 0;box-shadow:0 6px 18px rgba(11,42,107,.06)}
+.sbjh{font-weight:800;color:#0b2a6b;font-size:15px;margin:2px 0 8px;padding-bottom:6px;border-bottom:1px dashed #e6ecf7}
+.sbjcard .lrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5fc;text-decoration:none;color:#13294f}
+.sbjcard .lrow:last-child{border-bottom:0}
+.sbjcard .lrow .t{font-size:14px;line-height:1.5}
+</style>
+<script>
+(function(){
+  var T=(new URLSearchParams(location.search).get('r')==='teacher')||(function(){try{var s=(window.S9S&&window.S9S.active())||JSON.parse(localStorage.getItem('pay_session')||'null');return !!(s&&s.role==='teacher')}catch(e){return false}})();
+  if(!T)return;
+  function L2(){return document.documentElement.lang==='ar'?'ar':'fr'}
+  var TX={ar:{hi:'أهلاً بك',sub:'جذاذاتك، مرتبة حسب المادة',empty:'لا توجد جذاذات مفعلة في حسابك بعد. تواصل مع الإدارة.',only:'هذا الفضاء مخصص للأساتذة فقط.'},
+          fr:{hi:'Bonjour',sub:'Vos jodadat, rangés par matière',empty:"Aucun jodada activé sur votre compte pour l'instant. Contactez l'administration.",only:'Cet espace est réservé aux enseignants.'}};
+  var SUBJ=[['ma','الرياضيات','Maths'],['math','الرياضيات','Maths'],['pc','الفيزياء والكيمياء','Physique'],['phys','الفيزياء والكيمياء','Physique'],['sc','علوم الحياة والأرض','SVT'],['svt','علوم الحياة والأرض','SVT'],['fr','الفرنسية','Français'],['en','الإنجليزية','Anglais'],['ar','العربية','Arabe'],['is','التربية الإسلامية','Éducation islamique'],['isl','التربية الإسلامية','Éducation islamique'],['hist','الاجتماعيات','Histoire-Géo'],['ict','المعلوميات','Informatique'],['philo','الفلسفة','Philosophie']];
+  function subjectOf(p){
+    var n=(p.name||'').toLowerCase(), t=(p.title||'');
+    for(var i=0;i<SUBJ.length;i++){var k=SUBJ[i][0];if(n.indexOf('-'+k+'-')>-1||n.indexOf(k+'-')===0||t.indexOf(SUBJ[i][1])>-1)return SUBJ[i][L2()==='ar'?1:2]}
+    return L2()==='ar'?'مواد أخرى':'Autres';
+  }
+  var LB={ar:['العربية','Arabe'],fr:['الفرنسية','Français'],en:['الإنجليزية','Anglais'],math:['الرياضيات','Maths'],ma:['الرياضيات','Maths'],svt:['علوم الحياة والأرض','SVT'],sc:['علوم الحياة والأرض','SVT'],phys:['الفيزياء والكيمياء','Physique'],pc:['الفيزياء والكيمياء','Physique'],isl:['التربية الإسلامية','Éducation islamique'],is:['التربية الإسلامية','Éducation islamique'],hist:['الاجتماعيات','Histoire-Géo'],ict:['المعلوميات','Informatique'],philo:['الفلسفة','Philosophie']};
+  function labelOf(k){var v=LB[String(k||'').toLowerCase()];return v?v[L2()==='ar'?0:1]:k}
+  function hide(id){var e=document.getElementById(id);if(e)e.style.display='none'}
+  async function showTeacher(){
+    var s=sess(), lc=document.getElementById('loginCard'), hb=document.getElementById('homeBox');
+    if(!s){lc.style.display='block';hb.style.display='none';return}
+    if(s.role!=='teacher'){lc.style.display='block';hb.style.display='none';document.getElementById('loginMsg').textContent=TX[L2()].only;return}
+    lc.style.display='none';hb.style.display='block';
+    document.getElementById('outBtn').style.display='block';
+    document.getElementById('hHi').textContent=TX[L2()].hi;
+    document.getElementById('hMail').textContent=s.email+(L2()==='ar'?' (أستاذ)':' (enseignant)');
+    document.getElementById('hSub').textContent=TX[L2()].sub;
+    document.getElementById('hCta').style.display='none';
+    hide('sec-vid');hide('sec-book');hide('sec-extra');
+    var r=await pay.rpc('my_pages',{p_token:s.token});
+    var pages=(r.data&&r.data.ok)?(r.data.pages||[]):[];
+    var jod=pages.filter(function(p){return /jod|jada|جذاذ/i.test(p.name+' '+(p.key||''))});
+    var groups={};jod.forEach(function(p){var k=p.subject?labelOf(p.subject):(L2()==='ar'?'مواد أخرى':'Autres');(groups[k]=groups[k]||[]).push(p)});
+    var bx=document.getElementById('subjects');bx.innerHTML='';
+    document.getElementById('nSub').textContent=jod.length;
+    var keys=Object.keys(groups);
+    if(!keys.length){document.getElementById('listMsg').textContent=TX[L2()].empty;return}
+    keys.forEach(function(k){
+      var g=groups[k], card=document.createElement('div');card.className='sbjcard';
+      var h=document.createElement('div');h.className='sbjh';h.textContent=k+' · '+g.length;card.appendChild(h);
+      g.slice(0,40).forEach(function(p){
+        var a=document.createElement('a');a.className='lrow';a.href='page.html?p='+encodeURIComponent(p.name);
+        a.innerHTML='<span class="pi">📄</span><span class="tx"><span class="t"></span></span>';
+        a.querySelector('.t').textContent=p.title||p.name;card.appendChild(a);
+      });
+      bx.appendChild(card);
+    });
+  }
+  var oldRedeem=window.redeem;
+  window.redeem=async function(){await oldRedeem();if(sess()&&sess().role==='teacher')showTeacher()};
+  window.showList=showTeacher;
+  if(sess())showTeacher();
+})();
+</script>
+
 </body>
 </html>
