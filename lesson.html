@@ -62,6 +62,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 .corr{margin:10px 0 0;padding:0;list-style:none}
 .corr li{font-size:13.5px;padding:8px 10px;border-radius:9px;margin:0 0 6px;background:#fdf1f1;color:#7f1d1d}
 .corr li.ok{background:#eefaf0;color:#14532d}
+.ans{width:100%;font-family:inherit;font-size:15px;line-height:1.7;padding:11px 12px;border:1px solid #d5dded;border-radius:11px;margin:0 0 10px;resize:vertical;background:#fbfcff;color:#13203b}
 </style></head>
 <body>
 <header><div class="top">
@@ -263,17 +264,47 @@ async function startTier(tier){
 }
 function paintQ(d){
   var el=$('quiz');
-  var n=(d.answered!=null?d.answered:(Q.index-1));
-  var h='<div class="qbar"><span>السؤال '+(d.index)+' من '+Q.total+'</span><span class="tm'+(Q.remaining<=60?' warn':'')+'" id="qtm">'+fmt(Q.remaining)+'</span></div>';
+  var h='<div class="qbar"><span>السؤال '+(d.index)+' من '+(d.questions||Q.total)+'</span><span class="tm'+(Q.remaining<=60?' warn':'')+'" id="qtm">'+fmt(Q.remaining)+'</span></div>';
   h+='<div class="qp">'+esc(d.prompt||'')+'</div><div id="qopts"></div>';
   el.innerHTML=h;
-  var opts=Array.isArray(d.options)?d.options:[];
   var box=$('qopts');
+  if((d.kind||'choice')==='text'){
+    var ta=document.createElement('textarea');
+    ta.className='ans'; ta.rows=5; ta.value=d.draft||'';
+    ta.setAttribute('placeholder','اكتب جوابك هنا');
+    var save=null;
+    ta.addEventListener('input',function(){
+      if(save) clearTimeout(save);
+      save=setTimeout(function(){ draftText(d.index, ta.value) },700);
+    });
+    box.appendChild(ta);
+    var b2=document.createElement('button'); b2.className='tier'; b2.textContent='تأكيد الجواب والمتابعة';
+    b2.onclick=function(){ commitText(d.index, ta.value, b2) };
+    box.appendChild(b2);
+    return;
+  }
+  var opts=Array.isArray(d.options)?d.options:[];
   opts.forEach(function(o,i){
     var b=document.createElement('button'); b.className='opt'; b.textContent=o;
     b.onclick=function(){ pick(d.index,i,b) };
     box.appendChild(b);
   });
+}
+async function draftText(idx,val){
+  var t=tok(); if(!t||!Q.run) return;
+  await rpcQuiz('quiz_draft',{p_token:t,p_run:Q.run,p_idx:idx,p_text:val});
+}
+async function commitText(idx,val,btn){
+  if(!Q.open) return;
+  if(!String(val||'').trim()){ alert('اكتب جوابك أولا.'); return }
+  Q.open=false;
+  var t=tok(); if(!t) return;
+  btn.disabled=true;
+  var d=await rpcQuiz('quiz_answer',{p_token:t,p_run:Q.run,p_idx:idx,p_text:val});
+  if(!d||!d.ok){ stopTick(); $('quiz').innerHTML='<div class="qmsg">تعذر حفظ الجواب. أعد تحميل الصفحة، سيكمل التمرين من نفس السؤال.</div>'; return }
+  if(d.closed){ stopTick(); Q.open=false; showResult(d.result); return }
+  Q.index=d.index; Q.remaining=d.remaining; Q.open=true;
+  paintQ(d);
 }
 async function pick(idx,choice,btn){
   if(!Q.open) return;
@@ -296,7 +327,11 @@ function showResult(res){
   else { h+='<div class="bad">لم تنجح. شاهد الفيديو من جديد واقرأ الشرح، ثم أعد المحاولة.</div>' }
   h+='<ul class="corr">';
   (res.corrections||[]).forEach(function(c){
-    h+='<li class="'+(c.ok?'ok':'')+'">سؤال '+c.idx+' : '+(c.ok?'صحيح':'جوابك خطأ، الصحيح هو الخيار '+(c.correct+1))+';</li>';
+    if((c.kind||'choice')==='text'){
+      h+='<li>سؤال '+c.idx+' (جواب مكتوب): جوابك: «'+esc(c.text||'')+'» — التصحيح المرجعي: «'+esc(c.model||'')+'»</li>';
+    } else {
+      h+='<li class="'+(c.ok?'ok':'')+'">سؤال '+c.idx+' : '+(c.ok?'صحيح':'جوابك خطأ، الصحيح هو الخيار '+((c.correct||0)+1))+(c.model?(' — '+esc(c.model)):'')+';</li>';
+    }
   });
   h+='</ul><div class="tiers"><button class="tier" id="qagain">رجوع إلى المراحل</button></div></div>';
   el.innerHTML=h;
