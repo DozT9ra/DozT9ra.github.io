@@ -158,7 +158,8 @@ const I18N={
 fr:{hi:"Salut 👋",sub:"Heureux de te revoir ! Tes cours, tes vidéos et tes livres t'attendent.",cta:"▶ Commencer",f1:"Vidéos",f2:"Exercices",f3:"Livres",f4:"Extra",sSub:"Mes matières",sVid:"Mes vidéos",sBook:"Mes livres",sExtra:"Extra",x1:"Labo virtuel",x2:"Test diagnostique",ct:"Contact",watch:"Regarder",out:"Déconnexion",liT:"Connexion",liE:"Nom d'utilisateur",liC:"Le code donné par ton enseignant",liB:"Entrer",liN:"Le code fonctionne une seule fois et sur un seul appareil. Pour changer d'appareil, demande un nouveau code à ton enseignant."},
 ar:{hi:"أهلاً بك 👋",sub:"سعداء بعودتك! دروسك ومقاطعك المرئية وكتبك في انتظارك.",cta:"▶ لنبدأ",f1:"الفيديو",f2:"التمارين",f3:"الكتب",f4:"المزيد",sSub:"موادي",sVid:"مقاطعي المرئية",sBook:"كتبي",sExtra:"المزيد",x1:"المختبر الافتراضي",x2:"الاختبار التشخيصي",ct:"للتواصل",watch:"مشاهدة",out:"خروج",liT:"الدخول",liE:"اسم المستخدم",liC:"الرمز الذي سلمه لك الأستاذ",liB:"دخول",liN:"يعمل الرمز مرة واحدة وعلى جهاز واحد. إذا أردت تغيير الجهاز، تواصل مع الأستاذ ليمنحك رمزا جديدا."}};
 let LANG='fr';
-function T(k){return I18N[LANG][k]||k}
+function s9Who(s){var v=s&&(s.username||s.email||s.name||s.label);return v?String(v):''}
+  function T(k){return I18N[LANG][k]||k}
 function ER(k){return (ERRS[LANG]&&ERRS[LANG][k])||ERRS.fr[k]||k}
 const SICON=[['math','📐','#e8f0ff'],['phys','⚗️','#e8f0ff'],['svt','🧬','#e9f9ee'],['isl','🕌','#fdf3e0'],['ar','🖋️','#fdeee0'],['fr','📖','#eef0ff'],['en','🔤','#e8f6ff'],['hist','🌍','#fff4e0'],['ict','💻','#eef3fa']];
 function sicon(name){const n=String(name).toLowerCase();for(const [k,e,bg] of SICON){if(n.includes('-'+k)||n.includes(k))return[e,bg]}return['📚','#eef3fa']}
@@ -196,7 +197,7 @@ async function showList(){
   document.getElementById('cf').style.display='none';
   document.getElementById('homeBox').style.display='block';
   document.getElementById('outBtn').style.display='block';
-  document.getElementById('hMail').textContent=(s.username||s.email)+(s.role==='teacher'?(LANG==='ar'?' (أستاذ)':' (enseignant)'):'');
+  document.getElementById('hMail').textContent=s9Who(s)+(s.role==='teacher'?(LANG==='ar'?' (أستاذ)':' (enseignant)'):'');
   let lessons,pages;
   {
     const r1=await pay.rpc('my_lessons',{p_token:s.token});
@@ -308,7 +309,7 @@ document.addEventListener('click',async function(e){
     lc.style.display='none';hb.style.display='block';
     document.getElementById('outBtn').style.display='block';
     document.getElementById('hHi').textContent=TX[L2()].hi;
-    document.getElementById('hMail').textContent=(s.username||s.email)+(L2()==='ar'?' (أستاذ)':' (enseignant)');
+    document.getElementById('hMail').textContent=s9Who(s)+(L2()==='ar'?' (أستاذ)':' (enseignant)');
     document.getElementById('hSub').textContent=TX[L2()].sub;
     document.getElementById('hCta').style.display='none';
     hide('sec-vid');hide('sec-book');hide('sec-extra');
