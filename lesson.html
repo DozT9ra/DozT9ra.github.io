@@ -92,7 +92,7 @@ var S={lessons:[],prog:{},cur:null,maxSeen:0,savedAt:0,doc:null,docLang:null};
 var vid=document.getElementById('vid'), lockmsg=document.getElementById('lockmsg');
 function tok(){try{var s=JSON.parse(localStorage.getItem('pay_session')||'null'); if(s&&s.token) return s.token; if(window.S9S&&window.S9S.active()) return window.S9S.active().token;}catch(e){} return null}
 var P2S={'hist':'التاريخ والجغرافيا','fr':'français','math':'math','phys':'physique','svt':'svt','en':'الإنجليزية (anglais)','ar':'العربية','isl':'التربية الإسلامية','ict':'المعلوميات','philo':'philosophie','eco':'économie','compta':'comptabilité','si':'sciences de l\'ingénierie','geo':'التاريخ والجغرافيا'};
-function subjectFromPage(name){ var base=String(name||'').replace(/\.html$/i,''); var parts=base.split('-'); var last=(parts[parts.length-1]||'').toLowerCase(); return P2S[last]||null }
+P2S['physique']=P2S['phys'];P2S['anglais']=P2S['en'];P2S['hg']=P2S['hist'];function subjectFromPage(name){ var base=String(name||'').replace(/\.html$/i,''); var parts=base.split('-'); var last=(parts[parts.length-1]||'').toLowerCase(); return P2S[last]||null }
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function $(i){return document.getElementById(i)}
 function applyUI(){
