@@ -52,6 +52,14 @@ tr:last-child td{border-bottom:0}
 .savebtn:disabled{opacity:.6;cursor:default}
 .savebtn.ok{background:var(--ok);border-color:var(--ok)}
 .row2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#relov{position:fixed;inset:0;background:rgba(12,25,50,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#relov.on{display:flex}
+#relbox{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:18px;box-shadow:0 18px 50px rgba(10,30,70,.25)}
+#relbox h3{font-size:16px;color:var(--b);margin-bottom:8px}
+#relbox p{font-size:13.5px;color:#4a5a75;margin-bottom:14px}
+#relacts{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap}
+#relacts .go{border:1px solid #b91c1c;background:#b91c1c;color:#fff;border-radius:999px;font:inherit;font-size:13px;font-weight:700;padding:8px 18px;cursor:pointer}
+#relacts .no{border:1px solid var(--bd);background:#fff;color:var(--b);border-radius:999px;font:inherit;font-size:13px;font-weight:700;padding:8px 18px;cursor:pointer}
 </style></head><body>
 <header><div class="top"><a class="brand" href="./6-admin.html"><img src="https://dozt9ra.github.io/3-owl192.png" alt=""><span>9raSmart</span></a><a class="brand" href="./6-admin.html" style="font-size:13px;opacity:.9">لوحة الإدارة</a></div>
 <h1>التلاميذ وأولياء الأمور</h1><p class="sub">معلومات ولي الأمر ونتائج التمارين والنجوم، ومن هو داخل الآن.</p></header>
@@ -64,6 +72,7 @@ tr:last-child td{border-bottom:0}
 <div class="card"><div class="hd"><h2>حسب الدرس</h2></div><div class="scroll"><table id="tbl"><thead><tr><th>التلميذ</th><th>الحالة</th><th>الدرس</th><th>نسبة المشاهدة</th><th>أكمل</th><th>النجوم</th><th>أفضل نتيجة</th></tr></thead><tbody></tbody></table></div>
 <div id="msg" class="msg" style="display:none"></div></div>
 </div>
+<div id="relov"><div id="relbox" role="dialog" aria-modal="true"><h3 id="reltitle">تحرير الحساب</h3><p>سيتم إنهاء جلسته الحالية ليتمكن من الدخول برمز جديد. تقدمه ونقاطه ونجومه لا تُمس.</p><div id="relacts"><button class="go" id="relyes">تحرير الحساب</button><button class="no" id="relno">إلغاء</button></div></div></div>
 <script>
 (function(){
  var B='https://gcsopaaztaksghkaoqvm.supabase.co', PK='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
@@ -129,17 +138,32 @@ tr:last-child td{border-bottom:0}
      return '<tr><td dir="ltr" style="text-align:start">'+x.email+'</td><td>'+cell+'</td><td>'+(x.title||x.lesson_id)+'</td><td class="pct">'+Math.round(x.pct)+'%</td><td>'+(x.completed?'<span class="done">\u2714</span>':'<span class="mut">\u2014</span>')+'</td><td><span class="stars">'+stars(x.stars)+'</span></td><td>'+tiers(x.best)+'</td></tr>';
    }).join('');
  }
+ var relAcc=null, relEm=null, relBtn=null;
+ function openRel(acc,em,btn){
+   relAcc=acc; relEm=em; relBtn=btn;
+   document.getElementById('reltitle').textContent='تحرير حساب '+em+'؟';
+   document.getElementById('relov').classList.add('on');
+ }
+ function closeRel(){ document.getElementById('relov').classList.remove('on') }
+ document.getElementById('relno').addEventListener('click', closeRel);
+ document.getElementById('relyes').addEventListener('click', async function(){
+   var btn=relBtn, acc=relAcc, em=relEm;
+   var go=document.getElementById('relyes');
+   go.disabled=true; go.textContent='...';
+   try{
+     var jj=await rpc('admin_release',{p_account:acc});
+     if(jj&&jj.ok){
+       closeRel();
+       if(btn){ btn.textContent='تم التحرير'; btn.className='lockbadge off'; var pb=btn.previousElementSibling; if(pb&&pb.classList.contains('lockbadge')){pb.className='lockbadge off';pb.textContent='نشط'} }
+     } else { go.textContent='تعذر'; }
+   }catch(e){ go.textContent='تعذر'; }
+   setTimeout(function(){ go.disabled=false; go.textContent='تحرير الحساب' },1200);
+ });
  document.addEventListener('click',async function(ev){
    var rb=ev.target.closest?ev.target.closest('.relbtn'):null;
    if(rb){
      var em=rb.getAttribute('data-em'), acc=rb.getAttribute('data-acc');
-     if(!confirm('تحرير حساب '+em+'؟\nسيتم إنهاء جلسته الحالية ليتمكن من الدخول برمز جديد. تقدمه ونقاطه ونجومه لا تُمس.')) return;
-     rb.disabled=true; rb.textContent='...';
-     try{
-       var jj=await rpc('admin_release',{p_account:acc});
-       if(jj&&jj.ok){ rb.textContent='تم التحرير'; rb.className='lockbadge off'; var pb=rb.previousElementSibling; if(pb&&pb.classList.contains('lockbadge')){pb.className='lockbadge off';pb.textContent='نشط'} }
-       else { rb.textContent='تعذر'; rb.disabled=false }
-     }catch(e){ rb.textContent='تعذر'; rb.disabled=false }
+     openRel(acc, em, rb);
      return;
    }
    var sb=ev.target.closest?ev.target.closest('.gsave'):null;
