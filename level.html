@@ -22,6 +22,7 @@ h1{font-size:22px;margin:16px 0 2px}
 .sbj .ri{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
 .sbj .t{font-size:13.5px;font-weight:700;line-height:1.45}
 .sbj .m{font-size:11.5px;color:#8390a6}
+.sbj .m.soon{color:#9a5b00;font-weight:700;background:#fdf1e3;border-radius:999px;padding:2px 8px}
 h2{font-size:16px;color:var(--b);margin:18px 0 8px}
 .msg{font-size:13.5px;color:#5b6b86;background:#fff;border:1px dashed var(--bd);border-radius:14px;padding:14px;margin-top:14px}
 .msg a{color:var(--o);font-weight:700}
@@ -50,6 +51,19 @@ footer{max-width:920px;margin:22px auto 0;padding:0 12px;font-size:12px;color:#9
    var k=Object.keys(IC).find(function(x){return new RegExp('(^|-)'+x+'(\\b|-)').test(n.replace(/\.html$/,''))});
    return k?IC[k]:['📘','#eef2f9'];
  }
+ function nameTok(n){var x=String(n||'').toLowerCase().replace(/\.html$/,'');var m=x.match(/(^|-)(ar|fr|en|math|phys|svt|hist|geo|isl|philo|ict|si|eco|compta|sm)(\b|-)/);return m?m[2]:''}
+ function subjTok(sub){var s=String(sub||'').toLowerCase();
+   if(s.indexOf('math')>=0) return 'math';
+   if(s.indexOf('phys')>=0) return 'phys';
+   if(s.indexOf('svt')>=0) return 'svt';
+   if(s.indexOf('fran')>=0) return 'fr';
+   if(s.indexOf('angl')>=0||s.indexOf('نجليزية')>=0) return 'en';
+   if(s.indexOf('تاريخ')>=0||s.indexOf('جغرافيا')>=0||s.indexOf('geo')>=0) return 'hist';
+   if(s.indexOf('philo')>=0||s.indexOf('فلسف')>=0) return 'philo';
+   if(s.indexOf('islam')>=0||s.indexOf('إسلام')>=0) return 'isl';
+   if(s.indexOf('arabe')>=0||s.indexOf('عربية')>=0) return 'ar';
+   if(s.indexOf('info')>=0||s.indexOf('معلومي')>=0) return 'ict';
+   return s}
  function sess(){try{return JSON.parse(localStorage.getItem('pay_session')||'null')}catch(e){return null}}
  function show(h){var m=document.getElementById('msg');m.style.display='block';m.innerHTML=h}
  async function rpc(fn,body){
@@ -80,10 +94,16 @@ footer{max-width:920px;margin:22px auto 0;padding:0 12px;font-size:12px;color:#9
    me.style.display='flex';
    me.innerHTML='<span>داخل باسم <b dir="ltr">'+s.email+'</b></span>'+(s.role==='teacher'?'<span>· أستاذ</span>':'')+'<span>· <a href="doroos.html" style="color:var(--o);font-weight:700;text-decoration:none">تسجيل الخروج</a></span>';
    if(!pages.length){ show('لا توجد مواد مفتوحة في مستواك بعد.'); return }
+   var hasSub={}, gotLessons=false;
+   try{
+     var ml=await rpc('my_lessons',{p_token:s.token});
+     if(ml&&ml.ok!==false&&ml.lessons){ gotLessons=true; ml.lessons.forEach(function(l){var tk=subjTok(l.subject); if(tk) hasSub[tk]=1;}); }
+   }catch(e){}
    var box=document.getElementById('subs');
    box.innerHTML=pages.map(function(p){
      var ic=icon(p.name);
-     return '<a class="sbj" href="lesson.html?p='+encodeURIComponent(p.name)+'&level='+encodeURIComponent(String(lk).replace('level_',''))+'"><span class="ri" style="background:'+ic[1]+'">'+ic[0]+'</span><span class="t">'+clean(p.title||p.name)+'</span><span class="m">'+(lvl||'')+'</span></a>';
+     var tk=nameTok(p.name), soon=(gotLessons && tk && !hasSub[tk]);
+     return '<a class="sbj" href="lesson.html?p='+encodeURIComponent(p.name)+'&level='+encodeURIComponent(String(lk).replace('level_',''))+'"><span class="ri" style="background:'+ic[1]+'">'+ic[0]+'</span><span class="t">'+clean(p.title||p.name)+'</span>'+(soon?'<span class="m soon">قريباً</span>':'<span class="m">'+(lvl||'')+'</span>')+'</a>';
    }).join('');
    if(books.length){
      document.getElementById('bkTitle').style.display='block';

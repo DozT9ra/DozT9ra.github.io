@@ -84,8 +84,8 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 </div>
 <script>
 var SUPA='https://gcsopaaztaksghkaoqvm.supabase.co', KEY='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
-var UI={fr:{lessons:'Leçons',back:'Retour aux leçons',explain:'Explication',chk:'Ce que tu dois savoir répondre',watched:'vu',locked:"Cette partie n'est pas encore vue : regarde la vidéo jusqu'ici.",session:'Session expirée. Reconnecte-toi.',nolog:'Connecte-toi d\'abord avec ton e-mail et ton code.',empty:'Aucune leçon disponible pour le moment.'},
-        ar:{lessons:'الدروس',back:'رجوع إلى الدروس',explain:'الشرح',chk:'ما يجب أن تكون قادرا على الإجابة عنه',watched:'شوهد',locked:'هذا الجزء لم تشاهده بعد: شاهد الفيديو إلى هنا.',session:'انتهت الجلسة. أعد تسجيل الدخول.',nolog:'يجب أن تدخل بالرمز أولا.',empty:'لا توجد دروس متاحة الآن.'}};
+var UI={fr:{lessons:'Leçons',back:'Retour aux leçons',explain:'Explication',chk:'Ce que tu dois savoir répondre',watched:'vu',locked:"Cette partie n'est pas encore vue : regarde la vidéo jusqu'ici.",session:'Session expirée. Reconnecte-toi.',nolog:'Connecte-toi d\'abord avec ton e-mail et ton code.',empty:'Aucune leçon disponible pour le moment.',soon:'Les leçons de cette matière arrivent bientôt.'},
+        ar:{lessons:'الدروس',back:'رجوع إلى الدروس',explain:'الشرح',chk:'ما يجب أن تكون قادرا على الإجابة عنه',watched:'شوهد',locked:'هذا الجزء لم تشاهده بعد: شاهد الفيديو إلى هنا.',session:'انتهت الجلسة. أعد تسجيل الدخول.',nolog:'يجب أن تدخل بالرمز أولا.',empty:'لا توجد دروس متاحة الآن.',soon:'دروس هذه المادة قريباً.'}};
 var ui=(function(){try{return localStorage.getItem('s9_lang')||localStorage.getItem('lang')||'fr'}catch(e){return 'fr'}})();
 if(ui!=='ar'&&ui!=='fr') ui='fr';
 var S={lessons:[],prog:{},cur:null,maxSeen:0,savedAt:0,doc:null,docLang:null};
@@ -111,7 +111,7 @@ function paint(){
   if(pg){ var mapped=subjectFromPage(pg); if(mapped) sub=mapped; }
   var ls=S.lessons.filter(function(x){return (!sub||x.subject===sub)&&(!lvl||String(x.level).toLowerCase()===lvl.toLowerCase())});
   $('lsub').textContent=[lvl?('Niveau '+lvl):'', sub||''].filter(Boolean).join(' · ');
-  if(!ls.length){msg(UI[ui].empty); return}
+  if(!ls.length){msg(UI[ui].soon); return}
   ls.forEach(function(x){
     var p=pstate(x.id), d=document.createElement('div'); d.className='card'+(S.cur&&S.cur.id===x.id?' on':'');
     d.innerHTML='<div class="t">'+esc(x.title)+'</div>'+(p.completed?'<div class="st">★</div>':'')+'<div class="p">'+(p.pct?Math.round(p.pct)+'%':'')+'</div>';
