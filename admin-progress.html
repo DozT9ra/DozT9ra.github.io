@@ -69,6 +69,8 @@ tr:last-child td{border-bottom:0}
 <div class="card"><div class="hd"><h2>بطاقة التلميذ وولي الأمر</h2><span class="hint">اسم ولي الأمر الكامل، بريده، ورقم هاتفه. تظهر هنا فقط ولا يراها التلميذ.</span></div>
 <div id="pupils" class="mut" style="font-size:13.5px">جار التحميل…</div></div>
 
+<div class="card"><div class="hd"><h2>تقرير كل 15 يوما</h2><span class="hint">يُبنى من المشاهدة والتمارين والنجوم، ويُحفظ لكل فترة.</span><button id="repgen" class="savebtn" style="margin-inline-start:auto">تحديث الفترة</button></div>
+<div id="reps" class="mut" style="font-size:13.5px">جار التحميل…</div></div>
 <div class="card"><div class="hd"><h2>حسب الدرس</h2></div><div class="scroll"><table id="tbl"><thead><tr><th>التلميذ</th><th>الحالة</th><th>الدرس</th><th>نسبة المشاهدة</th><th>أكمل</th><th>النجوم</th><th>أفضل نتيجة</th></tr></thead><tbody></tbody></table></div>
 <div id="msg" class="msg" style="display:none"></div></div>
 </div>
@@ -182,6 +184,45 @@ tr:last-child td{border-bottom:0}
      }catch(e){ sb.textContent='تعذر'; sb.disabled=false }
    }
  });
+ async function loadReports(refresh){
+   var box=document.getElementById('reps');
+   if(refresh){ try{ await rpc('reports_refresh',{}) }catch(e){} }
+   var d=null;
+   try{ d=await rpc('reports_list',{}) }catch(e){}
+   var arr=Array.isArray(d)?d:[];
+   if(!arr.length){ box.textContent='لا تقارير بعد.'; return }
+   box.className='';
+   box.innerHTML=arr.map(function(p){
+     var m=p.metrics||{}, weak=(m.weak||[]);
+     var per = p.period_start? (p.period_start+' ← '+p.period_end) : 'لا فترة بعد';
+     var chips='<span class="tier">دروس '+(m.started||0)+'</span><span class="tier">مكتملة '+(m.completed||0)+'</span><span class="tier">تمارين '+(m.quiz_attempts||0)+'</span><span class="tier have">نجوم '+(m.stars_period||0)+'</span>';
+     var wk = weak.length? ('<div style="margin-top:6px;font-size:12.5px;color:#b45309">نقاط الضعف: '+weak.map(function(w){return '«'+w.lesson+'» ('+w.why+')'}).join(' · ')+'</div>') : '';
+     return '<div class="pup" data-acc="'+p.account_id+'">'
+       +'<div class="phead"><span class="pmail" dir="ltr">'+p.email+'</span><span class="mut" style="font-size:12px">'+per+'</span></div>'
+       +'<div style="font-size:13.5px;line-height:1.8">'+(p.summary||'—')+'</div>'
+       +'<div style="margin-top:6px">'+chips+'</div>'+wk
+       +'<div class="row2"><button class="savebtn rep-hist" data-acc="'+p.account_id+'">السجل ('+(p.periods||0)+')</button><span class="mut rep-out" style="font-size:12px"></span></div>'
+       +'<div class="rep-old mut" style="font-size:12.5px"></div>'
+       +'</div>';
+   }).join('');
+ }
+ document.addEventListener('click',async function(ev){
+   var h=ev.target.closest?ev.target.closest('.rep-hist'):null;
+   if(h){
+     var acc=h.getAttribute('data-acc'), box=h.closest('.pup').querySelector('.rep-old');
+     h.disabled=true;
+     try{
+       var d=await rpc('reports_history',{p_account:acc});
+       var arr=Array.isArray(d)?d:[];
+       box.innerHTML=arr.length? arr.map(function(r){return '<div style="padding:6px 0;border-top:1px dashed #eef2f8"><b dir="ltr">'+r.period_start+' ← '+r.period_end+'</b><br>'+(r.summary||'—')+'</div>'}).join('') : 'لا فترات سابقة.';
+     }catch(e){ box.textContent='تعذر التحميل.' }
+     h.disabled=false;
+     return;
+   }
+   var g=ev.target.closest?ev.target.closest('#repgen'):null;
+   if(g){ g.disabled=true; g.textContent='...'; await loadReports(true); g.disabled=false; g.textContent='تحديث الفترة'; }
+ });
  boot();
+ loadReports(true);
 })();
 </script></body></html>
