@@ -1,0 +1,215 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leçon · 9raSmart</title><link rel="icon" type="image/png" href="https://dozt9ra.github.io/3-owl192.png"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 40px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:14px;border-radius:0 0 20px 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.brand img{height:32px;width:32px;border-radius:8px;background:#fff;padding:2px}
+.langs{display:flex;gap:6px}
+.langs button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:13px;padding:5px 10px;border-radius:9px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--b);font-weight:700}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px}
+h1{font-size:19px;margin:16px 0 10px;color:var(--b)}
+.sub{font-size:13px;color:#6b7280;margin:0 0 10px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 10px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.card.on{border-color:var(--o);box-shadow:0 2px 10px rgba(223,113,2,.15)}
+.card .t{flex:1;font-size:15px;font-weight:600}
+.card .p{font-size:12px;color:#6b7280;white-space:nowrap}
+.card .st{font-size:13px;color:var(--o)}
+#player{display:none;margin:8px 0 0}
+#ptitle{font-size:17px;font-weight:700;color:var(--b);margin:6px 0 10px}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.lock{display:none;background:#fff4e5;border:1px solid #f0c48a;color:#8a5200;border-radius:10px;padding:8px 12px;font-size:13px;margin:8px 0 0}
+.ex{margin-top:14px;padding:14px 16px;background:#fffdf7;border:1px solid var(--bd);border-radius:14px;line-height:1.95;font-size:15.5px;color:#13203b}
+.ex[hidden]{display:none}
+.exhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+.exhead .tt{font-size:17px;font-weight:700;color:#0a3a8a}
+.extog{border:1px solid #c9d6ea;background:#eef4ff;color:#0a3a8a;font-family:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer}
+.ex h4{font-size:16px;font-weight:700;color:#0a3a8a;margin:16px 0 6px}
+.ex p{margin:0 0 9px}
+.ex .q{background:#f3f6fd;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:14.5px;color:#33415c}
+.ex .term{margin:0 0 7px}
+.ex .term b{color:#0b2a5b}
+.ex .ex-box{background:#f6f9f2;border:1px solid #d9e6cb;border-radius:10px;padding:10px 12px;margin:8px 0 12px}
+.ex .ex-box .bt{font-weight:700;color:#3c6b1e;margin:0 0 4px;font-size:14px}
+.ex .pos-box{background:#eef4ff;border-radius:10px;padding:10px 12px;margin:8px 0 12px}
+.ex .chk{margin:18px 0 0;padding-top:12px;border-top:1px dashed #d6dbe6}
+.ex .chk ul{margin:0;padding-inline-start:20px}
+.ex .chk li{margin:0 0 6px}
+.msg{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;font-size:14.5px}
+.msg a{color:var(--o);font-weight:700}
+[dir=rtl] .card .p{direction:rtl}
+</style></head>
+<body>
+<header><div class="top">
+  <a class="brand" href="level.html"><img src="https://dozt9ra.github.io/3-owl192.png" alt="">9raSmart</a>
+  <div class="langs" id="langs"></div>
+</div></header>
+<div class="wrap">
+  <div id="listwrap"><h1 id="lhead">Leçons</h1><div class="sub" id="lsub"></div><div id="list"></div></div>
+  <div id="player">
+    <div id="ptitle"></div>
+    <video id="vid" controls playsinline preload="metadata"></video>
+    <div class="lock" id="lockmsg">Cette partie n'est pas encore vue : regarde la vidéo jusqu'ici.</div>
+    <div class="ex" id="vnotes" hidden>
+      <div class="exhead"><span class="tt" id="extt"></span><button class="extog" id="extog" hidden></button></div>
+      <div id="exbody"></div>
+    </div>
+  </div>
+</div>
+<script>
+var SUPA='https://gcsopaaztaksghkaoqvm.supabase.co', KEY='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
+var UI={fr:{lessons:'Leçons',back:'Retour aux leçons',explain:'Explication',chk:'Ce que tu dois savoir répondre',watched:'vu',locked:"Cette partie n'est pas encore vue : regarde la vidéo jusqu'ici.",session:'Session expirée. Reconnecte-toi.',nolog:'Connecte-toi d\'abord avec ton e-mail et ton code.',empty:'Aucune leçon disponible pour le moment.'},
+        ar:{lessons:'الدروس',back:'رجوع إلى الدروس',explain:'الشرح',chk:'ما يجب أن تكون قادرا على الإجابة عنه',watched:'شوهد',locked:'هذا الجزء لم تشاهده بعد: شاهد الفيديو إلى هنا.',session:'انتهت الجلسة. أعد تسجيل الدخول.',nolog:'يجب أن تدخل بالرمز أولا.',empty:'لا توجد دروس متاحة الآن.'}};
+var ui=(function(){try{return localStorage.getItem('s9_lang')||localStorage.getItem('lang')||'fr'}catch(e){return 'fr'}})();
+if(ui!=='ar'&&ui!=='fr') ui='fr';
+var S={lessons:[],prog:{},cur:null,maxSeen:0,savedAt:0,doc:null,docLang:null};
+var vid=document.getElementById('vid'), lockmsg=document.getElementById('lockmsg');
+function tok(){try{var s=JSON.parse(localStorage.getItem('pay_session')||'null'); if(s&&s.token) return s.token; if(window.S9S&&window.S9S.active()) return window.S9S.active().token;}catch(e){} return null}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function $(i){return document.getElementById(i)}
+function applyUI(){
+  document.documentElement.lang=ui; document.documentElement.dir=(ui==='ar')?'rtl':'ltr';
+  $('lhead').textContent=UI[ui].lessons; $('lockmsg').textContent=UI[ui].locked;
+  $('extt').textContent=UI[ui].explain;
+  var l=$('langs'); l.innerHTML='';
+  ['fr','ar'].forEach(function(k){var b=document.createElement('button'); b.textContent=(k==='fr')?'Français':'العربية'; if(k===ui) b.className='on';
+    b.onclick=function(){ui=k; try{localStorage.setItem('s9_lang',k); localStorage.setItem('lang',k)}catch(e){}; applyUI(); paint(); if(S.cur) renderDoc()}; l.appendChild(b)});
+}
+function msg(html){$('list').innerHTML='<div class="msg">'+html+'</div>'}
+function pstate(id){return S.prog[id]||{}}
+function paint(){
+  var l=$('list'); l.innerHTML='';
+  var q=new URLSearchParams(location.search), sub=q.get('subject'), lvl=q.get('level');
+  var ls=S.lessons.filter(function(x){return (!sub||x.subject===sub)&&(!lvl||String(x.level).toLowerCase()===lvl.toLowerCase())});
+  $('lsub').textContent=[lvl?('Niveau '+lvl):'', sub||''].filter(Boolean).join(' · ');
+  if(!ls.length){msg(UI[ui].empty); return}
+  ls.forEach(function(x){
+    var p=pstate(x.id), d=document.createElement('div'); d.className='card'+(S.cur&&S.cur.id===x.id?' on':'');
+    d.innerHTML='<div class="t">'+esc(x.title)+'</div>'+(p.completed?'<div class="st">★</div>':'')+'<div class="p">'+(p.pct?Math.round(p.pct)+'%':'')+'</div>';
+    d.onclick=function(){openLesson(x,d)}; l.appendChild(d);
+  });
+}
+async function api(path,body){
+  var r=await fetch(SUPA+path,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify(body)});
+  return await r.json();
+}
+async function load(){
+  var t=tok(); if(!t){msg(esc(UI[ui].nolog)+' <a href="doroos.html">'+esc(UI[ui].back)+'</a>'); return}
+  var d=await api('/functions/v1/play',{token:t,lessons:1}).catch(function(){return null});
+  if(!d||!d.ok){
+    d=await fetch(SUPA+'/rest/v1/rpc/my_lessons',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Profile':'pay','Accept-Profile':'pay'},body:JSON.stringify({p_token:t})}).then(function(r){return r.json()}).catch(function(){return null});
+    if(!d||!d.ok){msg(d&&d.error==='no_session'?esc(UI[ui].session)+' <a href="doroos.html">'+esc(UI[ui].back)+'</a>':esc(UI[ui].empty)); return}
+    S.lessons=d.lessons||[];
+  } else { S.lessons=d.lessons||[] }
+  var st=await fetch(SUPA+'/rest/v1/rpc/lesson_state',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Profile':'pay','Accept-Profile':'pay'},body:JSON.stringify({p_token:t})}).then(function(r){return r.json()}).catch(function(){return null});
+  if(st&&st.ok){ (st.progress||[]).forEach(function(p){S.prog[p.lesson_id]=p}) }
+  paint();
+}
+async function openLesson(l,el){
+  Array.prototype.forEach.call(document.querySelectorAll('.card'),function(x){x.classList.remove('on')});
+  if(el) el.classList.add('on');
+  S.cur=l; S.maxSeen=pstate(l.id).completed?0:(pstate(l.id).position||0);
+  $('player').style.display='block'; $('ptitle').textContent=l.title||l.id;
+  $('vnotes').hidden=true; $('exbody').innerHTML=''; S.doc=null;
+  var t=tok(); if(!t) return;
+  var d=null;
+  for(var i=0;i<3;i++){ try{ d=await api('/functions/v1/play',{token:t,lesson_id:l.id}); break }catch(e){ await new Promise(function(r){setTimeout(r,500)}) } }
+  if(!d||!d.ok){ $('ptitle').textContent=(d&&d.error==='no_session')?UI[ui].session:'تعذر فتح الفيديو.'; return }
+  vid.src=d.url; vid.play().catch(function(){});
+  renderOldNotes(d.notes||'');
+  loadExplanation(l.id);
+  $('player').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function mdToHtml(md){
+  if(!md) return '';
+  var lines=String(md).split(/\r?\n/), out=[], inUl=false, meta='';
+  function inline(s){s=s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');s=s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');return s}
+  for(var i=0;i<lines.length;i++){
+    var ln=lines[i].replace(/\s+$/,'');
+    if(!ln.trim()){ if(inUl){out.push('</ul>');inUl=false} continue }
+    var h=ln.match(/^(#{1,6})\s+(.*)$/);
+    if(h){ if(inUl){out.push('</ul>');inUl=false} out.push((h[1].length===1?'<div class="tt">':'<h4>')+inline(h[2])+(h[1].length===1?'</div>':'</h4>')); continue }
+    if(/^\*\*المستوى:/.test(ln)){ if(inUl){out.push('</ul>');inUl=false} meta=ln; continue }
+    var li=ln.match(/^[-*]\s+(.*)$/);
+    if(li){ if(!inUl){out.push('<ul>');inUl=true} out.push('<li>'+inline(li[1])+'</li>'); continue }
+    if(inUl){out.push('</ul>');inUl=false}
+    out.push('<p>'+inline(ln)+'</p>');
+  }
+  if(inUl) out.push('</ul>');
+  return (meta?'<div class="q">'+inline(meta.replace(/\*\*/g,''))+'</div>':'')+out.join('\n');
+}
+function renderOldNotes(md){
+  if(!md) return;
+  var el=$('vnotes'); $('exbody').innerHTML=mdToHtml(md); $('extt').textContent=UI[ui].explain;
+  $('extog').hidden=true; el.hidden=false;
+}
+async function loadExplanation(id){
+  var t=tok(); if(!t) return;
+  var d=await fetch(SUPA+'/rest/v1/rpc/lesson_explanation',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Profile':'pay','Accept-Profile':'pay'},body:JSON.stringify({p_token:t,p_lesson_id:id})}).then(function(r){return r.json()}).catch(function(){return null});
+  if(!d||!d.ok||!d.doc) return;
+  S.doc=d.doc;
+  var vs=S.doc.variants||{};
+  var pref=null; try{pref=localStorage.getItem('s9_exp_lang')}catch(e){}
+  S.docLang=(pref&&vs[pref])?pref:(vs[S.doc.default]?S.doc.default:Object.keys(vs)[0]);
+  renderDoc();
+}
+function renderDoc(){
+  if(!S.doc) return;
+  var vs=S.doc.variants||{}, lang=S.docLang, v=vs[lang];
+  if(!v) return;
+  var both=!!(vs.fr&&vs.ar);
+  var tog=$('extog');
+  if(both){ tog.hidden=false; tog.textContent=(lang==='fr')?'العربية':'Français';
+    tog.onclick=function(){ S.docLang=(lang==='fr')?'ar':'fr'; try{localStorage.setItem('s9_exp_lang',S.docLang)}catch(e){}; renderDoc(); };
+  } else { tog.hidden=true }
+  var h='';
+  if(v.question) h+='<div class="q">'+esc(v.question)+'</div>';
+  (v.sections||[]).forEach(function(s){
+    if(s.title) h+='<h4>'+esc(s.title)+'</h4>';
+    (s.blocks||[]).forEach(function(b){
+      if(b.type==='term') h+='<p class="term"><b>'+esc(b.term||'')+'</b> : '+esc(b.text||'')+'</p>';
+      else if(b.type==='example') h+='<div class="ex-box">'+(b.title?'<div class="bt">'+esc(b.title)+'</div>':'')+'<div>'+esc(b.text||'')+'</div></div>';
+      else if(b.type==='position') h+='<div class="pos-box">'+(b.term?'<b>'+esc(b.term)+'</b> : ':'')+esc(b.text||'')+'</div>';
+      else h+='<p>'+esc(b.text||'')+'</p>';
+    });
+  });
+  var ck=v.checklist||[];
+  if(ck.length){ h+='<div class="chk"><h4>'+esc(UI[lang]?UI[lang].chk:UI[ui].chk)+'</h4><ul>'+ck.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>' }
+  var el=$('vnotes');
+  el.dir=(lang==='ar')?'rtl':'ltr'; el.style.textAlign=(lang==='ar')?'right':'left';
+  $('exbody').innerHTML=h; el.hidden=false;
+}
+vid.addEventListener('loadedmetadata',function(){
+  var p=S.cur?pstate(S.cur.id):null;
+  if(p&&!p.completed&&p.position>5&&p.position<vid.duration-5){ try{vid.currentTime=p.position}catch(e){} }
+});
+vid.addEventListener('timeupdate',function(){
+  if(!S.cur) return;
+  var p=pstate(S.cur.id);
+  if(!p.completed){
+    if(vid.currentTime>S.maxSeen+2){ try{vid.currentTime=S.maxSeen}catch(e){} lockmsg.style.display='block' }
+    else if(vid.currentTime>S.maxSeen){ S.maxSeen=vid.currentTime }
+  }
+  var t=Date.now();
+  if(t-S.savedAt>10000){ S.savedAt=t; save(false) }
+});
+vid.addEventListener('seeking',function(){
+  if(!S.cur) return;
+  var p=pstate(S.cur.id);
+  if(!p.completed&&vid.currentTime>S.maxSeen+2){ try{vid.currentTime=S.maxSeen}catch(e){} lockmsg.style.display='block' }
+});
+vid.addEventListener('pause',function(){save(false)});
+vid.addEventListener('ended',function(){save(true)});
+async function save(ended){
+  if(!S.cur) return; var t=tok(); if(!t) return;
+  var dur=Math.round(vid.duration||0); if(!dur) return;
+  var pos=ended?dur:Math.round(vid.currentTime||0);
+  var d=await fetch(SUPA+'/rest/v1/rpc/save_progress',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Profile':'pay','Accept-Profile':'pay'},body:JSON.stringify({p_token:t,p_lesson:S.cur.id,p_position:pos,p_duration:dur})}).then(function(r){return r.json()}).catch(function(){return null});
+  if(d&&d.ok){ S.prog[S.cur.id]=S.prog[S.cur.id]||{}; S.prog[S.cur.id].pct=d.pct; S.prog[S.cur.id].completed=d.completed; S.prog[S.cur.id].position=pos; paint() }
+}
+applyUI(); load();
+</script>
+</body></html>
