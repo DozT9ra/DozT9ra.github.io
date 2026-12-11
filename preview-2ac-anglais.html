@@ -71,6 +71,16 @@ a{color:var(--blue);text-decoration:none}
 .voc .ar{color:var(--ink);font-size:13px;margin-inline-start:auto}
 .lbl{font-weight:800;color:var(--navy);font-size:13px}
 .note{margin:18px 4px 0;font-size:12px;color:var(--muted);text-align:center}
+
+/* admin languages card (mirrors 6-admin .lvc / .lic) */
+.adm{margin-top:16px;background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 8px 22px rgba(11,42,107,.07)}
+.adm h3{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--navy)}
+.adm p.a-note{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.lvc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px;font-weight:700;font-size:14px}
+.lvc .lic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);flex:none}
+.lvc .lic svg{width:22px;height:22px}
+.lvc small{color:var(--muted);font-weight:500;font-size:12px}
 </style>
 </head>
 <body>
@@ -90,6 +100,18 @@ a{color:var(--blue);text-decoration:none}
         <div class="bar"><i></i></div>
       </div>
       <a class="start" href="#" id="goLevel">بدا التعلم ←</a>
+    </div>
+
+    <div class="adm">
+      <h3>مادة اللغات في لوحة الإدارة</h3>
+      <div class="lvgrid">
+        <div class="lvc">
+          <i class="lic" style="--c:#0d9488"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></i>
+          <span>اللغات</span>
+          <small><span class="a-u"></span> وحدات · <span class="a-s"></span> مرحلة</small>
+        </div>
+      </div>
+      <p class="a-note">نفس شكل باقي المواد في الإدارة: الأيقونة والاسم وسطر الإحصاء، بنفس ألوان 9raSmart.</p>
     </div>
   </section>
 
@@ -168,6 +190,8 @@ const totalStages = UNITS.reduce((n,u)=>n+(u.stages||[]).length,0);
 document.getElementById('uCount').textContent = UNITS.length;
 document.getElementById('sCount').textContent = totalStages;
 document.getElementById('sCount2').textContent = totalStages;
+document.querySelectorAll('.a-u').forEach(e=>e.textContent=UNITS.length);
+document.querySelectorAll('.a-s').forEach(e=>e.textContent=totalStages);
 document.getElementById('goLevel').addEventListener('click',e=>{e.preventDefault();show('s-level')});
 document.getElementById('back').addEventListener('click',e=>{e.preventDefault();show('s-lang')});
 function show(id){
