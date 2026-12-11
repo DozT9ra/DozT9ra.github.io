@@ -112,7 +112,7 @@ async function startExam(){
   var d=await rpc('exam_start',{p_token:t,p_paper:S.paper.paper_id});
   if(!d||!d.ok){ $('view').innerHTML='<div class="msg">'+(d&&d.error==='not_allowed'?'هذا الامتحان ليس في مستواك.':'تعذر فتح الامتحان.')+'</div>'; return }
   if(d.closed){ S.result=d.result; render(); return }
-  S.run=d.run_id; S.remaining=d.remaining; S.q=d; startTick(); render();
+  S.run=d.run_id; S.optsN={}; S.remaining=d.remaining; S.q=d; startTick(); render();
 }
 function startTick(){
   if(S.tick) clearInterval(S.tick);
@@ -139,9 +139,13 @@ function renderQ(){
     b.onclick=function(){ commit(d.index,null,ta.value,b) };
     box.appendChild(b);
   } else {
-    (d.options||[]).forEach(function(o,i){
-      var b=document.createElement('button'); b.className='opt'; b.textContent=o;
-      b.onclick=function(){ commit(d.index,i,null,b) };
+    var _opts=d.options||[];
+    if(!S.optsN) S.optsN={};
+    S.optsN[d.index]=_opts.length;
+    var _perm=permFor(S.run,d.index,_opts.length);
+    _perm.forEach(function(si){
+      var b=document.createElement('button'); b.className='opt'; b.textContent=_opts[si];
+      b.onclick=function(){ commit(d.index,si,null,b) };
       box.appendChild(b);
     });
   }
@@ -168,6 +172,11 @@ async function finishExam(){
   S.result=(d&&d.result)||null; S.q=null; render();
 }
 function fmtN(n){ n=Math.round(n*100)/100; return String(n).replace('.',',') }
+function sh32(s){var h=2166136261>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+function srng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296}}
+function permFor(run,idx,n){var p=[],i,j,t,r=srng(sh32(String(run)+':'+String(idx)));for(i=0;i<n;i++)p.push(i);for(i=n-1;i>0;i--){j=Math.floor(r()*(i+1));t=p[i];p[i]=p[j];p[j]=t}return p}
+function posOf(run,idx,n,stored){var p=permFor(run,idx,n),k=p.indexOf(stored);return k<0?null:k}
+
 function renderResult(){
   var v=$('view'),t=T[S.ui],r=S.result||{},p=S.paper||{};
   var corr=r.corrections||[];
@@ -196,7 +205,8 @@ function renderResult(){
     if((c.kind||'choice')==='text'){
       h+='<li class="txt">'+esc(t.q)+' '+c.idx+': '+esc(t.ans)+': «'+esc(c.text||'')+'» — '+esc(t.model)+': «'+esc(c.model||'')+'»</li>';
     } else {
-      h+='<li class="'+(c.ok?'ok':'no')+'">'+esc(t.q)+' '+c.idx+': '+(c.ok?'✔':'✘ ('+(c.correct!=null?(c.correct+1):'-')+')')+(c.model?(' — '+esc(c.model)):'')+'</li>';
+      var _n=(S.optsN&&S.optsN[c.idx])||0, _p=((_n&&S.run&&c.correct!=null)?posOf(S.run,c.idx,_n,c.correct):null);
+      h+='<li class="'+(c.ok?'ok':'no')+'">'+esc(t.q)+' '+c.idx+': '+(c.ok?'✔':('✘'+(_p!=null?' ('+(_p+1)+')':'')))+(c.model?(' — '+esc(c.model)):'')+'</li>';
     }
   });
   h+='</ul><div class="row">';
