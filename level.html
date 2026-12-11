@@ -83,7 +83,7 @@ footer{max-width:920px;margin:22px auto 0;padding:0 12px;font-size:12px;color:#9
    var box=document.getElementById('subs');
    box.innerHTML=pages.map(function(p){
      var ic=icon(p.name);
-     return '<a class="sbj" href="page.html?p='+encodeURIComponent(p.name)+'"><span class="ri" style="background:'+ic[1]+'">'+ic[0]+'</span><span class="t">'+clean(p.title||p.name)+'</span><span class="m">'+(lvl||'')+'</span></a>';
+     return '<a class="sbj" href="lesson.html?p='+encodeURIComponent(p.name)+'&level='+encodeURIComponent(String(lk).replace('level_',''))+'"><span class="ri" style="background:'+ic[1]+'">'+ic[0]+'</span><span class="t">'+clean(p.title||p.name)+'</span><span class="m">'+(lvl||'')+'</span></a>';
    }).join('');
    if(books.length){
      document.getElementById('bkTitle').style.display='block';

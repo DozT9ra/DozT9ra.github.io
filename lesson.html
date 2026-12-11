@@ -91,6 +91,8 @@ if(ui!=='ar'&&ui!=='fr') ui='fr';
 var S={lessons:[],prog:{},cur:null,maxSeen:0,savedAt:0,doc:null,docLang:null};
 var vid=document.getElementById('vid'), lockmsg=document.getElementById('lockmsg');
 function tok(){try{var s=JSON.parse(localStorage.getItem('pay_session')||'null'); if(s&&s.token) return s.token; if(window.S9S&&window.S9S.active()) return window.S9S.active().token;}catch(e){} return null}
+var P2S={'hist':'التاريخ والجغرافيا','fr':'français','math':'math','phys':'physique','svt':'svt','en':'الإنجليزية (anglais)','ar':'العربية','isl':'التربية الإسلامية','ict':'المعلوميات','philo':'philosophie','eco':'économie','compta':'comptabilité','si':'sciences de l\'ingénierie','geo':'التاريخ والجغرافيا'};
+function subjectFromPage(name){ var base=String(name||'').replace(/\.html$/i,''); var parts=base.split('-'); var last=(parts[parts.length-1]||'').toLowerCase(); return P2S[last]||null }
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function $(i){return document.getElementById(i)}
 function applyUI(){
@@ -105,7 +107,8 @@ function msg(html){$('list').innerHTML='<div class="msg">'+html+'</div>'}
 function pstate(id){return S.prog[id]||{}}
 function paint(){
   var l=$('list'); l.innerHTML='';
-  var q=new URLSearchParams(location.search), sub=q.get('subject'), lvl=q.get('level');
+  var q=new URLSearchParams(location.search), sub=q.get('subject'), lvl=q.get('level'), pg=q.get('p');
+  if(pg){ var mapped=subjectFromPage(pg); if(mapped) sub=mapped; }
   var ls=S.lessons.filter(function(x){return (!sub||x.subject===sub)&&(!lvl||String(x.level).toLowerCase()===lvl.toLowerCase())});
   $('lsub').textContent=[lvl?('Niveau '+lvl):'', sub||''].filter(Boolean).join(' · ');
   if(!ls.length){msg(UI[ui].empty); return}
