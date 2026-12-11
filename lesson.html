@@ -75,6 +75,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
     <div id="ptitle"></div>
     <video id="vid" controls playsinline preload="metadata"></video>
     <div class="lock" id="lockmsg">Cette partie n'est pas encore vue : regarde la vidéo jusqu'ici.</div>
+    <div class="lock" id="novid" hidden>الفيديو قادم قريبا. الدرس المكتوب أسفله متاح الآن.</div>
     <div class="ex" id="vnotes" hidden>
       <div class="exhead"><span class="tt" id="extt"></span><button class="extog" id="extog" hidden></button></div>
       <div id="exbody"></div>
@@ -139,7 +140,7 @@ async function openLesson(l,el){
   if(el) el.classList.add('on');
   S.cur=l; S.maxSeen=pstate(l.id).completed?0:(pstate(l.id).position||0);
   $('player').style.display='block'; $('ptitle').textContent=l.title||l.id;
-  $('vnotes').hidden=true; $('exbody').innerHTML=''; S.doc=null;
+  $('vnotes').hidden=true; $('exbody').innerHTML=''; S.doc=null; $('novid').hidden=true;
   var t=tok(); if(!t) return;
   var d=null;
   for(var i=0;i<3;i++){ try{ d=await api('/functions/v1/play',{token:t,lesson_id:l.id}); break }catch(e){ await new Promise(function(r){setTimeout(r,500)}) } }
@@ -147,8 +148,7 @@ async function openLesson(l,el){
   if(!d||!d.ok){
     if(d&&d.error==='no_session'){ $('ptitle').textContent=UI[ui].session; return }
     novid=true;
-    $('vnotes').hidden=false;
-    $('vnotes').textContent='الفيديو قادم قريبا. الدرس المكتوب أسفله متاح الآن.';
+    $('novid').hidden=false;
   }
   if(!novid){ vid.src=d.url; vid.play().catch(function(){}); renderOldNotes(d.notes||''); }
   loadExplanation(l.id);
