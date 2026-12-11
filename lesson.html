@@ -41,6 +41,27 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 .msg{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;font-size:14.5px}
 .msg a{color:var(--o);font-weight:700}
 [dir=rtl] .card .p{direction:rtl}
+.qz{margin-top:14px;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px 16px}
+.qz .qh{font-size:16px;font-weight:700;color:var(--b);margin:0 0 10px}
+.tiers{display:flex;gap:8px;flex-wrap:wrap}
+.tier{flex:1;min-width:96px;border:1px solid #c9d6ea;background:#f4f7fd;color:#0a3a8a;font-family:inherit;font-size:14px;font-weight:700;padding:10px 8px;border-radius:12px;cursor:pointer;line-height:1.35}
+.tier.gold{background:#fff6e0;border-color:var(--o);color:#8a5200}
+.tier:disabled{opacity:.55;cursor:not-allowed}
+.qbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#4b5b78;margin:0 0 10px}
+.qbar .tm{font-weight:700;color:var(--b)}
+.qbar .tm.warn{color:#c2410c}
+.qp{font-size:16px;font-weight:700;margin:0 0 12px;line-height:1.6}
+.opt{display:block;width:100%;text-align:inherit;border:1px solid #d5dded;background:#fbfcff;color:#13203b;font-family:inherit;font-size:15px;padding:11px 13px;border-radius:11px;margin:0 0 9px;cursor:pointer;line-height:1.6}
+.opt:active{background:#eef4ff}
+.opt.picked{border-color:var(--b)}
+.qmsg{background:#f3f6fd;border-radius:10px;padding:10px 12px;font-size:14px;color:#33415c;margin:0 0 10px}
+.qres{margin-top:6px}
+.qres .sc{font-size:20px;font-weight:700;color:var(--b);margin:0 0 6px}
+.qres .bad{color:#b91c1c}
+.qres .good{color:#1c9a4a}
+.corr{margin:10px 0 0;padding:0;list-style:none}
+.corr li{font-size:13.5px;padding:8px 10px;border-radius:9px;margin:0 0 6px;background:#fdf1f1;color:#7f1d1d}
+.corr li.ok{background:#eefaf0;color:#14532d}
 </style></head>
 <body>
 <header><div class="top">
@@ -57,6 +78,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
       <div class="exhead"><span class="tt" id="extt"></span><button class="extog" id="extog" hidden></button></div>
       <div id="exbody"></div>
     </div>
+    <div class="qz" id="quiz" hidden></div>
   </div>
 </div>
 <script>
@@ -121,6 +143,7 @@ async function openLesson(l,el){
   vid.src=d.url; vid.play().catch(function(){});
   renderOldNotes(d.notes||'');
   loadExplanation(l.id);
+  renderQuiz();
   $('player').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function mdToHtml(md){
@@ -181,6 +204,100 @@ function renderDoc(){
   var el=$('vnotes');
   el.dir=(lang==='ar')?'rtl':'ltr'; el.style.textAlign=(lang==='ar')?'right':'left';
   $('exbody').innerHTML=h; el.hidden=false;
+}
+var TIERS=[['easy','سهل'],['medium','متوسط'],['hard','صعب']];
+var Q={run:null,total:20,index:null,remaining:0,tick:null,open:false,done:false};
+function fmt(s){s=Math.max(0,s|0); var m=Math.floor(s/60), r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r}
+function rpcQuiz(fn,body){return fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Profile':'pay','Accept-Profile':'pay'},body:JSON.stringify(body)}).then(function(r){return r.json()}).catch(function(){return {ok:false,error:'net'}})}
+function stopTick(){ if(Q.tick){clearInterval(Q.tick); Q.tick=null} }
+function startTick(){
+  stopTick();
+  Q.tick=setInterval(function(){
+    if(!Q.open) return stopTick();
+    Q.remaining--;
+    var t=document.getElementById('qtm');
+    if(t){ t.textContent=fmt(Q.remaining); if(Q.remaining<=60) t.className='tm warn' }
+    if(Q.remaining<=0){ stopTick(); Q.open=false; expire(); }
+  },1000);
+}
+async function expire(){
+  var t=tok(); if(!t) return;
+  var d=await rpcQuiz('quiz_start',{p_token:t,p_lesson:S.cur.id,p_tier:S.qTier});
+  if(d&&d.closed) showResult(d.result);
+  else { var q=$('quiz'); if(q) q.innerHTML='<div class="qmsg">انتهى الوقت.</div>'; renderQuiz(true) }
+}
+function renderQuiz(keep){
+  var el=$('quiz'); if(!el) return;
+  if(!S.cur){ el.hidden=true; return }
+  el.hidden=false;
+  if(keep) return;
+  var st=S.prog[S.cur.id]||{}, stars=st.stars||{};
+  var h='<div class="qh">تمارين الدرس</div><div class="tiers">';
+  TIERS.forEach(function(t){
+    var gold=stars[t[0]]?' gold':'';
+    h+='<button class="tier'+gold+'" data-tier="'+t[0]+'">'+t[1]+' · 14/20</button>';
+  });
+  h+='</div>';
+  el.innerHTML=h;
+  Array.prototype.forEach.call(el.querySelectorAll('.tier'),function(b){ b.onclick=function(){ startTier(b.getAttribute('data-tier')) } });
+}
+async function startTier(tier){
+  var t=tok(); if(!t) return;
+  S.qTier=tier; var el=$('quiz');
+  el.innerHTML='<div class="qmsg">جار التحميل…</div>';
+  var d=await rpcQuiz('quiz_start',{p_token:t,p_lesson:S.cur.id,p_tier:tier});
+  if(!d||!d.ok){
+    if(d&&d.error==='gate'){
+      el.innerHTML='<div class="qmsg">لم تنجح في هذه المرحلة. شاهد الفيديو من جديد واقرأ الشرح قبل أن تعيد المحاولة. المرحلة تبقى مغلقة حتى تعود إلى الدرس.</div><div class="tiers"><button class="tier" id="qback">رجوع</button></div>';
+      $('qback').onclick=function(){ renderQuiz() };
+    } else if(d&&d.closed){ showResult(d.result) }
+    else { el.innerHTML='<div class="qmsg">تعذر فتح التمرين. أعد المحاولة.</div>' }
+    return;
+  }
+  Q.run=d.run_id; Q.total=d.total; Q.index=d.index; Q.remaining=d.remaining; Q.open=true; Q.done=false;
+  paintQ(d);
+  startTick();
+}
+function paintQ(d){
+  var el=$('quiz');
+  var n=(d.answered!=null?d.answered:(Q.index-1));
+  var h='<div class="qbar"><span>السؤال '+(d.index)+' من '+Q.total+'</span><span class="tm'+(Q.remaining<=60?' warn':'')+'" id="qtm">'+fmt(Q.remaining)+'</span></div>';
+  h+='<div class="qp">'+esc(d.prompt||'')+'</div><div id="qopts"></div>';
+  el.innerHTML=h;
+  var opts=Array.isArray(d.options)?d.options:[];
+  var box=$('qopts');
+  opts.forEach(function(o,i){
+    var b=document.createElement('button'); b.className='opt'; b.textContent=o;
+    b.onclick=function(){ pick(d.index,i,b) };
+    box.appendChild(b);
+  });
+}
+async function pick(idx,choice,btn){
+  if(!Q.open) return;
+  Q.open=false;
+  var t=tok(); if(!t) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(x){x.disabled=true});
+  btn.classList.add('picked');
+  var d=await rpcQuiz('quiz_answer',{p_token:t,p_run:Q.run,p_idx:idx,p_choice:choice});
+  if(!d||!d.ok){ stopTick(); $('quiz').innerHTML='<div class="qmsg">تعذر حفظ الجواب. أعد تحميل الصفحة، سيكمل التمرين من نفس السؤال.</div>'; return }
+  if(d.closed){ stopTick(); Q.open=false; showResult(d.result); return }
+  Q.index=d.index; Q.remaining=d.remaining; Q.open=true;
+  paintQ(d);
+}
+function showResult(res){
+  stopTick(); Q.open=false; Q.done=true;
+  var el=$('quiz');
+  var pct=res.total?Math.round(res.score*100/res.total):0;
+  var h='<div class="qh">النتيجة</div><div class="qres"><div class="sc">'+res.score+' / '+res.total+' ('+pct+'%)</div>';
+  if(res.passed){ h+='<div class="good">نجحت. المرحلة مفتوحة ونجمتك محفوظة.</div>' }
+  else { h+='<div class="bad">لم تنجح. شاهد الفيديو من جديد واقرأ الشرح، ثم أعد المحاولة.</div>' }
+  h+='<ul class="corr">';
+  (res.corrections||[]).forEach(function(c){
+    h+='<li class="'+(c.ok?'ok':'')+'">سؤال '+c.idx+' : '+(c.ok?'صحيح':'جوابك خطأ، الصحيح هو الخيار '+(c.correct+1))+';</li>';
+  });
+  h+='</ul><div class="tiers"><button class="tier" id="qagain">رجوع إلى المراحل</button></div></div>';
+  el.innerHTML=h;
+  $('qagain').onclick=function(){ Q.run=null; renderQuiz() };
 }
 vid.addEventListener('loadedmetadata',function(){
   var p=S.cur?pstate(S.cur.id):null;
