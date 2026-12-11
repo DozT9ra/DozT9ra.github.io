@@ -102,7 +102,7 @@ footer{max-width:920px;margin:22px auto 0;padding:0 12px;font-size:12px;color:#9
    var box=document.getElementById('subs');
    box.innerHTML=pages.map(function(p){
      var ic=icon(p.name);
-     var tk=nameTok(p.name), soon=(gotLessons && tk && !hasSub[tk]);
+     var tk=nameTok(p.name), soon=false;
      var isPg=(String(lk)==='languages');
      if(isPg) soon=false;
      var href=isPg?('page.html?p='+encodeURIComponent(p.name)):('lesson.html?p='+encodeURIComponent(p.name)+'&level='+encodeURIComponent(String(lk).replace('level_','')));
