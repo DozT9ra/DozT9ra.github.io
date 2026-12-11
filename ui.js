@@ -256,3 +256,4 @@ if(d.readyState=="loading")d.addEventListener("DOMContentLoaded",function(){setT
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+;(function(){try{var s=document.createElement("style");s.textContent=".top .brand{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:3px 4px 3px 12px;color:#0b2a6b;text-decoration:none;font-weight:800}.top .brand img{height:30px;width:30px;border-radius:50%;background:transparent;padding:0}";document.head.appendChild(s)}catch(e){}})();
