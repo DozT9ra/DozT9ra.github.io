@@ -43,6 +43,7 @@ h1{font-size:20px;max-width:900px;margin:14px auto 2px;padding:0 14px}
 textarea.ans{width:100%;margin-top:10px;border:1px solid var(--bd);border-radius:12px;padding:12px;font-family:inherit;font-size:14.5px;line-height:1.8;resize:vertical}
 .res{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px}
 .sc{font-size:22px;font-weight:700;color:var(--b)}
+.res .sub2{font-size:15px;opacity:.85;margin:4px 0 6px}
 .corr{list-style:none;margin:12px 0 0;padding:0}
 .corr li{background:#f7f9fc;border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:13.5px}
 .corr li.ok{background:#eefaf0;color:#14532d}
@@ -64,8 +65,8 @@ textarea.ans{width:100%;margin-top:10px;border:1px solid var(--bd);border-radius
 var SUPA='https://gcsopaaztaksghkaoqvm.supabase.co', KEY='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
 var S={papers:[],subject:null,paper:null,run:null,ui:'ar',q:null,remaining:0,tick:null,result:null};
 var T={
- ar:{h:'الامتحانات الجهوية الموحدة',s:'مواضيع حقيقية مع التصحيح، تُنجز في الوقت المحدد ثم يُفتح التصحيح.',nolog:'يجب أن تدخل بالرمز أولا.',none:'لا توجد امتحانات في مستواك بعد.',papers:'امتحان',start:'ابدأ الامتحان',open:'عرض الموضوع (PDF)',corr:'عرض التصحيح الرسمي',q:'السؤال',of:'من',next:'تأكيد الجواب والمتابعة',finish:'أنهِ الامتحان',right:'الأجوبة الصحيحة',pointsNote:'هذا عدد الأجوبة الصحيحة من أسئلة الاختيار. النقطة الرسمية للامتحان من 20، وتُحتسب من شبكة التنقيط في التصحيح المرجعي لكل سؤال.',dur:'المدة',min:'دقيقة',coef:'المعامل',pts:'النقطة',back:'رجوع',lock:'لا يمكن تغيير الجواب بعد تأكيده.',ans:'جوابك',model:'التصحيح المرجعي'},
- fr:{h:'Examens régionaux unifiés',s:'Sujets réels avec correction, à faire dans le temps imparti puis correction.',nolog:"Connecte-toi d'abord avec ton code.",none:'Aucun examen pour ton niveau pour le moment.',papers:'examen(s)',start:"Commencer l'examen",open:'Voir le sujet (PDF)',corr:'Voir la correction officielle',q:'Question',of:'sur',next:'Confirmer et continuer',finish:"Terminer l'examen",right:'Réponses justes',pointsNote:"Nombre de réponses justes parmi les questions à choix. La note officielle est sur 20, calculée à partir du barème de la correction.",dur:'Durée',min:'min',coef:'Coef.',pts:'Note',back:'Retour',lock:'La réponse est verrouillée après confirmation.',ans:'Ta réponse',model:'Réponse attendue'}};
+ ar:{h:'الامتحانات الجهوية الموحدة',s:'مواضيع حقيقية مع التصحيح، تُنجز في الوقت المحدد ثم يُفتح التصحيح.',nolog:'يجب أن تدخل بالرمز أولا.',none:'لا توجد امتحانات في مستواك بعد.',papers:'امتحان',start:'ابدأ الامتحان',open:'عرض الموضوع (PDF)',corr:'عرض التصحيح الرسمي',q:'السؤال',of:'من',next:'تأكيد الجواب والمتابعة',finish:'أنهِ الامتحان',right:'الأجوبة الصحيحة',note:'النقطة',noteFull:'النقطة محسوبة من سلّم التنقيط في الموضوع (20 نقطة).',notePart:'النقطة محسوبة من سلّم التنقيط على الأسئلة الموضوعية فقط ({a} من {t} نقطة). الأسئلة المكتوبة تُصحَّح مقابل التصحيح المرجعي أدناه ولا تُحتسب في النقطة.',dur:'المدة',min:'دقيقة',coef:'المعامل',pts:'النقطة',back:'رجوع',lock:'لا يمكن تغيير الجواب بعد تأكيده.',ans:'جوابك',model:'التصحيح المرجعي'},
+ fr:{h:'Examens régionaux unifiés',s:'Sujets réels avec correction, à faire dans le temps imparti puis correction.',nolog:"Connecte-toi d'abord avec ton code.",none:'Aucun examen pour ton niveau pour le moment.',papers:'examen(s)',start:"Commencer l'examen",open:'Voir le sujet (PDF)',corr:'Voir la correction officielle',q:'Question',of:'sur',next:'Confirmer et continuer',finish:"Terminer l'examen",right:'Réponses justes',note:'Note',noteFull:'Note calculée à partir du barème du sujet (sur 20).',notePart:"Note calculée sur le barème des questions à choix seulement ({a} sur {t} points). Les questions rédigées sont corrigées ci-dessous d'après la correction officielle et ne sont pas comptées dans la note.",dur:'Durée',min:'min',coef:'Coef.',pts:'Note',back:'Retour',lock:'La réponse est verrouillée après confirmation.',ans:'Ta réponse',model:'Réponse attendue'}};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function tok(){try{var s=JSON.parse(localStorage.getItem('pay_session')||'null');return s&&s.token?s.token:null}catch(e){return null}}
@@ -166,11 +167,28 @@ async function finishExam(){
   var d=await rpc('exam_finish',{p_token:t,p_run:S.run});
   S.result=(d&&d.result)||null; S.q=null; render();
 }
+function fmtN(n){ n=Math.round(n*100)/100; return String(n).replace('.',',') }
 function renderResult(){
   var v=$('view'),t=T[S.ui],r=S.result||{},p=S.paper||{};
   var corr=r.corrections||[];
-  var h='<div class="res"><div class="sc">'+esc(t.right)+': '+(r.score!=null?r.score:'-')+' '+esc(t.of)+' '+(r.total!=null?r.total:'-')+'</div>';
-  h+='<p class="note">'+esc(t.pointsNote)+'</p>';
+  var pts=(p.pts||[]), maxPts=(p.points!=null?+p.points:20), autoPts=(p.auto_pts!=null?+p.auto_pts:null);
+  var earned=0, okCount=0, choiceCount=0;
+  corr.forEach(function(c){
+    if((c.kind||'choice')!=='choice') return;
+    choiceCount++;
+    if(c.ok){ okCount++; if(pts[c.idx-1]!=null) earned+=+pts[c.idx-1]; }
+  });
+  if(!choiceCount && r.total!=null){ choiceCount=+r.total; okCount=(r.score!=null?+r.score:0) }
+  var h='';
+  if(pts.length){
+    h+='<div class="res"><div class="sc">'+esc(t.note)+': '+fmtN(earned)+' '+esc(t.of)+' '+fmtN(maxPts)+'</div>';
+    h+='<div class="sub2">'+esc(t.right)+': '+okCount+' '+esc(t.of)+' '+choiceCount+'</div>';
+    var partNote=(autoPts!=null && autoPts<maxPts);
+    h+='<p class="note">'+esc(partNote?t.notePart.replace('{a}',fmtN(autoPts)).replace('{t}',fmtN(maxPts)):t.noteFull)+'</p>';
+  } else {
+    h+='<div class="res"><div class="sc">'+esc(t.right)+': '+okCount+' '+esc(t.of)+' '+choiceCount+'</div>';
+    h+='<p class="note">'+esc(t.noteFull)+'</p>';
+  }
   h+='<div class="meta"><span class="pill reg">'+esc(p.session||'')+' '+esc(p.annee||'')+'</span><span class="pill">'+esc(p.academie||'')+'</span></div>';
   h+='<ul class="corr">';
   corr.forEach(function(c){
