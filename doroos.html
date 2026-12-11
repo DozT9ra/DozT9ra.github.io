@@ -288,18 +288,18 @@ document.addEventListener('click',async function(e){
   }
   var LB={ar:['العربية','Arabe'],fr:['الفرنسية','Français'],en:['الإنجليزية','Anglais'],math:['الرياضيات','Maths'],ma:['الرياضيات','Maths'],svt:['علوم الحياة والأرض','SVT'],sc:['علوم الحياة والأرض','SVT'],phys:['الفيزياء والكيمياء','Physique'],pc:['الفيزياء والكيمياء','Physique'],isl:['التربية الإسلامية','Éducation islamique'],is:['التربية الإسلامية','Éducation islamique'],hist:['الاجتماعيات','Histoire-Géo'],geo:['الجغرافيا','Géographie'],civ:['التربية على المواطنة','Éducation à la citoyenneté'],ict:['المعلوميات','Informatique'],philo:['الفلسفة','Philosophie']};
   function labelOf(k){var v=LB[String(k||'').toLowerCase()];return v?v[L2()==='ar'?0:1]:k}
-  var LVSEQ=['cp','ce1','ce2','ce3','ce4','ce5','ce6','1ac','2ac','3ac','tc','1bac','2bac'];
-  var LVLAB={ar:{cp:'الأولى ابتدائي',ce1:'الثانية ابتدائي',ce2:'الثالثة ابتدائي',ce3:'الرابعة ابتدائي',ce4:'الخامسة ابتدائي',ce5:'السادسة ابتدائي',ce6:'السادسة ابتدائي','1ac':'الأولى إعدادي','2ac':'الثانية إعدادي','3ac':'الثالثة إعدادي',tc:'الجذع المشترك','1bac':'الأولى باكالوريا','2bac':'الثانية باكالوريا'},fr:{cp:'1re primaire',ce1:'2e primaire',ce2:'3e primaire',ce3:'4e primaire',ce4:'5e primaire',ce5:'6e primaire',ce6:'6e primaire','1ac':'1re collège','2ac':'2e collège','3ac':'3e collège',tc:'Tronc commun','1bac':'1re bac','2bac':'2e bac'}};
+  var LVSEQ=['cp','ce1','ce2','ce3','cm1','cm2','1ac','2ac','3ac','tc','1bac','2bac'];
+  var LVLAB={ar:{cp:'الأولى ابتدائي',ce1:'الثانية ابتدائي',ce2:'الثالثة ابتدائي',ce3:'الرابعة ابتدائي',cm1:'الخامسة ابتدائي',cm2:'السادسة ابتدائي','1ac':'الأولى إعدادي','2ac':'الثانية إعدادي','3ac':'الثالثة إعدادي',tc:'الجذع المشترك','1bac':'الأولى باكالوريا','2bac':'الثانية باكالوريا'},fr:{cp:'1re primaire',ce1:'2e primaire',ce2:'3e primaire',ce3:'4e primaire',cm1:'5e primaire',cm2:'6e primaire','1ac':'1re collège','2ac':'2e collège','3ac':'3e collège',tc:'Tronc commun','1bac':'1re bac','2bac':'2e bac'}};
   function levelOf(p){
     var n=String(p.name||'').toLowerCase();
-    var m=n.match(/(?:^|[-_])(cp|ce[1-6]|1ac|2ac|3ac|tc|1bac|2bac)(?:[-_.]|$)/);
+    var m=n.match(/(?:^|[-_])(cp|ce[1-3]|cm[12]|1ac|2ac|3ac|tc|1bac|2bac)(?:[-_.]|$)/);
     if(m)return m[1];
     var t=String(p.title||'');
-    var M=[[/الجذع\s+المشترك/,'tc'],[/الأولى\s+باك/,'1bac'],[/الثانية\s+باك/,'2bac'],[/الأولى\s+إعدادي/,'1ac'],[/الثانية\s+إعدادي/,'2ac'],[/الثالثة\s+إعدادي/,'3ac'],[/الأولى\s+ابتدائي/,'cp'],[/الثانية\s+ابتدائي/,'ce1'],[/الثالثة\s+ابتدائي/,'ce2'],[/الرابعة\s+ابتدائي/,'ce3'],[/الخامسة\s+ابتدائي/,'ce4'],[/السادسة\s+ابتدائي/,'ce5'],[/1re\s*(année\s*)?coll/i,'1ac'],[/2e\s*(année\s*)?coll/i,'2ac'],[/3e\s*(année\s*)?coll/i,'3ac'],[/tronc\s*commun/i,'tc'],[/1re\s*bac/i,'1bac'],[/2e\s*bac/i,'2bac']];
+    var M=[[/الجذع\s+المشترك/,'tc'],[/الأولى\s+باك/,'1bac'],[/الثانية\s+باك/,'2bac'],[/الأولى\s+إعدادي/,'1ac'],[/الثانية\s+إعدادي/,'2ac'],[/الثالثة\s+إعدادي/,'3ac'],[/الأولى\s+ابتدائي/,'cp'],[/الثانية\s+ابتدائي/,'ce1'],[/الثالثة\s+ابتدائي/,'ce2'],[/الرابعة\s+ابتدائي/,'ce3'],[/الخامسة\s+ابتدائي/,'cm1'],[/السادسة\s+ابتدائي/,'cm2'],[/الخامس\s+ابتدائي/,'cm1'],[/السادس\s+ابتدائي/,'cm2'],[/1re\s*(année\s*)?coll/i,'1ac'],[/2e\s*(année\s*)?coll/i,'2ac'],[/3e\s*(année\s*)?coll/i,'3ac'],[/tronc\s*commun/i,'tc'],[/1re\s*bac/i,'1bac'],[/2e\s*bac/i,'2bac']];
     for(var i=0;i<M.length;i++)if(M[i][0].test(t))return M[i][1];
     return '';
   }
-  function lvLabel(k){if(!k)return L2()==='ar'?'بدون مستوى':'Sans niveau';var m=LVLAB[L2()]||LVLAB.ar;return m[k]||k}
+  function lvLabel(k){if(!k)return L2()==='ar'?'بدون مستوى':'Sans niveau';var m=LVLAB[L2()]||LVLAB.ar;var kk=String(k).toLowerCase();return m[kk]||m[k]||k}
   function lvRank(k){var i=LVSEQ.indexOf(k);return i<0?99:i}
   function hide(id){var e=document.getElementById(id);if(e)e.style.display='none'}
   async function showTeacher(){
