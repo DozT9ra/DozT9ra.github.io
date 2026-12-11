@@ -250,6 +250,9 @@ async function startTier(tier){
     if(d&&d.error==='gate'){
       el.innerHTML='<div class="qmsg">لم تنجح في هذه المرحلة. شاهد الفيديو من جديد واقرأ الشرح قبل أن تعيد المحاولة. المرحلة تبقى مغلقة حتى تعود إلى الدرس.</div><div class="tiers"><button class="tier" id="qback">رجوع</button></div>';
       $('qback').onclick=function(){ renderQuiz() };
+    } else if(d&&d.error==='no_questions'){
+      el.innerHTML='<div class="qmsg">تمارين هذا الدرس ستضاف قريبا.</div><div class="tiers"><button class="tier" id="qback">رجوع</button></div>';
+      $('qback').onclick=function(){ renderQuiz() };
     } else if(d&&d.closed){ showResult(d.result) }
     else { el.innerHTML='<div class="qmsg">تعذر فتح التمرين. أعد المحاولة.</div>' }
     return;
