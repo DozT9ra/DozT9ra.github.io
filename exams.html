@@ -22,8 +22,8 @@ h1{font-size:20px;max-width:900px;margin:14px auto 2px;padding:0 14px}
 .sbj{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;cursor:pointer;text-align:center;transition:.15s}
 .sbj:hover{border-color:var(--o);transform:translateY(-1px)}
 .sbj .ic{font-size:24px;display:block;margin-bottom:4px}
-.sbj .n{font-weight:700;color:var(--b);font-size:14.5px}
-.sbj .c{font-size:12px;color:#6b7a90;margin-top:2px}
+.sbj .n{display:block;font-weight:700;color:var(--b);font-size:14.5px}
+.sbj .c{display:block;font-size:12px;color:#6b7a90;margin-top:2px}
 .paper{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:13px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
 .paper:hover{border-color:var(--o)}
 .paper .t{font-weight:700;font-size:15px;color:var(--b)}
@@ -66,8 +66,8 @@ h1{font-size:20px;max-width:900px;margin:14px auto 2px;padding:0 14px}
 var SUPA='https://gcsopaaztaksghkaoqvm.supabase.co', KEY='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
 var S={papers:null,levels:[],role:null,subject:null,paper:null,lang:'ar',ui:'fr',timer:null,left:0,corrOpen:false};
 var T={
- ar:{h:'الامتحانات الموحدة',s:'الامتحانات المحلية والجهوية، مع التصحيح المنفصل والوقت المحدد.',nolog:'يجب أن تدخل بالرمز أولا.',back:'رجوع',none:'لا توجد امتحانات في مستواك بعد.',papers:'امتحان',dur:'المدة',min:'دقيقة',pts:'النقطة',coef:'المعامل',start:'ابدأ الامتحان',pause:'إيقاف',resume:'متابعة',reset:'إعادة',corr:'أظهر التصحيح',corrask:'هل أنهيت الامتحان؟ سيظهر التصحيح بعده.',corrwarn:'التصحيح: لا تنظر إليه قبل أن تنهي الامتحان بنفسك.',end:'انتهى الوقت. أظهر التصحيح الآن.',local:'محلي',regional:'جهوي موحد',lang:'النسخة'},
- fr:{h:'Examens unifiés',s:'Examens locaux et régionaux, correction séparée et durée limitée.',nolog:"Connecte-toi d'abord avec ton code.",back:'Retour',none:'Aucun examen pour ton niveau pour le moment.',papers:'examen(s)',dur:'Durée',min:'min',pts:'Note',coef:'Coef.',start:"Commencer l'examen",pause:'Pause',resume:'Reprendre',reset:'Recommencer',corr:'Afficher la correction',corrask:"Tu as terminé l'examen ? La correction s'affichera ensuite.",corrwarn:'Correction : ne la regarde pas avant d\'avoir fini ton examen.',end:'Temps écoulé. Affiche la correction.',local:'Local',regional:'Régional',lang:'Version'}};
+ ar:{h:'الامتحانات الموحدة',s:'الامتحانات المحلية والجهوية، مع التصحيح المنفصل والوقت المحدد.',nolog:'يجب أن تدخل بالرمز أولا.',back:'رجوع',none:'لا توجد امتحانات في مستواك بعد.',papers:'امتحانات',dur:'المدة',min:'دقيقة',pts:'النقطة',coef:'المعامل',start:'ابدأ الامتحان',pause:'إيقاف',resume:'متابعة',reset:'إعادة',corr:'أظهر التصحيح',corrask:'هل أنهيت الامتحان؟ سيظهر التصحيح بعده.',corrwarn:'التصحيح: لا تنظر إليه قبل أن تنهي الامتحان بنفسك.',end:'انتهى الوقت. أظهر التصحيح الآن.',local:'محلي',regional:'جهوي موحد',lang:'النسخة'},
+ fr:{h:'Examens unifiés',s:'Examens locaux et régionaux, correction séparée et durée limitée.',nolog:"Connecte-toi d'abord avec ton code.",back:'Retour',none:'Aucun examen pour ton niveau pour le moment.',papers:'examens',dur:'Durée',min:'min',pts:'Note',coef:'Coef.',start:"Commencer l'examen",pause:'Pause',resume:'Reprendre',reset:'Recommencer',corr:'Afficher la correction',corrask:"Tu as terminé l'examen ? La correction s'affichera ensuite.",corrwarn:'Correction : ne la regarde pas avant d\'avoir fini ton examen.',end:'Temps écoulé. Affiche la correction.',local:'Local',regional:'Régional',lang:'Version'}};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function tok(){try{var s=JSON.parse(localStorage.getItem('pay_session')||'null');return s&&s.token?s.token:null}catch(e){return null}}
