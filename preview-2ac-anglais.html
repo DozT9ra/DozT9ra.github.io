@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2AC Anglais · aperçu des unités · 9raSmart</title>
+<link rel="icon" type="image/png" href="./t9-owl-orig.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1a56c4;--blue2:#2f6fe0;--navy:#0b2a6b;--yel:#fbbf24;--yel2:#f5a800;--ink:#13294f;--mut:#5b6b88;--bg:#f4f8ff;--line:#e1e9f7;--ok:#0f8f63;--okbg:#e9f9f1;--no:#c0392b;--nobg:#fdecea}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.6}
+body{padding-bottom:78px}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+.top{position:sticky;top:0;z-index:30;background:rgba(244,248,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tb{display:flex;align-items:center;gap:9px;padding:9px 0 6px}
+.tb img{width:30px;height:30px;object-fit:contain}
+.tb .b{font-weight:800;color:var(--navy);font-size:15px}
+.tb .sp{flex:1}
+.chip{background:#fff;border:1px solid #f3dc8a;color:#8a5a00;font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:999px}
+.chip2{background:#eaf1ff;border:1px solid #cfe0ff;color:var(--blue);font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:999px}
+.back{background:#fff;border:1px solid var(--line);color:var(--navy);font:inherit;font-weight:800;font-size:12px;border-radius:999px;padding:4px 11px;cursor:pointer}
+.ut{padding:2px 0 10px}
+.ut h1{margin:0;font-size:19px;line-height:1.35;color:var(--navy);font-weight:800}
+.ut .fr{margin:1px 0 0;font-size:12.5px;color:var(--mut)}
+.ut .ar{margin:1px 0 0;font-size:13px;color:var(--mut);direction:rtl;unicode-bidi:isolate;text-align:right}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 9px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px 9px;font-weight:800;font-size:12px;color:var(--navy);cursor:pointer;line-height:1.25}
+.tab small{font-size:10.5px;font-weight:600;color:var(--mut);direction:rtl;unicode-bidi:isolate}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab.on small{color:#cfe0ff}
+.tab .n{font-size:10px;opacity:.75}
+main{padding:14px 0 6px}
+.lead{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+.lead h2{margin:0;font-size:17px;color:var(--navy);font-weight:800}
+.lead .ar{font-size:13px;color:var(--mut);direction:rtl;unicode-bidi:isolate}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 20px rgba(26,86,196,.06);margin-bottom:11px}
+.card h3{margin:0 0 8px;font-size:14.5px;color:var(--navy);font-weight:800}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.vc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px;box-shadow:0 6px 16px rgba(26,86,196,.06);position:relative}
+.vc b{display:block;font-size:15.5px;color:var(--navy);line-height:1.3;padding-inline-end:26px}
+.vc .fr{display:block;font-size:12px;color:var(--mut)}
+.vc .ar{display:block;font-size:12.5px;color:#3c4d6b;direction:rtl;unicode-bidi:isolate;text-align:right}
+.spk{position:absolute;inset-inline-end:8px;top:8px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#f6faff;color:var(--blue);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.spk svg{width:14px;height:14px;fill:currentColor}
+.q{margin:0 0 10px}
+.q .qt{font-weight:700;font-size:14.5px;color:var(--ink);margin:0 0 8px}
+.opt{display:flex;align-items:center;gap:9px;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;margin-bottom:7px}
+.opt .k{flex:none;width:22px;height:22px;border-radius:7px;background:#eef3fc;color:var(--blue);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no .k{background:var(--no);color:#fff}
+.opt[disabled]{cursor:default}
+.script{background:#f8faff;border:1px dashed #cfe0ff;border-radius:14px;padding:10px 12px;font-size:13.5px;color:#2b3b57;margin:0 0 10px}
+.tog{background:#fff;border:1.5px solid #cfe0ff;color:var(--blue);font:inherit;font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 12px;cursor:pointer;margin-bottom:10px}
+.dlg{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.bub{max-width:86%;background:#f2f6ff;border:1px solid var(--line);border-radius:16px;padding:8px 12px;font-size:13.8px}
+.bub .sp{display:block;font-size:11px;font-weight:800;color:var(--blue);margin-bottom:1px}
+.bub.r{align-self:flex-end;background:#fff8e6;border-color:#f3dc8a}
+.bub.r .sp{color:#8a5a00}
+.txt{font-size:14.2px;line-height:1.85;color:#22314e;margin:0 0 12px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.ex span{background:#eef3fc;border:1px solid #dbe6fb;border-radius:10px;padding:4px 10px;font-size:13px;color:#22314e}
+.phr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.phr span{background:#fff8e6;border:1px solid #f3dc8a;border-radius:999px;padding:5px 11px;font-size:12.8px;color:#6b4700;font-weight:700}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.bar .cnt{font-size:12px;font-weight:800;color:var(--mut);min-width:44px;text-align:center}
+.nb{flex:1;border:0;border-radius:999px;padding:12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(180deg,var(--blue2),var(--blue));color:#fff;box-shadow:0 8px 18px rgba(26,86,196,.28)}
+.nb.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none;flex:0 0 auto;padding:12px 16px}
+.nb[disabled]{opacity:.4;box-shadow:none}
+.done{text-align:center;padding:18px 6px 6px}
+.done .big{margin:0 auto 4px;width:44px;height:44px}
+.done h3{margin:6px 0 4px;color:var(--navy);font-size:17px}
+.done p{margin:0;color:var(--mut);font-size:13.5px}
+/* index */
+.idx-h{display:flex;align-items:baseline;gap:8px;margin:2px 0 4px}
+.idx-h h2{margin:0;font-size:18px;color:var(--navy);font-weight:800}
+.idx-h .ar{font-size:13px;color:var(--mut);direction:rtl}
+.idx-p{margin:0 0 12px;color:var(--mut);font-size:13px}
+.uc{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 13px;margin-bottom:10px;cursor:pointer;box-shadow:0 8px 20px rgba(26,86,196,.06);font:inherit;color:inherit}
+.uc .num{flex:none;width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,#2f6fe0,#1a56c4);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(26,86,196,.25)}
+.uc .tx{flex:1;min-width:0}
+.uc .tx b{display:block;color:var(--navy);font-size:14.5px;line-height:1.35;unicode-bidi:isolate}
+.uc .tx .fr{display:block;color:var(--mut);font-size:12px}
+.uc .tx .ar{display:block;color:#3c4d6b;font-size:12.5px;direction:rtl;unicode-bidi:isolate;text-align:right}
+.uc .go{flex:none;color:var(--blue);font-weight:800;font-size:18px}
+.uc .meta{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="tb">
+    <img src="./t9-owl-orig.png" alt=""><span class="b">9raSmart</span>
+    <span class="sp"></span>
+    <button class="back" id="back" type="button" style="display:none">‹ Unités</button>
+    <span class="chip" id="c1"></span><span class="chip2" id="c2"></span>
+  </div>
+  <div class="ut" id="ut"><h1 id="tEn"></h1><p class="fr" id="tFr"></p><p class="ar" id="tAr"></p></div>
+  <div class="tabs" id="tabs"></div>
+</div></div>
+<main><div class="wrap" id="body"></div></main>
+<div class="bar" id="bar"><div class="in">
+  <button class="nb ghost" id="prev" type="button">‹</button>
+  <span class="cnt" id="cnt"></span>
+  <button class="nb" id="next" type="button"></button>
+</div></div>
+<script>
+var C = {"course":"anglais","level":"2AC","book":"English Spotlight 2 (Year 2 of Middle School)","cefr":"A1","units":[{"course":"anglais","level":"2AC","book":"English Spotlight 2 (Year 2 of Middle School)","unit":1,"unit_title_en":"I want to be a graphic designer!","unit_title_fr":"Je veux devenir graphiste","unit_title_ar":"أريد أن أصبح مصمم غرافيك","cefr":"A1","source":"Lesson structure, topics, functions, vocabulary and grammar: English Spotlight 2 Teacher's Guide (Contents pp. 14-18 and the Unit overview page) and Student Book unit pages. The listening scripts, video dialogues, reading texts and practice items in this file are ours, written at the book's level; no text from the book is reproduced.","objectives":["Identify and describe different jobs.","Understand, write and talk about job-related activities I like and don't like doing.","Understand, write and talk about job-related abilities (I am good at speaking English).","Participate in a summer-job interview and self-assess my interview skills.","Use creativity to think of business ideas that can help protect the environment."],"stages":[{"stage":"vocabulaire","stage_fr":"Vocabulaire","stage_ar":"المفردات","items":[{"en":"mechanic","fr":"mécanicien","ar":"ميكانيكي"},{"en":"graphic designer","fr":"graphiste","ar":"مصمم غرافيك"},{"en":"cashier","fr":"caissier","ar":"أمين صندوق"},{"en":"computer programmer","fr":"programmeur informatique","ar":"مبرمج"},{"en":"hair stylist","fr":"coiffeur","ar":"مصفف شعر"},{"en":"nurse","fr":"infirmier","ar":"ممرض"},{"en":"chef","fr":"chef cuisinier","ar":"طباخ"},{"en":"to do research","fr":"faire des recherches","ar":"إجراء بحث"},{"en":"to work outdoors","fr":"travailler en plein air","ar":"العمل في الهواء الطلق"},{"en":"to take care of","fr":"s'occuper de","ar":"يعتني بـ"},{"en":"friendly","fr":"sympathique","ar":"ودود"},{"en":"responsible","fr":"responsable","ar":"مسؤول"}]},{"stage":"ecoute","stage_fr":"Écoute","stage_ar":"الاستماع","items":[{"audio_text":"My name is Salma. I am a nurse. I work in a hospital in Rabat. I give medicine to patients and I talk to people all day. I love helping people, but I don't like working at night.","question":"Where does Salma work?","options":["In a restaurant","In a hospital","In a salon"],"answer_index":1},{"audio_text":"My brother is a mechanic. He works in a car repair shop. He fixes cars and he often works outdoors. He is good at fixing engines.","question":"What is the brother good at?","options":["Cooking","Fixing engines","Drawing"],"answer_index":1},{"audio_text":"I am a chef. I work in a small restaurant near the market. I cook lunch and dinner for thirty people. I love cooking, but I don't like working on Sundays.","question":"What does the chef love?","options":["Cooking","Working on Sundays","Selling things"],"answer_index":0},{"audio_text":"I want to be a computer programmer. I enjoy using computers and I am good at maths. My father is a cashier in a big store, but I don't want to work in a store.","question":"What does the speaker want to be?","options":["A nurse","A computer programmer","A cashier"],"answer_index":1}]},{"stage":"video","stage_fr":"Vidéo","stage_ar":"الفيديو","items":[{"title":"A summer-job interview","dialogue":[{"speaker":"Manager","line":"Good morning. Please sit down. Why do you want to work here?"},{"speaker":"Yassine","line":"Good morning. I want to work here because I love animals, and I am good at taking care of them."},{"speaker":"Manager","line":"Can you work on Saturdays?"},{"speaker":"Yassine","line":"Yes, I can. I am free on Saturdays."},{"speaker":"Manager","line":"What are you good at doing?"},{"speaker":"Yassine","line":"I am good at talking to people, and I enjoy working in a team."},{"speaker":"Manager","line":"Thank you. We will call you next week."},{"speaker":"Yassine","line":"Thank you very much. Goodbye."}],"question":"What is Yassine good at doing?","options":["Drawing pictures","Talking to people","Fixing cars"],"answer_index":1}]},{"stage":"lecture","stage_fr":"Lecture","stage_ar":"القراءة","items":[{"title":"A job profile","text":"Nadia is a graphic designer. She works in a small office in Casablanca with five other people. She creates pictures and designs for websites and games. She is good at drawing and she enjoys using a computer. She doesn't like working outdoors, so she is happy in her office. Nadia is friendly and serious, and she is very good at managing her time.","questions":[{"q":"What does Nadia create?","options":["Cars","Designs for websites and games","Medicine"],"answer_index":1},{"q":"What is Nadia good at?","options":["Drawing","Cooking","Cutting hair"],"answer_index":0},{"q":"Does Nadia like working outdoors?","options":["Yes, she does","No, she doesn't","The text doesn't say"],"answer_index":1}]},{"title":"A teen business that helps the planet","text":"Two teenagers in Agadir started a small business last year. They collect old plastic bottles from their neighbourhood and make flower pots. They sell the pots in local shops and they give part of the money to a group that cleans the beach. Their teacher says the project shows creativity: the two friends found a problem and a business idea at the same time.","questions":[{"q":"What do the teenagers make from the bottles?","options":["Flower pots","T-shirts","Games"],"answer_index":0},{"q":"What do they do with part of the money?","options":["They buy computers","They give it to a beach clean-up group","They buy plastic bottles"],"answer_index":1},{"q":"Why does their teacher like the project?","options":["Because it shows creativity","Because it is easy","Because it is cheap"],"answer_index":0}]}]},{"stage":"grammaire","stage_fr":"Grammaire","stage_ar":"القواعد","items":[{"point":"like / love / enjoy + verb-ing","explanation":"After like, love, enjoy and don't like, the second verb takes -ing.","examples":["I love cooking.","She enjoys drawing.","He doesn't like working outdoors."],"items":[{"prompt":"My sister ___ singing.","options":["love sing","loves singing","loves sing"],"answer_index":1},{"prompt":"I don't like ___ outdoors.","options":["work","working","to work"],"answer_index":1},{"prompt":"They enjoy ___ pictures.","options":["create","creating","creates"],"answer_index":1},{"prompt":"Does he like ___ people?","options":["meet","meeting","meets"],"answer_index":1}]},{"point":"be good at + verb-ing","explanation":"Use be good at + verb-ing for a skill, and not good at for a skill you don't have yet.","examples":["I am good at drawing.","She is good at doing group work.","Are you good at cutting hair?"],"items":[{"prompt":"He ___ at talking to people.","options":["is good","good is","are good"],"answer_index":0},{"prompt":"We are not good at ___ group work.","options":["do","doing","does"],"answer_index":1},{"prompt":"___ you good at fixing bikes?","options":["Is","Are","Do"],"answer_index":1}]}]},{"stage":"conversation","stage_fr":"Conversation","stage_ar":"المحادثة","items":[{"prompt":"You are at a summer-job interview in a pet shop. The manager asks: Why do you want to work here? Answer, then ask one question about the job.","model_lines":["Good morning. Thank you for seeing me.","I want to work here because I love animals.","I am good at taking care of animals, and I enjoy working with people.","Yes, I can work on Saturdays.","Can you tell me about the working hours, please?","Thank you very much. Goodbye."],"useful_phrases":["I am good at …","I enjoy …","I don't like …","Can you …? — Yes, I can.","Why do you want to work here?"]}]}]},{"course":"anglais","level":"2AC","book":"English Spotlight 2 (Year 2 of Middle School)","unit":2,"unit_title_en":"How about a snack?","unit_title_fr":"Et si on prenait un en-cas ?","unit_title_ar":"كيف عن وجبة خفيفة؟","cefr":"A1","source":"Lesson structure, topics, functions, vocabulary and grammar: English Spotlight 2 Teacher's Guide (Contents pp. 14-18 and the Unit overview page) and Student Book unit pages. The listening scripts, video dialogues, reading texts and practice items in this file are ours, written at the book's level; no text from the book is reproduced.","objectives":["Identify, talk and write about common food and drinks.","Talk about the food and drinks I and others like and dislike.","Use some, any and quantity words to describe amounts.","Write the singular and plural forms of food and drink words.","Make and respond to polite requests and offers in restaurants and shops.","Read and talk about good table manners in different countries."],"stages":[{"stage":"vocabulaire","stage_fr":"Vocabulaire","stage_ar":"المفردات","items":[{"en":"bread","fr":"pain","ar":"خبز"},{"en":"eggs","fr":"œufs","ar":"بيض"},{"en":"cheese","fr":"fromage","ar":"جبن"},{"en":"chicken","fr":"poulet","ar":"دجاج"},{"en":"rice","fr":"riz","ar":"أرز"},{"en":"vegetables","fr":"légumes","ar":"خضروات"},{"en":"flour","fr":"farine","ar":"طحين"},{"en":"a milkshake","fr":"un milk-shake","ar":"مخفوق الحليب"},{"en":"snacks","fr":"en-cas","ar":"وجبات خفيفة"},{"en":"a bag of","fr":"un sac de","ar":"كيس من"},{"en":"a carton of","fr":"une brique de","ar":"علبة كرتونية من"},{"en":"a bunch of","fr":"une botte de","ar":"حزمة من"}]},{"stage":"ecoute","stage_fr":"Écoute","stage_ar":"الاستماع","items":[{"audio_text":"For breakfast, I have bread with olive oil and a glass of milk. My sister has eggs and tea. We never eat fast food in the morning.","question":"What does the speaker have for breakfast?","options":["Bread with olive oil","Pizza","Rice"],"answer_index":0},{"audio_text":"Mum, we need apples, onions and a bag of rice for dinner. We don't need any bread, but we need a carton of milk.","question":"What do they need from the shop?","options":["A bag of rice","A bunch of bananas","A box of tea"],"answer_index":0},{"audio_text":"For the party, I am going to make a fruit salad and buy two cartons of juice. My brother is going to bring some biscuits.","question":"How many cartons of juice is the speaker going to buy?","options":["One","Two","Three"],"answer_index":1},{"audio_text":"Waiter: Would you like to order? Client: Yes, I would like a slice of pizza and a glass of water, please.","question":"What does the client order?","options":["A slice of pizza and a glass of water","A bowl of soup","A cup of tea"],"answer_index":0}]},{"stage":"video","stage_fr":"Vidéo","stage_ar":"الفيديو","items":[{"title":"Ordering at a restaurant","dialogue":[{"speaker":"Waiter","line":"Good evening. Are you ready to order?"},{"speaker":"Sara","line":"Yes, I would like a bowl of soup and some bread, please."},{"speaker":"Waiter","line":"Would you like something to drink?"},{"speaker":"Sara","line":"Could I have a glass of milk, please?"},{"speaker":"Waiter","line":"Of course. Anything else?"},{"speaker":"Sara","line":"No, thank you. Could I have the bill, please?"},{"speaker":"Waiter","line":"Here you are. Enjoy your meal."},{"speaker":"Sara","line":"Thank you very much."}],"question":"What does Sara ask for to drink?","options":["A glass of milk","A cup of tea","A carton of juice"],"answer_index":0}]},{"stage":"lecture","stage_fr":"Lecture","stage_ar":"القراءة","items":[{"title":"A shopping list for the week","text":"This week we need a lot of food. We need a bag of rice, a carton of milk, a bunch of bananas and some eggs. We don't need any cheese, because my sister doesn't like it. On Friday we are going to make a vegetable pizza, so we also need flour and some tomatoes. My brother wants a milkshake, but we don't have any ice cream.","questions":[{"q":"Why don't they need any cheese?","options":["Because the sister doesn't like it","Because it is expensive","Because they have a lot"],"answer_index":0},{"q":"What are they going to make on Friday?","options":["A fruit salad","A vegetable pizza","A milkshake"],"answer_index":1},{"q":"What do they not have for the milkshake?","options":["Milk","Ice cream","Bananas"],"answer_index":1}]},{"title":"Table manners around the world","text":"Table manners are different in every country. In Morocco, people often eat from one big plate and use their right hand. In some countries, you must not start eating before the oldest person at the table. In others, you should keep your hands on the table, not under it. The polite thing is always the same: watch your host and do what they do.","questions":[{"q":"In Morocco, which hand do people often use to eat?","options":["The right hand","The left hand","Both hands"],"answer_index":0},{"q":"In some countries, you must not start eating before…","options":["the oldest person","the youngest person","the guest"],"answer_index":0},{"q":"What is the polite thing to do in every country?","options":["Watch your host and do what they do","Eat quickly","Bring your own food"],"answer_index":0}]}]},{"stage":"grammaire","stage_fr":"Grammaire","stage_ar":"القواعد","items":[{"point":"Countable and uncountable nouns with some and any","explanation":"Countable nouns have a plural (an egg, two eggs). Uncountable nouns stay singular (rice, milk, cheese). Use some in statements and any in questions and negatives.","examples":["We have some bread.","We don't have any milk.","Do we have any eggs?"],"items":[{"prompt":"We need ___ apples for the salad.","options":["any","some","a"],"answer_index":1},{"prompt":"We don't have ___ cheese.","options":["some","any","a"],"answer_index":1},{"prompt":"Do we have ___ juice?","options":["some","any","a"],"answer_index":1},{"prompt":"I would like ___ glass of water.","options":["a","some","any"],"answer_index":0}]},{"point":"Polite offers and requests","explanation":"Offer with Would you like …? and request with Could I have …? or Can I have …? Answer with Yes, please or No, thank you.","examples":["Would you like a snack?","Could I have a glass of milk, please?","Yes, please. / No, thank you."],"items":[{"prompt":"___ you like some tea?","options":["Would","Do","Are"],"answer_index":0},{"prompt":"___ I have a slice of pizza, please?","options":["Could","Am","Do"],"answer_index":0},{"prompt":"Would you like a milkshake? — ___, please.","options":["Yes","No","Thank"],"answer_index":0}]}]},{"stage":"conversation","stage_fr":"Conversation","stage_ar":"المحادثة","items":[{"prompt":"You are in a small restaurant with a friend. Order a meal and a drink, ask for something you need, and ask for the bill.","model_lines":["Good evening. Are you ready to order?","Yes, I would like a bowl of soup and some bread, please.","Could I have a glass of water, please?","Do you have any orange juice?","No, thank you. Could I have the bill, please?","Thank you very much. Goodbye."],"useful_phrases":["I would like …","Could I have …?","Would you like …?","Yes, please. / No, thank you.","The bill, please."]}]}]},{"course":"anglais","level":"2AC","book":"English Spotlight 2 (Year 2 of Middle School)","unit":3,"unit_title_en":"Enjoy your time online!","unit_title_fr":"Profite de ton temps en ligne","unit_title_ar":"استمتع بوقتك على الإنترنت","cefr":"A1","source":"Lesson structure, topics, functions, vocabulary and grammar: English Spotlight 2 Teacher's Guide (Contents pp. 14-18 and the Unit overview page) and Student Book unit pages. The listening scripts, video dialogues, reading texts and practice items in this file are ours, written at the book's level; no text from the book is reproduced.","objectives":["Identify and talk about online activities.","Discuss likes and dislikes for movie genres.","Ask and answer questions about the prices of tech devices.","Identify positive and negative online practices.","Use the future with will + verb.","Prevent climate change."],"stages":[{"stage":"vocabulaire","stage_fr":"Vocabulaire","stage_ar":"المفردات","items":[{"en":"a smartphone","fr":"un smartphone","ar":"هاتف ذكي"},{"en":"a laptop","fr":"un ordinateur portable","ar":"حاسوب محمول"},{"en":"earbuds","fr":"écouteurs sans fil","ar":"سماعات أذن"},{"en":"a game console","fr":"une console de jeux","ar":"منصة ألعاب"},{"en":"a smartwatch","fr":"une montre connectée","ar":"ساعة ذكية"},{"en":"to surf the net","fr":"naviguer sur Internet","ar":"يتصفح الإنترنت"},{"en":"to post photos","fr":"publier des photos","ar":"ينشر صورا"},{"en":"to make videos","fr":"faire des vidéos","ar":"ينتج فيديوهات"},{"en":"to click on a link","fr":"cliquer sur un lien","ar":"ينقر على رابط"},{"en":"to log in","fr":"se connecter","ar":"يسجل الدخول"},{"en":"a comedy","fr":"une comédie","ar":"فيلم كوميدي"},{"en":"an action movie","fr":"un film d'action","ar":"فيلم حركة"}]},{"stage":"ecoute","stage_fr":"Écoute","stage_ar":"الاستماع","items":[{"audio_text":"I use my smartphone to post photos and to listen to music. I hardly ever play video games, and I never shop online.","question":"What does the speaker use her smartphone for?","options":["Posting photos","Playing video games","Shopping online"],"answer_index":0},{"audio_text":"My brother is crazy about action movies, but I can't stand them. I love comedies because they make me laugh.","question":"What does the speaker love?","options":["Action movies","Comedies","Dramas"],"answer_index":1},{"audio_text":"Assistant: This laptop is four thousand five hundred dirhams. Customer: And how much is that smartwatch? Assistant: It is nine hundred dirhams.","question":"How much is the smartwatch?","options":["4,500 dirhams","900 dirhams","5,400 dirhams"],"answer_index":1},{"audio_text":"In the future, I think phones will be smaller and cars will fly. We will not need keys, because the door will open with your voice.","question":"What does the speaker think about the future?","options":["Cars will fly","Phones will disappear","Schools will close"],"answer_index":0}]},{"stage":"video","stage_fr":"Vidéo","stage_ar":"الفيديو","items":[{"title":"Asking about prices in a shop","dialogue":[{"speaker":"Assistant","line":"Hello. Can I help you?"},{"speaker":"Yassine","line":"Yes, how much is this smartwatch?"},{"speaker":"Assistant","line":"It is nine hundred dirhams."},{"speaker":"Yassine","line":"And how much are these earbuds?"},{"speaker":"Assistant","line":"They are two hundred and fifty dirhams."},{"speaker":"Yassine","line":"OK, I will take the earbuds."},{"speaker":"Assistant","line":"Here you are. Anything else?"},{"speaker":"Yassine","line":"No, thank you. Goodbye."}],"question":"How much are the earbuds?","options":["900 dirhams","250 dirhams","1,150 dirhams"],"answer_index":1}]},{"stage":"lecture","stage_fr":"Lecture","stage_ar":"القراءة","items":[{"title":"A young video maker","text":"Salma is seventeen and she lives in Fez. Two years ago she started making short videos about food in her city. She films the market, the bakers and the small restaurants. At first only her friends watched her videos. Today she has fifty thousand followers, and she posts one video every week. She says the most difficult part is not filming, but editing.","questions":[{"q":"What are Salma's videos about?","options":["Food in her city","Video games","Football"],"answer_index":0},{"q":"How often does she post a video?","options":["Every day","Every week","Every month"],"answer_index":1},{"q":"What does she say is the most difficult part?","options":["Filming","Editing","Travelling"],"answer_index":1}]},{"title":"Being a good online citizen","text":"A good online citizen does three simple things. First, they think before posting: a photo of a friend can stay online for years. Second, they keep their password secret and they log out on a shared computer. Third, they do not answer messages that make them angry. If a message is unkind, the best answer is often no answer at all.","questions":[{"q":"What should you do before posting a photo of a friend?","options":["Think first","Delete it quickly","Post it many times"],"answer_index":0},{"q":"What should you keep secret?","options":["Your password","Your phone","Your photos"],"answer_index":0},{"q":"What is the best answer to an unkind message?","options":["Often no answer at all","A long answer","A photo"],"answer_index":0}]}]},{"stage":"grammaire","stage_fr":"Grammaire","stage_ar":"القواعد","items":[{"point":"Adverbs of frequency","explanation":"Always, often, sometimes, hardly ever and never go before the main verb, and after the verb be.","examples":["I often post photos.","She hardly ever plays video games.","He is always online in the evening."],"items":[{"prompt":"I ___ play video games after school.","options":["often","often to","am often"],"answer_index":0},{"prompt":"She is ___ late for class.","options":["never","not never","never is"],"answer_index":0},{"prompt":"They ___ go online in the morning.","options":["hardly ever","hardly","ever hardly"],"answer_index":0}]},{"point":"will + verb for future predictions","explanation":"Use will + base verb to say what you think will happen. The negative is will not (won't).","examples":["Cars will fly in the future.","Phones will be smaller.","We won't need keys."],"items":[{"prompt":"In the future, cars ___ fly.","options":["will","are","do"],"answer_index":0},{"prompt":"Phones ___ be smaller next year.","options":["will","wills","are will"],"answer_index":0},{"prompt":"We ___ need keys in twenty years.","options":["won't","don't will","not will"],"answer_index":0}]}]},{"stage":"conversation","stage_fr":"Conversation","stage_ar":"المحادثة","items":[{"prompt":"A friend asks what you do online and which movies you like. Answer, ask about their habits, and make one prediction about technology.","model_lines":["I use my phone to post photos and to listen to music.","I hardly ever play video games.","I love comedies, but I can't stand action movies.","What about you? Do you watch movies online?","In the future, I think phones will be smaller.","I also think we won't need passwords."],"useful_phrases":["I use my … to …","I love … / I can't stand …","How often do you …?","In the future, … will …"]}]}]},{"course":"anglais","level":"2AC","book":"English Spotlight 2 (Year 2 of Middle School)","unit":4,"unit_title_en":"How do you feel?","unit_title_fr":"Comment te sens-tu ?","unit_title_ar":"كيف تشعر؟","cefr":"A1","source":"Lesson structure, topics, functions, vocabulary and grammar: English Spotlight 2 Teacher's Guide (Contents pp. 14-18 and the Unit overview page) and Student Book unit pages. The listening scripts, video dialogues, reading texts and practice items in this file are ours, written at the book's level; no text from the book is reproduced.","objectives":["Identify body parts and say which of them hurt.","Ask and answer questions about what is wrong when someone doesn't feel well.","Show sympathy when someone is hurt.","Ask for and give advice about health.","Ask and answer questions about feelings.","Talk about future plans with be going to + verb."],"stages":[{"stage":"vocabulaire","stage_fr":"Vocabulaire","stage_ar":"المفردات","items":[{"en":"a head","fr":"une tête","ar":"رأس"},{"en":"an arm","fr":"un bras","ar":"ذراع"},{"en":"a leg","fr":"une jambe","ar":"ساق"},{"en":"an ear","fr":"une oreille","ar":"أذن"},{"en":"a hand","fr":"une main","ar":"يد"},{"en":"a headache","fr":"un mal de tête","ar":"صداع"},{"en":"a sore throat","fr":"un mal de gorge","ar":"التهاب الحلق"},{"en":"a fever","fr":"de la fièvre","ar":"حمى"},{"en":"a runny nose","fr":"le nez qui coule","ar":"سيلان الأنف"},{"en":"a cough","fr":"une toux","ar":"سعال"},{"en":"a toothache","fr":"un mal de dents","ar":"ألم الأسنان"},{"en":"to feel awful","fr":"se sentir très mal","ar":"يشعر بتوعك شديد"}]},{"stage":"ecoute","stage_fr":"Écoute","stage_ar":"الاستماع","items":[{"audio_text":"What's the matter? — I have a headache and a fever. I don't feel well today.","question":"What's the matter with the speaker?","options":["A headache and a fever","A toothache","A cough"],"answer_index":0},{"audio_text":"My arm hurts. I hurt it yesterday when I was playing football. I can't write today.","question":"Which part of the body hurts?","options":["The leg","The arm","The head"],"answer_index":1},{"audio_text":"You should stay home today and drink a lot of water. You shouldn't go to school with a fever.","question":"What should the person do?","options":["Go to school","Stay home and drink water","Play football"],"answer_index":1},{"audio_text":"I'm sorry to hear that. I hope you get better soon!","question":"What is the speaker doing?","options":["Showing sympathy","Giving an order","Asking for advice"],"answer_index":0}]},{"stage":"video","stage_fr":"Vidéo","stage_ar":"الفيديو","items":[{"title":"At the doctor's","dialogue":[{"speaker":"Doctor","line":"Good morning. What's the matter?"},{"speaker":"Karim","line":"I have a sore throat and a headache."},{"speaker":"Doctor","line":"I see. Do you have a fever?"},{"speaker":"Karim","line":"No, but I feel very tired."},{"speaker":"Doctor","line":"You should stay home and drink a lot of water. You shouldn't drink cold drinks."},{"speaker":"Karim","line":"Should I take any medicine?"},{"speaker":"Doctor","line":"Yes, take this twice a day. Come back on Monday if you still feel ill."},{"speaker":"Karim","line":"Thank you, doctor. Goodbye."}],"question":"What should Karim not do?","options":["Drink cold drinks","Stay home","Take medicine"],"answer_index":0}]},{"stage":"lecture","stage_fr":"Lecture","stage_ar":"القراءة","items":[{"title":"A letter of advice","text":"Dear Amine, I am sorry to hear that you are ill. You should stay in bed for two days and drink a lot of water. You shouldn't play football this week. My mother says hot soup is very good for a sore throat. I am going to visit you on Saturday with your homework, so don't worry about school. Get better soon! Your friend, Youssef.","questions":[{"q":"What should Amine do?","options":["Stay in bed and drink water","Play football","Go to school"],"answer_index":0},{"q":"What is good for a sore throat, according to Youssef's mother?","options":["Cold drinks","Hot soup","Ice cream"],"answer_index":1},{"q":"When is Youssef going to visit?","options":["On Saturday","On Monday","Today"],"answer_index":0}]},{"title":"Managing your time","text":"Many students feel tired because they do everything at the last moment. Here are three simple tips. First, write a short list of what you must do this week, and put the most important thing first. Second, study for twenty minutes and then take a five-minute break. Third, turn off your phone when you study. A small plan is better than a big one you never follow.","questions":[{"q":"What should you put first on your list?","options":["The most important thing","The easiest thing","The last thing"],"answer_index":0},{"q":"How long should you study before a break?","options":["Twenty minutes","Two hours","Five minutes"],"answer_index":0},{"q":"What should you do with your phone when you study?","options":["Turn it off","Put it on the table","Use it for music"],"answer_index":0}]}]},{"stage":"grammaire","stage_fr":"Grammaire","stage_ar":"القواعد","items":[{"point":"hurt / hurts and have got","explanation":"Use hurts after one body part (My arm hurts) and hurt after I, you, we, they (I hurt my leg). Use have or have got to name an illness.","examples":["My arm hurts.","I hurt my leg.","She has got a headache."],"items":[{"prompt":"My knee ___.","options":["hurt","hurts","hurting"],"answer_index":1},{"prompt":"I ___ my hand yesterday.","options":["hurt","hurts","hurting"],"answer_index":0},{"prompt":"He ___ got a cough.","options":["have","has","is"],"answer_index":1}]},{"point":"should / shouldn't and ought to for advice","explanation":"Use should or ought to to give advice, and shouldn't for what not to do. Must is stronger, for a rule.","examples":["You should stay home.","You shouldn't drink cold drinks.","You ought to see a doctor."],"items":[{"prompt":"You ___ stay in bed today.","options":["should","are","do"],"answer_index":0},{"prompt":"You ___ eat too much sugar.","options":["shouldn't","don't should","not should"],"answer_index":0},{"prompt":"You ___ to drink more water.","options":["ought","should","must"],"answer_index":0}]}]},{"stage":"conversation","stage_fr":"Conversation","stage_ar":"المحادثة","items":[{"prompt":"Your friend is ill and cannot come to school. Ask what is wrong, show sympathy, give two pieces of advice and say what you are going to do to help.","model_lines":["Hi, what's the matter? You don't look well.","I'm sorry to hear that. I hope you get better soon.","You should stay home and rest.","You shouldn't drink cold drinks.","I am going to bring you the homework tomorrow.","Don't worry about school. See you soon."],"useful_phrases":["What's the matter?","I'm sorry to hear that.","You should … / You shouldn't …","I am going to …"]}]}]},{"course":"anglais","level":"2AC","book":"English Spotlight 2 (Year 2 of Middle School)","unit":5,"unit_title_en":"Those are cool shoes!","unit_title_fr":"Ces chaussures sont superbes !","unit_title_ar":"تلك الأحذية رائعة!","cefr":"A1","source":"Lesson structure, topics, functions, vocabulary and grammar: English Spotlight 2 Teacher's Guide (Contents pp. 14-18 and the Unit overview page) and Student Book unit pages. The listening scripts, video dialogues, reading texts and practice items in this file are ours, written at the book's level; no text from the book is reproduced.","objectives":["Talk about the clothes and accessories people wear.","Describe clothes with adjectives in the correct order.","Ask and answer questions when shopping for clothes.","Compare two or more items when shopping.","Help protect the environment by finding new uses for old things."],"stages":[{"stage":"vocabulaire","stage_fr":"Vocabulaire","stage_ar":"المفردات","items":[{"en":"a shirt","fr":"une chemise","ar":"قميص"},{"en":"pants","fr":"un pantalon","ar":"بنطال"},{"en":"a dress","fr":"une robe","ar":"فستان"},{"en":"a jacket","fr":"une veste","ar":"سترة"},{"en":"shoes","fr":"des chaussures","ar":"حذاء"},{"en":"socks","fr":"des chaussettes","ar":"جوارب"},{"en":"a hat","fr":"un chapeau","ar":"قبعة"},{"en":"earrings","fr":"des boucles d'oreilles","ar":"أقراط"},{"en":"baggy","fr":"ample","ar":"فضفاض"},{"en":"fitted","fr":"ajusté","ar":"محكم"},{"en":"striped","fr":"rayé","ar":"مخطط"},{"en":"on sale","fr":"en solde","ar":"معروض للتخفيض"}]},{"stage":"ecoute","stage_fr":"Écoute","stage_ar":"الاستماع","items":[{"audio_text":"Today I am wearing a blue shirt and baggy jeans. I usually wear a uniform to school, but today is Saturday.","question":"What is the speaker wearing today?","options":["A blue shirt and baggy jeans","A uniform","A dress"],"answer_index":0},{"audio_text":"Customer: Do you have these shoes in blue? Assistant: Yes, we do. What size are you?","question":"What does the customer want?","options":["The shoes in blue","The shoes in black","A bigger bag"],"answer_index":0},{"audio_text":"The brown coat is warmer than the black one, but the black coat is cheaper. I think I will take the black one.","question":"Which coat is cheaper?","options":["The brown one","The black one","They cost the same"],"answer_index":1},{"audio_text":"I made this bag from an old T-shirt. It took me one hour, and now I use it for school. It is easy, and it helps the environment.","question":"What did the speaker make?","options":["A bag from an old T-shirt","A hat from old jeans","A dress from a curtain"],"answer_index":0}]},{"stage":"video","stage_fr":"Vidéo","stage_ar":"الفيديو","items":[{"title":"Shopping for a jacket","dialogue":[{"speaker":"Assistant","line":"Hello. Can I help you?"},{"speaker":"Sara","line":"Yes, I am looking for a jacket."},{"speaker":"Assistant","line":"What size are you?"},{"speaker":"Sara","line":"Medium. Is this one on sale?"},{"speaker":"Assistant","line":"Yes, it is. It is three hundred dirhams, and this grey one is two hundred and fifty."},{"speaker":"Sara","line":"The grey one is darker than the other one. Can I try it on?"},{"speaker":"Assistant","line":"Of course. The fitting room is on the right."},{"speaker":"Sara","line":"Thank you. I will take the grey one."}],"question":"How much is the grey jacket?","options":["300 dirhams","250 dirhams","550 dirhams"],"answer_index":1}]},{"stage":"lecture","stage_fr":"Lecture","stage_ar":"القراءة","items":[{"title":"Street fashion in the souq","text":"In the outdoor souq of Marrakesh, young people buy clothes every weekend. Some like baggy jeans and big T-shirts, others prefer fitted jackets and long dresses. The most popular colours this year are white, blue and green. Prices are lower than in the big stores, but you must look carefully: two shops can sell the same shirt at very different prices.","questions":[{"q":"When do young people buy clothes in the souq?","options":["Every weekend","Every day","Once a year"],"answer_index":0},{"q":"What are the most popular colours this year?","options":["White, blue and green","Black and red","Yellow and pink"],"answer_index":0},{"q":"What does the text say about prices?","options":["They are lower than in big stores","They are higher than in big stores","They are the same everywhere"],"answer_index":0}]},{"title":"Upcycling: new life for old clothes","text":"Upcycling means making something new from something old, without throwing it away. You can cut an old T-shirt and make a bag, or use old jeans to make a pencil case. Upcycling is cheap, it is creative, and it helps the planet because we buy less and throw away less. The next time a shirt has a hole, do not put it in the bin: think first.","questions":[{"q":"What does upcycling mean?","options":["Making something new from something old","Buying new clothes","Washing old clothes"],"answer_index":0},{"q":"What can you make from old jeans, according to the text?","options":["A pencil case","A jacket","A hat"],"answer_index":0},{"q":"Why does upcycling help the planet?","options":["Because we buy less and throw away less","Because it is expensive","Because it is difficult"],"answer_index":0}]}]},{"stage":"grammaire","stage_fr":"Grammaire","stage_ar":"القواعد","items":[{"point":"Present simple and present continuous with clothes","explanation":"Use the present simple for habits and the present continuous for what is happening now. Have on also describes what someone is wearing now.","examples":["I usually wear a uniform.","Today I am wearing jeans.","She has on a red dress."],"items":[{"prompt":"I usually ___ a uniform to school.","options":["wear","am wearing","wearing"],"answer_index":0},{"prompt":"Look! He ___ a red jacket today.","options":["wears","is wearing","wear"],"answer_index":1},{"prompt":"She ___ on sunglasses.","options":["have","has","is"],"answer_index":1}]},{"point":"Comparatives","explanation":"Add -er to short adjectives and use more with long adjectives, followed by than.","examples":["These pants are darker than those pants.","This jacket is more expensive than that one.","The brown coat is warmer than the black one."],"items":[{"prompt":"These shoes are ___ than those shoes.","options":["cheap","cheaper","cheapest"],"answer_index":1},{"prompt":"This dress is ___ expensive than that one.","options":["more","most","much"],"answer_index":0},{"prompt":"The blue jacket is ___ than the grey one.","options":["dark","darker","darkest"],"answer_index":1}]}]},{"stage":"conversation","stage_fr":"Conversation","stage_ar":"المحادثة","items":[{"prompt":"You are in a clothes shop. Ask for an item in another colour, ask if it is on sale, ask to try it on, and compare it with another item before you decide.","model_lines":["Hello. Can I help you?","Yes, do you have this shirt in blue?","Is it on sale?","Can I try it on, please?","This one is cheaper than the other one, but the other one is nicer.","I will take the blue one, thank you."],"useful_phrases":["Do you have this in …?","Is this on sale?","Can I try it on?","… is cheaper than …"]}]}]},{"course":"anglais","level":"2AC","book":"English Spotlight 2 (Year 2 of Middle School)","unit":6,"unit_title_en":"I love Morocco!","unit_title_fr":"J'aime le Maroc !","unit_title_ar":"أحب المغرب!","cefr":"A1","source":"Lesson structure, topics, functions, vocabulary and grammar: English Spotlight 2 Teacher's Guide (Contents pp. 14-18 and the Unit overview page) and Student Book unit pages. The listening scripts, video dialogues, reading texts and practice items in this file are ours, written at the book's level; no text from the book is reproduced.","objectives":["Talk about the country and nationality of people.","Ask for and give the location of common places in a town.","Describe the geographic features of different places.","Compare three or more places with superlatives.","Ask and answer questions about temperature, distance and length.","Identify good road safety habits."],"stages":[{"stage":"vocabulaire","stage_fr":"Vocabulaire","stage_ar":"المفردات","items":[{"en":"a country","fr":"un pays","ar":"بلد"},{"en":"a nationality","fr":"une nationalité","ar":"جنسية"},{"en":"a village","fr":"un village","ar":"قرية"},{"en":"the suburbs","fr":"la banlieue","ar":"الضواحي"},{"en":"downtown","fr":"le centre-ville","ar":"وسط المدينة"},{"en":"a bank","fr":"une banque","ar":"بنك"},{"en":"a grocery store","fr":"une épicerie","ar":"متجر بقالة"},{"en":"a train station","fr":"une gare","ar":"محطة قطار"},{"en":"a lake","fr":"un lac","ar":"بحيرة"},{"en":"a beach","fr":"une plage","ar":"شاطئ"},{"en":"a desert","fr":"un désert","ar":"صحراء"},{"en":"an oasis","fr":"une oasis","ar":"واحة"}]},{"stage":"ecoute","stage_fr":"Écoute","stage_ar":"الاستماع","items":[{"audio_text":"I am from Iraq, so I am Iraqi. But I live in Rabat now, and I speak Arabic and English every day.","question":"What nationality is the speaker?","options":["Iraqi","Moroccan","British"],"answer_index":0},{"audio_text":"The pharmacy is across from the bakery, next to the bank. It is on the right of the mosque.","question":"Where is the pharmacy?","options":["Across from the bakery","Behind the school","Inside the bank"],"answer_index":0},{"audio_text":"The Draa River is the longest river in Morocco. It goes from the Atlas mountains to the Atlantic Ocean.","question":"What is the longest river in Morocco?","options":["The Draa","The Nile","The Sebou"],"answer_index":0},{"audio_text":"How far is Guelmim from Assa? — It is about one hundred kilometres by road.","question":"How far is Guelmim from Assa?","options":["About 100 kilometres","About 20 kilometres","About 200 kilometres"],"answer_index":0}]},{"stage":"video","stage_fr":"Vidéo","stage_ar":"الفيديو","items":[{"title":"Asking the way in town","dialogue":[{"speaker":"Tourist","line":"Excuse me. Is there a bank near here?"},{"speaker":"Hind","line":"Yes, there is. It is across from the mosque."},{"speaker":"Tourist","line":"And where is the train station?"},{"speaker":"Hind","line":"Go straight on, then turn left at the big square. The station is behind the hotel."},{"speaker":"Tourist","line":"Is it far?"},{"speaker":"Hind","line":"No, it is about ten minutes on foot."},{"speaker":"Tourist","line":"Thank you very much."},{"speaker":"Hind","line":"You're welcome. Have a good day!"}],"question":"Where is the train station?","options":["Behind the hotel","Across from the mosque","Next to the bank"],"answer_index":0}]},{"stage":"lecture","stage_fr":"Lecture","stage_ar":"القراءة","items":[{"title":"Two places in Morocco","text":"Bin El Ouidane is a lake in the Atlas mountains. It is one of the largest lakes in Morocco, and its water is blue and very deep. Legzira Beach is on the Atlantic coast, near Sidi Ifni. It is famous for its red stone arches, and it is one of the most beautiful beaches in the country. Both places are quieter in winter than in summer.","questions":[{"q":"Where is Bin El Ouidane?","options":["In the Atlas mountains","On the Atlantic coast","In the desert"],"answer_index":0},{"q":"What is Legzira Beach famous for?","options":["Its red stone arches","Its big hotels","Its cold water"],"answer_index":0},{"q":"When are the two places quieter?","options":["In winter","In summer","In spring"],"answer_index":0}]},{"title":"Road safety","text":"Road safety is simple, but many people forget it. Cross the road at a pedestrian crossing, and look left and right before you step. Never run between cars, and never look at your phone when you cross. If you ride a bicycle, use the cycle path and check your brakes. A helmet is not fashionable, but it is the most important thing on your head.","questions":[{"q":"Where should you cross the road?","options":["At a pedestrian crossing","Between cars","At a corner"],"answer_index":0},{"q":"What should you never do when you cross?","options":["Look at your phone","Look left and right","Walk slowly"],"answer_index":0},{"q":"What is the most important thing for a cyclist's head?","options":["A helmet","A hat","A scarf"],"answer_index":0}]}]},{"stage":"grammaire","stage_fr":"Grammaire","stage_ar":"القواعد","items":[{"point":"Superlatives","explanation":"Use the + adjective + -est for short adjectives, and the most + adjective for long ones, to compare three or more things.","examples":["Bin El Ouidane is the largest lake in Morocco.","It is the most beautiful beach in the country.","Mount Everest is the highest mountain in the world."],"items":[{"prompt":"The Draa is ___ river in Morocco.","options":["the longest","longer","long"],"answer_index":0},{"prompt":"It is ___ beautiful beach in the country.","options":["the most","most","more"],"answer_index":0},{"prompt":"Mount Everest is ___ mountain in the world.","options":["the highest","higher","high"],"answer_index":0}]},{"point":"Questions with How","explanation":"Use How long for length or duration, How far for distance, and How cold / How hot for temperature.","examples":["How long is the Draa River?","How far is Guelmim from Assa?","How cold does it get in Marrakesh in winter?"],"items":[{"prompt":"___ long is the Draa River?","options":["How","What","Which"],"answer_index":0},{"prompt":"___ far is the station from here?","options":["How","How much","What"],"answer_index":0},{"prompt":"How ___ does it get in Ifrane in winter?","options":["cold","colder","coldest"],"answer_index":0}]}]},{"stage":"conversation","stage_fr":"Conversation","stage_ar":"المحادثة","items":[{"prompt":"A visitor asks you about your town. Say where you live, describe one place you like, give its location, and compare it with another place.","model_lines":["I live in a small town near the mountains.","There is a big lake near my town, and it is the most beautiful place here.","The lake is behind the market, about ten minutes on foot.","How far is it from the station? It is about two kilometres.","The beach is nicer than the lake, but the lake is quieter.","You should visit in spring, because summer is very hot."],"useful_phrases":["There is … / There are …","It is across from …","It is the most …","How far is …?"]}]}]}]}, UNITS = C.units;
+var LAB = {vocabulaire:'Vocabulaire', ecoute:'Écoute', video:'Vidéo', lecture:'Lecture', grammaire:'Grammaire', conversation:'Conversation'};
+var cur = 0, U = null;
+
+document.getElementById('c1').textContent = C.level + ' · ' + C.cefr;
+
+function esc(t){ return String(t == null ? '' : t); }
+function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+function speak(txt){
+  try{ if(!window.speechSynthesis) return; speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt); u.lang='en-GB'; u.rate=.92; speechSynthesis.speak(u);
+  }catch(e){}
+}
+function spkBtn(txt){
+  var b = document.createElement('button'); b.type='button'; b.className='spk'; b.setAttribute('aria-label','Écouter');
+  b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  b.onclick = function(e){ e.stopPropagation(); speak(txt); };
+  return b;
+}
+function question(q, opts, ai){
+  var wrap = el('div','q');
+  if(q) wrap.appendChild(el('p','qt', q));
+  var done=false, btns=[];
+  opts.forEach(function(o,i){
+    var b=document.createElement('button'); b.type='button'; b.className='opt';
+    b.appendChild(el('span','k', String.fromCharCode(65+i)));
+    b.appendChild(el('span','', o));
+    b.onclick=function(){
+      if(done) return; done=true;
+      btns.forEach(function(x,j){ x.disabled=true; if(j===ai) x.classList.add('ok'); });
+      if(i!==ai) b.classList.add('no');
+    };
+    btns.push(b); wrap.appendChild(b);
+  });
+  return wrap;
+}
+function stageVocab(s){
+  var g=el('div','vgrid');
+  s.items.forEach(function(it){
+    var c=el('div','vc');
+    c.appendChild(el('b','',it.en));
+    if(it.fr) c.appendChild(el('span','fr',it.fr));
+    if(it.ar) c.appendChild(el('span','ar',it.ar));
+    c.appendChild(spkBtn(it.en));
+    g.appendChild(c);
+  });
+  return g;
+}
+function stageEcoute(s){
+  var f=document.createDocumentFragment();
+  s.items.forEach(function(it,i){
+    var c=el('div','card');
+    c.appendChild(el('h3','','Écoute '+(i+1)+' / '+s.items.length));
+    var tog=el('button','tog','Écouter'); tog.type='button'; tog.onclick=function(){ speak(it.audio_text); };
+    c.appendChild(tog);
+    var sc=el('div','script',it.audio_text); sc.style.display='none';
+    var show=el('button','tog','Voir le script'); show.type='button'; show.style.marginInlineStart='6px';
+    show.onclick=function(){ var on=sc.style.display!=='none'; sc.style.display=on?'none':'block'; show.textContent=on?'Voir le script':'Masquer le script'; };
+    c.appendChild(show); c.appendChild(sc);
+    c.appendChild(question(it.question,it.options,it.answer_index));
+    f.appendChild(c);
+  });
+  return f;
+}
+function stageVideo(s){
+  var f=document.createDocumentFragment();
+  s.items.forEach(function(it){
+    var c=el('div','card');
+    c.appendChild(el('h3','',it.title));
+    var d=el('div','dlg'), first=it.dialogue.length?it.dialogue[0].speaker:null;
+    it.dialogue.forEach(function(l){
+      var b=el('div','bub'+(l.speaker!==first?' r':''));
+      b.appendChild(el('span','sp',l.speaker));
+      b.appendChild(document.createTextNode(l.line));
+      d.appendChild(b);
+    });
+    c.appendChild(d);
+    c.appendChild(question(it.question,it.options,it.answer_index));
+    f.appendChild(c);
+  });
+  return f;
+}
+function stageLecture(s){
+  var f=document.createDocumentFragment();
+  s.items.forEach(function(it){
+    var c=el('div','card');
+    c.appendChild(el('h3','',it.title));
+    c.appendChild(el('p','txt',it.text));
+    (it.questions||[]).forEach(function(q){ c.appendChild(question(q.q,q.options,q.answer_index)); });
+    f.appendChild(c);
+  });
+  return f;
+}
+function stageGrammaire(s){
+  var f=document.createDocumentFragment();
+  s.items.forEach(function(it){
+    var c=el('div','card');
+    c.appendChild(el('h3','',it.point));
+    c.appendChild(el('p','txt',it.explanation));
+    var ex=el('div','ex'); (it.examples||[]).forEach(function(x){ ex.appendChild(el('span','',x)); }); c.appendChild(ex);
+    (it.items||[]).forEach(function(q){ c.appendChild(question(q.prompt,q.options,q.answer_index)); });
+    f.appendChild(c);
+  });
+  return f;
+}
+function stageConversation(s){
+  var f=document.createDocumentFragment();
+  s.items.forEach(function(it){
+    var c=el('div','card');
+    c.appendChild(el('h3','','À toi de parler'));
+    c.appendChild(el('p','txt',it.prompt));
+    var d=el('div','dlg');
+    (it.model_lines||[]).forEach(function(l){ var b=el('div','bub'); b.appendChild(document.createTextNode(l)); d.appendChild(b); });
+    c.appendChild(d);
+    if(it.useful_phrases && it.useful_phrases.length){
+      c.appendChild(el('h3','','Phrases utiles'));
+      var p=el('div','phr'); it.useful_phrases.forEach(function(x){ p.appendChild(el('span','',x)); }); c.appendChild(p);
+    }
+    f.appendChild(c);
+  });
+  return f;
+}
+
+function drawIndex(){
+  U=null; cur=0;
+  document.getElementById('ut').style.display='none';
+  document.getElementById('tabs').style.display='none';
+  document.getElementById('back').style.display='none';
+  document.getElementById('c2').textContent='6 unités';
+  document.getElementById('bar').style.display='none';
+  document.body.style.paddingBottom='20px';
+  var b=document.getElementById('body'); b.innerHTML='';
+  var h=el('div','idx-h'); h.appendChild(el('h2','','Les six unités'));
+  h.appendChild(el('span','ar','الوحدات الست'));
+  b.appendChild(h);
+  b.appendChild(el('p','idx-p','Anglais 2AC · ' + C.book));
+  UNITS.forEach(function(u){
+    var btn=document.createElement('button'); btn.type='button'; btn.className='uc';
+    btn.innerHTML='<span class="num"></span><span class="tx"><b></b><span class="fr"></span><span class="ar"></span><span class="meta"></span></span><span class="go">›</span>';
+    btn.querySelector('.num').textContent=u.unit;
+    btn.querySelector('b').textContent=u.unit_title_en;
+    btn.querySelector('.fr').textContent=u.unit_title_fr;
+    btn.querySelector('.ar').textContent=u.unit_title_ar;
+    var nv=0, ng=0;
+    u.stages.forEach(function(s){ if(s.stage==='vocabulaire') nv=s.items.length; if(s.stage==='grammaire') ng=s.items.length; });
+    btn.querySelector('.meta').textContent='6 étapes · '+nv+' mots · '+ng+' points de grammaire';
+    btn.onclick=function(){ location.href='?u='+u.unit; };
+    b.appendChild(btn);
+  });
+  window.scrollTo({top:0});
+}
+
+function draw(){
+  var s=U.stages[cur], body=document.getElementById('body');
+  body.innerHTML='';
+  var lead=el('div','lead');
+  lead.appendChild(el('h2','',LAB[s.stage]||s.stage_fr||s.stage));
+  lead.appendChild(el('span','ar',s.stage_ar||''));
+  body.appendChild(lead);
+  var f;
+  if(s.stage==='vocabulaire') f=stageVocab(s);
+  else if(s.stage==='ecoute') f=stageEcoute(s);
+  else if(s.stage==='video') f=stageVideo(s);
+  else if(s.stage==='lecture') f=stageLecture(s);
+  else if(s.stage==='grammaire') f=stageGrammaire(s);
+  else f=stageConversation(s);
+  body.appendChild(f);
+  if(cur===U.stages.length-1){
+    var d=el('div','done');
+    var ok=document.createElement('div'); ok.className='big';
+    ok.innerHTML='<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#0f8f63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#cfe0ff"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+    d.appendChild(ok);
+    d.appendChild(el('h3','','Unité terminée'));
+    d.appendChild(el('p','','Les six étapes sont faites.'));
+    body.appendChild(d);
+  }
+  var tabs=document.getElementById('tabs');
+  Array.prototype.forEach.call(tabs.children,function(t,i){ t.classList.toggle('on',i===cur); });
+  try{ var at=tabs.children[cur]; if(at&&at.scrollIntoView) at.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){}
+  document.getElementById('cnt').textContent=(cur+1)+' / '+U.stages.length;
+  document.getElementById('prev').disabled=(cur===0);
+  document.getElementById('next').textContent=(cur===U.stages.length-1)?'Revoir l\'unité':'Suivant';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openUnit(n){
+  U=UNITS.filter(function(x){return String(x.unit)===String(n)})[0];
+  if(!U){ drawIndex(); return; }
+  cur=0;
+  document.getElementById('ut').style.display='block';
+  document.getElementById('tabs').style.display='flex';
+  document.getElementById('back').style.display='inline-block';
+  document.getElementById('bar').style.display='block';
+  document.body.style.paddingBottom='78px';
+  document.getElementById('c2').textContent='Unité '+U.unit;
+  document.getElementById('tEn').textContent=U.unit_title_en;
+  document.getElementById('tFr').textContent=U.unit_title_fr;
+  document.getElementById('tAr').textContent=U.unit_title_ar;
+  var tabs=document.getElementById('tabs'); tabs.innerHTML='';
+  U.stages.forEach(function(s,i){
+    var b=document.createElement('button'); b.type='button'; b.className='tab';
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span></span><small></small>';
+    b.querySelector('span:nth-child(2)').textContent=LAB[s.stage]||s.stage_fr||s.stage;
+    b.querySelector('small').textContent=s.stage_ar||'';
+    b.onclick=function(){ cur=i; draw(); };
+    tabs.appendChild(b);
+  });
+  var q=new URLSearchParams(location.search).get('s')||(location.hash||'').replace('#','');
+  if(q){ var i=U.stages.map(function(x){return x.stage}).indexOf(q); if(i>-1) cur=i; }
+  draw();
+}
+
+document.getElementById('prev').onclick=function(){ if(cur>0){cur--;draw();} };
+document.getElementById('next').onclick=function(){ if(cur<U.stages.length-1){cur++;draw();} else {cur=0;draw();} };
+document.getElementById('back').onclick=function(){ location.href=location.pathname; };
+
+var uq=new URLSearchParams(location.search).get('u');
+if(uq) openUnit(uq); else drawIndex();
+</script>
+</body>
+</html>
