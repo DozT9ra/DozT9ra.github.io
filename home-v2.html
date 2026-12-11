@@ -1,0 +1,291 @@
+<!doctype html><html lang="fr" dir="ltr"><head><script>(function(){var h=location.hash||"";if(/type=recovery/.test(h)&&/access_token=/.test(h)){location.replace("./set-password.html"+h)}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>9raSmart | Ta plateforme éducative intelligente</title>
+<link rel="icon" type="image/png" href="./t9-owl-orig.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1a56c4;--blue2:#0b57d0;--navy:#0b2a6b;--yel:#fbbf24;--yel2:#f5a800;--ink:#13294f;--mut:#5b6b88;--bg:#f4f8ff;--line:#e1e9f7}
+*{box-sizing:border-box}
+html{overflow-x:hidden}body{margin:0;max-width:100vw;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.pv{display:none;background:var(--navy);color:#fff;text-align:center;font-size:12.5px;padding:5px 10px;font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:20;margin:10px auto 0;max-width:1080px;padding:0 12px}
+.bar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 14px;box-shadow:0 6px 22px rgba(26,86,196,.1)}
+html[dir=rtl] .bar{padding:7px 14px 7px 8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);font-size:18px}
+.brand img{width:38px;height:38px;object-fit:contain}
+.links{display:none;gap:4px;margin-inline-start:auto}
+.links a{padding:6px 12px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--navy)}
+.links a:hover{background:#eaf1ff}
+.lg{margin-inline-start:auto;border:1.5px solid var(--line);background:#fff;color:var(--blue);font:800 14px Cairo,system-ui;border-radius:999px;padding:4px 14px;cursor:pointer}
+.reg{background:var(--yel);color:var(--navy);font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap}
+@media(min-width:760px){.links{display:flex}.lg{margin-inline-start:0}}
+.hero{position:relative;padding:26px 0 0;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0 0 auto 0;height:520px;background:radial-gradient(60% 80% at 15% 0,#cfe2ff 0,transparent 70%),radial-gradient(50% 70% at 100% 20%,#fff2c2 0,transparent 70%);z-index:-1}
+.hg{display:grid;gap:8px;align-items:center}
+@media(min-width:820px){.hg{grid-template-columns:1.1fr .9fr;gap:30px;padding-top:20px}}
+.badge{display:inline-block;background:#fff;border:1px solid #f3dc8a;color:var(--navy);font-weight:700;font-size:13.5px;padding:2px 14px;border-radius:99px}
+h1{margin:10px 0 8px;font-size:29px;line-height:1.35;font-weight:800;color:var(--navy)}
+h1 em{font-style:normal;color:var(--blue2)}
+.sub{margin:0;color:var(--mut);font-size:16.5px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{padding:12px 22px;border-radius:99px;font-weight:800;font-size:16.5px;text-align:center}
+.b1{background:linear-gradient(180deg,#2f6fe0,#1a56c4);color:#fff;box-shadow:0 10px 22px rgba(26,86,196,.3)}
+.b2{background:#fff;color:var(--navy);border:1.5px solid var(--yel2)}
+.b3{background:#fffbeb;color:var(--navy);border:1.5px solid #f3dc8a}
+.art{position:relative;min-height:330px;display:flex;justify-content:center;align-items:flex-end}
+.art .blob{position:absolute;width:300px;height:300px;border-radius:50%;background:var(--yel);inset-inline-end:6%;bottom:14px}
+.art .blob2{position:absolute;width:150px;height:150px;border-radius:50%;background:#cfe2ff;inset-inline-start:4%;top:10px}
+.art img{position:relative;width:250px;max-width:70%;height:auto;filter:drop-shadow(0 14px 18px rgba(11,42,107,.25))}
+.dots{position:absolute;inset-inline-start:2%;bottom:30px;width:70px;height:56px;background-image:radial-gradient(#1a56c4 1.5px,transparent 1.5px);background-size:12px 12px;opacity:.35}
+.wave{height:42px;margin-top:-1px;background:var(--bg);border-radius:60% 40% 0 0/100% 100% 0 0}
+.feat{background:#fff;padding:6px 0 22px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:820px){.fg{grid-template-columns:repeat(4,1fr)}}
+.fc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 10px;box-shadow:0 8px 22px rgba(26,86,196,.07)}
+.ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff}
+.ic svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.i1{background:linear-gradient(135deg,#2f6fe0,#1a56c4)}.i2{background:linear-gradient(135deg,#fcd34d,#f5a800);color:var(--navy)}.i3{background:linear-gradient(135deg,#8b7cf6,#5b4bd5)}.i4{background:linear-gradient(135deg,#38a3f5,#0b78d0)}
+.fc .ic{color:#fff;font-size:0}.fc .i2{color:var(--navy)}.fc b{font-size:15.5px;color:var(--navy);line-height:1.3}.fc span{font-size:13px;color:var(--mut);line-height:1.5}
+section{padding:26px 0}
+h2{font-size:22px;color:var(--navy);margin:0 0 4px;font-weight:800}
+.lead{margin:0 0 14px;color:var(--mut);font-size:15px}
+.show{display:grid;gap:16px;align-items:center}
+@media(min-width:820px){.show{grid-template-columns:1fr;max-width:760px;margin:0 auto}}
+.player{position:relative;background:linear-gradient(135deg,#0b2a6b,#1a56c4);border-radius:22px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(11,42,107,.25);overflow:hidden}
+.player:before{content:"";position:absolute;width:55%;aspect-ratio:1;border-radius:50%;background:var(--yel);inset-inline-end:-10%;top:-25%;opacity:.95}
+.player img{position:absolute;height:88%;inset-inline-start:6%;bottom:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.play{position:relative;width:62px;height:62px;border-radius:50%;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25);margin-inline-start:34%}
+.play svg{width:26px;height:26px;fill:currentColor}
+.bar2{position:absolute;inset-inline:16px;bottom:12px;height:5px;border-radius:4px;background:rgba(255,255,255,.35)}.bar2:after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:30%;background:var(--yel);border-radius:4px}
+.ll{display:grid;gap:10px}
+.li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 14px;font-weight:700;font-size:15px;color:var(--navy);box-shadow:0 4px 14px rgba(26,86,196,.06)}
+.li i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center}
+.li i svg{width:16px;height:16px;fill:currentColor}
+.li small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
+.more{display:inline-block;margin-top:12px;font-weight:800;color:var(--blue)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:820px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;border-radius:20px;padding:16px;min-height:158px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;color:#fff;overflow:hidden;box-shadow:0 10px 22px rgba(11,42,107,.14)}
+.tile:before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.16);inset-inline-end:-24px;top:-24px}
+.tile .ic2{position:absolute;inset-inline-start:14px;top:14px;width:42px;height:42px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center}
+.tile .ic2 svg{width:24px;height:24px;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:16.5px;line-height:1.3}.tile small{opacity:.9;font-size:12.5px}
+.t1{background:linear-gradient(140deg,#2f6fe0,#1a56c4)}.t1 svg{stroke:#1a56c4}
+.t2{background:linear-gradient(140deg,#38a3f5,#0b78d0)}.t2 svg{stroke:#0b78d0}
+.t3{background:linear-gradient(140deg,#f8c21c,#f5a800);color:var(--navy)}.t3 svg{stroke:#c98400}
+.t4{background:linear-gradient(140deg,#34b684,#0f8f63)}.t4 svg{stroke:#0f8f63}
+.lvs{display:flex;flex-wrap:wrap;gap:10px}
+.lv{flex:1 1 140px;text-align:center;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:800;color:var(--navy)}
+.lv:hover{border-color:var(--yel2);background:#fff9e6}
+.band{margin:10px 0 0;background:linear-gradient(135deg,#0b2a6b,#1a56c4);color:#fff;border-radius:26px;padding:24px 20px;display:grid;gap:12px;position:relative;overflow:hidden}
+.band:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:var(--yel);opacity:.22;inset-inline-end:-50px;bottom:-70px}
+.band h2{color:#fff;position:relative}.band p{margin:0;color:#dbe7ff;position:relative}
+.band .btn{position:relative;background:var(--yel);color:var(--navy);justify-self:start}
+footer{margin-top:26px;background:#fff;border-top:1px solid var(--line);padding:22px 0 30px;font-size:13.5px;color:var(--mut)}
+.fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}.fl a{font-weight:700;color:var(--navy)}
+.chb{position:fixed;inset:0;background:rgba(11,42,107,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}.chb.on{display:flex}.chm{background:#fff;border-radius:22px;max-width:380px;width:100%;padding:22px 18px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}.chm h3{margin:0 0 4px;font-size:21px;color:var(--navy)}.chm p{margin:0 0 14px;color:var(--mut);font-size:14.5px}.chm a.o{display:block;padding:14px;border-radius:16px;font-weight:800;font-size:17px;margin-top:10px;border:2px solid var(--blue)}.chm a.o1{background:var(--blue);color:#fff}.chm a.o2{background:#fff;color:var(--blue)}.chm button{margin-top:12px;background:none;border:0;color:var(--mut);font:inherit;font-size:14px;cursor:pointer}</style><link rel="stylesheet" href="./moroc.css?v=6"><link rel="stylesheet" href="./moroc-x.css?v=3"><style id="sfx">footer#contact{background:#071a36!important;border-top:0!important;padding:26px 0 30px!important;color:#b9c6dc}.sfx{text-align:center;direction:rtl}.sfx .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 20px;max-width:380px}.sk{width:42px;height:42px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;background:#10284d;border:1px solid #27446f;transition:transform .15s,background .15s}.sk:hover{transform:translateY(-3px);background:#16345f}.sk svg{width:20px;height:20px}.sfx .cp{margin:0;font-size:13px;color:#9fb0cc;line-height:1.8;border-top:1px solid #1d3963;padding-top:16px;max-width:380px;margin:0 auto}</style>
+<style id="s9-sections">
+/* --- blocs publics ajoutes (programme, promesse, avis, pied de page) --- */
+#programme{padding:16px 0 0}
+.prog{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px 16px 18px;box-shadow:0 14px 34px rgba(26,86,196,.09)}
+.prog:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#fbbf24);opacity:.25;inset-inline-end:-64px;top:-78px}
+.pg-b{position:relative;display:inline-flex;align-items:center;gap:6px;background:#fffaf0;border:1px solid #f3dc8a;color:#8a5a00;font-weight:800;font-size:12.5px;padding:4px 13px;border-radius:999px}
+.pg-b svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.prog h2{position:relative;margin:10px 0 6px;font-size:23px;line-height:1.35;color:var(--navy);font-weight:800}
+.prog p{position:relative;margin:0;color:var(--mut);font-size:14.5px;line-height:1.85;max-width:560px}
+.chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#f6faff;border:1.5px solid #cfe0ff;color:var(--blue);font-weight:800;font-size:13.5px;padding:9px 15px;border-radius:999px;transition:background .15s,border-color .15s}
+.chip:hover{background:#eaf1ff;border-color:var(--blue)}
+#promesse{padding:22px 0 0}
+#promesse h2{margin:0 0 4px}
+#promesse .lead{margin:0 0 14px}
+#avis{padding:22px 0 0}
+.avis-h{text-align:center;margin-bottom:14px}
+.avis-k{display:inline-block;background:#fff5d6;border:1px solid #f3dc8a;color:#8a5a00;font-weight:800;font-size:12.5px;padding:3px 14px;border-radius:999px}
+.avis-h h2{margin:8px 0 4px}
+.avis-h p{margin:0;color:var(--mut);font-size:14px}
+.tgrid{display:grid;gap:12px}
+@media(min-width:760px){.tgrid{grid-template-columns:repeat(3,1fr)}}
+.rev{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;box-shadow:0 10px 24px rgba(26,86,196,.08)}
+.rev:before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,var(--yel),var(--yel2))}
+.rv-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.rv-name{font-weight:800;color:var(--navy);font-size:15.5px;line-height:1.4}
+.rv-stars{font-size:13.5px;letter-spacing:2px;color:var(--yel2);line-height:1.2;margin-top:2px}
+.rv-stars .off{color:#dfe5f2}
+.rv-lv{flex:none;font-size:12px;font-weight:800;color:var(--blue);background:#eaf1ff;border:1px solid #cfe0ff;border-radius:999px;padding:2px 10px}
+.rv-text{margin:10px 0 0;color:var(--ink);font-size:14.5px;line-height:1.85;white-space:pre-line}
+footer#contact .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;text-align:start}
+@media(min-width:760px){footer#contact .fgrid{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:18px}}
+footer#contact .fbrand{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start}
+@media(min-width:760px){footer#contact .fbrand{grid-column:auto}}
+footer#contact .fbrand-a{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:#fff;font-size:17px}
+footer#contact .fbrand-a img{width:52px;height:52px;object-fit:contain}
+footer#contact .ftag{margin:10px 0 12px;font-size:12.8px;color:#9fb0cc;line-height:1.8;max-width:250px}
+footer#contact .fbrand .sfx{text-align:start}
+footer#contact .fbrand .row{justify-content:flex-start;margin:0;max-width:none}
+footer#contact h4{margin:0 0 10px;font-size:13.5px;color:#fff;font-weight:800}
+footer#contact ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer#contact ul a{color:#b9c6dc;font-size:13px;font-weight:600;line-height:1.6}
+footer#contact ul a:hover{color:#fff}
+footer#contact .cp{margin:22px 0 0;padding-top:16px;border-top:1px solid #1d3963;font-size:12.5px;color:#8fa2c2;text-align:center}
+</style>
+</head><body>
+<div class="pv" id="pv"></div>
+<nav><div class="bar">
+<a class="brand" href="./index.html"><img src="./t9-owl-orig.png" alt="" width="38" height="38"><span>9raSmart</span></a>
+<div class="links"><a href="./hub.html" data-k="nav1"></a><a href="./doroos.html?v=3" data-k="nav2"></a><a href="./lab.html" data-k="nav3"></a><a href="#contact" data-k="nav4"></a></div>
+<button class="lg" id="lg" type="button">ع</button>
+<a class="reg" href="./1-join.html" data-k="reg"></a>
+</div></nav>
+
+<header class="hero"><div class="wrap hg">
+<div>
+<span class="badge" data-k="badge"></span>
+<h1 data-h="h1"></h1>
+<p class="sub" data-k="hsub"></p>
+<div class="cta"><a class="btn b1" href="./doroos.html?v=3" data-k="c1"></a><a class="btn b2" href="./1-join.html" data-k="c2"></a><a class="btn b3" href="./test.html" data-k="c3"></a></div>
+</div>
+<div class="art"><span class="blob2"></span><span class="blob"></span><span class="dots"></span><img src="./t9-owl-orig.png" alt="9raSmart" width="800" height="800"></div>
+</div></header>
+<div class="wave"></div>
+<section id="programme"><div class="wrap"><div class="prog">
+<span class="pg-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-k="pg_badge"></span></span>
+<h2 data-k="pg_h"></h2>
+<p data-k="pg_s"></p>
+<div class="chips">
+<a class="chip" href="./doroos.html" data-k="pg1"></a>
+<a class="chip" href="./doroos.html" data-k="pg2"></a>
+<a class="chip" href="./doroos.html" data-k="pg3"></a>
+</div>
+</div></div></section>
+
+<section id="promesse"><div class="wrap">
+<h2 data-k="pr_h"></h2>
+<p class="lead" data-k="pr_s"></p>
+<div class="fg">
+<div class="fc"><span class="ic i1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg></span><b data-k="f1t"></b><span data-k="f1d"></span></div>
+<div class="fc"><span class="ic i2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10 5 7 4.4 4 4.4v13.2c3 0 6 .5 8 2.1 2-1.6 5-2.1 8-2.1V4.4c-3 0-6 .6-8 2.2z"/><path d="M12 6.6v13.1"/></svg></span><b data-k="f5t"></b><span data-k="f5d"></span></div>
+<div class="fc"><span class="ic i3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg></span><b data-k="f2t"></b><span data-k="f2d"></span></div>
+<div class="fc"><span class="ic i4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"/><path d="M7.5 15h9"/></svg></span><b data-k="f3t"></b><span data-k="f3d"></span></div>
+</div>
+</div></section>
+
+<section id="avis" hidden><div class="wrap">
+<div class="avis-h"><span class="avis-k" data-k="tv_k"></span><h2 data-k="tv_h"></h2><p data-k="tv_s"></p></div>
+<div class="tgrid" id="tgrid"></div>
+</div></section>
+
+
+<section><div class="wrap">
+<div class="band" style="margin-top:22px"><h2 data-k="bt"></h2><p data-k="bs"></p><a class="btn" href="https://wa.me/212693929716" target="_blank" rel="noopener" data-k="bb"></a></div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+<div class="fgrid">
+<div class="fcol fbrand">
+<a class="fbrand-a" href="./index.html"><img src="./t9-logo-full.png" alt="9raSmart" width="52" height="52"><span>9raSmart</span></a>
+<p class="ftag" data-k="ft_tag"></p>
+<div class="sfx"><div class="row">
+<a class="sk" href="https://wa.me/212693929716" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب" style="color:#4ade80"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2.5 21.5z"/><path d="M9 8.5c.3 2.5 2.7 5.3 6.2 6.3l1.4-1.5-2.2-1.1-.9.9c-.9-.4-1.9-1.4-2.3-2.3l.9-.9-1.1-2.2z"/></g></svg></a>
+<a class="sk" href="https://whatsapp.com/channel/0029VbDEMlMGJP8Le58WSg2a" target="_blank" rel="noopener" aria-label="قناة واتساب" title="قناة واتساب" style="color:#5eead4"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></g></svg></a>
+<a class="sk" href="https://www.facebook.com/share/18ntrgMAYe/" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك" style="color:#60a5fa"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></g></svg></a>
+</div></div>
+</div>
+<div class="fcol"><h4 data-k="ft_learn"></h4><ul>
+<li><a href="./doroos.html" data-k="ft_l1"></a></li>
+<li><a href="./lab.html" data-k="ft_l2"></a></li>
+<li><a href="./test.html" data-k="ft_l3"></a></li>
+<li><a href="./learn/index.html" data-k="ft_l4"></a></li>
+</ul></div>
+<div class="fcol"><h4 data-k="ft_levels"></h4><ul>
+<li><a href="./doroos.html" data-k="ft_v1"></a></li>
+<li><a href="./doroos.html" data-k="ft_v2"></a></li>
+<li><a href="./doroos.html" data-k="ft_v3"></a></li>
+<li><a href="./doroos.html" data-k="ft_v4"></a></li>
+<li><a href="./doroos.html" data-k="ft_v5"></a></li>
+<li><a href="./doroos.html" data-k="ft_v6"></a></li>
+</ul></div>
+<div class="fcol"><h4 data-k="ft_help"></h4><ul>
+<li><a href="https://wa.me/212693929716" target="_blank" rel="noopener" data-k="ft_h1"></a></li>
+<li><a href="mailto:contact@9rasmart.com" data-k="ft_h2"></a></li>
+<li><a href="tel:+212693929716" data-k="ft_h3"></a></li>
+<li><a href="https://wa.me/212693929716?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C+%D8%A8%D8%BA%D9%8A%D8%AA+%D9%86%D8%B9%D8%B1%D9%81+%D8%AB%D9%85%D9%86+%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83+%D9%81%D9%8A+9raSmart" target="_blank" rel="noopener" data-k="ft_h4"></a></li>
+</ul></div>
+<div class="fcol"><h4 data-k="ft_about"></h4><ul>
+<li><a href="./directeur.html" data-k="ft_a1"></a></li>
+<li><a href="./teachers.html" data-k="ft_a2"></a></li>
+<li><a href="./1-join.html" data-k="ft_a3"></a></li>
+</ul></div>
+</div>
+<p class="cp" data-k="ft_cp"></p>
+</div></footer>
+
+<div class="chb" id="chb"><div class="chm" role="dialog" aria-modal="true"><h3 data-k="ch_t"></h3><p data-k="ch_p"></p><a class="o o1" href="./doroos.html?v=3" data-k="ch_s"></a><a class="o o2" href="./doroos.html?r=teacher&v=3" data-k="ch_e"></a><button type="button" id="chx" data-k="ch_x"></button></div></div><script>
+var D={fr:{pv:"Aperçu de la nouvelle page d'accueil. Ce n'est pas la page en ligne.",nav1:"Niveaux",nav2:"Leçons",nav3:"Labo",nav4:"Contact",reg:"S'inscrire",badge:"La première plateforme éducative intelligente au Maroc",h1:"Ton avenir commence ici… Apprends malin avec <em>9raSmart</em>",hsub:"Des leçons claires, des exercices corrigés et un labo virtuel, du primaire au bac.",c1:"Commence ton parcours",ch_t:"Tu es...",ch_p:"Choisis ton espace pour continuer.",ch_s:"Élève",ch_e:"Enseignant",ch_x:"Fermer",c2:"J'ai un code",c3:"Test diagnostique",f1t:"Cours simplifiés",f1d:"Des résumés clairs pour chaque leçon",f2t:"Exercices corrigés",f2d:"Entraîne-toi et vois la correction tout de suite",f3t:"Labo virtuel",f3d:"Fais les expériences toi-même",f4t:"Cours de langues",f4d:"Anglais et allemand",vt:"Leçons en vidéo",vs:"Des vidéos de cours par matière, avec les exercices à côté.",l1:"Mathématiques",l1s:"1re année collège",l2:"Physique-chimie",l2s:"1re année collège",l3:"Langue arabe",l3s:"1re année collège",l4:"Éducation islamique",l4s:"1re année collège",st:"Choisis ta matière",ss:"Ouvre une matière pour voir ses leçons.",s1:"Mathématiques",s1s:"1AC",s2:"Physique-chimie",s2s:"1AC",s3:"Langue arabe",s3s:"1AC",s4:"Éducation islamique",s4s:"1AC",lt:"Trouve ton niveau",lv1:"Primaire",lv2:"Collège",lv3:"Lycée",lv4:"Langues",lv5:"Test diagnostique gratuit",bt:"Prêt à commencer ?",bs:"Demande ton code sur WhatsApp et commence ta première leçon aujourd'hui.",bb:"Demande ton code",fa:"Accès élèves",fb:"Accès enseignants",fd:"Mot du directeur",fn:"Site d'entraînement privé, pas un site officiel. Les explications et exemples sont de notre cru."},
+ar:{pv:"معاينة للواجهة الجديدة. هذه ليست الصفحة المنشورة.",nav1:"المستويات",nav2:"الدروس",nav3:"المختبر",nav4:"تواصل معنا",reg:"سجّل الآن",badge:"المنصة التعليمية الذكية الأولى في المغرب",h1:"مستقبلك يبدأ من هنا… تعلّم بذكاء مع <em>9raSmart</em>",hsub:"دروس مبسطة وتمارين بتصحيح ومختبر افتراضي، من الابتدائي إلى الباك.",c1:"ابدأ رحلتك التعليمية",ch_t:"من أنت؟",ch_p:"اختر فضاءك للمتابعة.",ch_s:"تلميذ",ch_e:"أستاذ",ch_x:"إغلاق",c2:"لدي كود",c3:"اجتز الرائز",f1t:"دروس مبسطة",f1d:"شروح وملخصات واضحة لكل درس",f2t:"تمارين بتصحيح فوري",f2d:"تدرّب وشاهد التصحيح والتعليل مباشرة",f3t:"مختبر افتراضي",f3d:"أجرِ التجارب بنفسك وغيّر القيم",f4t:"كورسات اللغات",f4d:"الإنجليزية والألمانية",vt:"دروس بالفيديو",vs:"فيديوهات شرح لكل مادة، والتمارين بجانبها.",l1:"الرياضيات",l1s:"الأولى إعدادي",l2:"الفيزياء والكيمياء",l2s:"الأولى إعدادي",l3:"اللغة العربية",l3s:"الأولى إعدادي",l4:"التربية الإسلامية",l4s:"الأولى إعدادي",st:"اختر مادتك",ss:"افتح مادة لترى دروسها.",s1:"الرياضيات",s1s:"1AC",s2:"الفيزياء والكيمياء",s2s:"1AC",s3:"اللغة العربية",s3s:"1AC",s4:"التربية الإسلامية",s4s:"1AC",lt:"اعثر على مستواك",lv1:"الابتدائي",lv2:"الإعدادي",lv3:"الثانوي",lv4:"اللغات",lv5:"رائز تشخيصي مجاني",bt:"مستعد للبدء؟",bs:"اطلب كودك عبر واتساب وابدأ أول درس اليوم.",bb:"اطلب كودك",fa:"دخول التلاميذ",fb:"دخول الأساتذة",fd:"كلمة المدير",fn:"موقع تدريبي خاص، وليس موقعا رسميا. الشروح والأمثلة من إنجازنا."}};
+Object.assign(D.fr,{
+pg_badge:"Programme officiel",pg_h:"Conçu selon le programme marocain",
+pg_s:"Chaque leçon suit le programme officiel, du collège au baccalauréat, pour réviser tout ce que couvrent les devoirs et les examens.",
+pg1:"Contrôle continu",pg2:"Examen régional",pg3:"Examen national",
+pr_h:"Tout ce qu'il te faut pour réussir ton année",
+pr_s:"Des leçons en vidéo, des livres numériques, des exercices corrigés et un labo virtuel, au même endroit et selon le programme de ton niveau.",
+f1t:"Leçons en vidéo",f1d:"Une explication claire pour chaque leçon",
+f5t:"Livres numériques",f5d:"Le livre 9raSmart par matière et par niveau",
+tv_k:"Témoignages",tv_h:"Les familles parlent de nous",
+tv_s:"De vrais messages envoyés par des parents d'élèves.",
+ft_tag:"La plateforme éducative intelligente pour le soutien scolaire au Maroc.",
+ft_learn:"Apprendre",ft_l1:"Leçons en vidéo",ft_l2:"Labo virtuel",ft_l3:"Test diagnostique",ft_l4:"Cours de langues",
+ft_levels:"Niveaux",ft_v1:"1re année collège",ft_v2:"2e année collège",ft_v3:"3e année collège",ft_v4:"Tronc commun",ft_v5:"1re année bac",ft_v6:"2e année bac",
+ft_help:"Aide",ft_h1:"WhatsApp : 0693929716",ft_h2:"contact@9rasmart.com",ft_h3:"Téléphone : 0693929716",ft_h4:"Tarifs",
+ft_about:"9raSmart",ft_a1:"Mot du directeur",ft_a2:"Espace enseignants",ft_a3:"S'inscrire",
+ft_cp:"© 2026 قرا سمارت (9raSmart). Tous droits réservés."});
+Object.assign(D.ar,{
+pg_badge:"البرنامج الرسمي",pg_h:"مصمم وفق البرنامج المغربي",
+pg_s:"كل درس يتبع البرنامج الرسمي، من الإعدادي إلى البكالوريا، لتراجع ما تشمله الفروض والامتحانات.",
+pg1:"المراقبة المستمرة",pg2:"الامتحان الجهوي",pg3:"الامتحان الوطني",
+pr_h:"كل ما تحتاجه لتنجح في سنتك الدراسية",
+pr_s:"دروس بالفيديو، كتب رقمية، تمارين بتصحيح ومختبر افتراضي، في مكان واحد ويتبع برنامج مستواك.",
+f1t:"دروس بالفيديو",f1d:"شرح واضح لكل درس",
+f5t:"كتب رقمية",f5d:"كتاب 9raSmart لكل مادة ومستوى",
+tv_k:"شهادات",tv_h:"العائلات تتحدث عنا",
+tv_s:"رسائل حقيقية أرسلها إلينا أولياء أمور تلاميذنا.",
+ft_tag:"المنصة التعليمية الذكية للدعم المدرسي بالمغرب.",
+ft_learn:"تعلّم",ft_l1:"الدروس بالفيديو",ft_l2:"المختبر الافتراضي",ft_l3:"الرائز التشخيصي",ft_l4:"دورات اللغات",
+ft_levels:"المستويات",ft_v1:"السنة الأولى إعدادي",ft_v2:"السنة الثانية إعدادي",ft_v3:"السنة الثالثة إعدادي",ft_v4:"الجذع المشترك",ft_v5:"الأولى باكالوريا",ft_v6:"الثانية باكالوريا",
+ft_help:"مساعدة",ft_h1:"واتساب: 0693929716",ft_h2:"contact@9rasmart.com",ft_h3:"الهاتف: 0693929716",ft_h4:"الأسعار",
+ft_about:"9raSmart",ft_a1:"كلمة المدير",ft_a2:"فضاء الأساتذة",ft_a3:"الانضمام",
+ft_cp:"© 2026 قرا سمارت (9raSmart). جميع الحقوق محفوظة."});
+var lang='fr';try{var s=localStorage.getItem('9s_lang');if(s==='ar'||s==='da')lang='ar'}catch(e){}
+function apply(){var d=D[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-k]').forEach(function(e){e.textContent=d[e.dataset.k]});
+document.querySelectorAll('[data-h]').forEach(function(e){e.innerHTML=d[e.dataset.h]});
+document.getElementById('pv').textContent=d.pv;document.getElementById('lg').textContent=lang==='fr'?'ع':'FR'}
+document.getElementById('lg').onclick=function(){lang=lang==='fr'?'ar':'fr';try{localStorage.setItem('9s_lang',lang)}catch(e){}apply()};
+apply();
+</script><script>(function(){var b=document.getElementById('chb');if(!b)return;function open(e){e.preventDefault();b.classList.add('on')}function close(){b.classList.remove('on')}
+var PUB=['index.html','home-preview.html','index-new.html','doroos.html','1-join.html','test.html','directeur.html','teachers.html','lab.html','learn/index.html'];
+document.querySelectorAll('a[href]').forEach(function(a){if(b.contains(a))return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(https?:|mailto:|tel:)/.test(h))return;var f=h.replace(/^\.\//,'').split(/[?#]/)[0].toLowerCase();if(f==='page.html')return;if(PUB.indexOf(f)>-1&&f!=='doroos.html'&&f!=='1-join.html')return;if(a.closest('.fl')&&(f==='teachers.html'||f==='doroos.html'))return;if(f==='1-join.html'&&!a.classList.contains('b2'))return;if(f==='doroos.html'&&!a.classList.contains('b1'))return;a.addEventListener('click',open)});
+document.getElementById('chx').addEventListener('click',close);b.addEventListener('click',function(e){if(e.target===b)close()});})();</script>
+<script>
+/* شهادات الأولياء: لا تظهر إلا إذا كانت هناك رسائل حقيقية أرسلها الأولياء.
+   لإضافة شهادة واحدة: {name:"اسم الولي", level:"3AC", stars:5, text:"نص الرسالة كما وصلت"} */
+var REVIEWS=[];
+(function(){
+  var g=document.getElementById('tgrid'),sec=document.getElementById('avis');
+  if(!g||!sec||!REVIEWS.length)return;
+  sec.hidden=false;
+  REVIEWS.forEach(function(r){
+    var n=Math.max(0,Math.min(5,r.stars||5)),stars='';
+    for(var i=0;i<5;i++)stars+='<span class="'+(i<n?'on':'off')+'">★</span>';
+    var d=document.createElement('article');d.className='rev';
+    d.innerHTML='<div class="rv-top"><div><div class="rv-name"></div><div class="rv-stars">'+stars+'</div></div><span class="rv-lv"></span></div><p class="rv-text"></p>';
+    d.querySelector('.rv-name').textContent=r.name||'';
+    d.querySelector('.rv-lv').textContent=r.level||'';
+    d.querySelector('.rv-text').textContent=r.text||'';
+    g.appendChild(d);
+  });
+})();
+</script>
+</body></html>
