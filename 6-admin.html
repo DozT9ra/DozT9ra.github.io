@@ -402,8 +402,9 @@ let curLv=null, editId=null;
 function renderContent(){
   const g=$('lvGrid'); if(!g)return;
   const keys=ALLKEYS;
+  function pgLbl(n,FRL){ if(!n) return FRL?'aucune page':'لا صفحات'; if(n===1) return FRL?'1 page':'صفحة واحدة'; if(n===2) return FRL?'2 pages':'صفحتان'; if(n<=10) return FRL?(n+' pages'):(n+' صفحات'); return FRL?(n+' pages'):(n+' صفحة'); }
   const card=k=>{const v=lessons.filter(l=>lvKeyOf(l)===k).length,p=pages.filter(x=>x.perm_key===k).length;
-    return '<button class="lvc" onclick="openLv(\''+k+'\')">'+lvIcon(k)+'<span>'+esc(LABEL[k]||k)+'</span><small>'+v+(FRL?' vidéo(s) · ':' فيديو · ')+p+(FRL?' page(s)':' صفحة')+'</small></button>'};
+    return '<button class="lvc" onclick="openLv(\''+k+'\')">'+lvIcon(k)+'<span>'+esc(LABEL[k]||k)+'</span><small>'+(v>0?(v+(FRL?' vidéo(s) · ':' فيديو · ')+pgLbl(p,FRL)):pgLbl(p,FRL))+'</small></button>'};
   const cardOf=k=>(k==='level_tc'||k==='level_1bac'||k==='level_2bac')?card(k).replace('<span>'+esc(LABEL[k])+'</span>','<span>'+GENERAL+'</span>'):card(k);
   const stageHTML=st=>(st.__r=0,0)||st[1].filter(k=>keys.includes(k)).map(k=>{
     if(BRANCHES[k]) return '<div class="stg2">'+esc(LABEL[k])+'</div>'+[k].concat(BRANCHES[k].map(b=>k+'.'+b[0])).map(cardOf).join('');
