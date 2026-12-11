@@ -61,7 +61,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 .qres .good{color:#1c9a4a}
 .corr{margin:10px 0 0;padding:0;list-style:none}
 .corr li{font-size:13.5px;padding:8px 10px;border-radius:9px;margin:0 0 6px;background:#fdf1f1;color:#7f1d1d}
-.corr li.ok{background:#eefaf0;color:#14532d}
+.corr li.ok{background:#eefaf0;color:#14532d}.corr li.txt{background:#eef4ff;color:#1e3a8a}
 .ans{width:100%;font-family:inherit;font-size:15px;line-height:1.7;padding:11px 12px;border:1px solid #d5dded;border-radius:11px;margin:0 0 10px;resize:vertical;background:#fbfcff;color:#13203b}
 </style></head>
 <body>
@@ -331,7 +331,7 @@ function showResult(res){
   h+='<ul class="corr">';
   (res.corrections||[]).forEach(function(c){
     if((c.kind||'choice')==='text'){
-      h+='<li>سؤال '+c.idx+' (جواب مكتوب): جوابك: «'+esc(c.text||'')+'» — التصحيح المرجعي: «'+esc(c.model||'')+'»</li>';
+      h+='<li class="txt">سؤال '+c.idx+' (جواب مكتوب): جوابك: «'+esc(c.text||'')+'» — التصحيح المرجعي: «'+esc(c.model||'')+'»</li>';
     } else {
       h+='<li class="'+(c.ok?'ok':'')+'">سؤال '+c.idx+' : '+(c.ok?'صحيح':'جوابك خطأ، الصحيح هو الخيار '+((c.correct||0)+1))+(c.model?(' — '+esc(c.model)):'')+';</li>';
     }
