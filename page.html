@@ -17,7 +17,7 @@
   try{
     const r=await fetch(SUPA_URL+'/functions/v1/play',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPA_KEY},body:JSON.stringify({token:s.token,page:name})});
     const d=await r.json();
-    if(!d.ok){ if(d.error==='no_session'){try{if(window.S9S)window.S9S.dropToken(s&&s.token);else localStorage.removeItem('pay_session')}catch(e){localStorage.removeItem('pay_session')};return fail(FR?'Session expirée. Reconnecte-toi.':'انتهت الجلسة. أعد تسجيل الدخول.')} return fail(FR?"Cette page n'est pas activée sur ton compte.":'هذه الصفحة غير مفعّلة في حسابك.') }
+    if(!d.ok){ if(d.error==='no_session'){try{if(window.S9S)window.S9S.dropToken(s&&s.token);else localStorage.removeItem('pay_session')}catch(e){localStorage.removeItem('pay_session')};return fail(FR?'Session expirée. Reconnecte-toi.':'انتهت الجلسة. أعد تسجيل الدخول.')} if(d.error==='teacher_only')return fail(FR?'Contenu réservé aux enseignants abonnés.':'هذا المحتوى خاص بالأساتذة المنخرطين.'); if(d.error==='teacher_subject')return fail(FR?'Ce contenu appartient à une autre matière.':'هذا المحتوى خاص بمادة أخرى.'); return fail(FR?"Cette page n'est pas activée sur ton compte.":'هذه الصفحة غير مفعّلة في حسابك.') }
     const h=await (await fetch(d.url)).text();
     document.open(); document.write(h); document.close();
     /* s9-fit */
