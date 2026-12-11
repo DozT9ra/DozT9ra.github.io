@@ -143,9 +143,14 @@ async function openLesson(l,el){
   var t=tok(); if(!t) return;
   var d=null;
   for(var i=0;i<3;i++){ try{ d=await api('/functions/v1/play',{token:t,lesson_id:l.id}); break }catch(e){ await new Promise(function(r){setTimeout(r,500)}) } }
-  if(!d||!d.ok){ $('ptitle').textContent=(d&&d.error==='no_session')?UI[ui].session:'تعذر فتح الفيديو.'; return }
-  vid.src=d.url; vid.play().catch(function(){});
-  renderOldNotes(d.notes||'');
+  var novid=false;
+  if(!d||!d.ok){
+    if(d&&d.error==='no_session'){ $('ptitle').textContent=UI[ui].session; return }
+    novid=true;
+    $('vnotes').hidden=false;
+    $('vnotes').textContent='الفيديو قادم قريبا. الدرس المكتوب أسفله متاح الآن.';
+  }
+  if(!novid){ vid.src=d.url; vid.play().catch(function(){}); renderOldNotes(d.notes||''); }
   loadExplanation(l.id);
   renderQuiz();
   $('player').scrollIntoView({behavior:'smooth',block:'start'});
