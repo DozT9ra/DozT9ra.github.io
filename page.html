@@ -13,7 +13,7 @@
   const fail=t=>{m.dir=FR?'ltr':'rtl';m.style.direction=FR?'ltr':'rtl';m.innerHTML=t+'<br><br><a href="doroos.html">'+(FR?'Retour à la connexion':'العودة إلى تسجيل الدخول')+'</a>'};
   let s=null; try{s=(window.S9S&&window.S9S.active())||JSON.parse(localStorage.getItem('pay_session')||'null')}catch(e){}
   const name=new URLSearchParams(location.search).get('p');
-  if(!s||!name) return fail(FR?"Connecte-toi d'abord avec ton e-mail et ton code.":'يجب أن تدخل بالرمز أولا.');
+  if(!s||!name) return fail(FR?"Connecte-toi d'abord avec ton nom d'utilisateur et ton code.":'يجب أن تدخل باسم المستخدم والرمز أولا.');
   try{
     const r=await fetch(SUPA_URL+'/functions/v1/play',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPA_KEY},body:JSON.stringify({token:s.token,page:name})});
     const d=await r.json();

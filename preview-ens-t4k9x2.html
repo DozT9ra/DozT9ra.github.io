@@ -132,7 +132,7 @@ input:focus{outline:0;border-color:var(--blue);background:#fff}
   <div class="card" id="loginCard">
     <h2 data-k="liT"></h2>
     <label data-k="liE"></label>
-    <input id="email" type="email" dir="ltr" placeholder="example@gmail.com">
+    <input id="email" type="text" dir="auto" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ahmed.2010">
     <label data-k="liC"></label>
     <input id="code" dir="ltr" placeholder="XXXX-XXXX" style="text-transform:uppercase">
     <div class="msg" id="loginMsg"></div>
@@ -182,9 +182,9 @@ async function redeem(){
   const msg=document.getElementById('loginMsg');
   msg.textContent='';
   if(!email||!code){msg.textContent=ER('fill');return}
-  const {data,error}=await pay.rpc('redeem_code',{p_email:email,p_code:code});
+  const {data,error}=await pay.rpc('redeem_login',{p_login:email,p_code:code});
   if(error||!data||!data.ok){msg.textContent=ER((data&&data.error))||ER('generic');return}
-  saveSess({token:data.token,role:data.role,email:data.email});
+  saveSess({token:data.token,role:data.role,email:data.email,username:data.username});
   showList();
 }
 async function showList(){
@@ -195,7 +195,7 @@ async function showList(){
   document.getElementById('cf').style.display='none';
   document.getElementById('homeBox').style.display='block';
   document.getElementById('outBtn').style.display='block';
-  document.getElementById('hMail').textContent=s.email+(s.role==='teacher'?(LANG==='ar'?' (أستاذ)':' (enseignant)'):'');
+  document.getElementById('hMail').textContent=(s.username||s.email)+(s.role==='teacher'?(LANG==='ar'?' (أستاذ)':' (enseignant)'):'');
   let lessons,pages;
   {
     const r1=await pay.rpc('my_lessons',{p_token:s.token});
@@ -292,7 +292,7 @@ document.addEventListener('click',async function(e){
     lc.style.display='none';hb.style.display='block';
     document.getElementById('outBtn').style.display='block';
     document.getElementById('hHi').textContent=TX[L2()].hi;
-    document.getElementById('hMail').textContent=s.email+(L2()==='ar'?' (أستاذ)':' (enseignant)');
+    document.getElementById('hMail').textContent=(s.username||s.email)+(L2()==='ar'?' (أستاذ)':' (enseignant)');
     document.getElementById('hSub').textContent=TX[L2()].sub;
     document.getElementById('hCta').style.display='none';
     hide('sec-vid');hide('sec-book');hide('sec-extra');

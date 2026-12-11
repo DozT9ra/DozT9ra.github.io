@@ -4,14 +4,14 @@ window.S9S=(function(){
   function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
   function wr(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function key(s){return String((s&&(s.email||s.key))||'account').toLowerCase()}
-  function map(){var m=rd(MAP);if(!m||typeof m!=='object'){m={};var o=rd(MIR);if(o&&o.token){m[key(o)]={token:o.token,email:o.email||key(o),role:o.role||'',at:Date.now()};wr(MAP,m);wr(ACT,key(o))}}return m}
-  function sync(){var m=map(),o=rd(MIR);if(o&&o.token){var f=false;Object.keys(m).forEach(function(k){if(m[k].token===o.token)f=true});if(!f){m[key(o)]={token:o.token,email:o.email||key(o),role:o.role||'',at:Date.now()};wr(MAP,m);wr(ACT,key(o))}}return m}
+  function map(){var m=rd(MAP);if(!m||typeof m!=='object'){m={};var o=rd(MIR);if(o&&o.token){m[key(o)]={token:o.token,email:o.email||key(o),username:o.username||'',role:o.role||'',at:Date.now()};wr(MAP,m);wr(ACT,key(o))}}return m}
+  function sync(){var m=map(),o=rd(MIR);if(o&&o.token){var f=false;Object.keys(m).forEach(function(k){if(m[k].token===o.token)f=true});if(!f){m[key(o)]={token:o.token,email:o.email||key(o),username:o.username||'',role:o.role||'',at:Date.now()};wr(MAP,m);wr(ACT,key(o))}}return m}
   function activeKey(){var m=map(),k=rd(ACT);if(k&&m[k])return k;var ks=Object.keys(m);return ks.length?ks[0]:null}
   function active(){var m=map(),k=activeKey();return k&&m[k]?m[k]:null}
-  function mirror(){var s=active();wr(MIR,s?{token:s.token,email:s.email,role:s.role}:null);return s}
-  function list(){var m=map();return Object.keys(m).map(function(k){return {key:k,email:m[k].email||k,role:m[k].role||'',token:m[k].token}})}
+  function mirror(){var s=active();wr(MIR,s?{token:s.token,email:s.email,username:s.username||'',role:s.role}:null);return s}
+  function list(){var m=map();return Object.keys(m).map(function(k){return {key:k,email:m[k].email||k,username:m[k].username||'',role:m[k].role||'',token:m[k].token}})}
   function clean(){try{sessionStorage.removeItem('9s_ok')}catch(e){}}
-  function save(s){if(!s||!s.token)return null;var m=map(),k=key(s);m[k]={token:s.token,email:s.email||k,role:s.role||'',at:Date.now()};wr(MAP,m);wr(ACT,k);mirror();clean();return k}
+  function save(s){if(!s||!s.token)return null;var m=map(),k=key(s);m[k]={token:s.token,email:s.email||k,username:s.username||'',role:s.role||'',at:Date.now()};wr(MAP,m);wr(ACT,k);mirror();clean();return k}
   function setActive(k){var m=map();if(!m[k])return false;wr(ACT,k);mirror();clean();return true}
   function drop(k){var m=map();k=k||activeKey();if(!k||!m[k]){mirror();return false}delete m[k];wr(MAP,Object.keys(m).length?m:null);var ks=Object.keys(m);wr(ACT,ks.length?ks[0]:null);mirror();clean();return true}
   function dropToken(t){var m=map();Object.keys(m).forEach(function(k){if(m[k].token===t)delete m[k]});wr(MAP,Object.keys(m).length?m:null);var ks=Object.keys(m);wr(ACT,ks.length?ks[0]:null);mirror();clean()}
@@ -237,7 +237,7 @@ if(d.readyState=="loading")d.addEventListener("DOMContentLoaded",function(){setT
       +'<small style="display:block;margin-bottom:12px;color:#5b6b88">Changer de compte</small>';
     L.forEach(function(x){
       h+='<button type="button" data-k="'+x.key+'" style="display:flex;width:100%;align-items:center;gap:10px;background:'+(x.key===cur?'#eef3ff':'#fff')+';border:1px solid #e1e9f7;border-radius:14px;padding:12px;margin-bottom:8px;font:inherit;text-align:right;cursor:pointer">'
-        +'<span style="flex:1;min-width:0"><b style="display:block;color:#0b2a6b;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+x.email+'</b>'
+        +'<span style="flex:1;min-width:0"><b style="display:block;color:#0b2a6b;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(x.username||x.email)+'</b>'
         +'<small style="color:#5b6b88">'+(x.role==='teacher'?'أستاذ · enseignant':'تلميذ · élève')+'</small></span>'
         +(x.key===cur?'<span style="color:#1a56c4;font-weight:800">✓</span>':'<span style="color:#b9c6dd;font-weight:800">›</span>')+'</button>';
     });

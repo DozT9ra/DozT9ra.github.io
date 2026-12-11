@@ -37,8 +37,8 @@ input:focus,select:focus{outline:2px solid #f6d9b4;border-color:var(--o)}
 <a class="btn" id="b2" href="https://wa.me/212693929716" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:16px;background:#fff;color:var(--b);border:2px solid var(--b)"></a><p class="sub" id="d2" style="margin-top:6px"></p>
 <a class="guest" id="g" href="./index.html"></a></div></div>
 <script>
-const T={ar:{dir:'rtl',h:'الانضمام إلى 9raSmart',s:'ادخل بالكود الخاص بك أو اطلب كودا',b1:'لدي كود',d1:'الدخول بالكود الذي وصلك',b2:'طلب كود',d2:'راسلنا على واتساب وسنرسل لك الكود',g:'تصفح بدون حساب'},
-fr:{dir:'ltr',h:'Rejoindre 9raSmart',s:'Entrez avec votre code, ou demandez-en un',b1:"J'ai un code",d1:'Connexion avec le code reçu',b2:'Demander un code',d2:"Écrivez-nous sur WhatsApp, nous vous enverrons votre code",g:'Parcourir sans compte'}};
+const T={ar:{dir:'rtl',h:'الانضمام إلى 9raSmart',s:'ادخل بالكود الخاص بك أو اطلب كودا',b1:'لدي كود',d1:'الدخول باسم المستخدم والكود الذي وصلك',b2:'طلب كود',d2:'راسلنا على واتساب وسنرسل لك الكود',g:'تصفح بدون حساب'},
+fr:{dir:'ltr',h:'Rejoindre 9raSmart',s:'Entrez avec votre code, ou demandez-en un',b1:"J'ai un code",d1:'Connexion avec ton nom d\'utilisateur et ton code',b2:'Demander un code',d2:"Écrivez-nous sur WhatsApp, nous vous enverrons votre code",g:'Parcourir sans compte'}};
 function setL(l){const x=T[l];document.documentElement.lang=l;document.documentElement.dir=x.dir;for(const k of['h','s','b1','d1','b2','d2','g'])document.getElementById(k).textContent=x[k];document.getElementById('bar').classList.toggle('on',l=='ar');document.getElementById('bfr').classList.toggle('on',l=='fr');try{localStorage.setItem('9s_lang',l);localStorage.setItem('lang',l)}catch(e){}}
 document.getElementById('bar').onclick=()=>setL('ar');document.getElementById('bfr').onclick=()=>setL('fr');
 let l0='fr';try{const v=localStorage.getItem('9s_lang');if(v=='ar'||v=='da')l0='ar'}catch(e){}setL(l0);

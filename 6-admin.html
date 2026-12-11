@@ -173,6 +173,9 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
       <div class="seg"><button id="tPupil" class="on" onclick="setType('pupil')">تلميذ</button><button id="tTeacher" onclick="setType('teacher')">أستاذ</button></div>
       <label class="l">البريد الإلكتروني (بريد ولي الأمر بالنسبة للتلميذ)</label>
       <input id="nemail" type="email" dir="ltr">
+      <label class="l">اسم المستخدم (اختياري — إن تُرك فارغا يُولَّد من البريد)</label>
+      <input id="nuser" type="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="ahmed.2010">
+      <p class="small">اسم المستخدم هو ما يدخل به التلميذ مع الرمز. العربية واللاتينية مقبولة، بدون فراغات، 3 أحرف على الأقل.</p>
       <label class="l">ملاحظة (اختيارية)</label>
       <input id="nlabel">
       <div class="sec" style="margin-top:14px" id="lvTitle">المستوى (مستوى واحد فقط)</div>
@@ -461,10 +464,10 @@ async function refresh(){
   renderAccounts(); renderTeachers(); renderLessons(); renderPages(); renderAll(); renderContent(); loadEvents();
 }
 
-function showCode(email, code){
+function showCode(who, code){
   lastCode = code;
   $('theCode').textContent = code;
-  $('codeFor').textContent = 'الرمز الجديد لـ ' + email + ' (أرسله عبر واتساب):';
+  $('codeFor').textContent = 'الرمز الجديد لـ ' + who + ' (أرسله عبر واتساب):';
   $('codeBox').style.display = 'block';
   $('codeBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -472,6 +475,7 @@ function showCode(email, code){
 async function createAccount(){
   const email = $('nemail').value.trim();
   const label = $('nlabel').value.trim();
+  const uname = (($('nuser') || {}).value || '').trim();
   const msg = $('createMsg');
   msg.textContent = '';
   if(!email){ msg.textContent = 'يرجى إدخال البريد الإلكتروني.'; return }
@@ -481,15 +485,15 @@ async function createAccount(){
   if(ntype === 'teacher' && lv.length < 1){ msg.textContent = 'اختر مستوى واحدا على الأقل.'; return }
   const trk = ($('ntr')||{}).value || '';
   if(ntype === 'pupil' && BRANCHES[lv[0]] && !trk){ msg.textContent = 'اختر شعبة التلميذ.'; return }
-  const { data } = await pay.rpc('admin_create_account', { p_email: email, p_role: ntype, p_label: label });
-  if(!data || !data.ok){ msg.textContent = data && data.error === 'email_exists' ? 'هذا البريد الإلكتروني مسجل من قبل.' : 'حدث خطأ.'; return }
+  const { data } = await pay.rpc('admin_create_account', { p_email: email, p_role: ntype, p_label: label, p_username: uname || null });
+  if(!data || !data.ok){ const e = data && data.error; msg.textContent = e === 'email_exists' ? 'هذا البريد الإلكتروني مسجل من قبل.' : e === 'username_taken' ? 'اسم المستخدم هذا مستعمل. اختر اسما آخر.' : e === 'bad_username' ? 'اسم المستخدم غير صالح: 3 أحرف على الأقل، بدون فراغات، عربية أو لاتينية.' : 'حدث خطأ.'; return }
   const acc = (await pay.rpc('admin_list_accounts')).data.accounts.find(a => a.email.toLowerCase() === email.toLowerCase());
   if(acc){
     const r = await pay.rpc('admin_set_entitlements', { p_account: acc.id, p_lessons: lv.concat(ex, ntype === 'pupil' ? (trk ? [trk] : []) : allBranchKeys(lv).concat(['jodadat'])) });
     if(!r.data || !r.data.ok){ msg.textContent = 'تم إنشاء الحساب لكن لم تُحفظ المستويات. أعد المحاولة من قائمة الحسابات.' }
   }
-  showCode(email, data.code);
-  $('nemail').value = ''; $('nlabel').value = '';
+  showCode(data.username || email, data.code);
+  $('nemail').value = ''; $('nlabel').value = ''; if($('nuser')) $('nuser').value = '';
   $('nExtras').innerHTML = extrasHTML('nex', []);
   setType(ntype);
   refresh();
@@ -538,7 +542,8 @@ function renderTeachers(){
   if(!ts.length){box.innerHTML='<p class="small">لا توجد حسابات أساتذة بعد. أنشئ حساب أستاذ من بطاقة «حساب جديد».</p>';}
   else box.innerHTML=ts.map(([a,i])=>{
     const has=a.lessons.includes('jodadat');
-    return '<div class="acc"><div class="r1"><div><div class="em" dir="ltr">'+esc(a.email)+'</div>'
+    return '<div class="acc"><div class="r1"><div><div class="em" dir="auto">'+esc(a.username||'—')+'</div>'
+      +'<div class="small" dir="ltr">'+esc(a.email)+'</div>'
       +(a.label?'<div class="small">'+esc(a.label)+'</div>':'')+'</div>'
       +'<span class="badge '+(a.status==='active'?'g':'r')+'">'+(a.status==='active'?'نشط':'موقوف')+'</span></div>'
       +'<div class="badges"><span class="badge '+(has?'g':'r')+'">'+(has?'محتوى الأساتذة: مفعّل':'محتوى الأساتذة: غير مفعّل')+'</span></div>'
@@ -568,7 +573,7 @@ function renderAccounts(){
   renderStats();
   const box = $('accList');
   const q = ($('search').value || '').trim().toLowerCase();
-  const hay = a => [a.email, a.label || '', a.role === 'teacher' ? 'أستاذ teacher' : 'تلميذ pupil', a.status === 'active' ? 'نشط active' : 'موقوف disabled']
+  const hay = a => [a.username || '', a.email, a.label || '', a.role === 'teacher' ? 'أستاذ teacher' : 'تلميذ pupil', a.status === 'active' ? 'نشط active' : 'موقوف disabled']
     .concat(a.lessons.map(k => (LABEL[k] || '') + ' ' + k)).join(' ').toLowerCase();
   const shown = accounts.map((a, i) => [a, i]).filter(x => !q || hay(x[0]).includes(q));
   $('accCount').textContent = accounts.length ? (q ? shown.length + ' / ' : '') + accounts.length + (FRL ? ' compte(s)' : ' حساب') : '';
@@ -579,7 +584,8 @@ function renderAccounts(){
     const vids = a.lessons.filter(k => !LABEL[k]);
     const lvs = keys.filter(k => LVKEYS.includes(k)), exs = keys.filter(k => !LVKEYS.includes(k) && !BRLABEL[k]), trkK = keys.find(k => BRLABEL[k]) || '';
     const t = a.role === 'teacher';
-    return '<div class="acc"><div class="r1"><div><div class="em" dir="ltr">' + esc(a.email) + '</div>'
+    return '<div class="acc"><div class="r1"><div><div class="em" dir="auto">' + esc(a.username || '—') + '</div>'
+      + '<div class="small" dir="ltr">' + esc(a.email) + '</div>'
       + (a.label ? '<div class="small">' + esc(a.label) + '</div>' : '') + '</div>'
       + '<span class="badge ' + (t ? 'y' : '') + '">' + (t ? 'أستاذ' : 'تلميذ') + '</span></div>'
       + '<div class="badges"><span class="badge ' + (a.status === 'active' ? 'g' : 'r') + '">' + (a.status === 'active' ? 'نشط' : 'موقوف') + '</span>'
@@ -591,6 +597,7 @@ function renderAccounts(){
       + (t ? (a.subject ? subjBadges(a.subject) : '<span class="badge r">بدون مادة</span>') : '') + '</div>'
       + '<div class="acts"><button class="sm ghost" onclick="togglePerm(' + i + ')">الصلاحيات</button>'
       + '<button class="sm" onclick="resetAcc(' + i + ')">رمز جديد</button>'
+      + '<button class="sm ghost" onclick="setUsername(' + i + ')">اسم المستخدم</button>'
       + (a.status === 'active' ? '<button class="sm ghost" onclick="setStatus(' + i + ',\'disabled\')">إيقاف</button>' : '<button class="sm ghost" onclick="setStatus(' + i + ',\'active\')">إعادة تفعيل</button>')
       + '<button class="sm danger" onclick="delAcc(' + i + ')">حذف</button></div>'
       + '<div class="perm" id="pm' + i + '">'
@@ -634,7 +641,7 @@ async function savePerm(i){
 
 async function resetAcc(i){
   const a = accounts[i];
-  if(!(await uiConfirm('إنشاء رمز جديد لـ ' + a.email + '؟ سيتم حظر الجهاز القديم.'))) return;
+  if(!(await uiConfirm('إنشاء رمز جديد لـ ' + (a.username || a.email) + '؟ سيتم حظر الجهاز القديم.'))) return;
   const { data } = await pay.rpc('admin_reset_account', { p_account: a.id });
   if(data && data.ok){ showCode(a.email, data.code) }
   refresh();
@@ -742,6 +749,42 @@ function uiConfirm(msg){
     o.querySelector('#ucNo').onclick=function(){ done(false) };
     o.querySelector('#ucYes').onclick=function(){ done(true) };
   });
+}
+function uiAlert(msg){
+  return new Promise(function(res){
+    const o=document.createElement('div');
+    o.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px';
+    o.innerHTML='<div style="background:#fff;border-radius:18px;padding:20px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)"><p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#111827">'+esc(msg)+'</p><div style="display:flex;justify-content:flex-end"><button class="sm" id="uaOk">حسنا</button></div></div>';
+    document.body.appendChild(o);
+    o.querySelector('#uaOk').onclick=function(){ o.remove(); res(true) };
+  });
+}
+function uiPrompt(msg,def){
+  return new Promise(function(res){
+    const o=document.createElement('div');
+    o.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px';
+    o.innerHTML='<div style="background:#fff;border-radius:18px;padding:20px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)"><p style="margin:0 0 10px;font-size:15px;line-height:1.6;color:#111827">'+esc(msg)+'</p><input id="upIn" dir="auto" autocomplete="off" spellcheck="false" style="width:100%;font:inherit;padding:10px 12px;border:1px solid #dfe5f2;border-radius:12px;margin-bottom:14px"><div style="display:flex;gap:8px;justify-content:flex-end"><button class="sm ghost" id="upNo">إلغاء</button><button class="sm" id="upYes">حفظ</button></div></div>';
+    document.body.appendChild(o);
+    const inp=o.querySelector('#upIn'); inp.value=def||'';
+    setTimeout(function(){ try{inp.focus()}catch(e){} },50);
+    const done=function(v){ o.remove(); res(v) };
+    o.querySelector('#upNo').onclick=function(){ done(null) };
+    o.querySelector('#upYes').onclick=function(){ done(inp.value.trim()) };
+    inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); done(inp.value.trim()) } };
+  });
+}
+async function setUsername(i){
+  const a=accounts[i]; if(!a) return;
+  const v=await uiPrompt('اسم المستخدم للحساب ' + (a.username || a.email) + ': (3 أحرف على الأقل، بدون فراغات)', a.username || '');
+  if(v===null) return;
+  if(!v) return;
+  const r=await pay.rpc('admin_set_username',{ p_account:a.id, p_username:v });
+  const d=r.data||{};
+  if(!d.ok){
+    await uiAlert(d.error==='username_taken'?'اسم المستخدم هذا مستعمل. اختر اسما آخر.':d.error==='bad_username'?'اسم المستخدم غير صالح: 3 أحرف على الأقل، بدون فراغات، عربية أو لاتينية.':'تعذر الحفظ. أعد المحاولة.');
+    return;
+  }
+  refresh();
 }
 function vStat(inC,txt,err,link){
   const e=$(inC?'vStatus':'vStatus2'); if(!e)return;

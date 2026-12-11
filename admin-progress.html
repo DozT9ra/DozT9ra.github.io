@@ -104,7 +104,7 @@ tr:last-child td{border-bottom:0}
      var st=p.locked?'<span class="lockbadge on">مقفل</span>':'<span class="lockbadge off">نشط</span>';
      var rel=p.locked?'<button class="relbtn" data-acc="'+p.account_id+'" data-em="'+esc(p.email)+'">تحرير الحساب</button>':'';
      return '<div class="pup" data-acc="'+p.account_id+'">'
-       +'<div class="phead"><span class="pmail" dir="ltr">'+esc(p.email)+'</span>'+st+rel+(p.label?'<span class="mut" style="font-size:12.5px">'+esc(p.label)+'</span>':'')+'</div>'
+       +'<div class="phead"><span class="pmail" dir="auto">'+esc(p.username||p.email)+'</span><span class="mut" dir="ltr" style="font-size:12px">'+esc(p.email)+'</span>'+st+rel+(p.label?'<span class="mut" style="font-size:12.5px">'+esc(p.label)+'</span>':'')+'</div>'
        +'<div class="gf">'
        +'<div class="fld"><label>اسم ولي الأمر الكامل</label><input class="gname" value="'+esc(p.guardian_name)+'" placeholder="الاسم الكامل" autocomplete="off"></div>'
        +'<div class="fld"><label>البريد الإلكتروني لولي الأمر</label><input class="gmail ltr" dir="ltr" value="'+esc(p.guardian_email)+'" placeholder="name@example.com" autocomplete="off" inputmode="email"></div>'
