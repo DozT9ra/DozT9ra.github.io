@@ -49,6 +49,7 @@ textarea.ans{width:100%;margin-top:10px;border:1px solid var(--bd);border-radius
 .corr li.ok{background:#eefaf0;color:#14532d}
 .corr li.txt{background:#eef4ff;color:#1e3a8a}
 .corr li.no{background:#fdf1f1;color:#7f1d1d}
+.prov{font-size:12.5px;opacity:.8;margin:8px 0 0;line-height:1.6}
 .msg{background:#fff;border:1px dashed var(--bd);border-radius:14px;padding:16px;color:#5b6b86;font-size:14px}
 .note{font-size:12.5px;color:#7a879b;margin-top:8px}
 </style></head>
@@ -65,8 +66,8 @@ textarea.ans{width:100%;margin-top:10px;border:1px solid var(--bd);border-radius
 var SUPA='https://gcsopaaztaksghkaoqvm.supabase.co', KEY='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
 var S={papers:[],subject:null,paper:null,run:null,ui:'ar',q:null,remaining:0,tick:null,result:null};
 var T={
- ar:{h:'الامتحانات الجهوية الموحدة',s:'مواضيع حقيقية مع التصحيح، تُنجز في الوقت المحدد ثم يُفتح التصحيح.',nolog:'يجب أن تدخل بالرمز أولا.',none:'لا توجد امتحانات في مستواك بعد.',papers:'امتحان',start:'ابدأ الامتحان',open:'عرض الموضوع (PDF)',corr:'عرض التصحيح الرسمي',q:'السؤال',of:'من',next:'تأكيد الجواب والمتابعة',finish:'أنهِ الامتحان',right:'الأجوبة الصحيحة',note:'النقطة',noteFull:'النقطة محسوبة من سلّم التنقيط في الموضوع ({t} نقطة).',notePart:'النقطة محسوبة على الأسئلة الموضوعية فقط، من {a} نقاط. الامتحان كامل من {t} نقطة، والأسئلة المكتوبة تُصحَّح مقابل التصحيح المرجعي أدناه ولا تُحتسب في النقطة.',dur:'المدة',min:'دقيقة',coef:'المعامل',pts:'النقطة',back:'رجوع',lock:'لا يمكن تغيير الجواب بعد تأكيده.',last:'عرض نتيجتي',nolast:'لم تنجز هذا الامتحان بعد.',ans:'جوابك',model:'التصحيح المرجعي'},
- fr:{h:'Examens régionaux unifiés',s:'Sujets réels avec correction, à faire dans le temps imparti puis correction.',nolog:"Connecte-toi d'abord avec ton code.",none:'Aucun examen pour ton niveau pour le moment.',papers:'examen(s)',start:"Commencer l'examen",open:'Voir le sujet (PDF)',corr:'Voir la correction officielle',q:'Question',of:'sur',next:'Confirmer et continuer',finish:"Terminer l'examen",right:'Réponses justes',note:'Note',noteFull:'Note calculée à partir du barème du sujet, sur {t} points.',notePart:"Note calculée sur les questions à choix seulement, sur {a} points. Le sujet complet est sur {t} points ; les questions rédigées sont corrigées ci-dessous d'après la correction officielle et ne sont pas comptées dans la note.",dur:'Durée',min:'min',coef:'Coef.',pts:'Note',back:'Retour',lock:'La réponse est verrouillée après confirmation.',last:'Voir mon résultat',nolast:"Tu n'as pas encore fait cet examen.",ans:'Ta réponse',model:'Réponse attendue'}};
+ ar:{h:'الامتحانات الجهوية الموحدة',s:'مواضيع حقيقية مع التصحيح، تُنجز في الوقت المحدد ثم يُفتح التصحيح.',nolog:'يجب أن تدخل بالرمز أولا.',none:'لا توجد امتحانات في مستواك بعد.',papers:'امتحان',start:'ابدأ الامتحان',open:'عرض الموضوع (PDF)',corr:'عرض التصحيح',corrOfficial:'التصحيح الرسمي',corrProposed:'تصحيح مقترح',srcW:'المصدر',writtenOnly:'امتحان تحريري: كل الأسئلة مكتوبة، تُصحَّح مقابل التصحيح المرجعي أدناه.',q:'السؤال',of:'من',next:'تأكيد الجواب والمتابعة',finish:'أنهِ الامتحان',right:'الأجوبة الصحيحة',note:'النقطة',noteFull:'النقطة محسوبة من سلّم التنقيط في الموضوع ({t} نقطة).',notePart:'النقطة محسوبة على الأسئلة الموضوعية فقط، من {a} نقاط. الامتحان كامل من {t} نقطة، والأسئلة المكتوبة تُصحَّح مقابل التصحيح المرجعي أدناه ولا تُحتسب في النقطة.',dur:'المدة',min:'دقيقة',coef:'المعامل',pts:'النقطة',back:'رجوع',lock:'لا يمكن تغيير الجواب بعد تأكيده.',last:'عرض نتيجتي',nolast:'لم تنجز هذا الامتحان بعد.',ans:'جوابك',model:'التصحيح المرجعي'},
+ fr:{h:'Examens régionaux unifiés',s:'Sujets réels avec correction, à faire dans le temps imparti puis correction.',nolog:"Connecte-toi d'abord avec ton code.",none:'Aucun examen pour ton niveau pour le moment.',papers:'examen(s)',start:"Commencer l'examen",open:'Voir le sujet (PDF)',corr:'Voir la correction',corrOfficial:'Correction officielle',corrProposed:'Correction proposée',srcW:'Source',writtenOnly:"Épreuve rédigée : toutes les questions sont à rédiger, corrigées ci-dessous d'après la correction de référence.",q:'Question',of:'sur',next:'Confirmer et continuer',finish:"Terminer l'examen",right:'Réponses justes',note:'Note',noteFull:'Note calculée à partir du barème du sujet, sur {t} points.',notePart:"Note calculée sur les questions à choix seulement, sur {a} points. Le sujet complet est sur {t} points ; les questions rédigées sont corrigées ci-dessous d'après la correction officielle et ne sont pas comptées dans la note.",dur:'Durée',min:'min',coef:'Coef.',pts:'Note',back:'Retour',lock:'La réponse est verrouillée après confirmation.',last:'Voir mon résultat',nolast:"Tu n'as pas encore fait cet examen.",ans:'Ta réponse',model:'Réponse attendue'}};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function tok(){try{var s=JSON.parse(localStorage.getItem('pay_session')||'null');return s&&s.token?s.token:null}catch(e){return null}}
@@ -99,8 +100,8 @@ function renderList(){
       '<span class="pill">'+p.n_items+' '+esc(S.ui==='ar'?'سؤال':'questions')+'</span></div>'+
       '<div class="row"><button class="btn" data-i="'+i+'" data-a="go">'+esc(t.start)+'</button>'+(p.done_at?'<button class="btn ghost" data-i="'+i+'" data-a="last">'+esc(t.last)+'</button>':'')+
       (p.pdf_sujet?'<a class="btn ghost" target="_blank" href="'+esc(p.pdf_sujet)+'">'+esc(t.open)+'</a>':'')+
-      (p.pdf_corrige?'<a class="btn ghost" target="_blank" href="'+esc(p.pdf_corrige)+'">'+esc(t.corr)+'</a>':'')+
-      '</div></div>';
+      (p.pdf_corrige?'<a class="btn ghost" target="_blank" href="'+esc(p.pdf_corrige)+'">'+esc(corrLabel(p,t))+'</a>':'')+
+      '</div>'+provLine(p)+'</div>';
   }).join('');
   $('bk').onclick=function(){S.subject=null;render()};
   Array.prototype.forEach.call(v.querySelectorAll('button[data-a=go]'),function(b){
@@ -188,6 +189,14 @@ function srng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=
 function permFor(run,idx,n){var p=[],i,j,t,r=srng(sh32(String(run)+':'+String(idx)));for(i=0;i<n;i++)p.push(i);for(i=n-1;i>0;i--){j=Math.floor(r()*(i+1));t=p[i];p[i]=p[j];p[j]=t}return p}
 function posOf(run,idx,n,stored){var p=permFor(run,idx,n),k=p.indexOf(stored);return k<0?null:k}
 
+function corrLabel(p,t){
+  var o=(p&&p.official_correction);
+  return (o===true||o==='true')?t.corrOfficial:((o===false||o==='false')?t.corrProposed:t.corr);
+}
+function provLine(p){
+  var s=(p&&p.correction_provenance)||'';
+  return s?'<p class="note prov">'+esc(s)+'</p>':'';
+}
 function renderResult(){
   var v=$('view'),t=T[S.ui],r=S.result||{},p=S.paper||{};
   var corr=r.corrections||[];
@@ -200,17 +209,21 @@ function renderResult(){
   });
   if(!choiceCount && r.total!=null){ choiceCount=+r.total; okCount=(r.score!=null?+r.score:0) }
   var h='';
-  if(pts.length){
+  if(!corr.length && r.total!=null){ choiceCount=+r.total; okCount=(r.score!=null?+r.score:0) }
+  if(choiceCount>0 && pts.length){
     var denom=((autoPts!=null && autoPts>0)?autoPts:maxPts);
     h+='<div class="res"><div class="sc">'+esc(t.note)+': '+fmtN(earned)+' '+esc(t.of)+' '+fmtN(denom)+'</div>';
     h+='<div class="sub2">'+esc(t.right)+': '+okCount+' '+esc(t.of)+' '+choiceCount+'</div>';
     var partNote=(autoPts!=null && autoPts>0 && autoPts<maxPts);
     h+='<p class="note">'+esc(partNote?t.notePart.replace('{a}',fmtN(autoPts)).replace('{t}',fmtN(maxPts)):t.noteFull.replace('{t}',fmtN(maxPts)))+'</p>';
-  } else {
+  } else if(choiceCount>0){
     h+='<div class="res"><div class="sc">'+esc(t.right)+': '+okCount+' '+esc(t.of)+' '+choiceCount+'</div>';
-    h+='<p class="note">'+esc(t.noteFull)+'</p>';
+    h+='<p class="note">'+esc(t.noteFull.replace('{t}',fmtN(maxPts)))+'</p>';
+  } else {
+    h+='<p class="note" style="font-size:14px;margin:0 0 10px">'+esc(t.writtenOnly)+'</p>';
   }
   h+='<div class="meta"><span class="pill reg">'+esc(p.session||'')+' '+esc(p.annee||'')+'</span><span class="pill">'+esc(p.academie||'')+'</span></div>';
+  h+=provLine(p);
   h+='<ul class="corr">';
   corr.forEach(function(c){
     if((c.kind||'choice')==='text'){
@@ -222,7 +235,7 @@ function renderResult(){
   });
   h+='</ul><div class="row">';
   if(p.pdf_sujet) h+='<a class="btn ghost" target="_blank" href="'+esc(p.pdf_sujet)+'">'+esc(t.open)+'</a>';
-  if(p.pdf_corrige) h+='<a class="btn ghost" target="_blank" href="'+esc(p.pdf_corrige)+'">'+esc(t.corr)+'</a>';
+  if(p.pdf_corrige) h+='<a class="btn ghost" target="_blank" href="'+esc(p.pdf_corrige)+'">'+esc(corrLabel(p,t))+'</a>';
   h+='<button class="btn" id="bk2">'+esc(t.back)+'</button></div></div>';
   v.innerHTML=h;
   $('bk2').onclick=function(){ S.result=null; S.paper=null; S.subject=null; render() };
