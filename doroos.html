@@ -185,6 +185,7 @@ async function redeem(){
   const {data,error}=await pay.rpc('redeem_code',{p_email:email,p_code:code});
   if(error||!data||!data.ok){msg.textContent=ER((data&&data.error))||ER('generic');return}
   saveSess({token:data.token,role:data.role,email:data.email});
+  if(data.role==='pupil'){ location.href='level.html'; return }
   showList();
 }
 async function showList(){

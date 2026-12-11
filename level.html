@@ -1,0 +1,97 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مستواي · 9raSmart</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:#13203b;line-height:1.7;padding:0 0 34px}
+header{background:linear-gradient(135deg,var(--b),#0a4aa8);color:#fff;padding:14px 14px 22px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:920px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.brand img{height:32px;width:32px;border-radius:8px;background:#fff;padding:2px}
+.top .lnk{color:#fff;text-decoration:none;font-size:13px;opacity:.92;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px}
+.wrap{max-width:920px;margin:0 auto;padding:0 12px}
+h1{font-size:22px;margin:16px 0 2px}
+.sub{font-size:13px;color:#5b6b86}
+.me{font-size:13px;color:#3c4d6b;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.me b{color:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.sbj{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px 12px;text-decoration:none;color:#13203b;display:flex;flex-direction:column;gap:8px;align-items:flex-start;transition:.15s}
+.sbj:hover{border-color:#bcd2f2;box-shadow:0 6px 18px rgba(20,50,100,.07);transform:translateY(-1px)}
+.sbj .ri{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.sbj .t{font-size:13.5px;font-weight:700;line-height:1.45}
+.sbj .m{font-size:11.5px;color:#8390a6}
+h2{font-size:16px;color:var(--b);margin:18px 0 8px}
+.msg{font-size:13.5px;color:#5b6b86;background:#fff;border:1px dashed var(--bd);border-radius:14px;padding:14px;margin-top:14px}
+.msg a{color:var(--o);font-weight:700}
+.book{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;text-decoration:none;color:#13203b;margin-bottom:8px;font-size:13.5px}
+footer{max-width:920px;margin:22px auto 0;padding:0 12px;font-size:12px;color:#93a0b4;text-align:center}
+</style></head><body>
+<header><div class="top"><a class="brand" href="doroos.html"><img src="https://dozt9ra.github.io/3-owl192.png" alt=""><span>9raSmart</span></a><a class="lnk" href="doroos.html">دروسي</a></div></header>
+<div class="wrap">
+<h1 id="lvTitle">مستواي</h1>
+<p class="sub">المواد المتوفرة في مستواك. اختر مادة للبدء.</p>
+<div class="me" id="me" style="display:none"></div>
+<div id="subs" class="grid"></div>
+<h2 id="bkTitle" style="display:none">الكتب</h2>
+<div id="books"></div>
+<div id="msg" class="msg" style="display:none"></div>
+</div>
+<footer>9raSmart · محتوى من إعدادنا</footer>
+<script>
+(function(){
+ var B='https://gcsopaaztaksghkaoqvm.supabase.co', PK='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
+ var LV={level_cp:'الأولى ابتدائي',level_ce1:'الثانية ابتدائي',level_ce2:'الثالثة ابتدائي',level_ce3:'الرابعة ابتدائي',level_cm1:'الخامسة ابتدائي',level_cm2:'السادسة ابتدائي',level_1ac:'الأولى إعدادي',level_2ac:'الثانية إعدادي',level_3ac:'الثالثة إعدادي',level_tc:'جذع مشترك',level_1bac:'الأولى باكالوريا',level_2bac:'الثانية باكالوريا'};
+ var IC={ar:['📖','#fdf1e3'],fr:['🗣️','#eaf1fd'],en:['🔤','#eef7ec'],math:['➗','#fdeef0'],phys:['⚛️','#eef4fd'],svt:['🧬','#ecf8ef'],hist:['🏛️','#f5efe6'],geo:['🗺️','#e9f6f7'],isl:['🕌','#eef7ee'],philo:['🧠','#f0eefb'],ict:['💻','#eaf3fb'],si:['⚙️','#f1f1f4'],eco:['📈','#eef7f1'],compta:['🧾','#fdf3e6'],sm:['∑','#f0eefb']};
+ function icon(name){
+   var n=String(name||'').toLowerCase();
+   if(/sm-math/.test(n)) return IC.sm;
+   var k=Object.keys(IC).find(function(x){return new RegExp('(^|-)'+x+'(\\b|-)').test(n.replace(/\.html$/,''))});
+   return k?IC[k]:['📘','#eef2f9'];
+ }
+ function sess(){try{return JSON.parse(localStorage.getItem('pay_session')||'null')}catch(e){return null}}
+ function show(h){var m=document.getElementById('msg');m.style.display='block';m.innerHTML=h}
+ async function rpc(fn,body){
+   for(var i=0;i<3;i++){
+     try{
+       var r=await fetch(B+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json','apikey':PK,'Content-Profile':'pay'},body:JSON.stringify(body)});
+       return await r.json();
+     }catch(e){ await new Promise(function(x){setTimeout(x,500)}) }
+   }
+   return {ok:false,error:'net'};
+ }
+ function clean(t){return String(t||'').replace(/\s*·\s*(الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|جذع مشترك|أولى باك|ثانية باك|الأولى باكالوريا|الثانية باكالوريا|1BAC|2BAC)[^·]*$/,'').trim()}
+ async function boot(){
+   var s=sess();
+   if(!s||!s.token){ show('سجّل الدخول أولا من صفحة <a href="doroos.html">دروسي</a>.'); document.getElementById('lvTitle').textContent='مستواي'; return }
+   var d=await rpc('my_pages',{p_token:s.token});
+   if(!d||!d.ok){
+     if(d&&d.error==='no_session'){ localStorage.removeItem('pay_session'); show('انتهت الجلسة. <a href="doroos.html">أعد تسجيل الدخول</a>.'); return }
+     show('تعذر تحميل مواد مستواك. أعد المحاولة.'); return;
+   }
+   var pages=(d.pages||[]).filter(function(p){return /\.html$/i.test(p.name)});
+   var books=(d.pages||[]).filter(function(p){return /\.pdf$/i.test(p.name)});
+   var keys={}; pages.forEach(function(p){if(p.key)keys[p.key]=1});
+   var lk=Object.keys(keys).sort(function(a,b){return a.length-b.length})[0]||'';
+   var lvl=LV[lk]||'';
+   document.getElementById('lvTitle').textContent = lvl ? ('مستواك: '+lvl) : 'مواد مستواك';
+   var me=document.getElementById('me');
+   me.style.display='flex';
+   me.innerHTML='<span>داخل باسم <b dir="ltr">'+s.email+'</b></span>'+(s.role==='teacher'?'<span>· أستاذ</span>':'')+'<span>· <a href="doroos.html" style="color:var(--o);font-weight:700;text-decoration:none">تسجيل الخروج</a></span>';
+   if(!pages.length){ show('لا توجد مواد مفتوحة في مستواك بعد.'); return }
+   var box=document.getElementById('subs');
+   box.innerHTML=pages.map(function(p){
+     var ic=icon(p.name);
+     return '<a class="sbj" href="page.html?p='+encodeURIComponent(p.name)+'"><span class="ri" style="background:'+ic[1]+'">'+ic[0]+'</span><span class="t">'+clean(p.title||p.name)+'</span><span class="m">'+(lvl||'')+'</span></a>';
+   }).join('');
+   if(books.length){
+     document.getElementById('bkTitle').style.display='block';
+     document.getElementById('books').innerHTML=books.map(function(p){
+       return '<a class="book" href="page.html?p='+encodeURIComponent(p.name)+'"><span>📕</span><span dir="auto">'+clean(p.title||p.name)+'</span></a>';
+     }).join('');
+   }
+ }
+ boot();
+})();
+</script></body></html>
