@@ -110,14 +110,14 @@ const X={ex:{fr:"Explication de la leçon",ar:"شرح الدرس"},eg:{fr:"Exemp
  pv:{fr:"Aperçu · pas encore en ligne",ar:"معاينة · ماشي منشورة"},
  vid:{fr:"La vidéo de la leçon reste ici, inchangée.",ar:"فيديو الدرس كيبقى هنا كيف ما هو."},
  foot:{fr:"9raSmart · aperçu du parcours de la leçon",ar:"9raSmart · معاينة مسار الدرس"}};
-let cur=0,lang=D[0].def,picked={};
+let cur=0,lang=D[0]['default'],picked={};
 const $=id=>document.getElementById(id);
 const tx=v=>{if(v==null)return '';return (typeof v==='object')?((v[lang]!=null)?v[lang]:(v.ar!=null?v.ar:'')):v};
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function dirOf(t){t=String(t||'');return /^[0-9\s+\-\u2212=\u00d7\u00b7,.:()\/]+$/.test(t)?'ltr':'auto'}
 function fmt(t){var e=esc(t);return e.replace(/([0-9]+(?:[ \u00a0]*[+\-\u2212\u00d7=:\u00b7][ \u00a0]*[0-9]+)*)(\.?)/g,function(m,a,d){if(!a)return m;return '<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+a+(d||'')+'</span>'})}
 function groups(){var g=[],seen={};D.forEach(function(l,i){var k=tx(l.subject);if(!seen[k]){seen[k]={n:l.subject,it:[]};g.push(seen[k])}seen[k].it.push({i:i,l:l})});return g}
-function sel(){var s=$('ls');s.innerHTML=groups().map(function(g){return '<optgroup label="'+esc(tx(g.n))+'">'+g.it.map(function(x){return '<option value="'+x.i+'"'+(x.i===cur?' selected':'')+'>'+esc(tx(x.l.title))+'</option>'}).join('')+'</optgroup>'}).join('');s.onchange=function(){cur=+s.value;picked={};lang=D[cur].def;sel();render()}}
+function sel(){var s=$('ls');s.innerHTML=groups().map(function(g){return '<optgroup label="'+esc(tx(g.n))+'">'+g.it.map(function(x){return '<option value="'+x.i+'"'+(x.i===cur?' selected':'')+'>'+esc(tx(x.l.title))+'</option>'}).join('')+'</optgroup>'}).join('');s.onchange=function(){cur=+s.value;picked={};lang=D[cur]['default'];sel();render()}}
 function render(){
   const l=D[cur],r=document.documentElement;r.lang=lang;r.dir=(lang==='ar')?'rtl':'ltr';document.body.dir=r.dir;
   $('pv').textContent=X.pv[lang];$('ptitle').textContent=tx(l.title);$('sub').textContent=tx(l.subject);
