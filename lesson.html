@@ -140,7 +140,7 @@ async function openLesson(l,el){
   if(el) el.classList.add('on');
   S.cur=l; S.maxSeen=pstate(l.id).completed?0:(pstate(l.id).position||0);
   $('player').style.display='block'; $('ptitle').textContent=l.title||l.id;
-  $('vnotes').hidden=true; $('exbody').innerHTML=''; S.doc=null; $('novid').hidden=true;
+  $('vnotes').hidden=true; $('exbody').innerHTML=''; S.doc=null; $('novid').hidden=true; vid.style.display='';
   var t=tok(); if(!t) return;
   var d=null;
   for(var i=0;i<3;i++){ try{ d=await api('/functions/v1/play',{token:t,lesson_id:l.id}); break }catch(e){ await new Promise(function(r){setTimeout(r,500)}) } }
@@ -150,7 +150,9 @@ async function openLesson(l,el){
     novid=true;
     $('novid').hidden=false;
   }
-  if(!novid){ vid.src=d.url; vid.play().catch(function(){}); renderOldNotes(d.notes||''); }
+  var isVid=/\.(mp4|webm|m4v|mov|ogv)(\?|$)/i.test(String((d&&d.url)||''));
+  if(!novid&&isVid){ vid.src=d.url; vid.play().catch(function(){}); renderOldNotes(d.notes||''); }
+  else { novid=true; vid.style.display='none'; $('novid').hidden=false; }
   loadExplanation(l.id);
   renderQuiz();
   $('player').scrollIntoView({behavior:'smooth',block:'start'});
