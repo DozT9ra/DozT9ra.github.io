@@ -110,7 +110,7 @@ function paint(){
   var l=$('list'); l.innerHTML='';
   var q=new URLSearchParams(location.search), sub=q.get('subject'), lvl=q.get('level'), pg=q.get('p');
   if(pg){ var mapped=subjectFromPage(pg); if(mapped) sub=mapped; }
-  var ls=S.lessons.filter(function(x){return (!sub||x.subject===sub)&&(!lvl||String(x.level).toLowerCase()===lvl.toLowerCase())});
+  var ls=S.lessons.filter(function(x){return (!sub||x.subject===sub)&&(!lvl||String(x.level).toLowerCase()===lvl.toLowerCase()||String(x.level).toLowerCase().indexOf(lvl.toLowerCase()+'.')===0)});
   $('lsub').textContent=[lvl?('Niveau '+lvl):'', sub||''].filter(Boolean).join(' · ');
   if(!ls.length){msg(UI[ui].soon); return}
   ls.forEach(function(x){
@@ -248,7 +248,7 @@ function renderQuiz(keep){
   var h='<div class="qh">تمارين الدرس</div><div class="tiers">';
   TIERS.forEach(function(t){
     var gold=stars[t[0]]?' gold':'';
-    h+='<button class="tier'+gold+'" data-tier="'+t[0]+'">'+t[1]+' · 14/20</button>';
+    h+='<button class="tier'+gold+'" data-tier="'+t[0]+'">'+t[1]+'</button>';
   });
   h+='</div>';
   el.innerHTML=h;
