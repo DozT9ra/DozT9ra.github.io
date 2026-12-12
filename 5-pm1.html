@@ -39,8 +39,8 @@ footer{max-width:860px;margin:20px auto 0;padding:0 14px;font-size:12px;color:#5
 .hint{font-size:12.5px;color:#5a6a8a;margin:8px 2px 0}
 .q .opt.ok{background:#e3f6e8!important;border-color:#1c9a4a!important;color:#14532d!important;font-weight:700}
 .q .opt.no{background:#fde8e8!important;border-color:#d23b3b!important;color:#8a1f1f!important}
-.q .opt.ok::after{content:"¹3";margin-inline-start:auto;color:#1c9a4a;font-weight:800;font-size:15px}
-.q .opt.no::after{content:"¹7";margin-inline-start:auto;color:#d23b3b;font-weight:800;font-size:15px}
+.q .opt .mk{margin-inline-start:auto;display:inline-flex;align-items:center;flex:0 0 auto}
+.q .opt.ok .mk{color:#1c9a4a}.q .opt.no .mk{color:#d23b3b}
 </style></head><body>
 <header><div class="top"><a class="brand" href="./"><img src="./3-owl192.png" alt=""><span id="brand">9raSmart</span></a><div class="langs" id="lgbox"></div></div>
 <h1 id="h1"></h1><p class="sub" id="sub"></p></header>
@@ -80,7 +80,10 @@ let h=(VID[les]?`<div class="vid"><video controls playsinline preload="none" src
  +`<div class="hint">${X.hint[lang]}</div>`;
 sl.forEach((x,k)=>{const n=(part-1)*20+k,key=les+'_'+n,p=picked[key],done=p!==undefined,lv=n<qs.length*0.35?0:n<qs.length*0.7?1:2;
 h+=`<div class="q"><div class="qh"><span>${t.q} ${n+1}</span><span class="lv l${lv}">${t.lv[lv]}</span></div><div class="qt" dir="${dirOf(tx(x.q))}">${fmt(tx(x.q))}</div>`
- +x.o.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':''}${done&&p===i&&i!==x.a?' no':''}" ${done?'disabled':''} onclick="pick('${key}',${i})"><span>${'ABCD'[i]}.</span><span dir="${dirOf(tx(o))}">${fmt(tx(o))}</span></button>`).join('')
+ +x.o.map((o,i)=>`<button class="opt${done&&i===x.a?' ok':''}${done&&p===i&&i!==x.a?' no':''}" ${done?'disabled':''} onclick="pick('${key}',${i})"><span>${'ABCD'[i]}.</span><span dir="${dirOf(tx(o))}">${fmt(tx(o))}</span>`
+ +(done&&i===x.a?'<span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>':'')
+ +(done&&p===i&&i!==x.a?'<span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>':'')
+ +'</button>').join('')
  +(done?`<div class="ex show"><b>${t.why}</b>${fmt(tx(x.e))}</div>`:'')+`</div>`});
 app.innerHTML=h}
 function pick(k,i){if(picked[k]!==undefined)return;picked[k]=i;render()}
