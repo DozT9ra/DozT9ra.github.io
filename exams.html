@@ -101,7 +101,7 @@ function renderList(){
       '<div class="row"><button class="btn" data-i="'+i+'" data-a="go">'+esc(t.start)+'</button>'+(p.done_at?'<button class="btn ghost" data-i="'+i+'" data-a="last">'+esc(t.last)+'</button>':'')+
       (p.pdf_sujet?'<a class="btn ghost" target="_blank" href="'+esc(p.pdf_sujet)+'">'+esc(t.open)+'</a>':'')+
       (p.pdf_corrige?'<a class="btn ghost" target="_blank" href="'+esc(p.pdf_corrige)+'">'+esc(corrLabel(p,t))+'</a>':'')+
-      '</div>'+provLine(p)+'</div>';
+      '</div>'+noCorrNote(p)+provLine(p)+'</div>';
   }).join('');
   $('bk').onclick=function(){S.subject=null;render()};
   Array.prototype.forEach.call(v.querySelectorAll('button[data-a=go]'),function(b){
@@ -192,6 +192,12 @@ function posOf(run,idx,n,stored){var p=permFor(run,idx,n),k=p.indexOf(stored);re
 function corrLabel(p,t){
   var o=(p&&p.official_correction);
   return (o===true||o==='true')?t.corrOfficial:((o===false||o==='false')?t.corrProposed:t.corr);
+}
+function noCorrNote(p){
+  var o=(p&&p.official_correction);
+  if(o===true||o==='true') return '';
+  if(p&&p.pdf_corrige) return '';
+  return '<p class="note">لا يوجد تصحيح منشور لهذا الموضوع</p>';
 }
 function provLine(p){
   var s=(p&&p.correction_provenance)||'';
