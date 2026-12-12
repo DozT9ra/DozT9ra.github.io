@@ -79,7 +79,7 @@ var lang='ar',open={};
 function tx(v){return v&&v[lang]!=null?v[lang]:''}
 function dirOf(t){t=String(t||'');return /^[0-9\s+\-\u2212=\u00d7\u00b7,.:()\/]+$/.test(t)?'ltr':'auto'}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function fmt(t){var e=esc(t);return e.replace(/([0-9]+(?:[ \u00a0]*[+\-\u2212\u00d7=:][ \u00a0]*[0-9]+)+)/g,'<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">$1</span>')}
+function fmt(t){var e=esc(t);return e.replace(/([0-9]+(?:[ \u00a0]*[+\-\u2212\u00d7=:\u00b7][ \u00a0]*[0-9]+)+)/g,'<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">$1</span>')}
 function render(){
   var t=T[lang],r=document.documentElement;
   r.lang=lang; r.dir=(lang==='ar')?'rtl':'ltr';
@@ -101,7 +101,7 @@ function render(){
     }).join('');
     h+='<div class="q'+(open[i]?' open':'')+'" data-i="'+i+'">'
       +'<button class="qhead" aria-expanded="'+(open[i]?'true':'false')+'"><span class="num">'+(i+1)+'</span>'
-      +'<span class="qtext" dir="'+dirOf(tx(q.q))+'">'+esc(tx(q.q))+'</span><span class="chev">'+(open[i]?'▲':'▼')+'</span></button>'
+      +'<span class="qtext" dir="'+dirOf(tx(q.q))+'">'+fmt(tx(q.q))+'</span><span class="chev">'+(open[i]?'▲':'▼')+'</span></button>'
       +'<div class="qbody">'+op+'<div class="exp"><span class="lb">'+t.exp+'</span>'+fmt(tx(q.e))+'</div></div></div>';
   });
   document.getElementById('qlist').innerHTML=h;
