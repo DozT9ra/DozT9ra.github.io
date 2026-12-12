@@ -110,7 +110,7 @@ function paint(){
   var l=$('list'); l.innerHTML='';
   var q=new URLSearchParams(location.search), sub=q.get('subject'), lvl=q.get('level'), pg=q.get('p');
   if(pg){ var mapped=subjectFromPage(pg); if(mapped) sub=mapped; }
-  var ls=S.lessons.filter(function(x){return (!sub||x.subject===sub)&&(!lvl||String(x.level).toLowerCase()===lvl.toLowerCase()||String(x.level).toLowerCase().indexOf(lvl.toLowerCase()+'.')===0)});
+  var ls=S.lessons.filter(function(x){var xl=String(x.level||'').toLowerCase();if(xl.indexOf('level_')===0)xl=xl.slice(6);var q=String(lvl||'').toLowerCase();if(q.indexOf('level_')===0)q=q.slice(6);return (!sub||x.subject===sub)&&(!lvl||xl===q||xl.indexOf(q+'.')===0)});
   $('lsub').textContent=[lvl?('Niveau '+lvl):'', sub||''].filter(Boolean).join(' · ');
   if(!ls.length){msg(UI[ui].soon); return}
   ls.forEach(function(x){
