@@ -1,2 +1,0 @@
--- Moved: the record lives at notes-plans.sql in the repository root.
--- This db/db copy was created by mistake while adding that file; keep the root one.
