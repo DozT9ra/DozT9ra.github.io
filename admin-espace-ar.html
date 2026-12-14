@@ -556,9 +556,12 @@ footer a{color:var(--navy);font-weight:700}
     if(!list.length){ box.innerHTML='<p class="mmsg">'+t.empty+'</p>'; return }
     var rows=list.map(function(a){
       var role=(a.role==='teacher')?t.teacher:t.pupil;
-      var cls=String(a.level||a.class||a.levels||a.classe||'').trim();
-      var what=(a.role==='teacher')?(a.subject?alab(String(a.subject).split(',')[0]):t.noSubj):(a.plan?planLab(a.plan):t.noPlan);
-      if(cls) what=what+' · '+esc(cls.split(',').map(function(x){return lvlab(x.trim())}).join(', '));
+      var les=(a.lessons||[]);
+      var lvK=les.filter(function(k){return /^level_[a-z0-9]+$/i.test(k)}).map(function(k){return lvlab(k)});
+      var brK=les.filter(function(k){return /^level_[a-z0-9]+\./i.test(k)}).map(function(k){var p=String(k).split('.');var f=(ABR[p[0]]||[]).filter(function(b){return b[0]===p[1]})[0];return f?f[1]:p[1]});
+      var cls=lvK.concat(brK).join(', ');
+      var what=(a.role==='teacher')?(a.subject?alab(String(a.subject).split(',')[0]):t.noSubj):(les.length?les.length+' '+(lang==='ar'?'درس':'cours'):t.noPlan);
+      if(cls) what=what+' · '+cls;
       var st=(a.status&&a.status!=='active')?t.inactive:t.active;
       return '<tr><td>'+esc(a.label||a.email||'')+'</td><td>'+esc(a.username||'')+'</td><td>'+role+'</td><td>'+esc(what)+'</td><td><span class="pill '+(st===t.active?'on':'off')+'">'+st+'</span></td>'
         +'<td><button class="mini" data-code="'+esc(a.id)+'">'+t.gen+'</button></td></tr>';
@@ -683,8 +686,8 @@ footer a{color:var(--navy);font-weight:700}
     if(!aok(g2)){ msg.textContent=t.partial; return }
     await loadAccounts();
     var chk=accs().filter(function(a){return a.id===acc.id})[0]||{};
-    var seen=String(chk.level||chk.levels||chk.class||chk.classe||'')+' '+String(chk.subject||'');
-    if(seen.indexOf(lvs[0])<0||seen.indexOf(sj)<0){ msg.textContent=t.partial; return }
+    var les=(chk.lessons||[]);
+    if(les.indexOf(lvs[0])<0||String(chk.subject||'')!==sj){ msg.textContent=t.partial; return }
     msg.textContent=t.done; el('tchName').value=''; el('tchUser').value='';
   }
   async function createPupil(){
@@ -705,8 +708,7 @@ footer a{color:var(--navy);font-weight:700}
     if(!aok(g)){ msg.textContent=t.partial; return }
     await loadAccounts();
     var chk=accs().filter(function(a){return a.id===acc.id})[0]||{};
-    var seen=String(chk.level||chk.levels||chk.class||chk.classe||'');
-    if(seen.indexOf(lv)<0){ msg.textContent=t.partial; return }
+    if((chk.lessons||[]).indexOf(lv)<0){ msg.textContent=t.partial; return }
     msg.textContent=t.done; el('pupName').value=''; el('pupUser').value='';
   }
 
