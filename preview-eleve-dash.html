@@ -128,6 +128,8 @@ main{max-width:1360px;margin:0 auto;padding:26px 26px 40px}
 .mmsg a{color:var(--navy);font-weight:800}
 #player{width:100%;max-width:860px;margin:0 0 16px;border-radius:14px;background:#000}
 @media (max-width:1400px){nav.links{gap:13px}nav.links a{font-size:12.5px}.search{flex:0 1 190px}}
+@media (max-width:1200px){nav.links{gap:8px}nav.links a{font-size:11.5px}.search{flex:0 1 140px}}
+@media (max-width:1280px){nav.links{gap:10px}nav.links a{font-size:12px}.search{flex:0 1 160px}.brand small,.user small{display:none}.brand{padding-inline-end:10px}.user{padding-inline-start:10px}}
 @media (max-width:1180px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.exgroups{max-height:250px}}
 .nores{display:none;text-align:center;color:var(--mut);font-size:14px;margin:28px 0 0}
@@ -175,7 +177,7 @@ footer a{color:var(--navy);font-weight:700}
 <header class="top"><div class="topin">
   <a class="brand" href="./index.html"><img src="./3-owl192.png" alt="9raSmart"><span><b>Espace élève</b><small>Vers la réussite scolaire</small></span></a>
   <nav class="links"><a href="./index.html">Accueil</a><a href="./level.html">Mes cours</a><a href="./level.html#books">Livres</a><a href="./exams.html">Examens</a><a href="./lab.html">Labo</a><a href="./learn/">Langues</a></nav>
-  <div class="search"><input id="q" type="search" placeholder="Rechercher une leçon, un livre…" aria-label="Rechercher une leçon, un livre…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg></div>
+  <div class="search"><input id="q" type="search" placeholder="Rechercher une leçon, un livre…" data-ph="Rechercher une leçon, un livre…" data-phs="Rechercher…" aria-label="Rechercher une leçon, un livre…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg></div>
   <button class="bell" id="bell" aria-label="Aucune notification pour le moment."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.2a6 6 0 0 1 12 0c0 4.3 1.7 5.4 2.1 6.2.2.4-.1.6-.5.6H4.4c-.4 0-.7-.2-.5-.6C4.3 14.6 6 13.5 6 9.2z"/><path d="M10.2 20.4a2 2 0 0 0 3.6 0"/></svg><span class="dot"></span></button>
   <div class="user" id="out" role="button" tabindex="0" title="Déconnexion"><span class="av"><img src="./3-owl192.png" alt=""></span><span><b>Bonjour, élève</b><small>Espace élève</small></span><svg class="ex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg></div>
   <span class="langpill"><button data-l="ar">ع</button><button data-l="fr">FR</button></span>
@@ -375,6 +377,10 @@ footer a{color:var(--navy);font-weight:700}
   var ob=document.getElementById('out');
   if(ob){ var bye=function(){ if(!sess())return; try{localStorage.removeItem('pay_session')}catch(e){} location.href='./doroos.html'; };
     ob.addEventListener('click',bye); ob.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();bye();} }); }
+
+  (function(){var q=document.getElementById('q'); if(!q) return;
+    function setPh(){ q.placeholder=(window.innerWidth<1400)?q.getAttribute('data-phs'):q.getAttribute('data-ph'); }
+    setPh(); window.addEventListener('resize',setPh);})();
 
   document.querySelectorAll('.langpill button').forEach(function(b){
     if(b.dataset.l===lang)b.classList.add('on');

@@ -177,7 +177,7 @@ footer a{color:var(--navy);font-weight:700}
 <header class="top"><div class="topin">
   <a class="brand" href="./index.html"><img src="./3-owl192.png" alt="9raSmart"><span><b>Espace enseignant</b><small>Votre espace pédagogique</small></span></a>
   <nav class="links"><a href="./index.html">Accueil</a><a href="./page.html?p=jod-index.html">Jodadat</a><a href="./page.html?p=jod-act-index.html">Activités</a><a href="./page.html?p=jod-exp-index.html">Expériences</a><a href="#books">Manuels</a><a href="./exams.html">Examens</a></nav>
-  <div class="search"><input id="q" type="search" placeholder="Rechercher une fiche, un manuel…" aria-label="Rechercher une fiche, un manuel…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg></div>
+  <div class="search"><input id="q" type="search" placeholder="Rechercher une fiche, un manuel…" data-ph="Rechercher une fiche, un manuel…" data-phs="Rechercher…" aria-label="Rechercher une fiche, un manuel…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg></div>
   <button class="bell" id="bell" aria-label="Aucune notification pour le moment."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.2a6 6 0 0 1 12 0c0 4.3 1.7 5.4 2.1 6.2.2.4-.1.6-.5.6H4.4c-.4 0-.7-.2-.5-.6C4.3 14.6 6 13.5 6 9.2z"/><path d="M10.2 20.4a2 2 0 0 0 3.6 0"/></svg><span class="dot"></span></button>
   <div class="user" id="out" role="button" tabindex="0" title="Déconnexion"><span class="av"><img src="./3-owl192.png" alt=""></span><span><b>Bonjour, enseignant</b><small>Espace enseignant</small></span><svg class="ex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg></div>
   <span class="langpill"><button data-l="ar">ع</button><button data-l="fr">FR</button></span>
@@ -377,6 +377,10 @@ footer a{color:var(--navy);font-weight:700}
   var ob=document.getElementById('out');
   if(ob){ var bye=function(){ if(!sess())return; try{localStorage.removeItem('pay_session')}catch(e){} location.href='./doroos.html'; };
     ob.addEventListener('click',bye); ob.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();bye();} }); }
+
+  (function(){var q=document.getElementById('q'); if(!q) return;
+    function setPh(){ q.placeholder=(window.innerWidth<1400)?q.getAttribute('data-phs'):q.getAttribute('data-ph'); }
+    setPh(); window.addEventListener('resize',setPh);})();
 
   document.querySelectorAll('.langpill button').forEach(function(b){
     if(b.dataset.l===lang)b.classList.add('on');
