@@ -1049,8 +1049,9 @@ function aqAddChoice(){
 }
 function aqEditAt(i){
   var q=questions[i]; if(!q) return;
-  aqEditId=q.id; aqLevel=q.level||'2ac'; aqSubject=q.subject||'math';
   showView('addq'); aqInit();
+  aqEditId=q.id; aqLevel=q.level||'2ac'; aqSubject=q.subject||'math';
+  aqPaint();
   var t=$('aqTitle'); if(t) t.textContent='تعديل سؤال';
   $('aqLesson').value=q.lesson||'';
   $('aqPrompt').value=q.prompt||'';
@@ -1086,6 +1087,7 @@ async function aqSave(){
   if(msg){ msg.style.color='#177245'; msg.textContent = aqEditId ? 'تم تعديل السؤال.' : 'تمت إضافة السؤال.' }
   aqEditId=null;
   if($('aqTitle')) $('aqTitle').textContent='إضافة سؤال';
+  aqReset();
   loadQuestions();
   setTimeout(function(){ showView('qsm') }, 700);
 }
