@@ -171,26 +171,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Quel élément est propre au courriel ?","les pièces jointes","la salutation","la signature","la date",0,"Des fichiers joints.",0],
+const B1F=[["Quel élément est propre au courriel ?","la date","la salutation","la signature","les pièces jointes",3,"Des fichiers joints.",0],
 ["Le ton de la lettre personnelle est :","amical","scientifique","administratif","juridique",0,"Une relation proche.",0],
-["Une lettre personnelle commence par :","les pièces jointes","une salutation","l'objet","la signature",1,"La salutation ouvre.",0],
-["« Cher ami » convient à :","une demande administrative","une affiche","un fait divers","une lettre personnelle",3,"Un registre amical.",0],
+["Une lettre personnelle commence par :","une salutation","les pièces jointes","l'objet","la signature",0,"La salutation ouvre.",0],
+["« Cher ami » convient à :","une demande administrative","une lettre personnelle","un fait divers","une affiche",1,"Un registre amical.",0],
 ["La lettre personnelle donne :","des statistiques","des prix","des nouvelles personnelles","des décisions administratives",2,"Les nouvelles du proche.",0]];
-const B2F=[["Un courriel professionnel doit avoir :","une seule phrase","aucune formule","un objet clair","des émojis",2,"L'objet oriente le lecteur.",1],
-["La lettre personnelle s'écrit à :","un tribunal","un journal","un proche","une administration",2,"Relation personnelle.",1],
+const B2F=[["Un courriel professionnel doit avoir :","un objet clair","aucune formule","une seule phrase","des émojis",0,"L'objet oriente le lecteur.",1],
+["La lettre personnelle s'écrit à :","un proche","un journal","un tribunal","une administration",0,"Relation personnelle.",1],
 ["Dans une lettre personnelle, on emploie :","le style administratif","le « tu » ou un « vous » amical","le passé simple seulement","des formules juridiques",1,"Registre familier ou amical.",1],
-["Une pièce jointe sert à :","remplacer le texte","signer","envoyer un document","dater",2,"Elle accompagne le message.",1],
-["Quelle formule convient à un courriel amical ?","Objet : demande d'autorisation","À bientôt","Je vous prie de bien vouloir","Veuillez agréer mes salutations distinguées",1,"Registre amical.",2],
-["Une lettre personnelle trop formelle :","sonne faux","est meilleure","est obligatoire","est plus claire",0,"Le ton doit convenir.",2]];
-const B1A=[["أي عنصر خاص بالبريد الإلكتروني؟","التاريخ","المرفقات","التوقيع","التحية",1,"ملفات مرسلة معه.",0],
-["أسلوب الرسالة الشخصية:","إداري","ودود","قانوني","علمي",1,"علاقة قريبة.",0],
-["الرسالة الشخصية تبدأ بـ:","المرفقات","الموضوع","تحية","التوقيع",2,"التحية تفتح.",0],
-["«عزيزي» تصلح لـ:","طلب إداري","ملصق","رسالة شخصية","خبر قصير",2,"أسلوب ودي.",0],
-["الرسالة الشخصية تنقل:","قرارات إدارية","إحصائيات","أسعارا","أخبارا شخصية",3,"أخبار القريب.",0]];
-const B2A=[["البريد المهني يجب أن يكون فيه:","رموز تعبيرية","موضوع واضح","بدون صيغة","جملة واحدة",1,"الموضوع يوجه القارئ.",1],
+["Une pièce jointe sert à :","remplacer le texte","envoyer un document","signer","dater",1,"Elle accompagne le message.",1],
+["Quelle formule convient à un courriel amical ?","Objet : demande d'autorisation","Je vous prie de bien vouloir","À bientôt","Veuillez agréer mes salutations distinguées",2,"Registre amical.",2],
+["Une lettre personnelle trop formelle :","est plus claire","est meilleure","est obligatoire","sonne faux",3,"Le ton doit convenir.",2]];
+const B1A=[["أي عنصر خاص بالبريد الإلكتروني؟","التاريخ","التحية","التوقيع","المرفقات",3,"ملفات مرسلة معه.",0],
+["أسلوب الرسالة الشخصية:","ودود","إداري","قانوني","علمي",0,"علاقة قريبة.",0],
+["الرسالة الشخصية تبدأ بـ:","تحية","الموضوع","المرفقات","التوقيع",0,"التحية تفتح.",0],
+["«عزيزي» تصلح لـ:","طلب إداري","رسالة شخصية","ملصق","خبر قصير",1,"أسلوب ودي.",0],
+["الرسالة الشخصية تنقل:","قرارات إدارية","إحصائيات","أخبارا شخصية","أسعارا",2,"أخبار القريب.",0]];
+const B2A=[["البريد المهني يجب أن يكون فيه:","موضوع واضح","رموز تعبيرية","بدون صيغة","جملة واحدة",0,"الموضوع يوجه القارئ.",1],
 ["الرسالة الشخصية تُكتب إلى:","قريب","جريدة","محكمة","إدارة",0,"علاقة شخصية.",1],
-["في الرسالة الشخصية نستعمل:","الماضي البسيط فقط","صيغا قانونية","الأسلوب الإداري","«tu» أو «vous» وديا",3,"سجل ودود.",1],
-["المرفق يفيد:","التأريخ","تعويض النص","إرسال وثيقة","التوقيع",2,"يرافق الرسالة.",1],
+["في الرسالة الشخصية نستعمل:","الماضي البسيط فقط","«tu» أو «vous» وديا","الأسلوب الإداري","صيغا قانونية",1,"سجل ودود.",1],
+["المرفق يفيد:","التأريخ","إرسال وثيقة","تعويض النص","التوقيع",1,"يرافق الرسالة.",1],
 ["أي صيغة تصلح لبريد ودود؟","Objet : demande d'autorisation","Veuillez agréer mes salutations distinguées","À bientôt","Je vous prie de bien vouloir",2,"سجل ودود.",2],
 ["رسالة شخصية شديدة الرسمية:","أوضح","إلزامية","أفضل","تبدو مصطنعة",3,"الأسلوب يجب أن يناسب.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];

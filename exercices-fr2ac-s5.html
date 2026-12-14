@@ -171,27 +171,27 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Le fait divers s'écrit de façon :","neutre","ironique","poétique","impérative",0,"La neutralité est exigée.",0],
-["Quel temps domine dans un fait divers ?","le passé composé","l'impératif","le futur","le conditionnel",0,"Des faits accomplis.",0],
-["La voix passive s'emploie quand :","le texte est poétique","l'auteur est inconnu","l'auteur est connu","il n'y a pas de verbe",1,"On efface l'agent.",0],
-["Le chapeau répond :","à une seule question","à l'opinion de l'auteur","à rien","aux cinq questions",3,"Qui, quoi, où, quand, pourquoi.",0],
+const B1F=[["Le fait divers s'écrit de façon :","ironique","neutre","poétique","impérative",1,"La neutralité est exigée.",0],
+["Quel temps domine dans un fait divers ?","le conditionnel","l'impératif","le futur","le passé composé",3,"Des faits accomplis.",0],
+["La voix passive s'emploie quand :","l'auteur est inconnu","le texte est poétique","l'auteur est connu","il n'y a pas de verbe",0,"On efface l'agent.",0],
+["Le chapeau répond :","aux cinq questions","à l'opinion de l'auteur","à rien","à une seule question",0,"Qui, quoi, où, quand, pourquoi.",0],
 ["Quelle phrase convient à un fait divers ?","Venez à notre exposition","Il était une fois","Un incendie s'est déclaré hier soir au marché","À mon avis c'est grave",2,"Un fait au passé composé.",0]];
 const B2F=[["Un fait divers rapporte :","un dialogue imaginaire","une opinion","un événement réel","une fiction",2,"C'est un fait réel.",1],
-["Dans un fait divers, on évite :","les dates","les noms","l'opinion personnelle","les lieux",2,"On reste neutre.",1],
+["Dans un fait divers, on évite :","l'opinion personnelle","les noms","les dates","les lieux",0,"On reste neutre.",1],
 ["« Un homme a été blessé » est à la voix :","active","passive","impérative","exclamative",1,"L'agent n'est pas donné.",1],
-["Le titre d'un fait divers doit :","poser une devinette","donner une morale","annoncer le fait","décrire le journaliste",2,"Il informe d'un coup.",1],
+["Le titre d'un fait divers doit :","annoncer le fait","donner une morale","poser une devinette","décrire le journaliste",0,"Il informe d'un coup.",1],
 ["Quel ordre est correct ?","titre, détails, chapeau","titre, chapeau, détails","chapeau, détails, titre","détails, titre, chapeau",1,"Du plus important au détail.",2],
-["Un fait divers long et romancé :","n'est plus un fait divers","est meilleur","est un éditorial","est une interview",0,"Le fait divers reste bref.",2]];
+["Un fait divers long et romancé :","est une interview","est meilleur","est un éditorial","n'est plus un fait divers",3,"Le fait divers reste bref.",2]];
 const B1A=[["الخبر القصير يكتب بأسلوب:","أمري","محايد","شعري","ساخر",1,"الحياد شرط.",0],
-["أي زمن يغلب في الخبر؟","المستقبل","الماضي المركب","الشرط","الأمر",1,"أحداث منجزة.",0],
-["المبني للمجهول يستعمل عندما:","النص شعري","الفاعل معروف","الفاعل مجهول","لا فعل",2,"نحذف الفاعل.",0],
-["الفقرة التقديمية تجيب عن:","سؤال واحد","رأي الكاتب","الأسئلة الخمسة","لا شيء",2,"من، ماذا، أين، متى، لماذا.",0],
-["أي جملة تصلح خبرا قصيرا؟","في نظري هذا خطير","زوروا معرضنا","كان يا ما كان","اندلع حريق ليلة أمس في السوق",3,"حادثة بالماضي المركب.",0]];
-const B2A=[["الخبر القصير ينقل:","خيالا","حادثة واقعية","رأيا","حوارا متخيلا",1,"حادثة حقيقية.",1],
+["أي زمن يغلب في الخبر؟","المستقبل","الأمر","الشرط","الماضي المركب",3,"أحداث منجزة.",0],
+["المبني للمجهول يستعمل عندما:","الفاعل مجهول","الفاعل معروف","النص شعري","لا فعل",0,"نحذف الفاعل.",0],
+["الفقرة التقديمية تجيب عن:","الأسئلة الخمسة","رأي الكاتب","سؤال واحد","لا شيء",0,"من، ماذا، أين، متى، لماذا.",0],
+["أي جملة تصلح خبرا قصيرا؟","في نظري هذا خطير","زوروا معرضنا","اندلع حريق ليلة أمس في السوق","كان يا ما كان",2,"حادثة بالماضي المركب.",0]];
+const B2A=[["الخبر القصير ينقل:","خيالا","رأيا","حادثة واقعية","حوارا متخيلا",2,"حادثة حقيقية.",1],
 ["في الخبر القصير نتجنب:","الرأي الشخصي","الأسماء","التواريخ","الأماكن",0,"نبقى محايدين.",1],
-["«أصيب رجل» في:","الأمر","التعجب","المبني للمعلوم","المبني للمجهول",3,"الفاعل غير مذكور.",1],
-["عنوان الخبر يجب أن:","يصف الصحفي","يطرح لغزا","يعلن الحادثة","يعطي حكمة",2,"يخبر بسرعة.",1],
-["أي ترتيب صحيح؟","العنوان، التفاصيل، الفقرة","التفاصيل، العنوان، الفقرة","العنوان، الفقرة، التفاصيل","الفقرة، التفاصيل، العنوان",2,"من الأهم إلى التفصيل.",2],
+["«أصيب رجل» في:","الأمر","المبني للمجهول","المبني للمعلوم","التعجب",1,"الفاعل غير مذكور.",1],
+["عنوان الخبر يجب أن:","يعلن الحادثة","يطرح لغزا","يصف الصحفي","يعطي حكمة",0,"يخبر بسرعة.",1],
+["أي ترتيب صحيح؟","العنوان، التفاصيل، الفقرة","العنوان، الفقرة، التفاصيل","التفاصيل، العنوان، الفقرة","الفقرة، التفاصيل، العنوان",1,"من الأهم إلى التفصيل.",2],
 ["خبر طويل ومروّى:","حوار صحفي","افتتاحية","أفضل","لم يبق خبرا قصيرا",3,"الخبر القصير يبقى موجزا.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};

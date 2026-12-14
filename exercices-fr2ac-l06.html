@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Avec être, le participe s'accorde avec :","le sujet","le COD","rien","la préposition",0,"elle est partie.",0],
-["« Les livres que j'ai lus » : pourquoi l'accord ?","le COD est placé avant","le verbe est intransitif","le sujet est féminin","sans raison",0,"Règle de l'accord avec avoir.",0],
-["« Je leur ai parlé » : le participe :","devient féminin","ne s'accorde pas","s'accorde avec le sujet","s'accorde avec l'objet",1,"Le complément est un COI.",0],
+const B1F=[["Avec être, le participe s'accorde avec :","le COD","le sujet","rien","la préposition",1,"elle est partie.",0],
+["« Les livres que j'ai lus » : pourquoi l'accord ?","le sujet est féminin","le verbe est intransitif","le COD est placé avant","sans raison",2,"Règle de l'accord avec avoir.",0],
+["« Je leur ai parlé » : le participe :","ne s'accorde pas","devient féminin","s'accorde avec le sujet","s'accorde avec l'objet",0,"Le complément est un COI.",0],
 ["« Ils sont partis » est correct parce que :","le verbe est intransitif","le sujet est singulier","il n'y a pas d'objet","avec être on accorde avec le sujet",3,"Règle de l'auxiliaire être.",0],
-["Avec avoir, l'accord se fait avec :","le complément circonstanciel","le COI","le COD placé avant","le sujet",2,"À condition qu'il précède.",0]];
+["Avec avoir, l'accord se fait avec :","le COD placé avant","le COI","le complément circonstanciel","le sujet",0,"À condition qu'il précède.",0]];
 const B2F=[["« Elle a mangé une pomme » : le participe :","devient mangée","s'accorde avec pomme","reste invariable","s'accorde avec elle",2,"Le COD est après.",1],
-["« Les lettres qu'il a écrites » : « écrites » s'accorde avec :","il","aucun","les lettres","a",2,"COD placé avant.",1],
-["« Nous sommes allés » : accord avec :","allés","nous","sommes","aucun",1,"Sujet pluriel.",1],
-["Un verbe pronominal s'accorde quand :","le sujet est féminin","il y a un COI","l'objet renvoie au sujet","jamais",2,"elle s'est lavée.",1],
-["Le participe passé de « prendre » :","prend","pris","prenu","prendu",1,"Irrégulier.",2],
-["« La voiture que j'ai achetée » : accord parce que :","le COD est placé avant","le sujet est féminin","le verbe est transitif","aucune raison",0,"Règle avec avoir.",2]];
+["« Les lettres qu'il a écrites » : « écrites » s'accorde avec :","il","aucun","a","les lettres",3,"COD placé avant.",1],
+["« Nous sommes allés » : accord avec :","nous","allés","sommes","aucun",0,"Sujet pluriel.",1],
+["Un verbe pronominal s'accorde quand :","le sujet est féminin","l'objet renvoie au sujet","il y a un COI","jamais",1,"elle s'est lavée.",1],
+["Le participe passé de « prendre » :","pris","prend","prenu","prendu",0,"Irrégulier.",2],
+["« La voiture que j'ai achetée » : accord parce que :","le sujet est féminin","le COD est placé avant","le verbe est transitif","aucune raison",1,"Règle avec avoir.",2]];
 const B1A=[["مع être، اسم المفعول يطابق:","حرف الجر","الفاعل","لا شيء","المفعول المباشر",1,"elle est partie.",0],
-["«Les livres que j'ai lus»: سبب المطابقة:","الفاعل مؤنث","المفعول المباشر متقدم","بلا سبب","الفعل لازم",1,"قاعدة avoir.",0],
-["«Je leur ai parlé»: اسم المفعول:","يصبح مؤنثا","يطابق الفاعل","لا يطابق","يطابق المفعول",2,"المفعول غير مباشر.",0],
-["«Ils sont partis» صحيحة لأن:","الفعل لازم","الفاعل مفرد","مع être نطابق الفاعل","لا مفعول",2,"قاعدة être.",0],
-["مع avoir، المطابقة مع:","الفاعل","الظرف","المفعول غير المباشر","المفعول المباشر المتقدم",3,"بشرط التقدم.",0]];
-const B2A=[["«Elle a mangé une pomme»: اسم المفعول:","يطابق elle","يبقى دون مطابقة","يطابق pomme","يصبح mangée",1,"المفعول متأخر.",1],
-["«Les lettres qu'il a écrites»: «écrites» يطابق:","les lettres","لا شيء","il","a",0,"المفعول متقدم.",1],
-["«Nous sommes allés»: المطابقة مع:","sommes","لا شيء","allés","nous",3,"فاعل جمع.",1],
-["الفعل الضميري يطابق عندما:","أبدا","الفاعل مؤنث","يعود المفعول على الفاعل","يوجد مفعول غير مباشر",2,"elle s'est lavée.",1],
-["اسم المفعول من «prendre»:","prend","prendu","pris","prenu",2,"شاذ.",2],
-["«La voiture que j'ai achetée»: المطابقة لأن:","لا سبب","الفعل متعد","الفاعل مؤنث","المفعول متقدم",3,"قاعدة avoir.",2]];
+["«Les livres que j'ai lus»: سبب المطابقة:","الفاعل مؤنث","بلا سبب","المفعول المباشر متقدم","الفعل لازم",2,"قاعدة avoir.",0],
+["«Je leur ai parlé»: اسم المفعول:","لا يطابق","يطابق الفاعل","يصبح مؤنثا","يطابق المفعول",0,"المفعول غير مباشر.",0],
+["«Ils sont partis» صحيحة لأن:","الفعل لازم","الفاعل مفرد","لا مفعول","مع être نطابق الفاعل",3,"قاعدة être.",0],
+["مع avoir، المطابقة مع:","المفعول المباشر المتقدم","الظرف","المفعول غير المباشر","الفاعل",0,"بشرط التقدم.",0]];
+const B2A=[["«Elle a mangé une pomme»: اسم المفعول:","يطابق elle","يطابق pomme","يبقى دون مطابقة","يصبح mangée",2,"المفعول متأخر.",1],
+["«Les lettres qu'il a écrites»: «écrites» يطابق:","a","لا شيء","il","les lettres",3,"المفعول متقدم.",1],
+["«Nous sommes allés»: المطابقة مع:","nous","لا شيء","allés","sommes",0,"فاعل جمع.",1],
+["الفعل الضميري يطابق عندما:","أبدا","يعود المفعول على الفاعل","الفاعل مؤنث","يوجد مفعول غير مباشر",1,"elle s'est lavée.",1],
+["اسم المفعول من «prendre»:","pris","prendu","prend","prenu",0,"شاذ.",2],
+["«La voiture que j'ai achetée»: المطابقة لأن:","لا سبب","المفعول متقدم","الفاعل مؤنث","الفعل متعد",1,"قاعدة avoir.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

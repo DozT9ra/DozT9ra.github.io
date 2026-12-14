@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["« Il a dit qu'il reviendrait » est au discours :","indirect","direct","libre","poétique",0,"Avec une conjonction.",0],
-["Pour rapporter un ordre, on emploie :","de + infinitif","si","que + indicatif","ce que",0,"« demander de venir ».",0],
+const B1F=[["« Il a dit qu'il reviendrait » est au discours :","libre","direct","indirect","poétique",2,"Avec une conjonction.",0],
+["Pour rapporter un ordre, on emploie :","ce que","si","que + indicatif","de + infinitif",3,"« demander de venir ».",0],
 ["« demain » devient :","ce jour-là","le lendemain","aujourd'hui","hier",1,"Changement d'indicateur.",0],
-["Pour une question fermée, on emploie :","que","où","dont","si",3,"« si » pour oui/non.",0],
-["Au discours indirect, le passé composé devient :","conditionnel","futur","plus-que-parfait","imparfait",2,"Concordance des temps.",0]];
+["Pour une question fermée, on emploie :","si","où","dont","que",0,"« si » pour oui/non.",0],
+["Au discours indirect, le passé composé devient :","plus-que-parfait","futur","conditionnel","imparfait",0,"Concordance des temps.",0]];
 const B2F=[["Le discours direct utilise :","aucune ponctuation","un tiret seulement","les guillemets","une conjonction",2,"Paroles telles quelles.",1],
-["« Je suis prêt » → il a dit qu'il ___ prêt :","est","serait","était","sera",2,"Présent → imparfait.",1],
-["« ici » devient :","ici même","là","ailleurs","partout",1,"Changement de lieu.",1],
-["Pour une question ouverte, on emploie :","si","que","ce que / ce qui","dont",2,"« ce que » pour l'information.",1],
-["Au discours indirect, « will » devient :","does","would","can","will",1,"will → would.",2],
-["« Il m'a demandé de sortir » rapporte :","un ordre","une question","une description","une opinion",0,"Ordre au discours indirect.",2]];
-const B1A=[["«Il a dit qu'il reviendrait» في الكلام:","الشعري","غير المباشر","الحر","المباشر",1,"بأداة ربط.",0],
-["لنقل أمر نستعمل:","que + indicatif","de + infinitif","ce que","si",1,"«demander de venir».",0],
-["«demain» تصبح:","ce jour-là","aujourd'hui","le lendemain","hier",2,"تغيير الظرف.",0],
-["السؤال المغلق ينقل بـ:","que","où","si","dont",2,"«si» لنعم/لا.",0],
-["في غير المباشر، الماضي المركب يصبح:","الماضي الناقص","الشرطي","المستقبل","الماضي التام",3,"توافق الأزمنة.",0]];
-const B2A=[["الكلام المباشر يستعمل:","أداة ربط","المزدوجتين","شرطة فقط","بدون ترقيم",1,"الكلام كما قيل.",1],
-["«Je suis prêt» ← il a dit qu'il ___ prêt:","était","serait","est","sera",0,"مضارع ← ماض ناقص.",1],
-["«ici» تصبح:","ailleurs","partout","ici même","là",3,"تغيير المكان.",1],
-["السؤال المفتوح ينقل بـ:","dont","si","ce que / ce qui","que",2,"«ce que» للمعلومة.",1],
-["في غير المباشر، «will» تصبح:","does","will","would","can",2,"will ← would.",2],
-["«Il m'a demandé de sortir» ينقل:","رأيا","وصفا","سؤالا","أمرا",3,"أمر في غير المباشر.",2]];
+["« Je suis prêt » → il a dit qu'il ___ prêt :","est","serait","sera","était",3,"Présent → imparfait.",1],
+["« ici » devient :","là","ici même","ailleurs","partout",0,"Changement de lieu.",1],
+["Pour une question ouverte, on emploie :","si","ce que / ce qui","que","dont",1,"« ce que » pour l'information.",1],
+["Au discours indirect, « will » devient :","would","does","can","will",0,"will → would.",2],
+["« Il m'a demandé de sortir » rapporte :","une question","un ordre","une description","une opinion",1,"Ordre au discours indirect.",2]];
+const B1A=[["«Il a dit qu'il reviendrait» في الكلام:","الشعري","الحر","غير المباشر","المباشر",2,"بأداة ربط.",0],
+["لنقل أمر نستعمل:","que + indicatif","si","ce que","de + infinitif",3,"«demander de venir».",0],
+["«demain» تصبح:","ce jour-là","le lendemain","aujourd'hui","hier",1,"تغيير الظرف.",0],
+["السؤال المغلق ينقل بـ:","si","où","que","dont",0,"«si» لنعم/لا.",0],
+["في غير المباشر، الماضي المركب يصبح:","الماضي التام","الشرطي","المستقبل","الماضي الناقص",0,"توافق الأزمنة.",0]];
+const B2A=[["الكلام المباشر يستعمل:","أداة ربط","شرطة فقط","المزدوجتين","بدون ترقيم",2,"الكلام كما قيل.",1],
+["«Je suis prêt» ← il a dit qu'il ___ prêt:","sera","serait","est","était",3,"مضارع ← ماض ناقص.",1],
+["«ici» تصبح:","là","partout","ici même","ailleurs",0,"تغيير المكان.",1],
+["السؤال المفتوح ينقل بـ:","dont","ce que / ce qui","si","que",1,"«ce que» للمعلومة.",1],
+["في غير المباشر، «will» تصبح:","would","will","does","can",0,"will ← would.",2],
+["«Il m'a demandé de sortir» ينقل:","رأيا","أمرا","سؤالا","وصفا",1,"أمر في غير المباشر.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

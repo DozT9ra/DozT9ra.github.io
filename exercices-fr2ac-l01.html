@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Dans « L'élève lit un livre », le COD est :","un livre","L'élève","lit","aucun",0,"Il répond à : quoi ?",0],
+const B1F=[["Dans « L'élève lit un livre », le COD est :","aucun","L'élève","lit","un livre",3,"Il répond à : quoi ?",0],
 ["« Il parle à son ami » : « à son ami » est :","un COI","un sujet","un COD","un attribut",0,"Introduit par une préposition.",0],
 ["Dans « Il est médecin », « médecin » est :","un complément circonstanciel","un attribut","un COD","un sujet",1,"Après un verbe d'état.",0],
-["Quelle question trouve le sujet ?","quoi ?","quand ?","où ?","qui ?",3,"Qui fait l'action.",0],
-["Le COD vient :","après l'attribut","toujours avant le verbe","sans préposition","toujours avec préposition",2,"Sans préposition.",0]];
-const B2F=[["Le verbe d'état introduit :","un CC de lieu","un COI","un attribut","un COD",2,"être, devenir, sembler.",1],
-["« Elle écrit une lettre à sa mère » : « à sa mère » est :","un COD","un sujet","un COI","un attribut",2,"Complément indirect.",1],
+["Quelle question trouve le sujet ?","quoi ?","quand ?","qui ?","où ?",2,"Qui fait l'action.",0],
+["Le COD vient :","sans préposition","toujours avant le verbe","après l'attribut","toujours avec préposition",0,"Sans préposition.",0]];
+const B2F=[["Le verbe d'état introduit :","un attribut","un COI","un CC de lieu","un COD",0,"être, devenir, sembler.",1],
+["« Elle écrit une lettre à sa mère » : « à sa mère » est :","un COD","un COI","un sujet","un attribut",1,"Complément indirect.",1],
 ["Les verbes d'état sont :","manger, boire","être, devenir, sembler","courir, sauter","écrire, lire",1,"Ils introduisent l'attribut.",1],
 ["Le COD répond à la question :","qui est-ce qui ?","où ?","quoi ?","comment ?",2,"Quoi ?",1],
-["Dans « Le chat dort », la fonction de « Le chat » est :","attribut","sujet","COI","COD",1,"Il fait l'action.",2],
+["Dans « Le chat dort », la fonction de « Le chat » est :","attribut","COD","COI","sujet",3,"Il fait l'action.",2],
 ["L'attribut du sujet s'accorde avec :","le sujet","le verbe","l'objet","rien",0,"Comme un adjectif attribut.",2]];
-const B1A=[["في «L'élève lit un livre»: المفعول به المباشر هو:","لا شيء","un livre","lit","L'élève",1,"يجيب عن: ماذا؟",0],
-["«Il parle à son ami»: «à son ami» هو:","مفعول مباشر","مفعول غير مباشر","خبر","فاعل",1,"بحرف جر.",0],
-["في «Il est médecin»: «médecin» هو:","ظرف","مفعول مباشر","خبر","فاعل",2,"بعد فعل حالة.",0],
+const B1A=[["في «L'élève lit un livre»: المفعول به المباشر هو:","لا شيء","L'élève","lit","un livre",3,"يجيب عن: ماذا؟",0],
+["«Il parle à son ami»: «à son ami» هو:","مفعول غير مباشر","مفعول مباشر","خبر","فاعل",0,"بحرف جر.",0],
+["في «Il est médecin»: «médecin» هو:","ظرف","خبر","مفعول مباشر","فاعل",1,"بعد فعل حالة.",0],
 ["أي سؤال يحدد الفاعل؟","ماذا؟","متى؟","من؟","أين؟",2,"من قام بالفعل.",0],
-["المفعول المباشر يأتي:","بحرف جر دائما","بعد الخبر","قبل الفعل دائما","بدون حرف جر",3,"بلا وسيط.",0]];
-const B2A=[["فعل الحالة يقدم:","مفعولا مباشرا","خبرا","مفعولا غير مباشر","ظرف مكان",1,"être, devenir, sembler.",1],
-["«Elle écrit une lettre à sa mère»: «à sa mère» هو:","مفعول غير مباشر","فاعل","مفعول مباشر","خبر",0,"مفعول غير مباشر.",1],
-["أفعال الحالة هي:","courir, sauter","écrire, lire","manger, boire","être, devenir, sembler",3,"تقدم الخبر.",1],
+["المفعول المباشر يأتي:","بدون حرف جر","بعد الخبر","قبل الفعل دائما","بحرف جر دائما",0,"بلا وسيط.",0]];
+const B2A=[["فعل الحالة يقدم:","خبرا","مفعولا مباشرا","مفعولا غير مباشر","ظرف مكان",0,"être, devenir, sembler.",1],
+["«Elle écrit une lettre à sa mère»: «à sa mère» هو:","فاعل","مفعول غير مباشر","مفعول مباشر","خبر",1,"مفعول غير مباشر.",1],
+["أفعال الحالة هي:","courir, sauter","être, devenir, sembler","manger, boire","écrire, lire",1,"تقدم الخبر.",1],
 ["المفعول المباشر يجيب عن:","كيف؟","من قام بالفعل؟","ماذا؟","أين؟",2,"ماذا؟",1],
-["في «Le chat dort»: وظيفة «Le chat»:","خبر","مفعول مباشر","فاعل","مفعول غير مباشر",2,"يقوم بالفعل.",2],
-["الخبر يطابق:","لا شيء","المفعول","الفعل","الفاعل",3,"مثل الصفة الخبرية.",2]];
+["في «Le chat dort»: وظيفة «Le chat»:","خبر","مفعول مباشر","مفعول غير مباشر","فاعل",3,"يقوم بالفعل.",2],
+["الخبر يطابق:","الفاعل","المفعول","الفعل","لا شيء",0,"مثل الصفة الخبرية.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

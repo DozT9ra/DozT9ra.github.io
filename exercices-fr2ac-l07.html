@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["« Elle ___ contente. »","est","et","es","ait",0,"Verbe être.",0],
+const B1F=[["« Elle ___ contente. »","ait","et","es","est",3,"Verbe être.",0],
 ["« Ils ___ faim. »","ont","son","on","sont",0,"avoir avec ils.",0],
-["« Il pense ___ toi. »","ah","à","a","as",1,"Préposition.",0],
-["« ___ sac est lourd. »","Sont","Ont","On","Son",3,"Déterminant possessif.",0],
+["« Il pense ___ toi. »","à","ah","a","as",0,"Préposition.",0],
+["« ___ sac est lourd. »","Sont","Son","On","Ont",1,"Déterminant possessif.",0],
 ["« Il ___ lave. »","c'est","ses","se","ce",2,"Pronom du verbe pronominal.",0]];
-const B2F=[["« Ali ___ Sami jouent. »","ai","es","et","est",2,"Conjonction.",1],
-["« ___ part demain. »","Ont","Sont","On","Son",2,"Pronom indéfini.",1],
-["« Elles ___ prêtes. »","son","sont","ont","on",1,"Être avec elles.",1],
-["Pour choisir entre a et à, on peut :","remplacer par « était »","compter les lettres","remplacer par « avait »","changer le temps",2,"Si « avait » convient, c'est a.",1],
+const B2F=[["« Ali ___ Sami jouent. »","ai","et","es","est",1,"Conjonction.",1],
+["« ___ part demain. »","On","Sont","Ont","Son",0,"Pronom indéfini.",1],
+["« Elles ___ prêtes. »","sont","son","ont","on",0,"Être avec elles.",1],
+["Pour choisir entre a et à, on peut :","remplacer par « était »","compter les lettres","changer le temps","remplacer par « avait »",3,"Si « avait » convient, c'est a.",1],
 ["« ___ livres sont neufs. »","S'est","Ces","C'est","Ses",1,"Démonstratif pluriel.",2],
-["« Il ___ trompé. »","s'est","c'est","ses","ces",0,"Verbe pronominal au passé composé.",2]];
-const B1A=[["«Elle ___ contente.»","ait","est","es","et",1,"فعل être.",0],
-["«Ils ___ faim.»","on","ont","sont","son",1,"avoir مع ils.",0],
-["«Il pense ___ toi.»","ah","a","à","as",2,"حرف جر.",0],
-["«___ sac est lourd.»","Sont","Ont","Son","On",2,"محدد ملكي.",0],
-["«Il ___ lave.»","ce","c'est","ses","se",3,"ضمير الفعل الضميري.",0]];
+["« Il ___ trompé. »","ses","c'est","s'est","ces",2,"Verbe pronominal au passé composé.",2]];
+const B1A=[["«Elle ___ contente.»","ait","et","es","est",3,"فعل être.",0],
+["«Ils ___ faim.»","ont","on","sont","son",0,"avoir مع ils.",0],
+["«Il pense ___ toi.»","à","a","ah","as",0,"حرف جر.",0],
+["«___ sac est lourd.»","Sont","Son","Ont","On",1,"محدد ملكي.",0],
+["«Il ___ lave.»","ce","c'est","se","ses",2,"ضمير الفعل الضميري.",0]];
 const B2A=[["«Ali ___ Sami jouent.»","est","et","es","ai",1,"رابط.",1],
 ["«___ part demain.»","On","Sont","Ont","Son",0,"ضمير غير معين.",1],
-["«Elles ___ prêtes.»","ont","on","son","sont",3,"être مع elles.",1],
-["للتمييز بين a و à:","تغيير الزمن","التعويض بـ «était»","التعويض بـ «avait»","عد الحروف",2,"إذا صح «avait» فالصواب a.",1],
-["«___ livres sont neufs.»","S'est","Ses","Ces","C'est",2,"إشاري جمع.",2],
-["«Il ___ trompé.»","ces","ses","c'est","s'est",3,"فعل ضميري في الماضي المركب.",2]];
+["«Elles ___ prêtes.»","sont","on","son","ont",0,"être مع elles.",1],
+["للتمييز بين a و à:","تغيير الزمن","التعويض بـ «était»","عد الحروف","التعويض بـ «avait»",3,"إذا صح «avait» فالصواب a.",1],
+["«___ livres sont neufs.»","S'est","Ces","Ses","C'est",1,"إشاري جمع.",2],
+["«Il ___ trompé.»","ces","ses","s'est","c'est",2,"فعل ضميري في الماضي المركب.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

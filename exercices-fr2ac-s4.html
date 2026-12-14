@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Une question fermée appelle une réponse :","par oui ou non","longue","en forme d'histoire","avec un exemple",0,"Fermée = choix binaire.",0],
-["Quelle question est ouverte ?","Pourquoi avez-vous choisi ce métier ?","Travaillez-vous ici ?","Êtes-vous satisfait ?","Oui ou non ?",0,"Elle demande une explication.",0],
-["Au discours direct, on emploie :","des parenthèses","les guillemets","seulement une virgule","seulement un point",1,"Les paroles telles quelles.",0],
-["Une interview se rédige :","sans ponctuation","en majuscules","seulement en tableau","avec les noms ou un tiret",3,"Pour distinguer les voix.",0],
+const B1F=[["Une question fermée appelle une réponse :","avec un exemple","longue","en forme d'histoire","par oui ou non",3,"Fermée = choix binaire.",0],
+["Quelle question est ouverte ?","Travaillez-vous ici ?","Pourquoi avez-vous choisi ce métier ?","Êtes-vous satisfait ?","Oui ou non ?",1,"Elle demande une explication.",0],
+["Au discours direct, on emploie :","les guillemets","des parenthèses","seulement une virgule","seulement un point",0,"Les paroles telles quelles.",0],
+["Une interview se rédige :","avec les noms ou un tiret","en majuscules","seulement en tableau","sans ponctuation",0,"Pour distinguer les voix.",0],
 ["« Aimez-vous le sport ? » est une question :","incorrecte","orientée","fermée","ouverte",2,"La réponse est oui ou non.",0]];
-const B2F=[["L'interview est un échange entre :","deux journaux","un lecteur et un journal","un journaliste et une personne","deux journalistes",2,"Question et réponse.",1],
-["Au discours indirect, on emploie :","des guillemets","deux points","une conjonction","un tiret",2,"« Il a dit que ».",1],
+const B2F=[["L'interview est un échange entre :","un journaliste et une personne","un lecteur et un journal","deux journaux","deux journalistes",0,"Question et réponse.",1],
+["Au discours indirect, on emploie :","des guillemets","une conjonction","deux points","un tiret",1,"« Il a dit que ».",1],
 ["« Comment ? » demande :","le lieu","la manière","le temps","la personne",1,"La manière d'agir.",1],
-["Poser une question orientée, c'est :","laisser le choix","ne rien demander","suggérer la réponse","répéter la question",2,"Elle influence la réponse.",1],
-["Quel enchaînement est correct ?","réponse, réponse, réponse","question, réponse, nouvelle question","question, question, question","réponse, question, réponse",1,"Le journaliste relance.",2],
-["Rapporter une question au discours indirect :","Il m'a demandé si j'étais prêt","Il m'a demandé : es-tu prêt ?","Il m'a demandé que je suis prêt","Il m'a demandé être prêt",0,"« si » introduit la question.",2]];
-const B1A=[["السؤال المغلق جوابه:","بمثال","بنعم أو لا","على شكل حكاية","طويل",1,"مغلق = اختيار ثنائي.",0],
+["Poser une question orientée, c'est :","laisser le choix","ne rien demander","répéter la question","suggérer la réponse",3,"Elle influence la réponse.",1],
+["Quel enchaînement est correct ?","question, réponse, nouvelle question","réponse, réponse, réponse","question, question, question","réponse, question, réponse",0,"Le journaliste relance.",2],
+["Rapporter une question au discours indirect :","Il m'a demandé que je suis prêt","Il m'a demandé : es-tu prêt ?","Il m'a demandé si j'étais prêt","Il m'a demandé être prêt",2,"« si » introduit la question.",2]];
+const B1A=[["السؤال المغلق جوابه:","بمثال","طويل","على شكل حكاية","بنعم أو لا",3,"مغلق = اختيار ثنائي.",0],
 ["أي سؤال مفتوح؟","هل أنت راض؟","لماذا اخترت هذه المهنة؟","نعم أو لا؟","هل تعمل هنا؟",1,"يطلب شرحا.",0],
-["في النقل المباشر نستعمل:","قوسين","فاصلة فقط","المزدوجتين","نقطة فقط",2,"الكلام كما قيل.",0],
-["الحوار الصحفي يكتب:","بدون ترقيم","بحروف كبيرة","بأسماء المتكلمين أو بشرطة","في جدول فقط",2,"لتمييز المتكلمين.",0],
-["«هل تحب الرياضة؟» سؤال:","مفتوح","خاطئ","موجه","مغلق",3,"جوابه نعم أو لا.",0]];
-const B2A=[["الحوار الصحفي تبادل بين:","صحفيين","صحفي وشخصية","قارئ وجريدة","جريدتين",1,"سؤال وجواب.",1],
-["في النقل غير المباشر نستعمل:","أداة ربط","نقطتين","مزدوجتين","شرطة",0,"«قال إن».",1],
-["«كيف؟» تسأل عن:","الزمان","الشخص","المكان","الكيفية",3,"طريقة الفعل.",1],
-["السؤال الموجه:","يعيد السؤال","يترك الخيار","يوحي بالجواب","لا يطلب شيئا",2,"يؤثر في الجواب.",1],
-["أي تسلسل صحيح؟","جواب، جواب، جواب","جواب، سؤال، جواب","سؤال، جواب، سؤال جديد","سؤال، سؤال، سؤال",2,"الصحفي يعيد السؤال.",2],
-["نقل سؤال إلى غير المباشر:","Il m'a demandé être prêt","Il m'a demandé que je suis prêt","Il m'a demandé : es-tu prêt ?","Il m'a demandé si j'étais prêt",3,"«si» تقدم السؤال.",2]];
+["في النقل المباشر نستعمل:","المزدوجتين","فاصلة فقط","قوسين","نقطة فقط",0,"الكلام كما قيل.",0],
+["الحوار الصحفي يكتب:","بأسماء المتكلمين أو بشرطة","بحروف كبيرة","بدون ترقيم","في جدول فقط",0,"لتمييز المتكلمين.",0],
+["«هل تحب الرياضة؟» سؤال:","مفتوح","خاطئ","مغلق","موجه",2,"جوابه نعم أو لا.",0]];
+const B2A=[["الحوار الصحفي تبادل بين:","صحفي وشخصية","صحفيين","قارئ وجريدة","جريدتين",0,"سؤال وجواب.",1],
+["في النقل غير المباشر نستعمل:","نقطتين","أداة ربط","مزدوجتين","شرطة",1,"«قال إن».",1],
+["«كيف؟» تسأل عن:","الزمان","الكيفية","المكان","الشخص",1,"طريقة الفعل.",1],
+["السؤال الموجه:","يعيد السؤال","يترك الخيار","لا يطلب شيئا","يوحي بالجواب",3,"يؤثر في الجواب.",1],
+["أي تسلسل صحيح؟","سؤال، جواب، سؤال جديد","جواب، سؤال، جواب","جواب، جواب، جواب","سؤال، سؤال، سؤال",0,"الصحفي يعيد السؤال.",2],
+["نقل سؤال إلى غير المباشر:","Il m'a demandé être prêt","Il m'a demandé que je suis prêt","Il m'a demandé si j'étais prêt","Il m'a demandé : es-tu prêt ?",2,"«si» تقدم السؤال.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

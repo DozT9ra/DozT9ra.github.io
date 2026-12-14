@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["« Il est parti hier » : « hier » est un CC de :","temps","lieu","cause","but",0,"Il situe dans le temps.",0],
-["« Il travaille rapidement » : « rapidement » est un CC de :","manière","temps","lieu","but",0,"Comment il travaille.",0],
-["Le complément circonstanciel peut être :","ni supprimé ni déplacé","supprimé ou déplacé","seulement supprimé","seulement déplacé",1,"Il est mobile.",0],
-["« Il est en retard à cause de la pluie » : CC de :","temps","manière","lieu","cause",3,"Il exprime la cause.",0],
-["Quelle question trouve le CC de lieu ?","pourquoi ?","comment ?","où ?","quand ?",2,"La localisation.",0]];
-const B2F=[["« Il court pour gagner » : CC de :","manière","temps","but","cause",2,"Un objectif.",1],
-["Le CC de temps répond à :","où ?","qui ?","quand ?","comment ?",2,"Le moment.",1],
-["« Dans la cour, les élèves jouent » : « Dans la cour » est :","un COD","un CC de lieu","un sujet","un attribut",1,"Il indique le lieu.",1],
-["Un CC ne change pas :","la fonction du verbe","le sujet","le sens de la phrase quand on le déplace","l'orthographe",2,"Il reste un complément.",1],
+const B1F=[["« Il est parti hier » : « hier » est un CC de :","but","lieu","cause","temps",3,"Il situe dans le temps.",0],
+["« Il travaille rapidement » : « rapidement » est un CC de :","temps","manière","lieu","but",1,"Comment il travaille.",0],
+["Le complément circonstanciel peut être :","ni supprimé ni déplacé","seulement supprimé","supprimé ou déplacé","seulement déplacé",2,"Il est mobile.",0],
+["« Il est en retard à cause de la pluie » : CC de :","cause","manière","lieu","temps",0,"Il exprime la cause.",0],
+["Quelle question trouve le CC de lieu ?","où ?","comment ?","pourquoi ?","quand ?",0,"La localisation.",0]];
+const B2F=[["« Il court pour gagner » : CC de :","but","temps","manière","cause",0,"Un objectif.",1],
+["Le CC de temps répond à :","où ?","quand ?","qui ?","comment ?",1,"Le moment.",1],
+["« Dans la cour, les élèves jouent » : « Dans la cour » est :","un COD","un sujet","un CC de lieu","un attribut",2,"Il indique le lieu.",1],
+["Un CC ne change pas :","la fonction du verbe","le sujet","l'orthographe","le sens de la phrase quand on le déplace",3,"Il reste un complément.",1],
 ["« Elle parle calmement » : « calmement » est :","un attribut","un CC de manière","un COI","un COD",1,"La manière.",2],
 ["Le CC de but répond à :","dans quel but ?","quand ?","où ?","combien ?",0,"L'objectif visé.",2]];
-const B1A=[["«Il est parti hier»: «hier» ظرف:","غاية","زمان","سبب","مكان",1,"يحدد الزمن.",0],
+const B1A=[["«Il est parti hier»: «hier» ظرف:","غاية","مكان","سبب","زمان",3,"يحدد الزمن.",0],
 ["«Il travaille rapidement»: «rapidement» ظرف:","مكان","حال","غاية","زمان",1,"كيف يعمل.",0],
 ["المفعول الظرفي يمكن:","لا حذفه ولا نقله","حذفه فقط","حذفه أو نقله","نقله فقط",2,"مرن.",0],
-["«Il est en retard à cause de la pluie»: ظرف:","زمان","حال","سبب","مكان",2,"يعبر عن السبب.",0],
-["أي سؤال يحدد ظرف المكان؟","متى؟","لماذا؟","كيف؟","أين؟",3,"الموضع.",0]];
-const B2A=[["«Il court pour gagner»: ظرف:","سبب","غاية","زمان","حال",1,"هدف.",1],
-["ظرف الزمان يجيب عن:","متى؟","من؟","أين؟","كيف؟",0,"الزمن.",1],
-["«Dans la cour, les élèves jouent»: «Dans la cour»:","فاعل","خبر","مفعول مباشر","ظرف مكان",3,"يدل على المكان.",1],
-["الظرف لا يغير:","الإملاء","وظيفة الفعل","معنى الجملة عند نقله","الفاعل",2,"يبقى مكملا.",1],
-["«Elle parle calmement»: «calmement»:","خبر","مفعول مباشر","ظرف حال","مفعول غير مباشر",2,"الكيفية.",2],
-["ظرف الغاية يجيب عن:","كم؟","أين؟","متى؟","لأي هدف؟",3,"الهدف.",2]];
+["«Il est en retard à cause de la pluie»: ظرف:","سبب","حال","زمان","مكان",0,"يعبر عن السبب.",0],
+["أي سؤال يحدد ظرف المكان؟","أين؟","لماذا؟","كيف؟","متى؟",0,"الموضع.",0]];
+const B2A=[["«Il court pour gagner»: ظرف:","غاية","سبب","زمان","حال",0,"هدف.",1],
+["ظرف الزمان يجيب عن:","من؟","متى؟","أين؟","كيف؟",1,"الزمن.",1],
+["«Dans la cour, les élèves jouent»: «Dans la cour»:","فاعل","خبر","ظرف مكان","مفعول مباشر",2,"يدل على المكان.",1],
+["الظرف لا يغير:","الإملاء","وظيفة الفعل","الفاعل","معنى الجملة عند نقله",3,"يبقى مكملا.",1],
+["«Elle parle calmement»: «calmement»:","خبر","ظرف حال","مفعول مباشر","مفعول غير مباشر",1,"الكيفية.",2],
+["ظرف الغاية يجيب عن:","لأي هدف؟","أين؟","متى؟","كم؟",0,"الهدف.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

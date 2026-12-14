@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Classification périodique</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="التصنيف الدوري">Classification périodique</b> · <span id="hudstep">la tablette des 20 premiers éléments</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* The twenty first elements, laid out the way the lesson draws them: eight columns
+   (1, 2, 13 to 18) and four periods. Column, period and family are read off this table,
+   not typed beside it, so the tile that lights up and the card agree by construction. */
+const COLS = [1, 2, 13, 14, 15, 16, 17, 18];
+const TBL = [
+  ['H', 1, 1, 'x'], ['He', 2, 1, 'noble'],
+  ['Li', 3, 2, 'alcalin'], ['Be', 4, 2, 'alcalino'], ['B', 5, 2, 'x'], ['C', 6, 2, 'x'],
+  ['N', 7, 2, 'x'], ['O', 8, 2, 'x'], ['F', 9, 2, 'halogene'], ['Ne', 10, 2, 'noble'],
+  ['Na', 11, 3, 'alcalin'], ['Mg', 12, 3, 'alcalino'], ['Al', 13, 3, 'x'], ['Si', 14, 3, 'x'],
+  ['P', 15, 3, 'x'], ['S', 16, 3, 'x'], ['Cl', 17, 3, 'halogene'], ['Ar', 18, 3, 'noble'],
+  ['K', 19, 4, 'alcalin'], ['Ca', 20, 4, 'alcalino']
+];
+const FAM_FR = { alcalin: 'alcalin', alcalino: 'alcalino-terreux', halogene: 'halogène', noble: 'gaz noble', x: 'élément courant' };
+const FAM_AR = { alcalin: 'فلز قلوي', alcalino: 'فلز قلوي ترابي', halogene: 'هالوجين', noble: 'غاز نبيل', x: 'عنصر عادي' };
+const HEX = { alcalin: '#e07a3f', alcalino: '#e0b13f', halogene: '#6fb7d6', noble: '#9b8cf0', x: '#8a97a8' };
+const ZSEL = Math.max(1, Math.min(20, parseInt(Q.get('z') || '11', 10) || 11));
+const IDX = TBL.findIndex(function (e) { return e[1] === ZSEL; });
+const EL = TBL[IDX < 0 ? 10 : IDX];
+const SYM = EL[0], PERIOD = EL[2], FAM = EL[3];
+const COLUMN = COLS[(IDX < 0 ? 10 : IDX) % 8];
+/* the electronic structure, filled 2, 8, 8 */
+const CAP = [2, 8, 8], SHELLS = (function (z) {
+  const out = []; let left = z;
+  for (let i = 0; i < CAP.length && left > 0; i++) { const k = Math.min(CAP[i], left); out.push(k); left -= k; }
+  return out;
+})(ZSEL);
+const TILE = 0.0132, GAP = 0.0016, STEP = TILE + GAP;
+/* the group of an element of the 20 first, from its atomic number */
+const colOf = function (z) {
+  if (z === 1) return 1; if (z === 2) return 18;
+  if (z <= 4) return z - 2; if (z <= 10) return z + 8;
+  if (z <= 12) return z - 10; if (z <= 18) return z;
+  return z - 18;
+};
+
+Bench.create({
+  duration: 6.0,
+  build: function (b) {
+    const { B, scene, pbr, cast, contact } = b;
+
+    /* ------------------------------------------------- the tablet the table sits on */
+    const boardMat = pbr('cl-board', '#2b3440', 0.55, 0.20);
+    const legMat = pbr('cl-leg', '#4b5563', 0.50, 0.45);
+    const board = B.MeshBuilder.CreateBox('cl-board', { width: STEP * 8 + 0.008, height: 0.0075, depth: STEP * 4 + 0.008 }, scene);
+    board.material = boardMat;
+    board.position.set(0, 0.0750, 0);
+    cast(board);
+    contact(0, 0, 0.150);
+    for (const sx of [-1, 1]) {
+      const leg = B.MeshBuilder.CreateBox('cl-leg' + sx, { width: 0.006, height: 0.0710, depth: 0.006 }, scene);
+      leg.material = legMat;
+      leg.position.set(sx * 0.048, 0.0355, 0.020);
+      cast(leg);
+    }
+
+    /* --------------------------------------------------------------- the tiles */
+    const tiles = [];
+    TBL.forEach(function (e, i) {
+      /* the real column of the element, so H sits above Li, Na, K and He above Ne, Ar:
+         the tile grid has to be the periodic table, not the order of the list */
+      const x = (COLS.indexOf(colOf(e[1])) - 3.5) * STEP, z = (e[2] - 1 - 1.5) * STEP;
+      const dt = new B.DynamicTexture('tile' + i, { width: 128, height: 128 }, scene, true);
+      const c = dt.getContext();
+      c.fillStyle = '#111a26'; c.fillRect(0, 0, 128, 128);
+      c.textAlign = 'center';
+      c.fillStyle = HEX[e[3]];
+      c.font = 'bold 58px system-ui, sans-serif';
+      c.fillText(e[0], 64, 76);
+      c.fillStyle = '#cbd5e1';
+      c.font = 'bold 26px system-ui, sans-serif';
+      c.fillText(String(e[1]), 64, 110);
+      dt.update();
+      const mat = new B.StandardMaterial('tm' + i, scene);
+      mat.diffuseTexture = dt; mat.emissiveTexture = dt;
+      mat.disableLighting = true; mat.backFaceCulling = false;
+      const tile = B.MeshBuilder.CreateBox('tile' + i, { width: TILE, height: 0.0016, depth: TILE }, scene);
+      tile.material = mat;
+      tile.position.set(x, 0.0795, z);
+      cast(tile);
+      tiles.push({ m: tile, mat: mat, z: e[1] });
+    });
+
+    /* the card in front of the tablet: period, column, family, structure */
+    const cardDt = new B.DynamicTexture('cl-card', { width: 760, height: 300 }, scene, true);
+    { const c0 = cardDt.getContext(); c0.fillStyle = '#0d1522'; c0.fillRect(0, 0, 760, 300); cardDt.update(); }
+    cardDt.uScale = -1; cardDt.uOffset = 1;
+    const cardMat = new B.StandardMaterial('cl-cardm', scene);
+    cardMat.diffuseTexture = cardDt; cardMat.emissiveTexture = cardDt;
+    cardMat.opacityTexture = cardDt; cardMat.disableLighting = true; cardMat.backFaceCulling = false;
+    /* two thin legs under the card: it stands on the bench like a small easel, it does not
+       hang in the air, and its bottom edge stays clear of the caption bar */
+    for (const sx of [-1, 1]) {
+      const post = B.MeshBuilder.CreateCylinder('cl-post' + sx, { diameter: 0.0030, height: 0.0403, tessellation: 12 }, scene);
+      post.material = legMat;
+      post.position.set(sx * 0.028, 0.0202, -0.086);
+      cast(post);
+    }
+    const card = B.MeshBuilder.CreatePlane('cl-cardp', { width: 0.088, height: 0.0345 }, scene);
+    card.material = cardMat;
+    card.position.set(0, 0.0575, -0.086);
+    card.rotation.y = Math.PI;
+
+    b.refs = { tiles, cardDt };
+  },
+
+  apply: function (t, b) {
+    const B = b.B, R = b.refs, ease = b.EASE.out, seg = b.seg;
+
+    /* the tablet is set down, then the tiles are laid one after another, then the element
+       of the lesson is picked out and lifted */
+    const set = ease(seg(t, 0.15, 0.75));
+    R.tiles.forEach(function (tile, i) {
+      const k = ease(seg(t, 0.60 + 0.045 * i, 0.95 + 0.045 * i));
+      tile.m.scaling.set(1, 0.4 + 0.6 * k, 1);
+      const isSel = tile.z === ZSEL;
+      const lift = isSel ? 0.0022 * ease(seg(t, 2.60, 3.40)) : 0;
+      tile.m.position.y = 0.0795 + 0.012 * (1 - set) + lift;
+      tile.mat.emissiveColor = isSel
+        ? new B.Color3(0.35 + 0.55 * ease(seg(t, 2.60, 3.40)), 0.30, 0.10)
+        : new B.Color3(0.62, 0.62, 0.62);
+    });
+
+    /* card */
+    const c = R.cardDt.getContext();
+    c.fillStyle = '#0d1522'; c.fillRect(0, 0, 760, 300);
+    c.textAlign = 'center';
+    c.fillStyle = '#8fd3ff'; c.font = 'bold 52px system-ui, sans-serif';
+    c.fillText(b.T(SYM + ' · Z = ' + ZSEL, SYM + ' · العدد الذري ' + ZSEL), 380, 66);
+    c.fillStyle = '#ffd166'; c.font = 'bold 52px "Courier New", monospace';
+    c.fillText(b.T('période ' + PERIOD + ' · colonne ' + COLUMN, 'الدورة ' + PERIOD + ' · العمود ' + COLUMN), 380, 140);
+    c.fillStyle = '#e8eefc';
+    c.font = b.lang === 'ar' ? 'bold 40px "Noto Sans Arabic", system-ui, sans-serif' : 'bold 42px system-ui, sans-serif';
+    c.fillText(b.T(FAM_FR[FAM], FAM_AR[FAM]), 380, 204);
+    c.font = b.lang === 'ar' ? 'bold 34px "Noto Sans Arabic", system-ui, sans-serif' : 'bold 36px system-ui, sans-serif';
+    c.fillStyle = '#9fd8ff';
+    c.fillText(b.lang === 'ar'
+      ? ['المدار الأول ' + SHELLS[0], SHELLS[1] ? 'الثاني ' + SHELLS[1] : '', SHELLS[2] ? 'الثالث ' + SHELLS[2] : ''].filter(Boolean).join(' · ')
+      : 'couches ' + SHELLS.map(function (v, i) { return ['K', 'L', 'M'][i] + ' ' + v; }).join(' · '), 380, 268);
+    R.cardDt.update();
+
+    /* camera: high enough to read the grid, then a slow settle */
+    const aspect = b.engine.getRenderWidth() / Math.max(1, b.engine.getRenderHeight());
+    const fitF = aspect < 1.5 ? Math.min(2.0, 1.5 / Math.max(0.35, aspect)) : 1;
+    const k = ease(seg(t, 0.20, 5.60));
+    b.camera.radius = (0.470 - 0.020 * k) / fitF;
+    b.camera.alpha = -1.560 + 0.020 * k;
+    b.camera.beta = 0.780 - 0.030 * k;
+    b.camera.target.set(0, 0.0600 + 0.004 * k, 0.004);
+  },
+
+  steps: function (t, b) {
+    const Tt = b.T;
+    if (t < 0.80) return Tt('on pose la tablette des 20 premiers éléments', 'نضع لوحة العناصر العشرين الأولى');
+    if (t < 2.50) return Tt('chaque élément a sa case : colonne et période', 'لكل عنصر خانته: عمود ودورة');
+    if (t < 3.60) return Tt('on cherche l’élément Z = ' + ZSEL, 'نبحث عن العنصر ذي العدد الذري ' + ZSEL);
+    if (b.lang === 'ar') return Tt('', SYM + ' في الدورة ' + PERIOD + ' والعمود ' + COLUMN);
+    return Tt(SYM + ' est en période ' + PERIOD + ', colonne ' + COLUMN, '');
+  }
+});
+</script>
+</body>
+</html>

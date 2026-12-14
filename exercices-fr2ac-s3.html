@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Quelle expression situe dans l'espace ?","à l'arrière-plan","demain","parce que","très",0,"Repérage spatial.",0],
+const B1F=[["Quelle expression situe dans l'espace ?","parce que","demain","à l'arrière-plan","très",2,"Repérage spatial.",0],
 ["« Venez visiter notre exposition » est à l' :","impératif","futur","passé","conditionnel",0,"Un impératif adressé au public.",0],
-["Une affiche vise à :","traduire","convaincre un public","raconter une histoire","analyser un texte",1,"La persuasion est sa fonction.",0],
+["Une affiche vise à :","convaincre un public","traduire","raconter une histoire","analyser un texte",0,"La persuasion est sa fonction.",0],
 ["Les informations pratiques d'une affiche sont :","le nom de l'auteur","l'index","le nombre de pages","le lieu et la date",3,"Ce qu'il faut pour venir.",0],
-["« Ne manquez pas ce spectacle » est :","une description","une simple négation","une recommandation","une question",2,"Une invitation appuyée.",0]];
+["« Ne manquez pas ce spectacle » est :","une description","une recommandation","une simple négation","une question",1,"Une invitation appuyée.",0]];
 const B2F=[["Une affiche associe :","un tableau et une légende","une musique et un texte","une image et un texte court","deux textes longs",2,"Image + texte bref.",1],
-["« au centre » signifie :","en haut","en bas","في الوسط","à gauche",2,"Le centre de l'image.",1],
-["Pour recommander, on peut employer :","le passé simple","l'impératif","le subjonctif seul","le gérondif seul",1,"Venez, découvrez, profitez.",1],
-["Le public d'une affiche est :","l'imprimeur","le graphiste","celui à qui elle s'adresse","le vendeur",2,"Le destinataire visé.",1],
-["Quel ordre de lecture est le plus efficace ?","titre seulement","titre, image, informations pratiques","image seulement","informations, image, titre",1,"Le titre accroche, l'info sert.",2],
-["Une affiche réussie doit être :","lisible de loin","écrite en petits caractères","sans image","sans date",0,"Lisibilité à distance.",2]];
-const B1A=[["أي عبارة تحدد المكان؟","très","à l'arrière-plan","parce que","demain",1,"تحديد الموضع.",0],
-["«زوروا معرضنا» صيغة:","الماضي","الأمر","الشرط","المستقبل",1,"أمر موجه للجمهور.",0],
-["الملصق يهدف إلى:","ترجمة","سرد حكاية","إقناع الجمهور","تحليل نص",2,"وظيفته الإقناع.",0],
-["المعلومات العملية في الملصق:","اسم المؤلف","الفهرس","المكان والزمان","عدد الصفحات",2,"ما يحتاجه الجمهور للحضور.",0],
-["«لا تفوّتوا هذا العرض» أسلوب:","استفهام","وصف","نفي بسيط","توصية",3,"دعوة مؤكدة.",0]];
-const B2A=[["الملصق يجمع:","نصين طويلين","صورة ونصا قصيرا","موسيقى ونصا","جدولا وتعليقا",1,"صورة + نص موجز.",1],
+["« au centre » signifie :","في الوسط","en bas","en haut","à gauche",0,"Le centre de l'image.",1],
+["Pour recommander, on peut employer :","l'impératif","le passé simple","le subjonctif seul","le gérondif seul",0,"Venez, découvrez, profitez.",1],
+["Le public d'une affiche est :","l'imprimeur","celui à qui elle s'adresse","le graphiste","le vendeur",1,"Le destinataire visé.",1],
+["Quel ordre de lecture est le plus efficace ?","titre seulement","informations, image, titre","image seulement","titre, image, informations pratiques",3,"Le titre accroche, l'info sert.",2],
+["Une affiche réussie doit être :","écrite en petits caractères","lisible de loin","sans image","sans date",1,"Lisibilité à distance.",2]];
+const B1A=[["أي عبارة تحدد المكان؟","très","parce que","à l'arrière-plan","demain",2,"تحديد الموضع.",0],
+["«زوروا معرضنا» صيغة:","الأمر","الماضي","الشرط","المستقبل",0,"أمر موجه للجمهور.",0],
+["الملصق يهدف إلى:","إقناع الجمهور","سرد حكاية","ترجمة","تحليل نص",0,"وظيفته الإقناع.",0],
+["المعلومات العملية في الملصق:","اسم المؤلف","الفهرس","عدد الصفحات","المكان والزمان",3,"ما يحتاجه الجمهور للحضور.",0],
+["«لا تفوّتوا هذا العرض» أسلوب:","استفهام","توصية","نفي بسيط","وصف",1,"دعوة مؤكدة.",0]];
+const B2A=[["الملصق يجمع:","نصين طويلين","موسيقى ونصا","صورة ونصا قصيرا","جدولا وتعليقا",2,"صورة + نص موجز.",1],
 ["«au centre» تعني:","في الوسط","في الأسفل","في الأعلى","على اليسار",0,"وسط الصورة.",1],
-["للتوصية نستعمل:","الشرط وحده","اسم الفاعل وحده","الماضي البسيط","صيغة الأمر",3,"Venez, découvrez.",1],
-["جمهور الملصق هو:","البائع","المطبعة","من يوجه إليه","المصمم",2,"المرسل إليه.",1],
-["أي ترتيب للقراءة أنجع؟","العنوان فقط","المعلومات، الصورة، العنوان","العنوان، الصورة، المعلومات العملية","الصورة فقط",2,"العنوان يجذب والمعلومة تنفع.",2],
-["الملصق الناجح يجب أن يكون:","بدون تاريخ","بدون صورة","بحروف صغيرة","مقروءا من بعيد",3,"وضوح عن بعد.",2]];
+["للتوصية نستعمل:","صيغة الأمر","اسم الفاعل وحده","الماضي البسيط","الشرط وحده",0,"Venez, découvrez.",1],
+["جمهور الملصق هو:","البائع","من يوجه إليه","المطبعة","المصمم",1,"المرسل إليه.",1],
+["أي ترتيب للقراءة أنجع؟","العنوان فقط","المعلومات، الصورة، العنوان","الصورة فقط","العنوان، الصورة، المعلومات العملية",3,"العنوان يجذب والمعلومة تنفع.",2],
+["الملصق الناجح يجب أن يكون:","بدون تاريخ","مقروءا من بعيد","بحروف صغيرة","بدون صورة",1,"وضوح عن بعد.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

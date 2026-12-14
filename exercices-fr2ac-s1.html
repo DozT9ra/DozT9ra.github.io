@@ -171,26 +171,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Le nom du journal, en haut de la Une, s'appelle :","la manchette","le surtitre","le chapeau","la légende",0,"C'est la manchette.",0],
+const B1F=[["Le nom du journal, en haut de la Une, s'appelle :","le surtitre","la manchette","le chapeau","la légende",1,"C'est la manchette.",0],
 ["Quel élément n'appartient pas à la Une ?","la table des matières du manuel","la photo","le titre principal","le renvoi",0,"La Une est une page de journal.",0],
-["Un bon titre est :","obscur","court et clair","très long","sans verbe",1,"Brièveté et clarté.",0],
-["Les cinq questions de l'information sont :","qui, comment, combien","pourquoi, comment seulement","quand, où seulement","qui, quoi, où, quand, pourquoi",3,"La règle des 5 W.",0],
-["« Que s'est-il passé ? » est un titre :","exclamatif","impératif","interrogatif","déclaratif",2,"Il pose une question.",0]];
-const B2F=[["Le chapeau d'un article :","est le prix","est la signature","résume l'essentiel en quelques lignes","remplace la photo",2,"Il donne l'essentiel avant le corps.",1],
-["Un journal scolaire est écrit par :","des journalistes professionnels","le ministère","les élèves","les parents",2,"C'est un journal d'élèves.",1],
-["La photo de la Une doit :","décorer seulement","illustrer l'information principale","être sans rapport","remplacer le titre",1,"Elle sert l'information.",1],
-["Un titre exclamatif convient pour :","un fait ordinaire","une date","une nouvelle surprenante","une référence",2,"L'exclamation marque la surprise.",1],
-["Quel ordre est correct dans une page de journal ?","titre, article, manchette","manchette, titre, chapeau, article","chapeau, manchette, article","article, manchette, titre",1,"La manchette coiffe la page.",2],
-["Un renvoi sert à :","indiquer où lire la suite","donner le prix","signer l'article","dater le journal",0,"Il dirige le lecteur vers une autre page.",2]];
+["Un bon titre est :","court et clair","obscur","très long","sans verbe",0,"Brièveté et clarté.",0],
+["Les cinq questions de l'information sont :","qui, comment, combien","pourquoi, comment seulement","qui, quoi, où, quand, pourquoi","quand, où seulement",2,"La règle des 5 W.",0],
+["« Que s'est-il passé ? » est un titre :","exclamatif","impératif","déclaratif","interrogatif",3,"Il pose une question.",0]];
+const B2F=[["Le chapeau d'un article :","résume l'essentiel en quelques lignes","est la signature","est le prix","remplace la photo",0,"Il donne l'essentiel avant le corps.",1],
+["Un journal scolaire est écrit par :","des journalistes professionnels","les élèves","le ministère","les parents",1,"C'est un journal d'élèves.",1],
+["La photo de la Une doit :","illustrer l'information principale","décorer seulement","être sans rapport","remplacer le titre",0,"Elle sert l'information.",1],
+["Un titre exclamatif convient pour :","un fait ordinaire","une nouvelle surprenante","une date","une référence",1,"L'exclamation marque la surprise.",1],
+["Quel ordre est correct dans une page de journal ?","titre, article, manchette","chapeau, manchette, article","manchette, titre, chapeau, article","article, manchette, titre",2,"La manchette coiffe la page.",2],
+["Un renvoi sert à :","dater le journal","donner le prix","signer l'article","indiquer où lire la suite",3,"Il dirige le lecteur vers une autre page.",2]];
 const B1A=[["اسم الجريدة في أعلى الصفحة الأولى يسمى:","la légende","la manchette","le chapeau","le surtitre",1,"هو المانشيت.",0],
-["أي عنصر لا يدخل في الصفحة الأولى؟","العنوان الرئيسي","فهرس الكتاب المدرسي","الإحالة","الصورة",1,"الصفحة الأولى صفحة جريدة.",0],
-["العنوان الجيد:","غامض","طويل جدا","قصير وواضح","بدون فعل",2,"الاختصار والوضوح.",0],
+["أي عنصر لا يدخل في الصفحة الأولى؟","فهرس الكتاب المدرسي","العنوان الرئيسي","الإحالة","الصورة",0,"الصفحة الأولى صفحة جريدة.",0],
+["العنوان الجيد:","قصير وواضح","طويل جدا","غامض","بدون فعل",0,"الاختصار والوضوح.",0],
 ["الأسئلة الخمسة للخبر:","من، كيف، كم","لماذا، كيف فقط","من، ماذا، أين، متى، لماذا","متى، أين فقط",2,"قاعدة الأسئلة الخمسة.",0],
 ["«ماذا حدث؟» عنوان:","خبري","تعجبي","أمري","استفهامي",3,"يطرح سؤالا.",0]];
-const B2A=[["الفقرة التقديمية (le chapeau):","تعوض الصورة","تلخص الجوهر في أسطر","هي التوقيع","هي الثمن",1,"تعطي الجوهر قبل النص.",1],
-["الجريدة المدرسية يكتبها:","التلاميذ","الوزارة","صحفيون محترفون","الآباء",0,"جريدة تلاميذ.",1],
-["صورة الصفحة الأولى يجب أن:","لا علاقة لها بالموضوع","تعوض العنوان","تزين فقط","توضح الخبر الرئيسي",3,"تخدم الخبر.",1],
-["العنوان التعجبي يصلح لـ:","مرجع","حدث عادي","خبر مفاجئ","تاريخ",2,"التعجب يدل على المفاجأة.",1],
+const B2A=[["الفقرة التقديمية (le chapeau):","تلخص الجوهر في أسطر","تعوض الصورة","هي التوقيع","هي الثمن",0,"تعطي الجوهر قبل النص.",1],
+["الجريدة المدرسية يكتبها:","الوزارة","التلاميذ","صحفيون محترفون","الآباء",1,"جريدة تلاميذ.",1],
+["صورة الصفحة الأولى يجب أن:","توضح الخبر الرئيسي","تعوض العنوان","تزين فقط","لا علاقة لها بالموضوع",0,"تخدم الخبر.",1],
+["العنوان التعجبي يصلح لـ:","مرجع","خبر مفاجئ","حدث عادي","تاريخ",1,"التعجب يدل على المفاجأة.",1],
 ["أي ترتيب صحيح في صفحة جريدة؟","العنوان، المقال، الاسم","المقال، الاسم، العنوان","اسم الجريدة، العنوان، الفقرة التقديمية، المقال","الفقرة، الاسم، المقال",2,"الاسم يتصدر الصفحة.",2],
 ["الإحالة (le renvoi) تفيد:","تأريخ الجريدة","توقيع المقال","إعطاء الثمن","الدلالة على مكان متابعة القراءة",3,"توجه القارئ إلى صفحة أخرى.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];

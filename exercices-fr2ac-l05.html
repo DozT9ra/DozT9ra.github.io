@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Combien de personnes compte l'impératif ?","trois","six","deux","quatre",0,"tu, nous, vous.",0],
+const B1F=[["Combien de personnes compte l'impératif ?","quatre","six","deux","trois",3,"tu, nous, vous.",0],
 ["« Je voudrais vous demander » est au :","conditionnel","impératif","présent","futur",0,"Une demande polie.",0],
 ["Les terminaisons du conditionnel sont celles de :","le passé composé","l'imparfait","le présent","le futur",1,"ais, ais, ait...",0],
-["« Écris ta leçon » est à l' :","présent","futur","conditionnel","impératif",3,"Un ordre direct.",0],
+["« Écris ta leçon » est à l' :","impératif","futur","conditionnel","présent",0,"Un ordre direct.",0],
 ["À l'impératif, le pronom sujet :","devient objet","s'écrit après le verbe","n'est pas exprimé","est toujours exprimé",2,"Verbe sans sujet exprimé.",0]];
-const B2F=[["L'impératif de « être » (tu) :","sera","serais","sois","es",2,"Forme irrégulière.",1],
-["« Si j'avais le temps, je partirais » : le conditionnel exprime :","un ordre","une certitude","une hypothèse","un fait passé",2,"L'irréel.",1],
+const B2F=[["L'impératif de « être » (tu) :","sois","serais","sera","es",0,"Forme irrégulière.",1],
+["« Si j'avais le temps, je partirais » : le conditionnel exprime :","un ordre","une certitude","un fait passé","une hypothèse",3,"L'irréel.",1],
 ["Le conditionnel adoucit :","le passé","la demande","le sujet","l'accord",1,"Politesse.",1],
-["L'impératif de « aller » (vous) :","allez-y","iriez","allez","alliez",2,"Forme simple.",1],
-["« Ne fumez pas » est :","un présent","un impératif négatif","un futur","un conditionnel",1,"Ordre négatif.",2],
-["« Je voudrais » est plus poli que :","« je veux »","« j'aurai voulu »","« j'ai voulu »","« je voulais »",0,"Le conditionnel atténue.",2]];
-const B1A=[["كم شخصا في صيغة الأمر؟","أربعة","ثلاثة","اثنان","ستة",1,"tu, nous, vous.",0],
-["«Je voudrais vous demander» في:","المضارع","الشرطي","المستقبل","الأمر",1,"طلب مؤدب.",0],
-["نهايات الشرطي هي نهايات:","الماضي المركب","المضارع","الماضي الناقص","المستقبل",2,"ais, ais, ait...",0],
-["«Écris ta leçon» في:","المضارع","المستقبل","الأمر","الشرطي",2,"أمر مباشر.",0],
-["في صيغة الأمر الضمير الفاعل:","يُذكر دائما","يصبح مفعولا","يكتب بعد الفعل","لا يُذكر",3,"فعل بلا فاعل ظاهر.",0]];
-const B2A=[["أمر «être» مع أنت:","es","sois","serais","sera",1,"صيغة شاذة.",1],
-["«Si j'avais le temps, je partirais»: الشرطي يعبر عن:","فرض","يقين","أمر","حدث ماض",0,"اللامتحقق.",1],
-["الشرطي يلطف:","الفاعل","المطابقة","الماضي","الطلب",3,"التأدب.",1],
-["أمر «aller» مع أنتم:","alliez","allez-y","allez","iriez",2,"صيغة بسيطة.",1],
-["«Ne fumez pas»:","مضارع","شرطي","أمر منفي","مستقبل",2,"أمر بالنفي.",2],
-["«Je voudrais» أكثر تأدبا من:","«je voulais»","«j'ai voulu»","«j'aurai voulu»","«je veux»",3,"الشرطي يخفف.",2]];
+["L'impératif de « aller » (vous) :","allez-y","allez","iriez","alliez",1,"Forme simple.",1],
+["« Ne fumez pas » est :","un impératif négatif","un présent","un futur","un conditionnel",0,"Ordre négatif.",2],
+["« Je voudrais » est plus poli que :","« j'ai voulu »","« j'aurai voulu »","« je veux »","« je voulais »",2,"Le conditionnel atténue.",2]];
+const B1A=[["كم شخصا في صيغة الأمر؟","أربعة","ستة","اثنان","ثلاثة",3,"tu, nous, vous.",0],
+["«Je voudrais vous demander» في:","الشرطي","المضارع","المستقبل","الأمر",0,"طلب مؤدب.",0],
+["نهايات الشرطي هي نهايات:","الماضي المركب","الماضي الناقص","المضارع","المستقبل",1,"ais, ais, ait...",0],
+["«Écris ta leçon» في:","الأمر","المستقبل","المضارع","الشرطي",0,"أمر مباشر.",0],
+["في صيغة الأمر الضمير الفاعل:","يُذكر دائما","يصبح مفعولا","لا يُذكر","يكتب بعد الفعل",2,"فعل بلا فاعل ظاهر.",0]];
+const B2A=[["أمر «être» مع أنت:","sois","es","serais","sera",0,"صيغة شاذة.",1],
+["«Si j'avais le temps, je partirais»: الشرطي يعبر عن:","حدث ماض","يقين","أمر","فرض",3,"اللامتحقق.",1],
+["الشرطي يلطف:","الفاعل","الطلب","الماضي","المطابقة",1,"التأدب.",1],
+["أمر «aller» مع أنتم:","alliez","allez","allez-y","iriez",1,"صيغة بسيطة.",1],
+["«Ne fumez pas»:","أمر منفي","شرطي","مضارع","مستقبل",0,"أمر بالنفي.",2],
+["«Je voudrais» أكثر تأدبا من:","«je voulais»","«j'ai voulu»","«je veux»","«j'aurai voulu»",2,"الشرطي يخفف.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

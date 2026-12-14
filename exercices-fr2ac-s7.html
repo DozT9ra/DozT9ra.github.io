@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Quel élément est indispensable dans une lettre conventionnelle ?","l'objet","une opinion personnelle","un dialogue","une image",0,"L'objet annonce le but.",0],
-["Le ton d'une lettre conventionnelle est :","poli et bref","familier","ironique","poétique",0,"Politesse et concision.",0],
+const B1F=[["Quel élément est indispensable dans une lettre conventionnelle ?","un dialogue","une opinion personnelle","l'objet","une image",2,"L'objet annonce le but.",0],
+["Le ton d'une lettre conventionnelle est :","poétique","familier","ironique","poli et bref",3,"Politesse et concision.",0],
 ["« Je vous prie de bien vouloir accepter » est une formule :","de description","de demande","de négation","d'exclamation",1,"Une demande polie.",0],
-["La formule de politesse se place :","au début","nulle part","dans l'objet","avant la signature",3,"En fin de lettre.",0],
-["Le destinataire d'une lettre conventionnelle est :","le narrateur","le lecteur","une administration ou un responsable","un ami",2,"Un cadre formel.",0]];
-const B2F=[["Une lettre d'invitation doit préciser :","l'index","le nombre de pages","le lieu et la date","le nom de l'auteur",2,"Pour que l'invité vienne.",1],
-["Une réponse à une invitation peut être :","seulement un refus","une description","une acceptation ou un refus","seulement une question",2,"Deux réponses possibles.",1],
+["La formule de politesse se place :","avant la signature","nulle part","dans l'objet","au début",0,"En fin de lettre.",0],
+["Le destinataire d'une lettre conventionnelle est :","une administration ou un responsable","le lecteur","le narrateur","un ami",0,"Un cadre formel.",0]];
+const B2F=[["Une lettre d'invitation doit préciser :","l'index","le nombre de pages","le nom de l'auteur","le lieu et la date",3,"Pour que l'invité vienne.",1],
+["Une réponse à une invitation peut être :","une acceptation ou un refus","une description","seulement un refus","seulement une question",0,"Deux réponses possibles.",1],
 ["Un refus poli s'accompagne :","d'une menace","d'une raison","d'une ironie","d'un silence",1,"La justification adoucit.",1],
 ["L'en-tête d'une lettre contient :","le corps de la lettre","la signature","les coordonnées de l'expéditeur","les annexes",2,"Qui écrit et d'où.",1],
 ["Quel ordre est correct ?","objet, signature, corps","en-tête, objet, corps, formule, signature","corps, en-tête, signature","signature, corps, objet",1,"L'ordre officiel.",2],
 ["« Veuillez agréer, Madame, l'expression de mes salutations distinguées » est :","la formule finale","l'objet","l'en-tête","le chapeau",0,"La clôture polie.",2]];
-const B1A=[["أي عنصر ضروري في الرسالة الرسمية؟","صورة","الموضوع","حوار","رأي شخصي",1,"الموضوع يعلن الغاية.",0],
-["أسلوب الرسالة الرسمية:","ساخر","مؤدب ومختصر","شعري","عامي",1,"الاحترام والاقتصاد.",0],
-["«أرجو منكم الموافقة» صيغة:","وصف","نفي","طلب","تعجب",2,"طلب مؤدب.",0],
-["صيغة الختام تأتي:","في البداية","لا توجد","قبل التوقيع","في الموضوع",2,"نهاية الرسالة.",0],
-["المرسل إليه في الرسالة الرسمية:","صديق","الراوي","القارئ","جهة أو مسؤول",3,"إطار رسمي.",0]];
-const B2A=[["رسالة الدعوة تحدد:","اسم المؤلف","المكان والزمان","عدد الصفحات","الفهرس",1,"ليحضر المدعو.",1],
+const B1A=[["أي عنصر ضروري في الرسالة الرسمية؟","صورة","حوار","الموضوع","رأي شخصي",2,"الموضوع يعلن الغاية.",0],
+["أسلوب الرسالة الرسمية:","ساخر","عامي","شعري","مؤدب ومختصر",3,"الاحترام والاقتصاد.",0],
+["«أرجو منكم الموافقة» صيغة:","وصف","طلب","نفي","تعجب",1,"طلب مؤدب.",0],
+["صيغة الختام تأتي:","قبل التوقيع","لا توجد","في البداية","في الموضوع",0,"نهاية الرسالة.",0],
+["المرسل إليه في الرسالة الرسمية:","جهة أو مسؤول","الراوي","القارئ","صديق",0,"إطار رسمي.",0]];
+const B2A=[["رسالة الدعوة تحدد:","اسم المؤلف","الفهرس","عدد الصفحات","المكان والزمان",3,"ليحضر المدعو.",1],
 ["الرد على الدعوة يكون:","قبولا أو رفضا","وصفا","رفضا فقط","سؤالا فقط",0,"جوابان ممكنان.",1],
-["الرفض المؤدب يصحبه:","سخرية","صمت","تهديد","سبب",3,"التعليل يخفف.",1],
+["الرفض المؤدب يصحبه:","سخرية","سبب","تهديد","صمت",1,"التعليل يخفف.",1],
 ["ترويسة الرسالة تحتوي:","الملاحق","نص الرسالة","معلومات المرسل","التوقيع",2,"من يكتب ومن أين.",1],
-["أي ترتيب صحيح؟","الموضوع، التوقيع، النص","التوقيع، النص، الموضوع","الترويسة، الموضوع، النص، صيغة الختام، التوقيع","النص، الترويسة، التوقيع",2,"الترتيب الرسمي.",2],
-["«وتفضلوا بقبول فائق الاحترام» هي:","الفقرة التقديمية","الترويسة","الموضوع","صيغة الختام",3,"خاتمة مؤدبة.",2]];
+["أي ترتيب صحيح؟","الموضوع، التوقيع، النص","الترويسة، الموضوع، النص، صيغة الختام، التوقيع","التوقيع، النص، الموضوع","النص، الترويسة، التوقيع",1,"الترتيب الرسمي.",2],
+["«وتفضلوا بقبول فائق الاحترام» هي:","صيغة الختام","الترويسة","الموضوع","الفقرة التقديمية",0,"خاتمة مؤدبة.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

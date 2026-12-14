@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["L'éditorial exprime :","l'opinion de l'auteur","seulement des faits","un dialogue","une description",0,"Une opinion argumentée.",0],
+const B1F=[["L'éditorial exprime :","une description","seulement des faits","un dialogue","l'opinion de l'auteur",3,"Une opinion argumentée.",0],
 ["Quelle formule exprime une opinion ?","à mon avis","hier","puis","là-bas",0,"Marqueur d'opinion.",0],
 ["Une opinion a besoin :","d'une signature","d'un argument","seulement d'une image","seulement d'un titre",1,"Sans argument elle est gratuite.",0],
-["L'article informe, l'éditorial :","raconte seulement","traduit","décrit seulement","juge et évalue",3,"La différence essentielle.",0],
+["L'article informe, l'éditorial :","juge et évalue","traduit","décrit seulement","raconte seulement",0,"La différence essentielle.",0],
 ["Quelle phrase est un jugement ?","Le lieu se trouve près de","Le témoin a dit que","Cette décision est injuste","L'accident a eu lieu hier",2,"La première évalue.",0]];
-const B2F=[["L'éditorial est publié :","dans une lettre privée","sur une affiche","dans le journal","dans un manuel",2,"C'est un texte de presse.",1],
-["Pour convaincre, on ajoute :","une rime","un titre long","un exemple ou un chiffre","une légende",2,"La preuve appuie l'opinion.",1],
+const B2F=[["L'éditorial est publié :","dans une lettre privée","sur une affiche","dans un manuel","dans le journal",3,"C'est un texte de presse.",1],
+["Pour convaincre, on ajoute :","un exemple ou un chiffre","un titre long","une rime","une légende",0,"La preuve appuie l'opinion.",1],
 ["« Il est certain que » introduit :","une question","une opinion forte","un ordre","une négation",1,"C'est un marqueur d'opinion.",1],
-["L'éditorialiste parle :","au nom du gouvernement","au nom des lecteurs","en son nom ou au nom du journal","sans opinion",2,"Il engage le journal.",1],
-["Quel est l'ordre d'un éditorial ?","opinion, conclusion, constat","constat, opinion, argument, conclusion","argument, conclusion, constat","conclusion, opinion, constat",1,"On part du fait puis on juge.",2],
-["Un éditorial sans argument :","n'est qu'une opinion gratuite","est plus fort","est un article d'information","est une publicité",0,"L'argument est indispensable.",2]];
-const B1A=[["الافتتاحية تعبر عن:","وصف","رأي الكاتب","حوار","أحداث فقط",1,"رأي معلل.",0],
-["أي عبارة تفيد الرأي؟","ثم","في نظري","هناك","أمس",1,"عبارة رأي.",0],
-["الرأي يحتاج إلى:","توقيع","صورة فقط","حجة","عنوان فقط",2,"بلا حجة يبقى مجانيا.",0],
-["الخبر يخبر، والافتتاحية:","تسرد فقط","تترجم","تحكم وتقيم","توصف فقط",2,"الفرق الأساسي.",0],
-["أي جملة تقييم؟","وقع الحادث أمس","يقع المكان قرب","قال الشاهد إن","هذا القرار غير عادل",3,"الأولى تقييم.",0]];
-const B2A=[["الافتتاحية تُنشر:","في كتاب مدرسي","في الجريدة","على ملصق","في رسالة خاصة",1,"نص صحفي.",1],
+["L'éditorialiste parle :","au nom du gouvernement","en son nom ou au nom du journal","au nom des lecteurs","sans opinion",1,"Il engage le journal.",1],
+["Quel est l'ordre d'un éditorial ?","constat, opinion, argument, conclusion","opinion, conclusion, constat","argument, conclusion, constat","conclusion, opinion, constat",0,"On part du fait puis on juge.",2],
+["Un éditorial sans argument :","est un article d'information","est plus fort","n'est qu'une opinion gratuite","est une publicité",2,"L'argument est indispensable.",2]];
+const B1A=[["الافتتاحية تعبر عن:","وصف","أحداث فقط","حوار","رأي الكاتب",3,"رأي معلل.",0],
+["أي عبارة تفيد الرأي؟","في نظري","ثم","هناك","أمس",0,"عبارة رأي.",0],
+["الرأي يحتاج إلى:","توقيع","حجة","صورة فقط","عنوان فقط",1,"بلا حجة يبقى مجانيا.",0],
+["الخبر يخبر، والافتتاحية:","تحكم وتقيم","تترجم","تسرد فقط","توصف فقط",0,"الفرق الأساسي.",0],
+["أي جملة تقييم؟","وقع الحادث أمس","يقع المكان قرب","هذا القرار غير عادل","قال الشاهد إن",2,"الأولى تقييم.",0]];
+const B2A=[["الافتتاحية تُنشر:","في كتاب مدرسي","في رسالة خاصة","على ملصق","في الجريدة",3,"نص صحفي.",1],
 ["للإقناع نضيف:","مثالا أو رقما","عنوانا طويلا","قافية","تعليقا",0,"الحجة تدعم الرأي.",1],
-["«من المؤكد أن» تقدم:","أمرا","نفيا","سؤالا","رأيا قويا",3,"عبارة رأي.",1],
-["كاتب الافتتاحية يتحدث:","بلا رأي","باسم الحكومة","باسمه أو باسم الجريدة","باسم القراء",2,"يمثل الجريدة.",1],
-["أي ترتيب للافتتاحية؟","الرأي، الخلاصة، الوقائع","الخلاصة، الرأي، الوقائع","الوقائع، الرأي، الحجة، الخلاصة","الحجة، الخلاصة، الوقائع",2,"ننطلق من الواقعة ثم نحكم.",2],
-["افتتاحية بلا حجة:","إعلان","خبر","أقوى","رأي مجاني",3,"الحجة ضرورية.",2]];
+["«من المؤكد أن» تقدم:","أمرا","رأيا قويا","سؤالا","نفيا",1,"عبارة رأي.",1],
+["كاتب الافتتاحية يتحدث:","بلا رأي","باسمه أو باسم الجريدة","باسم الحكومة","باسم القراء",1,"يمثل الجريدة.",1],
+["أي ترتيب للافتتاحية؟","الوقائع، الرأي، الحجة، الخلاصة","الخلاصة، الرأي، الوقائع","الرأي، الخلاصة، الوقائع","الحجة، الخلاصة، الوقائع",0,"ننطلق من الواقعة ثم نحكم.",2],
+["افتتاحية بلا حجة:","إعلان","خبر","رأي مجاني","أقوى",2,"الحجة ضرورية.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

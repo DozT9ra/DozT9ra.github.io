@@ -172,26 +172,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["« ce livre » : « ce » est un déterminant :","démonstratif","possessif","défini","numéral",0,"Il montre.",0],
-["Quel pronom remplace un COD ?","le","leur","lui","y",0,"« le » pour le COD.",0],
-["« lui » remplace :","un attribut","un COI","un COD","un sujet",1,"Un complément avec préposition.",0],
-["Le pronom sert à :","allonger le texte","changer le temps","compliquer la phrase","éviter la répétition",3,"Économie du langage.",0],
+["Quel pronom remplace un COD ?","leur","le","lui","y",1,"« le » pour le COD.",0],
+["« lui » remplace :","un attribut","un sujet","un COD","un COI",3,"Un complément avec préposition.",0],
+["Le pronom sert à :","éviter la répétition","changer le temps","compliquer la phrase","allonger le texte",0,"Économie du langage.",0],
 ["« mon » est un déterminant :","défini","indéfini","possessif","démonstratif",2,"Il marque la possession.",0]];
-const B2F=[["« les » peut être :","un adverbe","seulement pronom","déterminant ou pronom","seulement déterminant",2,"Selon la place.",1],
-["« Je vois Ali » → « Je ___ vois » :","lui","en","le","leur",2,"Ali est COD.",1],
-["« Je parle à Ali » → « Je ___ parle » :","le","lui","la","les",1,"Ali est COI.",1],
+const B2F=[["« les » peut être :","un adverbe","déterminant ou pronom","seulement pronom","seulement déterminant",1,"Selon la place.",1],
+["« Je vois Ali » → « Je ___ vois » :","le","en","lui","leur",0,"Ali est COD.",1],
+["« Je parle à Ali » → « Je ___ parle » :","lui","le","la","les",0,"Ali est COI.",1],
 ["« leur » remplace :","un COD pluriel","un sujet","un COI pluriel","un adjectif",2,"Complément indirect pluriel.",1],
 ["Les déterminants définis sont :","mon, ton","le, la, les","ce, cette","un, une, des",1,"Articles définis.",2],
-["« en » et « y » remplacent :","des compléments introduits par de / à","des sujets","des adjectifs","des verbes",0,"Compléments de lieu ou de quantité.",2]];
-const B1A=[["«ce livre»: «ce» محدد:","عددي","إشاري","تعريفي","ملكي",1,"يدل على الإشارة.",0],
+["« en » et « y » remplacent :","des verbes","des sujets","des adjectifs","des compléments introduits par de / à",3,"Compléments de lieu ou de quantité.",2]];
+const B1A=[["«ce livre»: «ce» محدد:","إشاري","عددي","تعريفي","ملكي",0,"يدل على الإشارة.",0],
 ["أي ضمير يعوض مفعولا مباشرا؟","lui","le","y","leur",1,"«le» للمفعول المباشر.",0],
-["«lui» يعوض:","خبرا","مفعولا مباشرا","مفعولا غير مباشر","فاعلا",2,"مفعول بحرف جر.",0],
-["الضمير يستعمل لـ:","إطالة النص","تغيير الزمن","تجنب التكرار","تعقيد الجملة",2,"اقتصاد لغوي.",0],
-["«mon» محدد:","إشاري","تعريفي","تنكيري","ملكي",3,"يدل على الملكية.",0]];
+["«lui» يعوض:","خبرا","مفعولا مباشرا","فاعلا","مفعولا غير مباشر",3,"مفعول بحرف جر.",0],
+["الضمير يستعمل لـ:","تجنب التكرار","تغيير الزمن","إطالة النص","تعقيد الجملة",0,"اقتصاد لغوي.",0],
+["«mon» محدد:","إشاري","تعريفي","ملكي","تنكيري",2,"يدل على الملكية.",0]];
 const B2A=[["«les» يمكن أن تكون:","محددا فقط","محددا أو ضميرا","ضميرا فقط","ظرفا",1,"حسب الموضع.",1],
 ["«Je vois Ali» ← «Je ___ vois»:","le","en","lui","leur",0,"Ali مفعول مباشر.",1],
-["«Je parle à Ali» ← «Je ___ parle»:","la","les","le","lui",3,"Ali مفعول غير مباشر.",1],
+["«Je parle à Ali» ← «Je ___ parle»:","lui","les","le","la",0,"Ali مفعول غير مباشر.",1],
 ["«leur» يعوض:","نعتا","مفعولا مباشرا جمعا","مفعولا غير مباشرا جمعا","فاعلا",2,"مفعول غير مباشر جمع.",1],
-["المحددات التعريفية:","mon, ton","un, une, des","le, la, les","ce, cette",2,"أدوات التعريف.",2],
+["المحددات التعريفية:","mon, ton","le, la, les","un, une, des","ce, cette",1,"أدوات التعريف.",2],
 ["«en» و«y» تعوضان:","فعلا","نعتا","فاعلا","مكملا بـ de أو à",3,"مكملات مكان أو كمية.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};

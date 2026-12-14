@@ -171,27 +171,27 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Le plus-que-parfait se forme avec :","auxiliaire à l'imparfait + participe passé","auxiliaire au présent + participe passé","infinitif + terminaison","sans auxiliaire",0,"avais/étais + participe.",0],
-["« Il avait dormi » est au :","plus-que-parfait","présent","passé composé","futur",0,"Une action antérieure.",0],
-["Le plus-que-parfait exprime une action :","future","antérieure à une autre action passée","postérieure","présente",1,"L'antériorité.",0],
-["Dans « Elle est arrivée après qu'il était sorti », la première action est :","elle est arrivée","impossible à dire","les deux ensemble","il était sorti",3,"Le plus-que-parfait est antérieur.",0],
-["Le passé composé raconte :","le futur","une action antérieure","des actions achevées","seulement une description",2,"Les actions du récit.",0]];
-const B2F=[["« Quand je suis arrivé, il ___ déjà parti » :","serait","sera","était","est",2,"Action antérieure.",1],
-["Le participe passé de « prendre » :","prendu","prend","pris","prenu",2,"Forme irrégulière.",1],
-["Avec être, le participe s'accorde avec :","le COD","le sujet","le COI","rien",1,"Comme au passé composé.",1],
-["« Nous avions fini » est au :","passé composé","imparfait","plus-que-parfait","futur",2,"avions + participe.",1],
-["Le passé composé se forme avec :","le participe seul","avoir ou être au présent","l'infinitif","avoir à l'imparfait",1,"Auxiliaire au présent.",2],
-["« Elle s'était levée » : l'accord se fait avec :","le sujet","le COD","le COI","aucun",0,"Verbe pronominal.",2]];
-const B1A=[["يتكون الماضي التام من:","بدون مساعد","مساعد في الماضي الناقص + اسم المفعول","مصدر + نهاية","مساعد في المضارع + اسم المفعول",1,"avais/étais + participe.",0],
+const B1F=[["Le plus-que-parfait se forme avec :","infinitif + terminaison","auxiliaire au présent + participe passé","auxiliaire à l'imparfait + participe passé","sans auxiliaire",2,"avais/étais + participe.",0],
+["« Il avait dormi » est au :","présent","plus-que-parfait","passé composé","futur",1,"Une action antérieure.",0],
+["Le plus-que-parfait exprime une action :","antérieure à une autre action passée","future","postérieure","présente",0,"L'antériorité.",0],
+["Dans « Elle est arrivée après qu'il était sorti », la première action est :","il était sorti","impossible à dire","les deux ensemble","elle est arrivée",0,"Le plus-que-parfait est antérieur.",0],
+["Le passé composé raconte :","le futur","une action antérieure","seulement une description","des actions achevées",3,"Les actions du récit.",0]];
+const B2F=[["« Quand je suis arrivé, il ___ déjà parti » :","serait","était","sera","est",1,"Action antérieure.",1],
+["Le participe passé de « prendre » :","pris","prend","prendu","prenu",0,"Forme irrégulière.",1],
+["Avec être, le participe s'accorde avec :","le COD","le COI","le sujet","rien",2,"Comme au passé composé.",1],
+["« Nous avions fini » est au :","passé composé","plus-que-parfait","imparfait","futur",1,"avions + participe.",1],
+["Le passé composé se forme avec :","avoir ou être au présent","le participe seul","l'infinitif","avoir à l'imparfait",0,"Auxiliaire au présent.",2],
+["« Elle s'était levée » : l'accord se fait avec :","aucun","le COD","le COI","le sujet",3,"Verbe pronominal.",2]];
+const B1A=[["يتكون الماضي التام من:","بدون مساعد","مصدر + نهاية","مساعد في الماضي الناقص + اسم المفعول","مساعد في المضارع + اسم المفعول",2,"avais/étais + participe.",0],
 ["«Il avait dormi» في:","الماضي المركب","الماضي التام","المستقبل","المضارع",1,"حدث سابق.",0],
-["الماضي التام يعبر عن حدث:","مستقبلي","لاحق","سابق لحدث ماض آخر","حاضر",2,"التقدم الزمني.",0],
-["في «Elle est arrivée après qu'il était sorti»: الحدث الأول:","elle est arrivée","لا يمكن التحديد","il était sorti","الاثنان معا",2,"الماضي التام أسبق.",0],
+["الماضي التام يعبر عن حدث:","سابق لحدث ماض آخر","لاحق","مستقبلي","حاضر",0,"التقدم الزمني.",0],
+["في «Elle est arrivée après qu'il était sorti»: الحدث الأول:","il était sorti","لا يمكن التحديد","elle est arrivée","الاثنان معا",0,"الماضي التام أسبق.",0],
 ["الماضي المركب يحكي:","وصفا فقط","المستقبل","حدثا سابقا","أحداثا منجزة",3,"أحداث السرد.",0]];
 const B2A=[["«Quand je suis arrivé, il ___ déjà parti»:","est","était","sera","serait",1,"حدث سابق.",1],
 ["اسم المفعول من «prendre»:","pris","prend","prendu","prenu",0,"صيغة شاذة.",1],
-["مع être، اسم المفعول يطابق:","المفعول غير المباشر","لا شيء","المفعول المباشر","الفاعل",3,"مثل الماضي المركب.",1],
-["«Nous avions fini» في:","المستقبل","الماضي المركب","الماضي التام","الماضي الناقص",2,"avions + participe.",1],
-["الماضي المركب يتكون من:","اسم المفعول وحده","avoir في الماضي الناقص","avoir أو être في المضارع","المصدر",2,"مساعد في المضارع.",2],
+["مع être، اسم المفعول يطابق:","المفعول غير المباشر","لا شيء","الفاعل","المفعول المباشر",2,"مثل الماضي المركب.",1],
+["«Nous avions fini» في:","المستقبل","الماضي التام","الماضي المركب","الماضي الناقص",1,"avions + participe.",1],
+["الماضي المركب يتكون من:","avoir أو être في المضارع","avoir في الماضي الناقص","اسم المفعول وحده","المصدر",0,"مساعد في المضارع.",2],
 ["«Elle s'était levée»: المطابقة مع:","لا شيء","المفعول غير المباشر","المفعول المباشر","الفاعل",3,"فعل ضميري.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};

@@ -172,27 +172,27 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["La chute d'une nouvelle est :","une fin inattendue","le début du texte","le portrait du personnage","le titre",0,"Elle renverse la lecture.",0],
-["Une nouvelle se caractérise par :","peu de personnages et des faits resserrés","une morale finale","beaucoup de personnages","sa longueur",0,"L'économie narrative.",0],
-["La nouvelle diffère du conte par :","la formule « il était une fois »","l'absence de morale et le réalisme","la présence d'une morale","les animaux qui parlent",1,"Elle est plus réaliste.",0],
-["L'élément perturbateur dans une nouvelle :","termine le texte","résume l'histoire","décrit le lieu","lance l'action",3,"C'est le point de bascule.",0],
-["Quelle caractéristique n'est pas celle d'une nouvelle ?","la chute","peu de personnages","la morale finale","l'élément perturbateur",2,"La morale appartient au conte.",0]];
-const B2F=[["Une nouvelle est un récit :","en vers","théâtral","court","de mille pages",2,"Récit bref.",1],
-["La situation initiale d'une nouvelle :","résout le problème","est absente","présente le cadre","contient la chute",2,"Le cadre d'abord.",1],
-["Le dénouement d'une nouvelle est souvent :","prévisible","surprenant","absent","comique",1,"La chute surprend.",1],
+["Une nouvelle se caractérise par :","beaucoup de personnages","une morale finale","peu de personnages et des faits resserrés","sa longueur",2,"L'économie narrative.",0],
+["La nouvelle diffère du conte par :","la formule « il était une fois »","les animaux qui parlent","la présence d'une morale","l'absence de morale et le réalisme",3,"Elle est plus réaliste.",0],
+["L'élément perturbateur dans une nouvelle :","termine le texte","lance l'action","décrit le lieu","résume l'histoire",1,"C'est le point de bascule.",0],
+["Quelle caractéristique n'est pas celle d'une nouvelle ?","la morale finale","peu de personnages","la chute","l'élément perturbateur",0,"La morale appartient au conte.",0]];
+const B2F=[["Une nouvelle est un récit :","court","théâtral","en vers","de mille pages",0,"Récit bref.",1],
+["La situation initiale d'une nouvelle :","résout le problème","présente le cadre","est absente","contient la chute",1,"Le cadre d'abord.",1],
+["Le dénouement d'une nouvelle est souvent :","prévisible","comique","absent","surprenant",3,"La chute surprend.",1],
 ["Un personnage de nouvelle est :","toujours un animal","toujours un roi","peu nombreux et peu décrit","sans nom",2,"Peu de personnages.",1],
 ["Quel ordre est celui du récit ?","situation initiale, dénouement, péripéties","situation initiale, élément perturbateur, péripéties, dénouement","péripéties, situation initiale, dénouement","dénouement, péripéties, situation initiale",1,"Le schéma narratif.",2],
 ["La nouvelle réaliste :","imite la vie quotidienne","parle d'ogres","se passe au temps jadis","finit par une morale",0,"Elle reste vraisemblable.",2]];
-const B1A=[["المفارقة في القصة القصيرة:","العنوان","نهاية غير متوقعة","وصف الشخصية","بداية النص",1,"تقلب فهم القارئ.",0],
-["القصة القصيرة تتميز بـ:","كثرة الشخصيات","قلة الشخصيات وتركيز الأحداث","طول النص","حكمة في النهاية",1,"الاقتصاد السردي.",0],
-["تختلف القصة عن الحكاية بـ:","صيغة «كان يا ما كان»","وجود الحكمة","غياب الحكمة والواقعية","الحيوانات المتكلمة",2,"أكثر واقعية.",0],
-["الحدث المغير في القصة:","ينهي النص","يلخص الحكاية","يطلق الأحداث","يصف المكان",2,"نقطة التحول.",0],
-["أي خاصية ليست من القصة القصيرة؟","الحدث المغير","المفارقة","قلة الشخصيات","الحكمة الختامية",3,"الحكمة خاصة بالحكاية.",0]];
-const B2A=[["القصة القصيرة نص:","من ألف صفحة","قصير","مسرحي","شعري",1,"نص قصير.",1],
-["الوضع الأولي في القصة:","يقدم الإطار","غائب","يحل المشكل","يحتوي المفارقة",0,"الإطار أولا.",1],
+const B1A=[["المفارقة في القصة القصيرة:","نهاية غير متوقعة","العنوان","وصف الشخصية","بداية النص",0,"تقلب فهم القارئ.",0],
+["القصة القصيرة تتميز بـ:","كثرة الشخصيات","طول النص","قلة الشخصيات وتركيز الأحداث","حكمة في النهاية",2,"الاقتصاد السردي.",0],
+["تختلف القصة عن الحكاية بـ:","صيغة «كان يا ما كان»","وجود الحكمة","الحيوانات المتكلمة","غياب الحكمة والواقعية",3,"أكثر واقعية.",0],
+["الحدث المغير في القصة:","ينهي النص","يطلق الأحداث","يلخص الحكاية","يصف المكان",1,"نقطة التحول.",0],
+["أي خاصية ليست من القصة القصيرة؟","الحكمة الختامية","المفارقة","قلة الشخصيات","الحدث المغير",0,"الحكمة خاصة بالحكاية.",0]];
+const B2A=[["القصة القصيرة نص:","قصير","من ألف صفحة","مسرحي","شعري",0,"نص قصير.",1],
+["الوضع الأولي في القصة:","غائب","يقدم الإطار","يحل المشكل","يحتوي المفارقة",1,"الإطار أولا.",1],
 ["حل القصة غالبا:","غائب","هزلي","متوقع","مفاجئ",3,"المفارقة تفاجئ.",1],
 ["شخصيات القصة:","بلا أسماء","حيوانات دائما","قليلة وقليلة الوصف","ملوك دائما",2,"شخصيات قليلة.",1],
-["أي ترتيب هو ترتيب الحكي؟","الوضع الأولي، الحل، الأحداث","الحل، الأحداث، الوضع الأولي","الوضع الأولي، الحدث المغير، الأحداث، الحل","الأحداث، الوضع الأولي، الحل",2,"البنية السردية.",2],
-["القصة الواقعية:","تنتهي بحكمة","تقع في الزمن القديم","تتكلم عن الغيلان","تحاكي الحياة اليومية",3,"تبقى معقولة.",2]];
+["أي ترتيب هو ترتيب الحكي؟","الوضع الأولي، الحل، الأحداث","الوضع الأولي، الحدث المغير، الأحداث، الحل","الحل، الأحداث، الوضع الأولي","الأحداث، الوضع الأولي، الحل",1,"البنية السردية.",2],
+["القصة الواقعية:","تحاكي الحياة اليومية","تقع في الزمن القديم","تتكلم عن الغيلان","تنتهي بحكمة",0,"تبقى معقولة.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}
