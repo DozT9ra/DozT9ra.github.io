@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-mode="teacher">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فضاء الأستاذ | 9raSmart</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="فضاء الأستاذ في 9raSmart: جذاذات، دروس PPT، دروس الفيديو، كتب، أنشطة وامتحانات.">
+<link rel="icon" type="image/png" href="./3-owl192.png">
+<link rel="apple-touch-icon" href="./3-owl192.png">
+<link rel="stylesheet" href="fonts/site-fonts.css?v=2">
+<style>
+:root{
+  --navy:#0b2a6b; --blue:#1a56c4; --gold:#c9a24b; --gold2:#a8832f;
+  --orange:#df7102; --yellow:#fbbf24; --ink:#13294f; --mut:#5b6b88;
+  --bg:#f4f8ff; --line:#e1e9f7; --card:#ffffff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;
+  font-family:'IBM Plex Sans Arabic',Cairo,system-ui,-apple-system,'Segoe UI',sans-serif;
+  background-image:radial-gradient(rgba(26,86,196,.05) 1px,transparent 1px);
+  background-size:18px 18px}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.topin{max-width:1360px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;padding-inline-end:16px;border-inline-end:1px solid var(--line);flex:0 0 auto}
+.brand img{width:38px;height:38px;object-fit:contain;display:block}
+.brand b{display:block;font-size:15.5px;color:var(--navy);line-height:1.25;white-space:nowrap}
+.brand small{display:block;font-size:11px;color:var(--mut);line-height:1.3;white-space:nowrap}
+nav.links{display:flex;align-items:center;gap:18px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+nav.links::-webkit-scrollbar{display:none}
+nav.links{overflow:hidden}
+nav.links a{font-size:13px;font-weight:700;color:#2b3d5f;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+nav.links a:hover{color:var(--navy);border-bottom-color:var(--gold)}
+.search{position:relative;flex:0 1 210px;min-width:110px}
+.search input{width:100%;height:40px;border:1px solid var(--line);background:#f8fbff;border-radius:999px;
+  padding-inline:42px 16px;font:inherit;font-size:13.5px;color:var(--ink);outline:none}
+.search input:focus{border-color:#c9d8f2;background:#fff;box-shadow:0 0 0 3px rgba(26,86,196,.08)}
+.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#8aa0c4}
+.bell{position:relative;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#3d5375;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.bell svg{width:19px;height:19px}
+.bell .dot{position:absolute;top:9px;inset-inline-end:9px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff}
+.user{display:flex;align-items:center;gap:9px;padding-inline-start:14px;border-inline-start:1px solid var(--line);flex:0 0 auto;cursor:pointer;border-radius:10px}
+.user:hover{background:#f6f8fc}
+.user .ex{width:16px;height:16px;color:#7b8aa6;flex:0 0 auto}
+.user .av{width:36px;height:36px;border-radius:50%;background:#eef4ff;display:grid;place-items:center;overflow:hidden;border:1px solid #dde8fa}
+.user .av img{width:30px;height:30px;object-fit:contain}
+.user b{display:block;font-size:13px;color:var(--navy);line-height:1.2;white-space:nowrap}
+.user small{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap}
+.langpill{display:flex;border:1.5px solid #e7dcbd;border-radius:999px;overflow:hidden;height:30px;background:#fff;direction:ltr;flex:0 0 auto}
+.langpill button{border:0;background:transparent;min-width:34px;font:700 12px 'IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--navy);cursor:pointer;padding:0 8px}
+.langpill button.on{background:var(--gold);color:#fff}
+main{max-width:1360px;margin:0 auto;padding:26px 26px 40px}
+.hero{position:relative;overflow:hidden;border-radius:22px;border:1px solid #e6eefb;
+  background:
+    radial-gradient(60% 90% at 88% 0%,rgba(251,191,36,.15) 0,transparent 70%),
+    radial-gradient(55% 85% at 6% 8%,rgba(26,86,196,.11) 0,transparent 72%),
+    linear-gradient(180deg,#ffffff 0%,#f3f8ff 100%);
+  padding:34px 38px;display:flex;align-items:center;gap:30px;box-shadow:0 10px 30px rgba(11,42,107,.06)}
+.hero:before{content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,162,75,.16),transparent 68%)}
+.hero .txt{flex:1 1 auto;position:relative;z-index:2;text-align:start}
+.hero h1{margin:0 0 8px;font-size:34px;line-height:1.25;color:var(--navy);letter-spacing:-.2px}
+.hero p{margin:0;font-size:15px;color:#42557a;max-width:62ch}
+.claims{list-style:none;display:flex;flex-wrap:wrap;gap:0;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #e3ecfa}
+.claims li{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:#33456b;padding-inline:16px}
+.claims li:first-child{padding-inline-start:0}
+.claims li+li{border-inline-start:1px solid #e0e9f7}
+.claims b.n{font-weight:800;color:#1d3a6e}
+.claims b.n:empty{display:none}
+.claims svg{width:15px;height:15px;color:#1f9d63;flex:0 0 auto}
+.hero .art{flex:0 0 230px;position:relative;display:flex;align-items:center;justify-content:center;z-index:2}
+.hero .art .halo{position:absolute;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,#fff 28%,rgba(255,255,255,.15) 62%,transparent 72%);
+  box-shadow:inset 0 0 0 1px rgba(201,162,75,.32)}
+.hero .art img{position:relative;height:180px;width:auto;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(11,42,107,.16))}
+.hero .star{position:absolute;inset-inline-end:-2px;top:-8px;width:42px;height:42px;color:var(--gold);opacity:.45}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:28px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:18px 18px 16px;width:calc((100% - 66px)/4);min-width:0;
+  display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(11,42,107,.05);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,42,107,.11);border-color:#d7e3f7}
+.card .ct{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card .btns{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.card.wide{width:calc((100% - 66px)/4)}
+.card.wide:hover{transform:none;box-shadow:0 4px 14px rgba(11,42,107,.05);border-color:var(--line)}
+.exgroups{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;max-height:134px;overflow:auto;padding-inline-end:4px;scrollbar-width:thin}
+.exg{border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fcfdff;align-self:start}
+.exg .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--navy);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.exg .h .c{font-size:11px;font-weight:800;color:#55688c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.exg a{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;color:#33456b;padding:6px 0;border-bottom:1px dashed #edf2fa;line-height:1.4}
+.exg a:last-child{border-bottom:0}
+.exg a:hover{color:var(--blue)}
+.exg a svg{width:14px;height:14px;flex:0 0 auto;margin-top:2px;color:#8aa0c4}
+.card .btns .btn{flex:1 1 0;text-align:center;padding-inline:10px}
+.card h3{margin:0;font-size:18px;line-height:1.35;color:var(--navy);font-weight:800}
+.card .ico{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--tint);color:var(--c)}
+.card .ico svg{width:21px;height:21px}
+.card p{margin:8px 0 16px;font-size:13px;line-height:1.75;color:var(--mut);flex:1 1 auto}
+.card .btn{display:block;text-align:center;border-radius:9px;padding:9px 10px;font-size:13.5px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,var(--c) 0%,var(--c2) 100%);box-shadow:0 6px 14px rgba(11,42,107,.13)}
+.card .cnt[hidden]{display:none}
+.card .cnt{position:absolute;inset-inline-end:18px;top:-10px;background:#fff;border:1px solid var(--line);border-radius:999px;
+  font-size:11px;font-weight:800;color:#55688c;padding:1px 9px}
+.card.soon{cursor:default;opacity:.92;border-style:dashed}
+.card.soon:hover{transform:none;box-shadow:none}
+.btn.soon{background:#eef1f6;color:#5a6b8c;box-shadow:none}
+.out{border:1px solid var(--line);background:#fff;color:#43567a;font:800 12.5px/1 inherit;border-radius:999px;padding:9px 13px;cursor:pointer}
+.out:hover{background:#f6f8fc;color:var(--navy)}
+.mine{margin-top:34px}
+.mine h2{font-size:20px;color:var(--navy);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.mine h2 .n{font-size:12.5px;font-weight:800;color:#55688c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;box-shadow:0 4px 14px rgba(11,42,107,.05)}
+.mcard .h{font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.mcard .h .c{color:var(--mut);font-weight:700;font-size:11.5px}
+.mrow{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid #eef3fb;font-size:13px;color:#2b3d5f;cursor:pointer}
+.mrow:hover{background:#f7faff;color:var(--navy)}
+.mrow svg{width:15px;height:15px;flex:0 0 auto;color:var(--acc2)}
+.mrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mmsg{color:var(--mut);font-size:13.5px;margin:6px 0 0}
+.mmsg a{color:var(--navy);font-weight:800}
+#player{width:100%;max-width:860px;margin:0 0 16px;border-radius:14px;background:#000}
+@media (max-width:1180px){.mgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.mgrid{grid-template-columns:1fr}.exgroups{max-height:250px}}
+.nores{display:none;text-align:center;color:var(--mut);font-size:14px;margin:28px 0 0}
+footer{border-top:1px solid var(--line);background:#fff;padding:16px 26px;text-align:center;font-size:12.5px;color:var(--mut)}
+footer a{color:var(--navy);font-weight:700}
+.pop{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  box-shadow:0 18px 40px rgba(11,42,107,.16);font-size:13px;color:var(--mut);display:none;min-width:230px;text-align:center}
+.pop.show{display:block}
+@media (max-width:1180px){
+  .card{width:calc((100% - 22px)/2)}
+  .search{flex:1 1 200px}
+}
+@media (max-width:860px){
+  .topin{flex-wrap:wrap;padding:9px 12px;gap:8px}
+  .brand{border:0;padding-inline-end:0;flex:1 1 auto}
+  .brand small{display:none}
+  .brand b{font-size:14.5px}
+  .brand img{width:32px;height:32px}
+  .user{border:0;padding-inline-start:0}
+  .user b{display:none}
+  .user .av{width:32px;height:32px}
+  .langpill{height:28px}
+  .bell{width:34px;height:34px}
+  nav.links{order:6}
+  nav.links{flex:1 1 100%;gap:16px;padding-bottom:2px}
+  .search{order:5;flex:1 1 100%}
+  main{padding:16px 14px 30px}
+  .hero{padding:22px 18px;flex-direction:column-reverse;align-items:stretch;gap:12px}
+  .hero .art{flex:0 0 auto;align-self:center}
+  .hero .art img{height:124px}
+  .hero .art .halo{width:142px;height:142px}
+  .hero h1{font-size:24px}
+  .hero p{font-size:14px}
+  .claims{flex-direction:column;gap:8px;align-items:flex-start}
+  .claims li{padding-inline:0}
+  .claims li+li{border:0}
+  .grid{gap:14px;margin-top:18px}
+  .card{width:100%;padding:16px}
+  .card h3{font-size:17px}
+  .user small{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a class="brand" href="./index.html"><img src="./3-owl192.png" alt="9raSmart"><span><b>فضاء الأستاذ</b><small>بوابتك التربوية</small></span></a>
+  <nav class="links"><a href="./index.html">الرئيسية</a><a href="./page.html?p=jod-index.html">الجذاذات</a><a href="./page.html?p=jod-act-index.html">الأنشطة</a><a href="./page.html?p=jod-exp-index.html">التجارب</a><a href="#books">الكتب</a><a href="./exams.html">الامتحانات</a></nav>
+  <div class="search"><input id="q" type="search" placeholder="ابحث عن جذاذة، كتاب، أو نشاط…" aria-label="ابحث عن جذاذة، كتاب، أو نشاط…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg></div>
+  <button class="bell" id="bell" aria-label="لا توجد إشعارات في الوقت الحالي."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.2a6 6 0 0 1 12 0c0 4.3 1.7 5.4 2.1 6.2.2.4-.1.6-.5.6H4.4c-.4 0-.7-.2-.5-.6C4.3 14.6 6 13.5 6 9.2z"/><path d="M10.2 20.4a2 2 0 0 0 3.6 0"/></svg><span class="dot"></span></button>
+  <div class="user" id="out" role="button" tabindex="0" title="خروج"><span class="av"><img src="./3-owl192.png" alt=""></span><span><b>أهلا، أستاذ</b><small>فضاء الأستاذ</small></span><svg class="ex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg></div>
+  <span class="langpill"><button data-l="ar">ع</button><button data-l="fr">FR</button></span>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div class="txt">
+      <h1>فضاء الأستاذ</h1>
+      <p>كل وسائل الأستاذ في مكان واحد: جذاذات، دروس PPT، دروس الفيديو، كتب، أنشطة وامتحانات.</p>
+      <ul class="claims"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><b class="n" data-count="fiches"></b><span>جذاذة جاهزة</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><b class="n" data-count="manuels"></b><span>كتابا للمدرس</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><b class="n" data-count="videos"></b><span>درسا بالفيديو</span></li></ul>
+    </div>
+    <div class="art"><svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 7.8l5.9-.8z"/></svg><span class="halo"></span><img src="./t9-owl.png" alt=""></div>
+  </section>
+
+  <section class="grid" id="grid"><a class="card" href="./page.html?p=jod-index.html" data-card="fiches" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="fiches" data-unit="جذاذة" hidden></span><div class="ct"><h3>الجذاذات</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span></div><p>جذاذات تربوية جاهزة للاستعمال، لجميع المواد والمستويات.</p><span class="btn">تصفح الجذاذات</span></a><div class="card soon" style="--c:#1a56c4;--c2:#2a6be0;--tint:#eaf2ff"><div class="ct"><h3>دروس PPT</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M12 16.5V20"/><path d="M8.5 20h7"/></svg></span></div><p>عروض تقديمية جاهزة للعرض داخل الفصل.</p><span class="btn soon">قريبا</span></div><a class="card" href="./level.html" data-card="videos" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="videos" data-unit="درسا" hidden></span><div class="ct"><h3>دروس الفيديو</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span></div><p>دروس مصورة، للمراجعة داخل الفصل أو في البيت.</p><span class="btn">شاهد الدروس</span></a><a class="card" href="./osmose.html" style="--c:#d9690a;--c2:#ef8a1c;--tint:#fdf0e4"><div class="ct"><h3>تمارين OSM</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span></div><p>تمارين تفاعلية مع تصحيح فوري.</p><span class="btn">قم بالتمارين</span></a><a class="card" href="#books" data-card="manuels" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><span class="cnt" data-count="manuels" data-unit="كتابا" hidden></span><div class="ct"><h3>كتب</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h5.5A3.5 3.5 0 0 1 12 8v13a2.6 2.6 0 0 0-2.6-2.6H3z"/><path d="M21 4.5h-5.5A3.5 3.5 0 0 0 12 8v13a2.6 2.6 0 0 1 2.6-2.6H21z"/></svg></span></div><p>كتب بنسخة الأستاذ، مع التصحيح.</p><span class="btn">تصفح كتبي</span></a><a class="card" href="./page.html?p=jod-act-index.html" data-card="act" style="--c:#d9690a;--c2:#ef8a1c;--tint:#fdf0e4"><span class="cnt" data-count="act" data-unit="ملفات" hidden></span><div class="ct"><h3>أفكار أنشطة مدرسية</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.5l-4 3.4 1.1 5.6L12 15.9 7.9 18.5 9 12.9 5 9.5l5.1-1.9z"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="19" r="1.4"/></svg></span></div><p>أنشطة للأيام العالمية والمناسبات الوطنية.</p><span class="btn">اكتشف الأنشطة</span></a><div class="card" data-card="exams" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="exams" data-unit="موضوعا" hidden></span><div class="ct"><h3>نماذج امتحانات</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h5"/><path d="M8 16.5l1.8 1.8 3.4-3.6"/></svg></span></div><p>مواضيعك مرتبة حسب المستوى والمادة، مع التصحيح.</p><div class="exgroups" id="exList"></div><p class="mmsg" id="exMsg"></p></div><a class="card" href="./molakhasat.html" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><div class="ct"><h3>ملخصات الدروس</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M10.5 8.2l4.4 2.6-4.4 2.6z" fill="currentColor" stroke="none"/></svg></span></div><p>ملخصات مركزة للمراجعة السريعة.</p><span class="btn">عرض الملخصات</span></a></section>
+
+  <section class="mine" id="mine" hidden>
+    <h2><span id="mineT"></span><span class="n" id="mineN"></span></h2>
+    <video id="player" controls playsinline hidden></video>
+    <div class="mgrid" id="mineList"></div>
+    <p class="mmsg" id="mineMsg"></p>
+  </section>
+  <section class="mine" id="books" hidden>
+    <h2><span id="booksT"></span><span class="n" id="booksN"></span></h2>
+    <div class="mgrid" id="booksList"></div>
+    <p class="mmsg" id="booksMsg"></p>
+  </section>
+  <p class="nores" id="nores">لا نتائج لهذا البحث.</p>
+</main>
+
+<div class="pop" id="pop">لا توجد إشعارات في الوقت الحالي.</div>
+<footer><span dir="ltr" style="unicode-bidi:isolate;display:inline-block">9raSmart © 2026</span> · جميع الحقوق محفوظة</footer>
+
+<script>
+(function(){
+  var lang='ar';
+  var pop=document.getElementById('pop'), bell=document.getElementById('bell');
+  bell.addEventListener('click',function(e){
+    e.stopPropagation();
+    var r=bell.getBoundingClientRect();
+    pop.style.top=(r.bottom+10)+'px';
+    if(document.documentElement.dir==='rtl'){pop.style.left=Math.max(8,window.innerWidth-r.right-40)+'px';pop.style.right='auto';}
+    else{pop.style.right=Math.max(8,window.innerWidth-r.right-40)+'px';pop.style.left='auto';}
+    pop.classList.toggle('show');
+  });
+  document.addEventListener('click',function(){pop.classList.remove('show')});
+  var q=document.getElementById('q'), cards=[].slice.call(document.querySelectorAll('#grid .card')), nores=document.getElementById('nores');
+  q.addEventListener('input',function(){
+    var v=q.value.trim().toLowerCase(), n=0;
+    cards.forEach(function(c){
+      var hit=!v||c.textContent.toLowerCase().indexOf(v)>=0;
+      c.style.display=hit?'':'none'; if(hit)n++;
+    });
+    nores.style.display=(n===0&&v)?'block':'none';
+  });
+  /* ---- counters: computed at render time from the site's own data ---- */
+  var SUPA='https://gcsopaaztaksghkaoqvm.supabase.co';
+  var KEY='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
+  var RULES={
+    fiches:/^jod-(?!index|act-|exp-)[^/]*\.html$/i,
+    exp:/^jod-exp-(?!index)[^/]*\.html$/i,
+    act:/^jod-act-[^/]*\.pdf$/i,
+    manuels:/^livre-[^/]*-ens\.pdf$/i,
+    books:/^livre-[^/]*-eleve\.pdf$/i,
+    exams:/^(m3|s3)-\d{4}-[^/]*\.html$|^cm2-exam-(?!.*index)[^/]*\.html$/i,
+    cm2:/^cm2-exam-(?!.*index)[^/]*\.html$/i
+  };
+  function sess(){try{var s=(window.S9S&&window.S9S.active())||JSON.parse(localStorage.getItem('pay_session')||'null');return (s&&s.token)?s:null}catch(e){return null}}
+  function rpc(fn,body){return fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Profile':'pay','Accept-Profile':'pay'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+  function fmt(n){try{if(lang==='ar')return String(n);return new Intl.NumberFormat('fr-FR').format(n)}catch(e){return String(n)}}
+  function paint(counts){
+    [].slice.call(document.querySelectorAll('[data-count]')).forEach(function(el){
+      var k=el.getAttribute('data-count'), v=counts[k];
+      if(typeof v==='number'&&v>0){
+        var u=el.getAttribute('data-unit')||'';
+        el.innerHTML='<bdi>'+fmt(v)+'</bdi>'+(u?' '+u:'');
+        if(el.hasAttribute('hidden'))el.removeAttribute('hidden');
+      }
+      else { var li=el.closest?el.closest('li'):null; (li||el).remove(); }
+    });
+    [].slice.call(document.querySelectorAll('[data-card]')).forEach(function(a){
+      var k=a.getAttribute('data-card'), v=counts[k];
+      if(!(typeof v==='number'&&v>0)) a.remove();
+    });
+  }
+  var TXT={fr:{mine:'Mes supports',mineP:'Mes leçons',n:'support(s)',np:'leçon(s)',empty:'Aucun support activé sur ce compte. Contactez l’administration.',login:'Connectez-vous avec votre nom d’utilisateur et votre code pour voir vos supports.',videoErr:'Impossible de charger la vidéo.',books:'Mes manuels (édition enseignant)',nb:'manuel(s)',bkEmpty:'Aucun manuel activé sur ce compte.',exEmpty:'Aucun sujet d’examen pour vos niveaux.',exLogin:'Connectez-vous pour voir vos sujets d’examen.'},
+           ar:{mine:'وسائلي',mineP:'دروسي',n:'وسيلة',np:'درسا',empty:'لا توجد وسائل مفعّلة في هذا الحساب. تواصل مع الإدارة.',login:'ادخل باسم المستخدم والرمز لرؤية وسائلك.',videoErr:'تعذر تحميل الفيديو.',books:'كتبي (نسخة الأستاذ)',nb:'كتابا',bkEmpty:'لا توجد كتب مفعّلة في هذا الحساب.',exEmpty:'لا توجد نماذج امتحانات لمستوياتك.',exLogin:'ادخل إلى حسابك لعرض نماذج امتحاناتك.'}};
+  var MODE=document.documentElement.getAttribute('data-mode')||'teacher';
+  function el(id){return document.getElementById(id)}
+  function esc(x){return String(x==null?'':x)}
+  async function playLesson(id){
+    var s=sess(); if(!s) return;
+    var r=await fetch(SUPA+'/functions/v1/play',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify({token:s.token,lesson_id:id})});
+    var d=await r.json();
+    if(!d.ok){el('mineMsg').textContent=TXT[lang].videoErr;return}
+    var v=el('player'); v.src=d.url; v.hidden=false; v.scrollIntoView({behavior:'smooth',block:'center'}); v.play().catch(function(){});
+  }
+  function row(p,onclick){
+    var a=document.createElement('div'); a.className='mrow';
+    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span></span>';
+    a.querySelector('span').textContent=String(p.title||p.name||p.id||'').replace(/\s*[|·]\s*9raSmart\s*$/i,'');
+    a.addEventListener('click',onclick); return a;
+  }
+  var SUB={ar:'العربية',fr:'الفرنسية',en:'الإنجليزية',math:'الرياضيات',phys:'الفيزياء والكيمياء',svt:'علوم الحياة والأرض',isl:'التربية الإسلامية',hist:'الاجتماعيات',geo:'الجغرافيا',philo:'الفلسفة',ict:'المعلوميات',sci:'النشاط العلمي',act:'الأنشطة',exp:'التجارب',civ:'التربية على المواطنة'};
+  var SUBF={ar:'Arabe',fr:'Français',en:'Anglais',math:'Mathématiques',phys:'Physique-Chimie',svt:'SVT',isl:'Éducation islamique',hist:'Histoire-Géo',geo:'Géographie',philo:'Philosophie',ict:'Informatique',sci:'Sciences',act:'Activités',exp:'Expériences',civ:'Éducation civique'};
+  function subName(k){k=String(k||'').toLowerCase();return (lang==='ar'?SUB[k]:SUBF[k])||SUB[k]||k}
+  var LVL={'1ac':'1AC','2ac':'2AC','3ac':'3AC','tc':'TC','1bac':'1BAC','2bac':'2BAC',cp:'CP',ce1:'CE1',ce2:'CE2',ce3:'CE3',cm1:'CM1',cm2:'CM2',kitaba:'كتابة',qira:'قراءة',wa3i:'وعي',primaire:'ابتدائي'};
+  function subjOf(p){var s=p.subject;if(s&&SUB[String(s).toLowerCase()])return subName(s);
+    if(s)return String(s);
+    var m=String(p.name||'').match(/^(?:jod|livre)-([a-z]+)-([a-z0-9]+)/i);if(!m)return '—';
+    return subName(m[1])+' · '+(LVL[m[2].toLowerCase()]||m[2]);}
+  function renderMine(pages,lessons){
+    var box=el('mineList'), t=TXT[lang], s=sess();
+    el('mine').hidden=false; el('mineT').textContent=(MODE==='pupil')?t.mineP:t.mine;
+    if(!s){ el('mineMsg').innerHTML=t.login+' <a href="./doroos.html">→</a>'; return }
+    var groups={}, n=0, keys=[];
+    if(MODE==='pupil'){
+      lessons.forEach(function(l){ if(l.active===false) return; if(String(l.subject||'').toLowerCase()==='access'||/^level_|صلاحية/i.test(String(l.id||'')+String(l.title||''))) return; var k=String(l.subject||'—'); if(LVL[String(l.level||'').toLowerCase()])k+=' · '+LVL[String(l.level).toLowerCase()]; (groups[k]=groups[k]||[]).push(l); n++; });
+      el('mineN').textContent=n+' '+t.np;
+    } else {
+      pages.filter(function(p){return /jod/i.test(String(p.name||'')) && !/^jod-(index|act-index|exp-index)/i.test(String(p.name||''))})
+        .forEach(function(p){ var k=subjOf(p); (groups[k]=groups[k]||[]).push(p); n++; });
+      el('mineN').textContent=n+' '+t.n;
+    }
+    keys=Object.keys(groups);
+    if(!keys.length){ el('mineMsg').textContent=t.empty; return }
+    keys.sort();
+    keys.forEach(function(k){
+      var card=document.createElement('div'); card.className='mcard';
+      var h=document.createElement('div'); h.className='h';
+      h.innerHTML='<span></span><span class="c"></span>';
+      h.firstChild.textContent=k; h.lastChild.textContent=groups[k].length;
+      card.appendChild(h);
+      groups[k].forEach(function(p){
+        card.appendChild(MODE==='pupil'
+          ? row(p,function(){playLesson(p.id)})
+          : row(p,function(){location.href='./page.html?p='+encodeURIComponent(p.name)}));
+      });
+      box.appendChild(card);
+    });
+  }
+  (function(){
+    var s=sess(); if(!s){ var em=el('exMsg'); if(em) em.textContent=TXT[lang].exLogin; return }   /* signed out: no numbers, by design */
+    var who=String(s.username||s.email||s.name||'').trim();
+    if(who){ var hb=document.querySelector('.user b'); if(hb) hb.textContent=(lang==='ar'?'أهلا، ':'Bonjour, ')+who; }
+    Promise.all([rpc('my_pages',{p_token:s.token}),rpc('my_lessons',{p_token:s.token})]).then(function(res){
+      var pages=(res[0]&&res[0].ok&&res[0].pages)||[], lessons=(res[1]&&res[1].ok&&res[1].lessons)||[];
+      if(!pages.length&&!lessons.length) return;
+      var c={};
+      Object.keys(RULES).forEach(function(k){ c[k]=pages.filter(function(p){return RULES[k].test(String(p.name||''))}).length });
+      c.videos=lessons.filter(function(l){return l.active!==false&&/\.mp4$/i.test(String(l.storage_path||''))}).length;
+      paint(c);
+      try{renderMine(pages,lessons)}catch(e){}
+      if(MODE==='teacher'){try{renderBooks(pages)}catch(e){}
+        try{renderExams(pages)}catch(e){}}
+    }).catch(function(){});
+  })();
+
+  function examKey(p){
+    var n=String(p.name||'');
+    if(/^cm2-exam-/i.test(n)){var m=n.match(/^cm2-exam-([a-z]+)/i);return {lvl:'CM2',subj:subName(m?m[1]:'ar'),order:2}}
+    if(/^m3-/i.test(n))return {lvl:'3AC',subj:subName('math'),order:1};
+    if(/^s3-/i.test(n))return {lvl:'3AC',subj:subName('svt'),order:1};
+    return {lvl:'—',subj:'',order:3};
+  }
+  function renderExams(pages){
+    var box=el('exList'); if(!box) return;
+    var papers=pages.filter(function(p){return /^(m3|s3)-\d{4}-[^/]*\.html$|^cm2-exam-(?!.*index)[^/]*\.html$/i.test(String(p.name||''))});
+    var groups={},order={};
+    papers.forEach(function(p){var k=examKey(p);var key=k.lvl+' · '+k.subj;order[key]=k.order;(groups[key]=groups[key]||[]).push(p)});
+    var keys=Object.keys(groups);
+    if(!keys.length){ el('exMsg').textContent=TXT[lang].exEmpty; return }
+    keys.sort(function(a,b){return (order[a]-order[b])||a.localeCompare(b)});
+    keys.forEach(function(k){
+      var g=document.createElement('div'); g.className='exg';
+      var h=document.createElement('div'); h.className='h';
+      h.innerHTML='<span></span><span class="c"></span>';
+      h.firstChild.textContent=k; h.lastChild.textContent=groups[k].length;
+      g.appendChild(h);
+      groups[k].sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+      groups[k].forEach(function(p){
+        g.appendChild(row(p,function(){location.href='./page.html?p='+encodeURIComponent(p.name)}));
+      });
+      box.appendChild(g);
+    });
+  }
+  function renderBooks(pages){
+    var box=el('booksList'), t=TXT[lang];
+    var books=pages.filter(function(p){return /^livre-.*-ens\.pdf$/i.test(String(p.name||''))});
+    el('books').hidden=false; el('booksT').textContent=t.books;
+    if(!books.length){ el('booksMsg').textContent=t.bkEmpty; return }
+    el('booksN').textContent=books.length+' '+t.nb;
+    books.sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+    books.forEach(function(p){ box.appendChild(row(p,function(){location.href='./page.html?p='+encodeURIComponent(p.name)})) });
+  }
+  var ob=document.getElementById('out');
+  if(ob){ var bye=function(){ if(!sess())return; try{localStorage.removeItem('pay_session')}catch(e){} location.href='./doroos.html'; };
+    ob.addEventListener('click',bye); ob.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();bye();} }); }
+
+  document.querySelectorAll('.langpill button').forEach(function(b){
+    if(b.dataset.l===lang)b.classList.add('on');
+    b.addEventListener('click',function(){
+      try{localStorage.setItem('9s_lang',b.dataset.l)}catch(e){}
+      location.href=(b.dataset.l==='ar')?'./espace-ens-ar.html':'./espace-ens.html';
+    });
+  });
+})();
+</script>
+</body></html>
