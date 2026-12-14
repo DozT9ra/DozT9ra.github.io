@@ -68,6 +68,9 @@ summary{font-weight:600;font-size:13px;cursor:pointer;color:#334155;user-select:
 .oldlab{font-size:11.5px;margin:6px 0 0;white-space:normal;display:block;line-height:1.5;overflow-wrap:anywhere}
 .oldlab a{color:#5d49ba;display:block;white-space:normal}
 .oldlab a span{display:block}
+/* one language in the footer link: both spans are in the markup, so hide the one that is
+   not the page's language instead of printing French under the Arabic line */
+html[lang="ar"] .oldlab a span:not([lang="ar"]),html[lang="fr"] .oldlab a span[lang="ar"]{display:none}
 #qlist .qitem{margin:0}
 #qlist .qitem+.qitem{border-top:1px dashed #e2e8f0;margin-top:10px;padding-top:10px}
 #qlist p{font-size:13px;font-weight:600;margin:8px 0 6px}
@@ -185,6 +188,15 @@ const countAr = (n, one, two, many) => n + ' ' + (n === 1 ? one : n === 2 ? two 
 const iso = s => String(s).replace(ISO_RE, (all, num, unit) => unit
   ? '\u2066' + num + '\u00a0' + unit + '\u2069'
   : '\u2066' + num + '\u2069');
+/* A Latin formula inside an Arabic sentence: a token followed by a maths sign and another
+   token is one LTR chunk, spaces included, so "N = n x N_A" stays whole and stays in its
+   place in the sentence. Plain Latin words never match, so a label like the language
+   button's own is left alone, and a sentence-final full stop stays outside the chunk. */
+const LATIN_TOK = '[A-Za-z0-9\u00b9\u00b2\u00b3\u2070-\u207f\u2080-\u2089_%°()]+(?:[.,]\\d+)?';
+const LATIN_RUN = new RegExp(LATIN_TOK + '(?:\\s*[=+×·/÷\\-]\\s*' + LATIN_TOK + ')+', 'g');
+const isoLtr = s => lang === 'ar'
+  ? String(s).replace(LATIN_RUN, m => '\u2066' + m.replace(/\s+/g, '\u00a0') + '\u2069')
+  : String(s);
 
 // Tableau périodique (20 premiers éléments) : [symbole, colonne, période, couches, famille]
 const ELEMS = [
@@ -1530,7 +1542,7 @@ const experiments = [
 
 
 function message(s) {
-  $('status').textContent = iso(s);
+  $('status').textContent = isoLtr(iso(s));
   clearTimeout(message.timer);
   message.timer = setTimeout(() => $('status').textContent = '', 3200);
 }
@@ -1539,7 +1551,7 @@ function refresh() {
   const e = experiments[active];
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'fr' ? 'ltr' : 'rtl';
-  $('lang').textContent = lang === 'fr' ? 'العربية' : 'Français';
+  $('lang').textContent = isoLtr(lang === 'fr' ? 'العربية' : 'Français');
 
   $('exp').innerHTML = '';
   const byLevel = {};
@@ -1552,16 +1564,16 @@ function refresh() {
     idx.forEach(i => {
       const o = document.createElement('option');
       o.value = i;
-      o.textContent = L(experiments[i].title);
+      o.textContent = isoLtr(L(experiments[i].title));
       g.append(o);
     });
     $('exp').append(g);
   });
   $('exp').value = active;
 
-  $('title').textContent = L(e.title);
-  $('subject').textContent = L(e.subject);
-  $('goal').textContent = L(e.goal);
+  $('title').textContent = isoLtr(L(e.title));
+  $('subject').textContent = isoLtr(L(e.subject));
+  $('goal').textContent = isoLtr(L(e.goal));
   $('instruction').textContent = tr(
     'Astuce : glissez un objet directement vers le poste central ou cliquez sur le bouton d’action.',
     'تلميح: اسحب الأداة مباشرة نحو وسط الطاولة أو اضغط على زر التنفيذ.'
@@ -1571,13 +1583,13 @@ function refresh() {
     'سحب الخلفية: تدوير الكاميرا · العجلة: تقريب · سحب الأداة: تنفيذ التجربة'
   );
 
-  $('readLabel').textContent = tr('Mesure / Résultat en direct', 'القياس / النتيجة المباشرة');
-  $('reading').textContent = last === null ? '—' : iso(e.value(last));
+  $('readLabel').textContent = isoLtr(tr('Mesure / Résultat en direct', 'القياس / النتيجة المباشرة'));
+  $('reading').textContent = last === null ? '—' : isoLtr(iso(e.value(last)));
 
   $('actions').replaceChildren();
   e.items.forEach((v, i) => {
     const b = document.createElement('button');
-    b.textContent = iso(v[lang === 'fr' ? 0 : 1]);
+    b.textContent = isoLtr(iso(v[lang === 'fr' ? 0 : 1]));
     b.className = i === selected ? 'primary' : '';
     b.disabled = busy;
     b.onclick = () => choose(i);
@@ -1586,32 +1598,32 @@ function refresh() {
 
   if (e.hasSlider) {
     $('sliderBox').classList.add('on');
-    $('sliderLabel').textContent = L(e.sliderLabel);
+    $('sliderLabel').textContent = isoLtr(L(e.sliderLabel));
     $('sliderInput').min = e.sliderMin;
     $('sliderInput').max = e.sliderMax;
     $('sliderInput').step = e.sliderStep;
     $('sliderInput').value = sliderVal;
-    $('sliderVal').textContent = iso(fmtV(sliderVal) + e.sliderUnit);
+    $('sliderVal').textContent = isoLtr(iso(fmtV(sliderVal) + e.sliderUnit));
   } else {
     $('sliderBox').classList.remove('on');
   }
 
-  $('perform').textContent = L(e.action);
+  $('perform').textContent = isoLtr(L(e.action));
   $('perform').disabled = busy;
   $('exp').disabled = busy;
-  $('reset').textContent = tr('Réinitialiser', 'إعادة');
+  $('reset').textContent = isoLtr(tr('Réinitialiser', 'إعادة'));
   $('reset').disabled = busy;
 
-  $('observation').textContent = last === null ? '' : L(e.obs(last));
-  $('journalTitle').textContent = tr('Carnet de mesures (' + logs.length + ')', 'دفتر القياسات (' + logs.length + ')');
+  $('observation').textContent = last === null ? '' : isoLtr(L(e.obs(last)));
+  $('journalTitle').textContent = isoLtr(tr('Carnet de mesures (' + logs.length + ')', 'دفتر القياسات (' + logs.length + ')'));
   const qs = e.qs || [{ q: e.q, a: e.a, correct: e.correct }];
-  $('quizTitle').textContent = tr('Auto-évaluation · ' + qs.length + ' questions', 'اختبر مكتسباتك · ' + qs.length + ' أسئلة');
+  $('quizTitle').textContent = isoLtr(tr('Auto-évaluation · ' + qs.length + ' questions', 'اختبر مكتسباتك · ' + qs.length + ' أسئلة'));
   $('qlist').replaceChildren();
   qs.forEach((item, qi) => {
     const box = document.createElement('div');
     box.className = 'qitem';
     const q = document.createElement('p');
-    q.textContent = (qs.length > 1 ? (qi + 1) + '. ' : '') + L(item.q);
+    q.textContent = isoLtr((qs.length > 1 ? (qi + 1) + '. ' : '') + L(item.q));
     const row = document.createElement('div');
     row.className = 'answers';
     const na = item.a.length;
@@ -1624,7 +1636,7 @@ function refresh() {
     }
     order.forEach((src, i) => {
       const b = document.createElement('button');
-      b.textContent = L(item.a[src]);
+      b.textContent = isoLtr(L(item.a[src]));
       const picked = feedback[qi];
       if (picked !== undefined && src === item.correct) { b.style.borderColor = '#10b981'; b.style.borderWidth = '2px'; }
       if (picked !== undefined && src === picked && src !== item.correct) { b.style.borderColor = '#dc2626'; b.style.borderWidth = '2px'; }
@@ -1637,7 +1649,7 @@ function refresh() {
     const v = feedback[qi];
     const answered = v !== undefined;
     const right = answered && v === item.correct;
-    fb.textContent = answered ? (right ? tr('Exact ! Bonne analyse.', 'ممتاز! تحليل صحيح.') : tr('Incorrect, observe bien le résultat.', 'غير صحيح، لاحظ النتيجة جيداً.')) : '';
+    fb.textContent = isoLtr(answered ? (right ? tr('Exact ! Bonne analyse.', 'ممتاز! تحليل صحيح.') : tr('Incorrect, observe bien le résultat.', 'غير صحيح، لاحظ النتيجة جيداً.')) : '');
     fb.style.color = right ? '#059669' : '#dc2626';
     box.append(q, row, fb);
     $('qlist').append(box);
@@ -1646,7 +1658,7 @@ function refresh() {
   $('log').replaceChildren();
   logs.forEach(item => {
     const li = document.createElement('li');
-    li.textContent = iso(item);
+    li.textContent = isoLtr(iso(item));
     $('log').append(li);
   });
 
@@ -1670,9 +1682,9 @@ function refresh() {
   world?.updateTransformation?.(sliderVal);
   world?.updateEspeces?.(sliderVal);
 
-  $('fbTitle').textContent = tr('Mode sans 3D', 'وضع بدون ثلاثي الأبعاد');
-  $('fbText').textContent = tr('WebGL indisponible sur ce navigateur.', 'متصفحك لا يدعم العرض ثلاثي الأبعاد.');
-  $('fbValue').textContent = last === null ? '' : iso(e.value(last));
+  $('fbTitle').textContent = isoLtr(tr('Mode sans 3D', 'وضع بدون ثلاثي الأبعاد'));
+  $('fbText').textContent = isoLtr(tr('WebGL indisponible sur ce navigateur.', 'متصفحك لا يدعم العرض ثلاثي الأبعاد.'));
+  $('fbValue').textContent = isoLtr(last === null ? '' : iso(e.value(last)));
 }
 
 function choose(i) {
@@ -1715,7 +1727,7 @@ async function perform() {
 
 $('sliderInput').oninput = e => {
   sliderVal = parseFloat(e.target.value);
-  $('sliderVal').textContent = iso(fmtV(sliderVal) + experiments[active].sliderUnit);
+  $('sliderVal').textContent = isoLtr(iso(fmtV(sliderVal) + experiments[active].sliderUnit));
   world?.updateVoltage?.(sliderVal);
   world?.updateDistance?.(sliderVal);
   world?.updateMass?.(sliderVal);
@@ -1751,7 +1763,7 @@ $('perform').onclick = perform;
 $('reset').onclick = reset;
 $('fold').onclick = () => {
   $('panel').classList.toggle('fold');
-  $('fold').textContent = $('panel').classList.contains('fold') ? '+' : '−';
+  $('fold').textContent = isoLtr($('panel').classList.contains('fold') ? '+' : '−');
 };
 $('full').onclick = async () => {
   try {
