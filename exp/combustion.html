@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Combustion du carbone</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="احتراق الكربون">Combustion du carbone</b> · <span id="hudstep">le fusain dans le bocal de dioxygène</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* The whole page runs on two state numbers: BURN, how far the combustion has gone, and
+   MILK, how much limewater has met the gas. The glow, the sparks, the gas label, the level
+   in the jar and the caption all read those two numbers, so nothing on screen can disagree
+   with the jar in front of it. */
+const T_IGNITE = 1.15;   /* the fusain catches */
+const T_ADD = 3.35;      /* the limewater goes in */
+const JAR_TOP = 0.0835;
+const LIQ_TOP = 0.0300;  /* limewater fills a third of the jar */
+
+Bench.create({
+  duration: 6.4,
+  build: function (b) {
+    const { B, scene, pbr, glassMat, lathe, group, cast, contact, tex, liquidMat } = b;
+
+    /* ---------------------------------------------------------------- the jar */
+    /* a straight gas jar with a slight shoulder and a ground lip; the profile goes up the
+       outside and back down the inside so the wall has a real thickness */
+    const JAR = [
+      [0.0008, 0.0006], [0.0180, 0.0002], [0.0250, 0.0012], [0.0272, 0.0034],
+      [0.0276, 0.0060], [0.0276, 0.0700], [0.0282, 0.0742], [0.0300, 0.0788],
+      [0.0302, 0.0828], [0.0282, 0.0835], [0.0262, 0.0828], [0.0260, 0.0788],
+      [0.0242, 0.0742], [0.0240, 0.0060], [0.0226, 0.0038], [0.0140, 0.0030],
+      [0.0008, 0.0032]
+    ];
+    const jarG = group('jar', 0, 0, 0.010);
+    const jar = lathe('jar-glass', JAR, glassMat('jar-g', '#f5fbff', 0.020, 0.15), 128);
+    jar.parent = jarG; cast(jar); jar.receiveShadows = false;
+    contact(0, 0.010, 0.090);
+
+    /* ----------------------------------------------------------------- the gas */
+    /* O2 is colourless, so the jar says what it holds: a printed label on the glass that is
+       swapped for the CO2 label once the carbon has burned */
+    function gasLabel(text, sub) {
+      const dt = tex('gas-' + text, 256, 256, (c, w, h) => {
+        c.clearRect(0, 0, w, h);
+        c.fillStyle = 'rgba(250,252,255,0.90)';
+        c.fillRect(w * 0.06, h * 0.26, w * 0.88, h * 0.48);
+        c.fillStyle = '#16283c'; c.textAlign = 'center';
+        c.font = 'bold 128px system-ui, sans-serif';
+        c.fillText(text, w / 2, h * 0.545);
+        if (sub) { c.font = 'bold 34px system-ui, sans-serif'; c.fillText(sub, w / 2, h * 0.655); }
+      });
+      /* the label sits on the camera side of the glass and is turned to face it, so the
+         texture is mirrored back the right way round (uScale -1) or the formula reads backwards */
+      dt.uScale = -1; dt.uOffset = 1;
+      const m = new B.StandardMaterial('gas-m-' + text, scene);
+      m.diffuseTexture = dt; m.emissiveTexture = dt;
+      m.opacityTexture = dt;
+      m.disableLighting = true;
+      m.backFaceCulling = false;
+      const p = B.MeshBuilder.CreatePlane('gas-p-' + text, { width: 0.016, height: 0.016 }, scene);
+      p.material = m; p.parent = jarG;
+      p.position.set(-0.0150, 0.0520, -0.0262);
+      p.rotation.y = Math.PI;
+      return p;
+    }
+    const labO2 = gasLabel('O₂', '');
+    const labCO2 = gasLabel('CO₂', '');
+
+    /* --------------------------------------------------------------- the spoon */
+    /* a steel deflagrating spoon: a bowl with a lid-like rim on a long rod that comes down
+       through the mouth of the jar from above the frame */
+    const steel = pbr('steel', '#5b6672', 0.85, 0.30);
+    const spoon = group('spoon', 0, 0, 0.010);
+    const bowl = B.MeshBuilder.CreateSphere('bowl', { diameter: 0.0150, segments: 24 }, scene);
+    bowl.scaling.y = 0.55; bowl.material = steel; bowl.parent = spoon; cast(bowl);
+    const rim = B.MeshBuilder.CreateTorus('rim', { diameter: 0.0150, thickness: 0.0012, tessellation: 28 }, scene);
+    rim.material = steel; rim.parent = spoon; rim.position.y = 0.0034;
+    const rod = B.MeshBuilder.CreateCylinder('rod', { diameter: 0.0017, height: 0.1150, tessellation: 14 }, scene);
+    rod.material = steel; rod.parent = spoon; rod.position.y = 0.0620; cast(rod);
+
+    /* the fusain: one lump of carbon, flat-shaded so it reads as a solid, not a ball */
+    const carbonMat = new B.StandardMaterial('carbon', scene);
+    carbonMat.diffuseColor = new B.Color3(0.050, 0.052, 0.058);
+    carbonMat.specularColor = new B.Color3(0.10, 0.10, 0.11);
+    carbonMat.emissiveColor = new B.Color3(0, 0, 0);
+    const carbon = B.MeshBuilder.CreateSphere('carbon', { diameter: 0.0110, segments: 6 }, scene);
+    carbon.material = carbonMat;
+    carbon.convertToFlatShadedMesh();
+    carbon.parent = spoon;
+    carbon.position.y = 0.0046;
+    carbon.scaling.set(1.0, 0.86, 0.94);
+    carbon.rotation.set(0.4, 0.9, 0.2);
+    cast(carbon);
+    const carbon2 = B.MeshBuilder.CreateSphere('carbon2', { diameter: 0.0072, segments: 5 }, scene);
+    carbon2.material = carbonMat;
+    carbon2.convertToFlatShadedMesh();
+    carbon2.parent = spoon;
+    carbon2.position.set(0.0034, 0.0060, -0.0012);
+    carbon2.rotation.set(0.9, 0.3, 1.1);
+    cast(carbon2);
+
+    /* the light the burning carbon throws: no flame on a solid, only the lump itself
+       incandescent, so the jar and the bench catch an orange pool */
+    const glow = new B.PointLight('glow', new B.Vector3(0, 0.030, 0.010), scene);
+    glow.diffuse = new B.Color3(1.0, 0.55, 0.20);
+    glow.specular = new B.Color3(1.0, 0.62, 0.30);
+    glow.intensity = 0;
+
+    /* sparks: a handful of tiny embers leaving the lump, each on its own phase */
+    const sparkMat = new B.StandardMaterial('spark', scene);
+    sparkMat.emissiveColor = new B.Color3(1.0, 0.52, 0.16);
+    sparkMat.diffuseColor = new B.Color3(0, 0, 0);
+    sparkMat.disableLighting = true;
+    const sparks = [];
+    for (let i = 0; i < 12; i++) {
+      const s = B.MeshBuilder.CreateSphere('spark' + i, { diameter: 0.0013, segments: 6 }, scene);
+      s.material = sparkMat; s.parent = spoon; s.isPickable = false;
+      sparks.push({ m: s, ph: i / 12, dx: (Math.random() - 0.5) * 0.022, dz: (Math.random() - 0.5) * 0.016 });
+    }
+
+    /* ---------------------------------------------------------- the limewater */
+    const liqM = liquidMat('lime', '#dceef4');
+    liqM.setFloat('absorbK', 6.0);
+    liqM.setFloat('aMin', 0.10);
+    liqM.setFloat('aMax', 0.26);
+    const liq = lathe('lime-water', b.liquidProfile(0.0240, LIQ_TOP, 0.0032), liqM, 96, true);
+    liq.parent = jarG; liq.isPickable = false;
+    liqM.setFloat('surfaceY', LIQ_TOP);
+    liqM.setFloat('cutY', LIQ_TOP);
+
+    /* the beaker the limewater is poured from: a small glass with the same liquid in it */
+    const beaker = group('beaker', -0.040, 0.098, 0.010);
+    const BEAK = [
+      [0.0008, 0.0004], [0.0130, 0.0002], [0.0160, 0.0010], [0.0164, 0.0030],
+      [0.0164, 0.0330], [0.0170, 0.0348], [0.0166, 0.0352], [0.0152, 0.0336],
+      [0.0152, 0.0030], [0.0138, 0.0026], [0.0008, 0.0028]
+    ];
+    const bkGlass = lathe('beaker-glass', BEAK, glassMat('bk-g', '#f5fbff', 0.018, 0.14), 96);
+    bkGlass.parent = beaker; cast(bkGlass);
+    const bkLiqM = liquidMat('beaker-lime', '#eef6f8');
+    bkLiqM.setFloat('absorbK', 9.0);
+    const bkLiq = lathe('beaker-water', b.liquidProfile(0.0146, 0.0250, 0.0028), bkLiqM, 72, true);
+    bkLiq.parent = beaker;
+    bkLiqM.setFloat('surfaceY', 0.0250);
+    bkLiqM.setFloat('cutY', 0.0250);
+
+    /* the stream: a thin cylinder from the beaker lip to the surface in the jar, drawn only
+       while the pour is running */
+    const streamMat = new B.StandardMaterial('stream', scene);
+    streamMat.diffuseColor = new B.Color3(0.93, 0.97, 0.99);
+    streamMat.emissiveColor = new B.Color3(0.22, 0.26, 0.28);
+    streamMat.specularColor = new B.Color3(0.8, 0.85, 0.9);
+    streamMat.alpha = 0.42;
+    const stream = B.MeshBuilder.CreateCylinder('stream', { diameter: 0.0017, height: 0.030, tessellation: 12 }, scene);
+    stream.material = streamMat;
+    stream.position.set(-0.008, 0.070, 0.010);
+    stream.isPickable = false;
+    stream.setEnabled(false);
+
+    b.refs = { jarG, spoon, carbon, carbonMat, glow, sparks, labO2, labCO2, liq, liqM, beaker, bkLiq, bkLiqM, stream, streamMat };
+  },
+
+  apply: function (t, b) {
+    const B = b.B, R = b.refs, ease = b.EASE.out, seg = b.seg;
+    const BURN = ease(seg(t, T_IGNITE, T_IGNITE + 0.55))
+      * (1 - 0.30 * ease(seg(t, 2.75, 3.20)))
+      * (1 - 0.88 * ease(seg(t, 3.30, 4.30)));
+    const MILK = ease(seg(t, T_ADD + 0.75, T_ADD + 1.85));
+
+    /* the spoon comes down into the jar, holds while the carbon burns, then lifts out */
+    const down = ease(seg(t, 0.15, 0.95));
+    const up = ease(seg(t, 2.90, 3.35));
+    const aside = ease(seg(t, 3.00, 3.60));
+    const away = ease(seg(t, 4.40, 5.30));
+    R.spoon.position.set(-0.048 * aside - 0.090 * away,
+                         0.088 - 0.058 * down + 0.070 * up + 0.020 * away,
+                         0.010 - 0.030 * aside);
+
+    /* the lump: dull grey, then incandescent, then cooling once it leaves the oxygen */
+    const hot = BURN;
+    R.carbonMat.emissiveColor = new B.Color3(0.66 * hot, 0.135 * hot, 0.012 * hot);
+    R.glow.intensity = 3.0 * hot;
+    R.glow.position.set(0, R.spoon.position.y + 0.002, 0.010);
+
+    /* the sparks: each one leaves the lump and dies, only while the carbon is burning */
+    for (const s of R.sparks) {
+      const p = (t * 0.85 + s.ph) % 1;
+      const live = hot * (1 - p);
+      s.m.setEnabled(live > 0.02);
+      s.m.scaling.setAll(0.5 + 0.6 * (1 - p));
+      s.m.position.set(s.dx * p * 1.6, 0.006 + 0.026 * p, s.dz * p * 1.6);
+      s.m.visibility = Math.max(0, Math.min(1, live * 1.6));
+    }
+
+    /* which gas the jar holds: the label follows the burn, so the jar never claims CO2
+       before the carbon has actually produced it */
+    const burned = t > T_IGNITE + 0.50;
+    R.labCO2.setEnabled(burned);
+    R.labO2.setEnabled(!burned);
+
+    /* the limewater: poured in, then clouded by the CO2 it meets. The level and the cloud
+       come from the same two numbers, and the stream is drawn only while liquid is moving. */
+    const pour = ease(seg(t, T_ADD, T_ADD + 0.85));
+    const fill = 0.0028 + (LIQ_TOP - 0.0028) * pour;
+    R.liq.scaling.y = Math.max(0.0001, (fill - 0.0032) / (LIQ_TOP - 0.0032));
+    R.liqM.setFloat('surfaceY', fill);
+    R.liqM.setFloat('cutY', fill);
+    /* the cloud: limewater is clear, milk of lime is white and hides the back wall */
+    R.liqM.setColor3('tint', B.Color3.Lerp(B.Color3.FromHexString('#dceef4'), B.Color3.FromHexString('#ffffff'), MILK));
+    R.liqM.setFloat('aMin', 0.10 + 0.80 * MILK);
+    R.liqM.setFloat('aMax', 0.26 + 0.70 * MILK);
+
+    /* the beaker tilts over the mouth, empties, and lifts away */
+    const tilt = ease(seg(t, T_ADD - 0.55, T_ADD + 0.10));
+    const leave = ease(seg(t, T_ADD + 0.95, T_ADD + 1.60));
+    R.beaker.position.set(-0.040 + 0.006 * tilt + 0.070 * leave, 0.098 + 0.012 * leave, 0.010);
+    R.beaker.rotation.z = -1.05 * tilt * (1 - 0.80 * leave);
+    const left = Math.max(0, 1 - ease(seg(t, T_ADD - 0.20, T_ADD + 0.80)));
+    R.bkLiq.scaling.y = Math.max(0.0001, left);
+    R.bkLiqM.setFloat('surfaceY', 0.0250 * Math.max(0.0001, left));
+    R.bkLiqM.setFloat('cutY', 0.0250 * Math.max(0.0001, left));
+    R.beaker.setEnabled(t > T_ADD - 0.80 && leave < 0.999);
+
+    const pouring = t > T_ADD - 0.20 && t < T_ADD + 0.90;
+    R.stream.setEnabled(pouring);
+    if (pouring) {
+      const top = R.beaker.position.y + 0.017;
+      const h = Math.max(0.004, top - fill - 0.004);
+      R.stream.scaling.y = h / 0.030;
+      R.stream.position.set(-0.008, fill + 0.004 + h / 2, 0.010);
+    }
+
+    /* camera: close on the jar while the carbon burns, then back and up a little for the
+       pour so the beaker and the mouth are both in frame */
+    /* The shared portrait fit multiplies the camera radius by min(2, 1.5/aspect) so a wide
+       bench stays in view. This scene is one tall jar: the vertical field is what has to hold
+       it, and that field is the same on a phone and on a desk. So the page divides the fit's
+       factor back out and sets the distance it actually wants for the frame it is drawn in,
+       which is what keeps the mouth and the base of the jar both inside the picture. */
+    const aspect = b.engine.getRenderWidth() / Math.max(1, b.engine.getRenderHeight());
+    const fitF = aspect < 1.5 ? Math.min(2.0, 1.5 / Math.max(0.35, aspect)) : 1;
+    const push = ease(seg(t, 0.10, 2.20));
+    const back = ease(seg(t, 2.90, 4.10));
+    b.camera.radius = (0.330 - 0.020 * push + 0.075 * back) / fitF;
+    b.camera.alpha = -1.560 + 0.080 * push - 0.045 * back;
+    b.camera.beta = 1.320 - 0.055 * push - 0.030 * back;
+    b.camera.target.set(0, 0.050 + 0.004 * push + 0.014 * back, 0.010);
+  },
+
+  steps: function (t, b) {
+    const T = b.T;
+    /* the Arabic caption names the gases in words: a formula with an arrow reorders inside a
+       right-to-left sentence, so the French keeps the equation and the Arabic keeps the sense */
+    if (t < T_IGNITE) return T('on descend le fusain dans le bocal de dioxygène',
+                               'ننزل الفحم في قارورة ثنائي الأكسجين');
+    if (t < 2.60) return T('combustion vive : le carbone brûle dans O₂ et donne du CO₂',
+                           'احتراق متوهج: الكربون يحترق في ثنائي الأكسجين ويعطي ثنائي أكسيد الكربون');
+    if (t < T_ADD) return T('on retire le fusain : le bocal contient du dioxyde de carbone',
+                            'نرفع الفحم: القارورة تحتوي على ثنائي أكسيد الكربون');
+    if (t < T_ADD + 1.10) return T('on verse l’eau de chaux dans le bocal',
+                                   'نسكب ماء الجير في القارورة');
+    return T('l’eau de chaux se trouble : le gaz formé est bien du CO₂',
+             'يتعكر ماء الجير: الغاز الناتج هو ثنائي أكسيد الكربون');
+  }
+});
+</script>
+</body>
+</html>
