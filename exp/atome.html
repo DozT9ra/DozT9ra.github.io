@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Structure de l’atome</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="بنية الذرة">Structure de l’atome</b> · <span id="hudstep">le noyau au centre</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* Four atoms of the lesson. Everything drawn comes from Z and N: the number of protons,
+   the number of neutrons, the nucleons you can count in the nucleus, the electrons on the
+   shells, and the numbers the card prints. */
+const EL = [
+  { sym: 'H', fr: 'Hydrogène', ar: 'الهيدروجين', Z: 1, defN: 0 },
+  { sym: 'C', fr: 'Carbone', ar: 'الكربون', Z: 6, defN: 6 },
+  { sym: 'O', fr: 'Oxygène', ar: 'الأكسجين', Z: 8, defN: 8 },
+  { sym: 'Na', fr: 'Sodium', ar: 'الصوديوم', Z: 11, defN: 12 }
+];
+const S = Math.max(0, Math.min(3, parseInt(Q.get('s') || '1', 10) || 0));
+const E = EL[S];
+const NZ = E.Z;                                        /* protons */
+const NN = Math.max(0, Math.min(14, Q.get('n') !== null ? (parseInt(Q.get('n'), 10) || 0) : E.defN));
+const NA = NZ + NN;                                    /* mass number */
+const ISO = NN !== E.defN;
+/* the electron shells, filled 2 then 8 then 8, so the count on the card is the count of
+   spheres on the rings */
+const CAP = [2, 8, 8, 18];
+const SHELLS = (function (z) {
+  const out = []; let left = z;
+  for (let i = 0; i < CAP.length && left > 0; i++) { const k = Math.min(CAP[i], left); out.push(k); left -= k; }
+  return out;
+})(NZ);
+const NUC_R = 0.0017 * Math.cbrt(NA) + 0.0013;
+const RING_R = SHELLS.map(function (_, i) { return NUC_R + 0.0105 + i * 0.0085; });
+
+Bench.create({
+  duration: 6.0,
+  build: function (b) {
+    const { B, scene, pbr, group, cast, contact } = b;
+
+    /* ------------------------------------------------------- the stand it turns on */
+    const steel = pbr('at-steel', '#5d6772', 0.55, 0.55);
+    const base = B.MeshBuilder.CreateCylinder('at-base', { diameter: 0.044, height: 0.0060, tessellation: 48 }, scene);
+    base.material = steel;
+    base.position.set(0, 0.0030, 0);
+    cast(base);
+    contact(0, 0, 0.066);
+    const rod = B.MeshBuilder.CreateCylinder('at-rod', { diameter: 0.0028, height: 0.0420, tessellation: 18 }, scene);
+    rod.material = steel;
+    rod.position.set(0, 0.0240, 0);
+    cast(rod);
+
+    const atom = group('atom', 0, 0.0480, 0);
+
+    /* --------------------------------------------------------------- the nucleus */
+    const protonMat = pbr('at-p', '#d4483c', 0.35, 0.10);
+    const neutronMat = pbr('at-n', '#6d7783', 0.40, 0.20);
+    const nucleons = [];
+    for (let i = 0; i < NA; i++) {
+      const y = 1 - 2 * (i + 0.5) / NA;
+      const rad = Math.sqrt(Math.max(0, 1 - y * y));
+      const th = 2.399963 * i;
+      const s = B.MeshBuilder.CreateSphere('nu' + i, { diameter: 0.0034, segments: 14 }, scene);
+      s.material = i < NZ ? protonMat : neutronMat;
+      s.position.set(Math.cos(th) * rad * NUC_R, y * NUC_R, Math.sin(th) * rad * NUC_R);
+      s.parent = atom;
+      s.isPickable = false;
+      nucleons.push(s);
+    }
+
+    /* ------------------------------------------------------------- the shells */
+    const ringMat = pbr('at-ring', '#7f8ea3', 0.30, 0.30);
+    const ringMat2 = pbr('at-ring2', '#9fb2c9', 0.30, 0.30);
+    const electronMat = pbr('at-e', '#3f6fd8', 0.25, 0.10);
+    const TILT = [0.06, -0.04, 0.10, -0.08];
+    const rings = [], electrons = [];
+    SHELLS.forEach(function (count, i) {
+      const g = group('shell' + i, 0, 0, 0);
+      g.parent = atom;
+      g.rotation.x = TILT[i] || 0;
+      const ring = B.MeshBuilder.CreateTorus('ring' + i, { diameter: RING_R[i] * 2, thickness: 0.0006, tessellation: 96 }, scene);
+      ring.material = i % 2 ? ringMat2 : ringMat;
+      ring.parent = g;
+      ring.isPickable = false;
+      const list = [];
+      for (let k = 0; k < count; k++) {
+        const e = B.MeshBuilder.CreateSphere('e' + i + '_' + k, { diameter: 0.0022, segments: 12 }, scene);
+        e.material = electronMat;
+        e.parent = g;
+        e.isPickable = false;
+        list.push({ m: e, a: 2 * Math.PI * k / count });
+      }
+      rings.push(g);
+      electrons.push(list);
+    });
+
+    /* the card: the same numbers, printed where the student reads them */
+    const cardDt = new B.DynamicTexture('at-card', { width: 760, height: 360 }, scene, true);
+    { const c0 = cardDt.getContext(); c0.fillStyle = '#0d1522'; c0.fillRect(0, 0, 760, 360); cardDt.update(); }
+    cardDt.uScale = -1; cardDt.uOffset = 1;
+    const cardMat = new B.StandardMaterial('at-cardm', scene);
+    cardMat.diffuseTexture = cardDt; cardMat.emissiveTexture = cardDt;
+    cardMat.opacityTexture = cardDt; cardMat.disableLighting = true; cardMat.backFaceCulling = false;
+    const card = B.MeshBuilder.CreatePlane('at-cardp', { width: 0.060, height: 0.0285 }, scene);
+    card.material = cardMat;
+    card.position.set(0, 0.0385, -0.052);
+    card.rotation.y = Math.PI;
+    card.rotation.x = 0.22;
+
+    b.refs = { atom, nucleons, rings, electrons, cardDt };
+  },
+
+  apply: function (t, b) {
+    const B = b.B, R = b.refs, ease = b.EASE.out, seg = b.seg;
+
+    /* the atom is lowered onto its axis, then the nucleons appear and the shells fill up */
+    const set = ease(seg(t, 0.15, 0.85));
+    R.atom.position.y = 0.0480 + 0.012 * (1 - set);
+    R.nucleons.forEach(function (s, i) {
+      const k = ease(seg(t, 0.55 + 0.03 * i, 0.95 + 0.03 * i));
+      s.scaling.setAll(0.4 + 0.6 * k);
+    });
+    R.electrons.forEach(function (list, i) {
+      list.forEach(function (e, k) {
+        const a = ease(seg(t, 1.20 + 0.30 * i + 0.05 * k, 1.70 + 0.30 * i + 0.05 * k));
+        e.m.scaling.setAll(0.2 + 0.8 * a);
+        /* each electron sits on its ring at its own angle and travels along it */
+        const ang = e.a + t * 0.55 * (i % 2 ? -1 : 1) * (1 + 0.15 * i);
+        e.m.position.set(Math.cos(ang) * RING_R[i], 0, Math.sin(ang) * RING_R[i]);
+      });
+    });
+    R.rings.forEach(function (g, i) { g.rotation.y = t * 0.18 * (i % 2 ? -1 : 1); });
+
+    /* the whole model turns slowly so the shells are seen in depth */
+    R.atom.rotation.y = -0.55 + 0.45 * ease(seg(t, 0.85, 5.60));
+
+    /* card */
+    const c = R.cardDt.getContext();
+    c.fillStyle = '#0d1522'; c.fillRect(0, 0, 760, 360);
+    c.textAlign = 'center';
+    c.fillStyle = '#8fd3ff'; c.font = 'bold 48px system-ui, sans-serif';
+    c.fillText(b.T(E.fr + ' · ' + E.sym, E.ar + ' · ' + E.sym), 380, 68);
+    c.fillStyle = '#ffd166'; c.font = 'bold 54px "Courier New", monospace';
+    c.fillText('Z = ' + NZ + '   N = ' + NN + '   A = ' + NA, 380, 148);
+    c.fillStyle = '#e8eefc';
+    if (b.lang === 'ar') {
+      c.font = 'bold 40px "Noto Sans Arabic", system-ui, sans-serif';
+      c.fillText('الإلكترونات ' + NZ + ' · البروتونات ' + NZ, 380, 214);
+      c.font = 'bold 34px "Noto Sans Arabic", system-ui, sans-serif';
+      c.fillText(['المدار الأول ' + SHELLS[0], SHELLS[1] ? 'الثاني ' + SHELLS[1] : '', SHELLS[2] ? 'الثالث ' + SHELLS[2] : ''].filter(Boolean).join(' · '), 380, 268);
+      c.font = 'bold 36px "Noto Sans Arabic", system-ui, sans-serif';
+      c.fillStyle = ISO ? '#86f7c0' : '#94a3b8';
+      c.fillText(ISO ? 'نظير' : 'النظير الأكثر شيوعاً', 380, 330);
+    } else {
+      c.font = 'bold 40px system-ui, sans-serif';
+      c.fillText(NZ + ' protons · ' + NZ + ' électrons', 380, 214);
+      c.font = 'bold 34px system-ui, sans-serif';
+      c.fillText('couches ' + SHELLS.map(function (v, i) { return ['K', 'L', 'M', 'N'][i] + ' ' + v; }).join(' · '), 380, 268);
+      c.font = 'bold 36px system-ui, sans-serif';
+      c.fillStyle = ISO ? '#86f7c0' : '#94a3b8';
+      c.fillText(ISO ? 'isotope' : 'isotope le plus abondant', 380, 330);
+    }
+    R.cardDt.update();
+
+    /* camera */
+    const aspect = b.engine.getRenderWidth() / Math.max(1, b.engine.getRenderHeight());
+    const fitF = aspect < 1.5 ? Math.min(2.0, 1.5 / Math.max(0.35, aspect)) : 1;
+    const rise = ease(seg(t, 0.20, 5.60));
+    b.camera.radius = (0.262 - 0.010 * rise) / fitF;
+    b.camera.alpha = -1.545 + 0.020 * rise;
+    b.camera.beta = 1.290 - 0.035 * rise;
+    b.camera.target.set(0, 0.060 + 0.004 * rise, 0);
+  },
+
+  steps: function (t, b) {
+    const T = b.T;
+    if (t < 0.90) return T('on pose l’atome sur son axe', 'نضع الذرة على محورها');
+    if (t < 1.90) return T('le noyau : ' + NZ + ' protons et ' + NN + ' neutrons', 'النواة: ' + NZ + ' بروتوناً و' + NN + ' نيوتروناً');
+    if (t < 3.20) return T('les électrons se placent sur les couches', 'تتوزع الإلكترونات على المدارات');
+    if (b.lang === 'ar') return T('', 'العدد الذري ' + NZ + '، وعدد الكتلة ' + NA + (ISO ? '، وهذا نظير' : ''));
+    return T('Z = ' + NZ + ', A = ' + NA + (ISO ? ' : c’est un isotope' : ''), '');
+  }
+});
+</script>
+</body>
+</html>
