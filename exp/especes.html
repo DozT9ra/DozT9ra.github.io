@@ -15,7 +15,7 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Identifier une espèce chimique</b> · <span id="hudstep">trois tests, trois réactifs</span></div>
+<div id="hud"><b data-ar="التعرّف على نوع كيميائي">Identifier une espèce chimique</b> · <span id="hudstep">trois tests, trois réactifs</span></div>
 <!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
      parser-blocking cross-site script injected that way when the connection is slow or the
      file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
@@ -281,13 +281,20 @@ Bench.create({
     }
   },
 
-  steps: function (t) {
-    if (t < 1.5) return 'on fait barboter le gaz dans l’eau de chaux';
-    if (t < 3.2) return 'l’eau de chaux se trouble : c’est du dioxyde de carbone';
-    if (t < 4.9) return 'quelques gouttes d’eau sur le sulfate de cuivre anhydre';
-    if (t < 6.4) return 'le solide blanc devient bleu : il y a de l’eau';
-    if (t < 7.9) return 'du nitrate d’argent dans une solution d’eau salée';
-    return 'un précipité blanc se forme : il y a des ions chlorure';
+  steps: function (t, b) {
+    const T = b.T;
+    if (t < 1.5) return T('on fait barboter le gaz dans l’eau de chaux',
+                          'نمرّر الغاز في ماء الجير');
+    if (t < 3.2) return T('l’eau de chaux se trouble : c’est du dioxyde de carbone',
+                          'يتعكّر ماء الجير: إنه ثاني أكسيد الكربون');
+    if (t < 4.9) return T('quelques gouttes d’eau sur le sulfate de cuivre anhydre',
+                          'بضع قطرات من الماء على كبريتات النحاس اللامائية');
+    if (t < 6.4) return T('le solide blanc devient bleu : il y a de l’eau',
+                          'يصبح الصلب الأبيض أزرق: هناك ماء');
+    if (t < 7.9) return T('du nitrate d’argent dans une solution d’eau salée',
+                          'نترات الفضة في محلول ماء مملّح');
+    return T('un précipité blanc se forme : il y a des ions chlorure',
+             'يتشكّل راسب أبيض: هناك أيونات الكلوريد');
   }
 });
 </script>

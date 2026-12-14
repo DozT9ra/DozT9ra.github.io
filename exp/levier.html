@@ -15,7 +15,7 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Équilibre autour d’un axe fixe</b> · <span id="hudstep">un fléau mobile sur son axe, deux poids</span></div>
+<div id="hud"><b data-ar="التوازن حول محور ثابت">Équilibre autour d’un axe fixe</b> · <span id="hudstep">un fléau mobile sur son axe, deux poids</span></div>
 <!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
      parser-blocking cross-site script injected that way when the connection is slow or the
      file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
@@ -136,15 +136,22 @@ Bench.create({
     b.camera.target.set(0.000 + 0.002 * c, 0.060 - 0.002 * c, 0.002);
   },
 
-  steps: function (t) {
+  steps: function (t, b) {
+    const T = b.T;
     const m1 = fmt(M1 * 1000, 0), m2 = fmt(M2 * 1000, 0);
     const d2 = fmt(D2, 2);
     const mo1 = fmt(MO1, 3), mo2 = fmt(MO2, 3);
-    if (t < 1.2) return 'on accroche m₁ = ' + m1 + ' g à d₁ = ' + fmt(D1 * 100, 0) + ' cm de l’axe';
-    if (t < 3.0) return 'on accroche m₂ = ' + m2 + ' g et on l’éloigne jusqu’à d₂ = ' + d2 + ' m';
+    /* the products, the multiplication sign and the unit symbol all reorder in Arabic:
+       the Arabic states the equality in words and spells the units */
+    if (t < 1.2) return T('on accroche m₁ = ' + m1 + ' g à d₁ = ' + fmt(D1 * 100, 0) + ' cm de l’axe',
+                          'نعلّق كتلة ' + m1 + ' غرام على بعد ' + fmt(D1 * 100, 0) + ' سنتيمتر من المحور');
+    if (t < 3.0) return T('on accroche m₂ = ' + m2 + ' g et on l’éloigne jusqu’à d₂ = ' + d2 + ' m',
+                          'نعلّق كتلة ' + m2 + ' غرام ونُبعدها حتى ' + d2 + ' متر');
     if (Math.abs(MO2 - MO1) < 1e-9)
-      return 'les deux moments sont égaux · m₁·d₁ = m₂·d₂ → ' + fmt(M1, 3) + ' × ' + fmt(D1, 2) + ' = ' + fmt(M2, 3) + ' × ' + d2 + ' · le fléau reste horizontal (' + mo1 + ' N·m)';
-    return 'les moments ne sont pas égaux · m₁·d₁ = ' + mo1 + ' N·m et m₂·d₂ = ' + mo2 + ' N·m · le fléau penche du côté du plus grand moment';
+      return T('les deux moments sont égaux · m₁·d₁ = m₂·d₂ → ' + fmt(M1, 3) + ' × ' + fmt(D1, 2) + ' = ' + fmt(M2, 3) + ' × ' + d2 + ' · le fléau reste horizontal (' + mo1 + ' N·m)',
+               'العزمتان متساويتان: كتلة في مسافة تساوي كتلة في مسافة · يبقى الذراع أفقياً (' + mo1 + ' نيوتن متر)');
+    return T('les moments ne sont pas égaux · m₁·d₁ = ' + mo1 + ' N·m et m₂·d₂ = ' + mo2 + ' N·m · le fléau penche du côté du plus grand moment',
+             'العزمتان غير متساويتين · عزم الكتلة الأولى ' + mo1 + ' نيوتن متر وعزم الثانية ' + mo2 + ' نيوتن متر · يميل الذراع نحو العزمة الأكبر');
   }
 });
 </script>

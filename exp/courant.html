@@ -15,7 +15,7 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Courant électrique continu</b> · <span id="hudstep">générateur, lampe, deux ampèremètres en série</span></div>
+<div id="hud"><b data-ar="التيار الكهربائي المستمر">Courant électrique continu</b> · <span id="hudstep">générateur, lampe, deux ampèremètres en série</span></div>
 <!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
      parser-blocking cross-site script injected that way when the connection is slow or the
      file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
@@ -251,11 +251,17 @@ Bench.create({
     }
   },
 
-  steps: function (t) {
+  steps: function (t, b) {
+    const T = b.T;
     const u = fmt(U, 1), i = fmt(I, 3);
-    if (t < 0.5) return 'générateur U = ' + u + ' V · circuit ouvert, la lampe est éteinte';
-    if (t < 1.6) return 'on ferme le circuit · le courant s’établit dans la lampe';
-    return 'U = ' + u + ' V · R = ' + R + ' Ω → I = U / R = ' + i + ' A · les deux ampèremètres, branchés en série de part et d’autre de la lampe, lisent la même intensité';
+    /* no equals signs, no ohm or ampere symbols and no arrow in the Arabic: the sentence
+       names each quantity and spells each unit */
+    if (t < 0.5) return T('générateur U = ' + u + ' V · circuit ouvert, la lampe est éteinte',
+                          'المولّد ' + u + ' فولت · الدارة مفتوحة، والمصباح منطفئ');
+    if (t < 1.6) return T('on ferme le circuit · le courant s’établit dans la lampe',
+                          'نغلق الدارة · يمر التيار في المصباح');
+    return T('U = ' + u + ' V · R = ' + R + ' Ω → I = U / R = ' + i + ' A · les deux ampèremètres, branchés en série de part et d’autre de la lampe, lisent la même intensité',
+             'التوتر ' + u + ' فولت · المقاومة ' + R + ' أوم · شدة التيار ' + i + ' أمبير · الأمبيرمتران الموصولان على التوالي على جانبي المصباح يقرآن نفس الشدة');
   }
 });
 </script>
