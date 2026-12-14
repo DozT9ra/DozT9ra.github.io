@@ -15,9 +15,18 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Loi d’Ohm</b> · <span id="hudstep">générateur, résistance, ampèremètre et voltmètre</span></div>
-<script src="../vendor/babylon.js"></script>
-<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<div id="hud"><b data-ar="قانون أوم">Loi d’Ohm</b> · <span id="hudstep">générateur, résistance, ampèremètre et voltmètre</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
 <script src="../bench.js"></script>
 <script>
 "use strict";
@@ -210,12 +219,19 @@ Bench.create({
     }
   },
 
-  steps: function (t) {
+  steps: function (t, b) {
+    const T = b.T;
     const u = fmt(U, 1), r = String(R), i = fmt(IMA, 1);
-    if (t < 0.9) return 'générateur U = ' + u + ' V · résistance R = ' + r + ' Ω · circuit ouvert';
-    if (t < 1.4) return 'on ferme l’interrupteur : le courant s’établit';
-    if (t < 2.5) return 'l’ampèremètre et le voltmètre se stabilisent';
-    return 'U = R × I  →  I = U / R = ' + u + ' / ' + r + ' = ' + i + ' mA';
+    /* the formula and its arrow reorder in Arabic, and so do the units written as symbols:
+       the Arabic sentence says the law in words and spells the units out */
+    if (t < 0.9) return T('générateur U = ' + u + ' V · résistance R = ' + r + ' Ω · circuit ouvert',
+                          'المولّد ' + u + ' فولت · المقاومة ' + r + ' أوم · الدارة مفتوحة');
+    if (t < 1.4) return T('on ferme l’interrupteur : le courant s’établit',
+                          'نغلق القاطع: التيار يمر في الدارة');
+    if (t < 2.5) return T('l’ampèremètre et le voltmètre se stabilisent',
+                          'الأمبيرمتر والفولطمتر يستقران');
+    return T('U = R × I  →  I = U / R = ' + u + ' / ' + r + ' = ' + i + ' mA',
+             'قانون أوم: شدة التيار تساوي التوتر مقسوماً على المقاومة · النتيجة ' + i + ' ميلي أمبير');
   }
 });
 </script>

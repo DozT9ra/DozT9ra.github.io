@@ -12,12 +12,21 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
   backdrop-filter:blur(6px);max-width:min(92vw,450px)}
 #hud b{color:#8fd3ff}
 </style>
-<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+</head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud"><b>Équilibre sous trois forces</b> · <span id="hudstep">une lampe suspendue par deux fils</span></div>
-<script src="../vendor/babylon.js"></script>
-<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
 <script src="../bench.js"></script>
 <script>
 "use strict";

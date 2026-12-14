@@ -12,12 +12,21 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
   backdrop-filter:blur(6px);max-width:min(92vw,440px)}
 #hud b{color:#8fd3ff}
 </style>
-<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+</head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Transformation physique ou chimique ?</b> · <span id="hudstep">trois chauffes, trois résultats</span></div>
-<script src="../vendor/babylon.js"></script>
-<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<div id="hud"><b data-ar="تحوّل فيزيائي أم كيميائي؟">Transformation physique ou chimique ?</b> · <span id="hudstep">trois chauffes, trois résultats</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
 <script src="../bench.js"></script>
 <script>
 "use strict";
@@ -219,14 +228,23 @@ Bench.create({
     b.camera.target.set(cx * 0.86, 0.072, Z);
   },
 
-  steps: function (t) {
-    if (t < 0.7) return 'trois chauffes, trois résultats à comparer';
-    if (t < 1.9) return 'on chauffe de l’eau distillée dans un bécher';
-    if (t < 4.0) return 'elle bout, la vapeur s’échappe : il reste de l’eau → transformation physique';
-    if (t < 5.4) return 'on chauffe une bande de papier';
-    if (t < 7.1) return 'elle noircit, la fumée et la cendre apparaissent : le papier n’est plus là → transformation chimique';
-    if (t < 8.4) return 'on chauffe de l’eau salée';
-    return 'l’eau s’évapore, le sel cristallise au fond → transformation physique';
+  steps: function (t, b) {
+    const T = b.T;
+    /* no arrow in the Arabic: the sentence states the result after a colon */
+    if (t < 0.7) return T('trois chauffes, trois résultats à comparer',
+                          'ثلاث عمليات تسخين، ثلاث نتائج للمقارنة');
+    if (t < 1.9) return T('on chauffe de l’eau distillée dans un bécher',
+                          'نسخّن ماءً مقطراً في بيكر');
+    if (t < 4.0) return T('elle bout, la vapeur s’échappe : il reste de l’eau → transformation physique',
+                          'يغلي، ويتصاعد البخار: يبقى الماء · تحوّل فيزيائي');
+    if (t < 5.4) return T('on chauffe une bande de papier',
+                          'نسخّن شريطاً من الورق');
+    if (t < 7.1) return T('elle noircit, la fumée et la cendre apparaissent : le papier n’est plus là → transformation chimique',
+                          'يسودّ، ويظهر الدخان والرماد: الورق لم يبقَ · تحوّل كيميائي');
+    if (t < 8.4) return T('on chauffe de l’eau salée',
+                          'نسخّن ماءً مملحاً');
+    return T('l’eau s’évapore, le sel cristallise au fond → transformation physique',
+             'يتبخّر الماء، ويتبلّر الملح في القاع · تحوّل فيزيائي');
   }
 });
 </script>

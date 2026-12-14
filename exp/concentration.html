@@ -16,20 +16,30 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Concentration molaire</b> · <span id="hudstep">on pèse le solide</span><span id="hudval"></span></div>
-<script src="../vendor/babylon.js"></script>
-<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<div id="hud"><b data-ar="التركيز المولي">Concentration molaire</b> · <span id="hudstep">on pèse le solide</span><span id="hudval"></span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
 <script src="../bench.js"></script>
 <script>
 "use strict";
 
 /* the three solids of the lesson, with the molar mass the lesson gives */
 const SOLUTES = [
-  { name: 'chlorure de sodium', M: 58.5,  hex: '#b9d6e6', tinted: false, absorbK: 26, aMin: 0.42, aMax: 0.68 },
-  { name: 'sulfate de cuivre',  M: 159.6, hex: '#1f8ad2', tinted: true,  absorbK: 36, aMin: 0.34, aMax: 0.90 },
-  { name: 'glucose',            M: 180.0, hex: '#b3d2e2', tinted: false, absorbK: 24, aMin: 0.40, aMax: 0.64 }
+  { name: 'chlorure de sodium', ar: 'كلوريد الصوديوم', M: 58.5,  hex: '#b9d6e6', tinted: false, absorbK: 26, aMin: 0.42, aMax: 0.68 },
+  { name: 'sulfate de cuivre',  ar: 'كبريتات النحاس', M: 159.6, hex: '#1f8ad2', tinted: true,  absorbK: 36, aMin: 0.34, aMax: 0.90 },
+  { name: 'glucose',            ar: 'الغلوكوز', M: 180.0, hex: '#b3d2e2', tinted: false, absorbK: 24, aMin: 0.40, aMax: 0.64 }
 ];
 const Q = new URLSearchParams(location.search);
+const LANG_AR = Q.get('lang') === 'ar';
 const SI = Math.min(2, Math.max(0, parseInt(Q.get('solute') || '1', 10)));
 const MASS = Math.min(50, Math.max(1, parseFloat(Q.get('m') || '5')));
 const S = SOLUTES[SI];
@@ -277,21 +287,34 @@ Bench.create({
     R.line.material.alpha = 0.85;
   },
 
-  steps: function (t) {
+  steps: function (t, b) {
+    const T = b.T;
     const who = 'le ' + S.name;
-    if (t < 2.3) return 'on verse ' + MASS + ' g de ' + who + ' dans la fiole jaugée';
-    if (t < 3.0) return 'on rince l’entonnoir : tout le solide est dans la fiole';
-    if (t < 5.0) return 'on ajoute de l’eau distillée et on agite pour dissoudre';
-    if (t < 6.6) return 'on complète jusqu’au trait de jauge : V = 250 mL';
+    /* the volume, the ion formula and the equals sign reorder in Arabic: the units are
+       spelled and the ion is named in words */
+    if (t < 2.3) return T('on verse ' + MASS + ' g de ' + who + ' dans la fiole jaugée',
+                          'نسكب ' + fmt(MASS) + ' غرام من ' + S.ar + ' في الحوجلة المعيّرة');
+    if (t < 3.0) return T('on rince l’entonnoir : tout le solide est dans la fiole',
+                          'نشطف القمع: كل المادة الصلبة في الحوجلة');
+    if (t < 5.0) return T('on ajoute de l’eau distillée et on agite pour dissoudre',
+                          'نضيف الماء المقطر ونحرّك للإذابة');
+    if (t < 6.6) return T('on complète jusqu’au trait de jauge : V = 250 mL',
+                          'نكمل حتى خط العيار: الحجم 250 مل');
     return S.tinted
-      ? 'solution bleue et homogène : la couleur vient des ions Cu²⁺'
-      : 'solution incolore et homogène : ' + who + ' ne colore pas l’eau';
+      ? T('solution bleue et homogène : la couleur vient des ions Cu²⁺',
+          'محلول أزرق ومتجانس: اللون يأتي من أيونات النحاس الثنائي')
+      : T('solution incolore et homogène : ' + who + ' ne colore pas l’eau',
+          'محلول عديم اللون ومتجانس: ' + S.ar + ' لا يلوّن الماء');
   }
 });
 
 /* the numbers of the lesson, printed under the steps */
-document.getElementById('hudval').textContent =
-  'm = ' + fmt(MASS) + ' g  ·  M = ' + fmt(S.M) + ' g/mol  ·  n = ' + fmt(MOL) + ' mol  ·  C = n/V = ' + fmt(CONC) + ' mol/L';
+/* the same four numbers, in the language of the page. Arabic carries no Latin symbols
+   with an equals sign inside a right-to-left line: the quantities are named in words */
+document.getElementById('hudval').textContent = LANG_AR
+  ? 'الكتلة ' + fmt(MASS) + ' غرام  ·  الكتلة المولية ' + fmt(S.M) + ' غرام لكل مول  ·  كمية المادة '
+    + fmt(MOL) + ' مول  ·  التركيز ' + fmt(CONC) + ' مول لكل لتر'
+  : 'm = ' + fmt(MASS) + ' g  ·  M = ' + fmt(S.M) + ' g/mol  ·  n = ' + fmt(MOL) + ' mol  ·  C = n/V = ' + fmt(CONC) + ' mol/L';
 </script>
 </body>
 </html>

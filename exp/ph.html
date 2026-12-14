@@ -12,15 +12,26 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
   backdrop-filter:blur(6px);max-width:min(92vw,420px)}
 #hud b{color:#8fd3ff}
 </style>
-<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+</head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Mesure du pH</b> · <span id="hudstep">bécher : 20 mL d'eau distillée + indicateur universel</span></div>
-<script src="../vendor/babylon.js"></script>
-<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<div id="hud"><b data-ar="قياس الأس الهيدروجيني">Mesure du pH</b> · <span id="hudstep">bécher : 20 mL d'eau distillée + indicateur universel</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
 <script src="../bench.js"></script>
 <script>
 "use strict";
+let T, labelFont, lang;   /* the page's language and its font, set by the build: the
+                             bottle helper lives outside build() and needs them too */
 let stream = null;                 /* the stream of juice from the burette tip, rebuilt each frame */
 
 Bench.create({
@@ -28,6 +39,7 @@ Bench.create({
   build: function (b) {
     const { B, scene, camera, shadows, casters, M, pbr, glassMat, tex, lathe, group, cast, contact,
             liquidMat, EASE, seg, clamp01 } = b;
+    ({ T, labelFont, lang } = b);
 
 /* --- beaker 250 mL: 70 mm dia, 95 mm tall, 4 mm wall, lip, spout */
 const BX = -0.010, BZ = 0.010;
@@ -114,20 +126,34 @@ function bottle(name, x, z, tint, labelFr, labelAr, capHex, rot) {
     for (let k = 0; k < 3; k++) {
       const x0 = k * 512;
       c.strokeStyle = '#c3ccd6'; c.lineWidth = 4; c.strokeRect(x0 + 6, 6, 500, 308);
-      c.textAlign = 'center';
-      /* fit each line inside its cell, otherwise it runs into the next copy and is cut */
-      let fs = 54;
-      c.fillStyle = '#111827';
-      do { c.font = 'bold ' + fs + 'px system-ui, sans-serif'; fs -= 2; }
-      while (c.measureText(labelFr).width > 430 && fs > 22);
-      c.fillText(labelFr, x0 + 256, 106);
-      let fa = 46;
-      c.fillStyle = '#2f3b4b';
-      do { c.font = fa + 'px system-ui, sans-serif'; fa -= 2; }
-      while (c.measureText(labelAr).width > 430 && fa > 20);
-      c.fillText(labelAr, x0 + 256, 172);
-      c.fillStyle = '#64748b'; c.font = '32px system-ui, sans-serif';
-      c.fillText('100 mL', x0 + 256, 250);
+      /* one name per bottle, in the language of the page, and the same layout in both:
+         the name centred, the volume centred under it. The label wraps round the bottle,
+         so only about half of its third faces the camera; a name wider than that is cut at
+         both edges, which is why the fit is measured, not eyeballed. */
+      const cx = x0 + 256;
+      const nom = T(labelFr, labelAr);
+      const fits = (txt, size) => { c.font = labelFont(size); return c.measureText(txt).width <= 215; };
+      c.fillStyle = '#111827'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      let fs = 56;
+      while (fs > 30 && !fits(nom, fs)) fs -= 2;
+      if (fits(nom, fs)) {
+        c.font = labelFont(fs);
+        c.fillText(nom, cx, 128);
+      } else {
+        /* a name too long for one line goes on two, broken at the space nearest its middle */
+        const words = nom.split(' ');
+        let cut = 1, best = -1;
+        for (let i = 1; i < words.length; i++) {
+          const a = words.slice(0, i).join(' '), b2 = words.slice(i).join(' ');
+          const widest = Math.max(c.measureText(a).width, c.measureText(b2).width);
+          if (best < 0 || widest < best) { best = widest; cut = i; }
+        }
+        c.font = labelFont(34);
+        c.fillText(words.slice(0, cut).join(' '), cx, 100);
+        c.fillText(words.slice(cut).join(' '), cx, 152);
+      }
+      c.fillStyle = '#64748b'; c.textAlign = 'center'; c.font = labelFont(32);
+      c.fillText(T('100 mL', '100 مل'), cx, 244);
     }
     c.restore();
   });
@@ -155,7 +181,7 @@ function bottle(name, x, z, tint, labelFr, labelAr, capHex, rot) {
 const bottles = [
   bottle('citron',   -0.208, 0.108, '#e8c62f', 'Jus de citron', 'عصير الليمون', '#8a6d1f', 0.26),
   bottle('vinaigre', -0.142, 0.126, '#b8823f', 'Vinaigre', 'الخل', '#6b4a24', 0.16),
-  bottle('eau',      -0.076, 0.138, '#cfe7f0', 'Eau pure', 'ماء خالص', '#3f5b6b', 0.08),
+  bottle('eau',      -0.076, 0.138, '#cfe7f0', 'Eau pure', 'ماء نقي', '#3f5b6b', 0.08),
   bottle('javel',    -0.010, 0.144, '#d3e8bf', 'Eau de Javel', 'ماء جافيل', '#2f6b3f', 0.0)
 ];
 
@@ -276,12 +302,12 @@ function drawLcd(text, sub) {
   c.fillStyle = '#86f7c0'; c.textAlign = 'center';
   c.font = 'bold 118px "Courier New", monospace';
   c.fillText(text, 256, 132);
-  c.font = 'bold 32px "Courier New", monospace';
+  c.font = lang === 'ar' ? labelFont(34) : 'bold 32px "Courier New", monospace';
   c.fillStyle = 'rgba(134,247,192,0.8)';
   c.fillText(sub || '', 256, 205);
   lcdTex.update();
 }
-drawLcd('- - -', 'en attente');
+drawLcd('- - -', T('en attente', 'في الانتظار'));
 for (const dx of [-0.016, 0.016]) {
   const b = B.MeshBuilder.CreateCylinder('btn', { diameter: 0.010, height: 0.004, tessellation: 28 }, scene);
   b.material = pbr('btn-m', '#405268', 0.12, 0.45);
@@ -455,17 +481,23 @@ const streamMat = pbr('stream-m', '#e8c62f', 0, 0.04, 0.78);
 
 
   const inLiquid = dip > 0.965;
-  if (!inLiquid) drawLcd('- - -', 'en attente');
-  else if (t < 6.75) drawLcd((2 + Math.random() * 6).toFixed(1), 'mesure…');
-  else drawLcd('2.4', 'pH · acide');
+  if (!inLiquid) drawLcd('- - -', T('en attente', 'في الانتظار'));
+  else if (t < 6.75) drawLcd((2 + Math.random() * 6).toFixed(1).replace('.', ','), T('mesure…', 'قياس…'));
+  else drawLcd('2,4', T('pH · acide', 'حمضي'));
   },
 
-  steps: function (t) {
-    if (t < 1.70) return "bécher : 20 mL d'eau distillée + indicateur universel (vert) · burette : jus de citron";
-    if (t < 4.65) return "on ouvre le robinet : le jus de citron coule dans l'indicateur";
-    if (t < 5.15) return "la couleur vient de l'indicateur universel : il vire, le milieu est acide";
-    if (t < 6.75) return "sonde plongée dans la solution · mesure en cours";
-    return "lecture : pH 2,4 — indicateur universel rouge, solution acide";
+  steps: function (t, b) {
+    const T = b.T;
+    if (t < 1.70) return T("bécher : 20 mL d'eau distillée + indicateur universel (vert) · burette : jus de citron",
+                           'بيكر: 20 مل من الماء المقطر + كاشف عام (أخضر) · سحّاحة: عصير الليمون');
+    if (t < 4.65) return T("on ouvre le robinet : le jus de citron coule dans l'indicateur",
+                           'نفتح الصنبور: عصير الليمون يسيل في الكاشف');
+    if (t < 5.15) return T("la couleur vient de l'indicateur universel : il vire, le milieu est acide",
+                           'اللون من الكاشف العام: يتغيّر لونه، الوسط حمضي');
+    if (t < 6.75) return T("sonde plongée dans la solution · mesure en cours",
+                           'المجس مغمور في المحلول · القياس جارٍ');
+    return T("lecture : pH 2,4 — indicateur universel rouge, solution acide",
+             'القراءة: الأس الهيدروجيني 2,4 · الكاشف العام أحمر، المحلول حمضي');
   }
 });
 </script>

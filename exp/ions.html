@@ -12,12 +12,21 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
   backdrop-filter:blur(6px);max-width:min(92vw,420px)}
 #hud b{color:#8fd3ff}
 </style>
-<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+</head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Tests des ions</b> · <span id="hudstep">trois solutions, trois couleurs</span></div>
-<script src="../vendor/babylon.js"></script>
-<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<div id="hud"><b data-ar="الكشف عن الأيونات">Tests des ions</b> · <span id="hudstep">trois solutions, trois couleurs</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
 <script src="../bench.js"></script>
 <script>
 "use strict";
@@ -114,10 +123,17 @@ Bench.create({
     }
     b.camera.target.set(tx, 0.050, 0.020);
   },
-  steps: function (t) {
-    if (t < 1.60) return 'sulfate de cuivre : solution bleue → ions Cu²⁺';
-    if (t < 2.75) return 'sulfate de fer II : solution verte → ions Fe²⁺';
-    return 'chlorure de fer III : solution rouille → ions Fe³⁺';
+  steps: function (t, b) {
+    const T = b.T;
+    /* Arabic carries neither an arrow between two right-to-left phrases nor a charge
+       superscript: "Cu²⁺" reorders to "+Cu²" inside an Arabic sentence, so the Arabic names
+       the ion in words (الثنائي / الثلاثي) and the formula stays in the French caption */
+    if (t < 1.60) return T('sulfate de cuivre : solution bleue → ions Cu²⁺',
+                           'كبريتات النحاس: محلول أزرق يعطي أيونات النحاس الثنائي');
+    if (t < 2.75) return T('sulfate de fer II : solution verte → ions Fe²⁺',
+                           'كبريتات الحديد الثنائي: محلول أخضر يعطي أيونات الحديد الثنائي');
+    return T('chlorure de fer III : solution rouille → ions Fe³⁺',
+             'كلوريد الحديد الثلاثي: محلول بلون الصدأ يعطي أيونات الحديد الثلاثي');
   }
 });
 </script>

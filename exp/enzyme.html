@@ -16,8 +16,17 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 <body>
 <canvas id="c"></canvas>
 <div id="hud"><b data-ar="هضم النشا بالأميليز">Digestion de l’amidon par l’amylase</b> · <span id="hudstep">trois tubes dans un bain-marie à 37 °C</span></div>
-<script src="../vendor/babylon.js"></script>
-<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
 <script src="../bench.js"></script>
 <script>
 "use strict";
@@ -103,7 +112,7 @@ Bench.create({
       c.strokeRect(3, 3, w - 6, h - 6);
       c.fillStyle = '#1b2430'; c.textAlign = 'left'; c.textBaseline = 'middle';
       c.font = labelFont(62);
-      c.fillText(T('1 · amylase à 37 °C', '1 · أميليز عند 37 °C'), 40, 100);
+      c.fillText(T('1 · amylase à 37 °C', '1 · أميليز عند 37 درجة مئوية'), 40, 100);
       c.fillText(T('2 · amylase bouillie', '2 · أميليز مغلي'), 40, 200);
       c.fillText(T('3 · eau (témoin)', '3 · ماء (شاهد)'), 40, 300);
     });
@@ -123,7 +132,7 @@ Bench.create({
 
   steps: function (t, b) {
     const T = b.T;
-    if (t < START) return T('trois tubes de solution d’amidon iodée, plongés dans l’eau à 37 °C', 'ثلاثة أنابيب من محلول النشا المعالج باليود، مغمورة في ماء عند 37 °C');
+    if (t < START) return T('trois tubes de solution d’amidon iodée, plongés dans l’eau à 37 °C', 'ثلاثة أنابيب من محلول النشا المعالج باليود، مغمورة في ماء عند 37 درجة مئوية');
     if (t < START + 1.6) return T('l’amylase du tube 1 dégrade l’amidon : la teinte bleue s’éclaircit', 'أميليز الأنبوب 1 يحلل النشا: اللون الأزرق يخف');
     return T('tube 1 : amidon digéré · tube 2 : amidon intact, l’enzyme bouillie est inactive · tube 3 : témoin sans enzyme',
              'الأنبوب 1: النشا محلَّل · الأنبوب 2: النشا سليم، الأنزيم المغلي غير نشط · الأنبوب 3: شاهد بدون أنزيم');

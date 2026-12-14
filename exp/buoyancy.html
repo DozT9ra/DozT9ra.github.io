@@ -15,9 +15,18 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Masse volumique et flottabilité</b> · <span id="hudstep">quatre solides de même volume</span></div>
-<script src="../vendor/babylon.js"></script>
-<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<div id="hud"><b data-ar="الكتلة الحجمية والطفو">Masse volumique et flottabilité</b> · <span id="hudstep">quatre solides de même volume</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
 <script src="../bench.js"></script>
 <script>
 "use strict";
@@ -200,18 +209,27 @@ Bench.create({
     b.camera.target.set(-0.070 + 0.070 * k, 0.075 + 0.010 * k, Z);
   },
 
-  steps: function (t) {
+  steps: function (t, b) {
+    const T = b.T;
     const rho = fmt(S.rho, 2);
     const vNow = fmt(LIVE.level * AREA * 1e6, 1);
     const v1 = fmt(H1 * AREA * 1e6, 1);
     const vd = fmt(V_DISP * 1e6, 1);
-    if (t < 1.0) return 'quatre solides de même volume (8 cm³), masses différentes · on teste le ' + S.fr + ' (ρ = ' + rho + ' g/cm³)';
-    if (t < 2.6) return 'on descend le ' + S.fr + ' dans l’eau · ρ(eau) = 1,0 g/cm³';
-    if (t < 3.6) return 'il déplace ' + vd + ' cm³ d’eau : le niveau monte de 25,0 à ' + vNow + ' mL';
-    if (t < 5.0) return 'on lâche le solide · le niveau se fixe à ' + v1 + ' mL';
+    /* Arabic carries the units as words: cm³, g/cm³ and the rho symbol reorder inside a
+       right-to-left sentence, so the density is named and the units are spelled out */
+    if (t < 1.0) return T('quatre solides de même volume (8 cm³), masses différentes · on teste le ' + S.fr + ' (ρ = ' + rho + ' g/cm³)',
+                          'أربعة أجسام صلبة متساوية الحجم (8 سنتيمتر مكعب) ومختلفة الكتلة · نختبر ' + S.ar + ' (الكتلة الحجمية ' + rho + ' غرام في السنتيمتر المكعب)');
+    if (t < 2.6) return T('on descend le ' + S.fr + ' dans l’eau · ρ(eau) = 1,0 g/cm³',
+                          'ننزل ' + S.ar + ' في الماء · كثافة الماء 1,0 غرام في السنتيمتر المكعب');
+    if (t < 3.6) return T('il déplace ' + vd + ' cm³ d’eau : le niveau monte de 25,0 à ' + vNow + ' mL',
+                          'يزيح ' + vd + ' سنتيمتر مكعب من الماء: يرتفع المستوى من 25,0 إلى ' + vNow + ' مل');
+    if (t < 5.0) return T('on lâche le solide · le niveau se fixe à ' + v1 + ' mL',
+                          'نترك الجسم · يستقر المستوى عند ' + v1 + ' مل');
     return FLOATS
-      ? 'ρ(' + S.fr + ') < ρ(eau) : la poussée d’Archimède équilibre le poids, le solide flotte · ' + v1 + ' mL'
-      : 'ρ(fer) > ρ(eau) : le poids l’emporte sur la poussée d’Archimède, le solide coule · ' + v1 + ' mL';
+      ? T('ρ(' + S.fr + ') < ρ(eau) : la poussée d’Archimède équilibre le poids, le solide flotte · ' + v1 + ' mL',
+          'الكتلة الحجمية لـ' + S.ar + ' أقل من الكتلة الحجمية للماء: دفع أرخميدس يوازن الوزن، فيطفو الجسم · ' + v1 + ' مل')
+      : T('ρ(fer) > ρ(eau) : le poids l’emporte sur la poussée d’Archimède, le solide coule · ' + v1 + ' mL',
+          'الكتلة الحجمية للحديد أعلى من الكتلة الحجمية للماء: الوزن يغلب دفع أرخميدس، فيغرق الجسم · ' + v1 + ' مل');
   }
 });
 </script>

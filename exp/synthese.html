@@ -15,9 +15,18 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Synthèse d’un ester</b> · <span id="hudstep">chauffage à reflux</span></div>
-<script src="../vendor/babylon.js"></script>
-<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<div id="hud"><b data-ar="تحضير إستر">Synthèse d’un ester</b> · <span id="hudstep">chauffage à reflux</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
 <script src="../bench.js"></script>
 <script>
 "use strict";
@@ -203,14 +212,23 @@ Bench.create({
     b.camera.target.set(0.010, 0.110 + 0.030 * ease(seg(t, 1.0, 4.0)), Z);
   },
 
-  steps: function (t) {
+  steps: function (t, b) {
+    const T = b.T;
     const v = VOL.toFixed(0);
-    if (t < 0.9) return 'acide acétique (' + v + ' mL) + alcool dans le ballon, avec quelques grains de pierre ponce';
-    if (t < 2.4) return 'on chauffe : le mélange bout doucement';
-    if (t < 4.2) return 'les vapeurs montent dans le réfrigérant, s’y condensent et retombent';
-    if (t < 6.0) return 'à reflux, aucun réactif ne s’échappe : la réaction dure plus longtemps';
-    if (t < 7.2) return 'acide + alcool → ester + eau (l’ester se reconnaît à son odeur fruitée)';
-    return 'c’est une espèce synthétique : elle a été fabriquée au laboratoire';
+    /* the reaction arrow and the plus signs reorder in Arabic, so the sentence names the
+       two products instead of writing an equation */
+    if (t < 0.9) return T('acide acétique (' + v + ' mL) + alcool dans le ballon, avec quelques grains de pierre ponce',
+                          'حمض الخل (' + v + ' مل) وكحول في الدورق، مع بضع حبيبات من حجر الخفاف');
+    if (t < 2.4) return T('on chauffe : le mélange bout doucement',
+                          'نسخّن: المزيج يغلي بهدوء');
+    if (t < 4.2) return T('les vapeurs montent dans le réfrigérant, s’y condensent et retombent',
+                          'الأبخرة تصعد في المبرّد، تتكاثف فيه وتسقط');
+    if (t < 6.0) return T('à reflux, aucun réactif ne s’échappe : la réaction dure plus longtemps',
+                          'عند الارتجاع لا يتسرّب أي متفاعل: يستمر التفاعل وقتاً أطول');
+    if (t < 7.2) return T('acide + alcool → ester + eau (l’ester se reconnaît à son odeur fruitée)',
+                          'الحمض والكحول يعطيان إستراً وماءً (يُعرف الإستر برائحته الفاكهية)');
+    return T('c’est une espèce synthétique : elle a été fabriquée au laboratoire',
+             'إنه نوع كيميائي اصطناعي: صُنع في المختبر');
   }
 });
 </script>
