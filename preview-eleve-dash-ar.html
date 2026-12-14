@@ -31,9 +31,10 @@ button{font:inherit}
 .brand small{display:block;font-size:11px;color:var(--mut);line-height:1.3;white-space:nowrap}
 nav.links{display:flex;align-items:center;gap:18px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
 nav.links::-webkit-scrollbar{display:none}
-nav.links a{font-size:13.5px;font-weight:700;color:#2b3d5f;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+nav.links{overflow:hidden}
+nav.links a{font-size:13px;font-weight:700;color:#2b3d5f;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
 nav.links a:hover{color:var(--navy);border-bottom-color:var(--gold)}
-.search{position:relative;flex:0 1 250px;min-width:120px}
+.search{position:relative;flex:0 1 210px;min-width:110px}
 .search input{width:100%;height:40px;border:1px solid var(--line);background:#f8fbff;border-radius:999px;
   padding-inline:42px 16px;font:inherit;font-size:13.5px;color:var(--ink);outline:none}
 .search input:focus{border-color:#c9d8f2;background:#fff;box-shadow:0 0 0 3px rgba(26,86,196,.08)}
@@ -42,7 +43,9 @@ nav.links a:hover{color:var(--navy);border-bottom-color:var(--gold)}
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
 .bell svg{width:19px;height:19px}
 .bell .dot{position:absolute;top:9px;inset-inline-end:9px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff}
-.user{display:flex;align-items:center;gap:9px;padding-inline-start:14px;border-inline-start:1px solid var(--line);flex:0 0 auto}
+.user{display:flex;align-items:center;gap:9px;padding-inline-start:14px;border-inline-start:1px solid var(--line);flex:0 0 auto;cursor:pointer;border-radius:10px}
+.user:hover{background:#f6f8fc}
+.user .ex{width:16px;height:16px;color:#7b8aa6;flex:0 0 auto}
 .user .av{width:36px;height:36px;border-radius:50%;background:#eef4ff;display:grid;place-items:center;overflow:hidden;border:1px solid #dde8fa}
 .user .av img{width:30px;height:30px;object-fit:contain}
 .user b{display:block;font-size:13px;color:var(--navy);line-height:1.2;white-space:nowrap}
@@ -82,6 +85,18 @@ main{max-width:1360px;margin:0 auto;padding:26px 26px 40px}
   transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,42,107,.11);border-color:#d7e3f7}
 .card .ct{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card .btns{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.card.wide{width:calc((100% - 66px)/4)}
+.card.wide:hover{transform:none;box-shadow:0 4px 14px rgba(11,42,107,.05);border-color:var(--line)}
+.exgroups{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;max-height:134px;overflow:auto;padding-inline-end:4px;scrollbar-width:thin}
+.exg{border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fcfdff;align-self:start}
+.exg .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--navy);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.exg .h .c{font-size:11px;font-weight:800;color:#55688c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.exg a{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;color:#33456b;padding:6px 0;border-bottom:1px dashed #edf2fa;line-height:1.4}
+.exg a:last-child{border-bottom:0}
+.exg a:hover{color:var(--blue)}
+.exg a svg{width:14px;height:14px;flex:0 0 auto;margin-top:2px;color:#8aa0c4}
+.card .btns .btn{flex:1 1 0;text-align:center;padding-inline:10px}
 .card h3{margin:0;font-size:18px;line-height:1.35;color:var(--navy);font-weight:800}
 .card .ico{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
   background:var(--tint);color:var(--c)}
@@ -92,22 +107,29 @@ main{max-width:1360px;margin:0 auto;padding:26px 26px 40px}
 .card .cnt[hidden]{display:none}
 .card .cnt{position:absolute;inset-inline-end:18px;top:-10px;background:#fff;border:1px solid var(--line);border-radius:999px;
   font-size:11px;font-weight:800;color:#55688c;padding:1px 9px}
+.card.soon{cursor:default;opacity:.92;border-style:dashed}
+.card.soon:hover{transform:none;box-shadow:none}
+.btn.soon{background:#eef1f6;color:#5a6b8c;box-shadow:none}
+.out{border:1px solid var(--line);background:#fff;color:#43567a;font:800 12.5px/1 inherit;border-radius:999px;padding:9px 13px;cursor:pointer}
+.out:hover{background:#f6f8fc;color:var(--navy)}
 .mine{margin-top:34px}
 .mine h2{font-size:20px;color:var(--navy);margin:0 0 14px;display:flex;align-items:center;gap:10px}
 .mine h2 .n{font-size:12.5px;font-weight:800;color:#55688c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 10px}
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.mcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;box-shadow:0 4px 14px rgba(11,42,107,.05)}
-.mcard .h{font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;box-shadow:0 4px 14px rgba(11,42,107,.05);min-width:0}
+.mcard .h{font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;min-width:0}
+.mcard .h span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mcard .h .c{color:var(--mut);font-weight:700;font-size:11.5px}
-.mrow{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid #eef3fb;font-size:13px;color:#2b3d5f;cursor:pointer}
+.mrow{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid #eef3fb;font-size:13px;color:#2b3d5f;cursor:pointer;min-width:0}
 .mrow:hover{background:#f7faff;color:var(--navy)}
 .mrow svg{width:15px;height:15px;flex:0 0 auto;color:var(--acc2)}
-.mrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow span{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mmsg{color:var(--mut);font-size:13.5px;margin:6px 0 0}
 .mmsg a{color:var(--navy);font-weight:800}
 #player{width:100%;max-width:860px;margin:0 0 16px;border-radius:14px;background:#000}
-@media (max-width:1180px){.mgrid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:860px){.mgrid{grid-template-columns:1fr}}
+@media (max-width:1400px){nav.links{gap:13px}nav.links a{font-size:12.5px}.search{flex:0 1 190px}}
+@media (max-width:1180px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.exgroups{max-height:250px}}
 .nores{display:none;text-align:center;color:var(--mut);font-size:14px;margin:28px 0 0}
 footer{border-top:1px solid var(--line);background:#fff;padding:16px 26px;text-align:center;font-size:12.5px;color:var(--mut)}
 footer a{color:var(--navy);font-weight:700}
@@ -155,7 +177,7 @@ footer a{color:var(--navy);font-weight:700}
   <nav class="links"><a href="./index.html">الرئيسية</a><a href="./level.html">دروسي</a><a href="./level.html#books">الكتب</a><a href="./exams.html">الامتحانات</a><a href="./lab.html">المختبر</a><a href="./learn/">اللغات</a></nav>
   <div class="search"><input id="q" type="search" placeholder="ابحث عن درس، كتاب، أو امتحان…" aria-label="ابحث عن درس، كتاب، أو امتحان…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg></div>
   <button class="bell" id="bell" aria-label="لا توجد إشعارات في الوقت الحالي."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.2a6 6 0 0 1 12 0c0 4.3 1.7 5.4 2.1 6.2.2.4-.1.6-.5.6H4.4c-.4 0-.7-.2-.5-.6C4.3 14.6 6 13.5 6 9.2z"/><path d="M10.2 20.4a2 2 0 0 0 3.6 0"/></svg><span class="dot"></span></button>
-  <div class="user"><span class="av"><img src="./3-owl192.png" alt=""></span><span><b>أهلا، تلميذ</b><small>فضاء التلميذ</small></span></div>
+  <div class="user" id="out" role="button" tabindex="0" title="خروج"><span class="av"><img src="./3-owl192.png" alt=""></span><span><b>أهلا، تلميذ</b><small>فضاء التلميذ</small></span><svg class="ex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg></div>
   <span class="langpill"><button data-l="ar">ع</button><button data-l="fr">FR</button></span>
 </div></header>
 
@@ -169,13 +191,18 @@ footer a{color:var(--navy);font-weight:700}
     <div class="art"><svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 7.8l5.9-.8z"/></svg><span class="halo"></span><img src="./t9-owl.png" alt=""></div>
   </section>
 
-  <section class="grid" id="grid"><a class="card" href="./level.html" style="--c:#1a56c4;--c2:#2a6be0;--tint:#eaf2ff"><span class="cnt" data-count="videos" data-unit="درسا" hidden></span><div class="ct"><h3>دروسي</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M10.5 8.2l4.4 2.6-4.4 2.6z" fill="currentColor" stroke="none"/></svg></span></div><p>كل درس: الفيديو، ثم شرح الدرس المكتوب، ثم الأسئلة.</p><span class="btn">ابدأ الدراسة</span></a><a class="card" href="./level.html#books" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><span class="cnt" data-count="books" data-unit="كتابا" hidden></span><div class="ct"><h3>الكتب والملخصات</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h5.5A3.5 3.5 0 0 1 12 8v13a2.6 2.6 0 0 0-2.6-2.6H3z"/><path d="M21 4.5h-5.5A3.5 3.5 0 0 0 12 8v13a2.6 2.6 0 0 1 2.6-2.6H21z"/></svg></span></div><p>ملخص كل درس وتمارين مصححة.</p><span class="btn">تصفح الكتب</span></a><a class="card" href="./exams.html" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="exams" data-unit="موضوعا" hidden></span><div class="ct"><h3>الامتحانات الجهوية</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h5"/><path d="M8 16.5l1.8 1.8 3.4-3.6"/></svg></span></div><p>مواضيع حقيقية مع التصحيح.</p><span class="btn">عرض الامتحانات</span></a><a class="card" href="./test.html" style="--c:#d9690a;--c2:#ef8a1c;--tint:#fdf0e4"><div class="ct"><h3>الرائز التشخيصي</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span></div><p>اختبار يكشف الدروس التي تحتاج إلى مراجعة.</p><span class="btn">اجتز الرائز</span></a><a class="card" href="./lab.html" style="--c:#1a56c4;--c2:#2a6be0;--tint:#eaf2ff"><div class="ct"><h3>المختبر الافتراضي</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.2L5.4 17a2.6 2.6 0 0 0 2.3 3.8h8.6A2.6 2.6 0 0 0 18.6 17L14 8.2V3"/><circle cx="10.4" cy="15.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="13.8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg></span></div><p>تجارب تفاعلية في الفيزياء والكيمياء وعلوم الحياة والأرض.</p><span class="btn">ادخل المختبر</span></a><a class="card" href="./learn/" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><div class="ct"><h3>اللغات</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 2.6 15.4 0 18"/><path d="M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span></div><p>الإنجليزية والفرنسية والإسبانية والألمانية، بشرح بالعربية.</p><span class="btn">تعلم اللغات</span></a><a class="card" href="./prog.html" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><div class="ct"><h3>البرمجة</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 7 4 12 9 17"/><polyline points="15 7 20 12 15 17"/><line x1="13" y1="5" x2="11" y2="19"/></svg></span></div><p>دروس البرمجة من البداية مع التطبيق.</p><span class="btn">ابدأ البرمجة</span></a></section>
+  <section class="grid" id="grid"><a class="card" href="./level.html" data-card="videos" style="--c:#1a56c4;--c2:#2a6be0;--tint:#eaf2ff"><span class="cnt" data-count="videos" data-unit="درسا" hidden></span><div class="ct"><h3>دروسي</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M10.5 8.2l4.4 2.6-4.4 2.6z" fill="currentColor" stroke="none"/></svg></span></div><p>كل درس: الفيديو، ثم شرح الدرس المكتوب، ثم الأسئلة.</p><span class="btn">ابدأ الدراسة</span></a><a class="card" href="./level.html#books" data-card="books" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><span class="cnt" data-count="books" data-unit="كتابا" hidden></span><div class="ct"><h3>الكتب والملخصات</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h5.5A3.5 3.5 0 0 1 12 8v13a2.6 2.6 0 0 0-2.6-2.6H3z"/><path d="M21 4.5h-5.5A3.5 3.5 0 0 0 12 8v13a2.6 2.6 0 0 1 2.6-2.6H21z"/></svg></span></div><p>ملخص كل درس وتمارين مصححة.</p><span class="btn">تصفح الكتب</span></a><a class="card" href="./exams.html" data-card="exams" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="exams" data-unit="موضوعا" hidden></span><div class="ct"><h3>الامتحانات الجهوية</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h5"/><path d="M8 16.5l1.8 1.8 3.4-3.6"/></svg></span></div><p>مواضيع حقيقية مع التصحيح.</p><span class="btn">عرض الامتحانات</span></a><a class="card" href="./test.html" style="--c:#d9690a;--c2:#ef8a1c;--tint:#fdf0e4"><div class="ct"><h3>الرائز التشخيصي</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span></div><p>اختبار يكشف الدروس التي تحتاج إلى مراجعة.</p><span class="btn">اجتز الرائز</span></a><a class="card" href="./lab.html" style="--c:#1a56c4;--c2:#2a6be0;--tint:#eaf2ff"><div class="ct"><h3>المختبر الافتراضي</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.2L5.4 17a2.6 2.6 0 0 0 2.3 3.8h8.6A2.6 2.6 0 0 0 18.6 17L14 8.2V3"/><circle cx="10.4" cy="15.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="13.8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg></span></div><p>تجارب تفاعلية في الفيزياء والكيمياء وعلوم الحياة والأرض.</p><span class="btn">ادخل المختبر</span></a><a class="card" href="./learn/" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><div class="ct"><h3>اللغات</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 2.6 15.4 0 18"/><path d="M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span></div><p>الإنجليزية والفرنسية والإسبانية والألمانية، بشرح بالعربية.</p><span class="btn">تعلم اللغات</span></a><a class="card" href="./prog.html" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><div class="ct"><h3>البرمجة</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 7 4 12 9 17"/><polyline points="15 7 20 12 15 17"/><line x1="13" y1="5" x2="11" y2="19"/></svg></span></div><p>دروس البرمجة من البداية مع التطبيق.</p><span class="btn">ابدأ البرمجة</span></a></section>
 
   <section class="mine" id="mine" hidden>
     <h2><span id="mineT"></span><span class="n" id="mineN"></span></h2>
     <video id="player" controls playsinline hidden></video>
     <div class="mgrid" id="mineList"></div>
     <p class="mmsg" id="mineMsg"></p>
+  </section>
+  <section class="mine" id="books" hidden>
+    <h2><span id="booksT"></span><span class="n" id="booksN"></span></h2>
+    <div class="mgrid" id="booksList"></div>
+    <p class="mmsg" id="booksMsg"></p>
   </section>
   <p class="nores" id="nores">لا نتائج لهذا البحث.</p>
 </main>
@@ -214,7 +241,7 @@ footer a{color:var(--navy);font-weight:700}
     act:/^jod-act-[^/]*\.pdf$/i,
     manuels:/^livre-[^/]*-ens\.pdf$/i,
     books:/^livre-[^/]*-eleve\.pdf$/i,
-    exams:/^(m3|s3)-\d{4}-[^/]*\.html$/i,
+    exams:/^(m3|s3)-\d{4}-[^/]*\.html$|^cm2-exam-(?!.*index)[^/]*\.html$/i,
     cm2:/^cm2-exam-(?!.*index)[^/]*\.html$/i
   };
   function sess(){try{var s=(window.S9S&&window.S9S.active())||JSON.parse(localStorage.getItem('pay_session')||'null');return (s&&s.token)?s:null}catch(e){return null}}
@@ -228,12 +255,15 @@ footer a{color:var(--navy);font-weight:700}
         el.innerHTML='<bdi>'+fmt(v)+'</bdi>'+(u?' '+u:'');
         if(el.hasAttribute('hidden'))el.removeAttribute('hidden');
       }
-      else if(el.tagName==='B'){ el.parentNode.removeChild(el); }
-      else { el.parentNode.removeChild(el); }
+      else { var li=el.closest?el.closest('li'):null; (li||el).remove(); }
+    });
+    [].slice.call(document.querySelectorAll('[data-card]')).forEach(function(a){
+      var k=a.getAttribute('data-card'), v=counts[k];
+      if(!(typeof v==='number'&&v>0)) a.remove();
     });
   }
-  var TXT={fr:{mine:'Mes supports',mineP:'Mes leçons',n:'support(s)',np:'leçon(s)',empty:'Aucun support activé sur ce compte. Contactez l’administration.',login:'Connectez-vous avec votre nom d’utilisateur et votre code pour voir vos supports.',videoErr:'Impossible de charger la vidéo.'},
-           ar:{mine:'وسائلي',mineP:'دروسي',n:'وسيلة',np:'درسا',empty:'لا توجد وسائل مفعّلة في هذا الحساب. تواصل مع الإدارة.',login:'ادخل باسم المستخدم والرمز لرؤية وسائلك.',videoErr:'تعذر تحميل الفيديو.'}};
+  var TXT={fr:{mine:'Mes supports',mineP:'Mes leçons',n:'support(s)',np:'leçon(s)',empty:'Aucun support activé sur ce compte. Contactez l’administration.',login:'Connectez-vous avec votre nom d’utilisateur et votre code pour voir vos supports.',videoErr:'Impossible de charger la vidéo.',books:'Mes manuels (édition enseignant)',nb:'manuel(s)',bkEmpty:'Aucun manuel activé sur ce compte.',exEmpty:'Aucun sujet d’examen pour vos niveaux.',exLogin:'Connectez-vous pour voir vos sujets d’examen.'},
+           ar:{mine:'وسائلي',mineP:'دروسي',n:'وسيلة',np:'درسا',empty:'لا توجد وسائل مفعّلة في هذا الحساب. تواصل مع الإدارة.',login:'ادخل باسم المستخدم والرمز لرؤية وسائلك.',videoErr:'تعذر تحميل الفيديو.',books:'كتبي (نسخة الأستاذ)',nb:'كتابا',bkEmpty:'لا توجد كتب مفعّلة في هذا الحساب.',exEmpty:'لا توجد نماذج امتحانات لمستوياتك.',exLogin:'ادخل إلى حسابك لعرض نماذج امتحاناتك.'}};
   var MODE=document.documentElement.getAttribute('data-mode')||'teacher';
   function el(id){return document.getElementById(id)}
   function esc(x){return String(x==null?'':x)}
@@ -251,11 +281,13 @@ footer a{color:var(--navy);font-weight:700}
     a.addEventListener('click',onclick); return a;
   }
   var SUB={ar:'العربية',fr:'الفرنسية',en:'الإنجليزية',math:'الرياضيات',phys:'الفيزياء والكيمياء',svt:'علوم الحياة والأرض',isl:'التربية الإسلامية',hist:'الاجتماعيات',geo:'الجغرافيا',philo:'الفلسفة',ict:'المعلوميات',sci:'النشاط العلمي',act:'الأنشطة',exp:'التجارب',civ:'التربية على المواطنة'};
+  var SUBF={ar:'Arabe',fr:'Français',en:'Anglais',math:'Mathématiques',phys:'Physique-Chimie',svt:'SVT',isl:'Éducation islamique',hist:'Histoire-Géo',geo:'Géographie',philo:'Philosophie',ict:'Informatique',sci:'Sciences',act:'Activités',exp:'Expériences',civ:'Éducation civique'};
+  function subName(k){k=String(k||'').toLowerCase();return (lang==='ar'?SUB[k]:SUBF[k])||SUB[k]||k}
   var LVL={'1ac':'1AC','2ac':'2AC','3ac':'3AC','tc':'TC','1bac':'1BAC','2bac':'2BAC',cp:'CP',ce1:'CE1',ce2:'CE2',ce3:'CE3',cm1:'CM1',cm2:'CM2',kitaba:'كتابة',qira:'قراءة',wa3i:'وعي',primaire:'ابتدائي'};
-  function subjOf(p){var s=p.subject;if(s&&SUB[String(s).toLowerCase()])return SUB[String(s).toLowerCase()];
+  function subjOf(p){var s=p.subject;if(s&&SUB[String(s).toLowerCase()])return subName(s);
     if(s)return String(s);
-    var m=String(p.name||'').match(/^jod-([a-z]+)-([a-z0-9]+)/i);if(!m)return '—';
-    return (SUB[m[1].toLowerCase()]||m[1])+' · '+(LVL[m[2].toLowerCase()]||m[2]);}
+    var m=String(p.name||'').match(/^(?:jod|livre)-([a-z]+)-([a-z0-9]+)/i);if(!m)return '—';
+    return subName(m[1])+' · '+(LVL[m[2].toLowerCase()]||m[2]);}
   function renderMine(pages,lessons){
     var box=el('mineList'), t=TXT[lang], s=sess();
     el('mine').hidden=false; el('mineT').textContent=(MODE==='pupil')?t.mineP:t.mine;
@@ -287,7 +319,9 @@ footer a{color:var(--navy);font-weight:700}
     });
   }
   (function(){
-    var s=sess(); if(!s) return;   /* signed out: no numbers, by design */
+    var s=sess(); if(!s){ var em=el('exMsg'); if(em) em.textContent=TXT[lang].exLogin; return }   /* signed out: no numbers, by design */
+    var who=String(s.username||s.email||s.name||'').trim();
+    if(who){ var hb=document.querySelector('.user b'); if(hb) hb.textContent=(lang==='ar'?'أهلا، ':'Bonjour, ')+who; }
     Promise.all([rpc('my_pages',{p_token:s.token}),rpc('my_lessons',{p_token:s.token})]).then(function(res){
       var pages=(res[0]&&res[0].ok&&res[0].pages)||[], lessons=(res[1]&&res[1].ok&&res[1].lessons)||[];
       if(!pages.length&&!lessons.length) return;
@@ -296,8 +330,51 @@ footer a{color:var(--navy);font-weight:700}
       c.videos=lessons.filter(function(l){return l.active!==false&&/\.mp4$/i.test(String(l.storage_path||''))}).length;
       paint(c);
       try{renderMine(pages,lessons)}catch(e){}
+      if(MODE==='teacher'){try{renderBooks(pages)}catch(e){}
+        try{renderExams(pages)}catch(e){}}
     }).catch(function(){});
   })();
+
+  function examKey(p){
+    var n=String(p.name||'');
+    if(/^cm2-exam-/i.test(n)){var m=n.match(/^cm2-exam-([a-z]+)/i);return {lvl:'CM2',subj:subName(m?m[1]:'ar'),order:2}}
+    if(/^m3-/i.test(n))return {lvl:'3AC',subj:subName('math'),order:1};
+    if(/^s3-/i.test(n))return {lvl:'3AC',subj:subName('svt'),order:1};
+    return {lvl:'—',subj:'',order:3};
+  }
+  function renderExams(pages){
+    var box=el('exList'); if(!box) return;
+    var papers=pages.filter(function(p){return /^(m3|s3)-\d{4}-[^/]*\.html$|^cm2-exam-(?!.*index)[^/]*\.html$/i.test(String(p.name||''))});
+    var groups={},order={};
+    papers.forEach(function(p){var k=examKey(p);var key=k.lvl+' · '+k.subj;order[key]=k.order;(groups[key]=groups[key]||[]).push(p)});
+    var keys=Object.keys(groups);
+    if(!keys.length){ el('exMsg').textContent=TXT[lang].exEmpty; return }
+    keys.sort(function(a,b){return (order[a]-order[b])||a.localeCompare(b)});
+    keys.forEach(function(k){
+      var g=document.createElement('div'); g.className='exg';
+      var h=document.createElement('div'); h.className='h';
+      h.innerHTML='<span></span><span class="c"></span>';
+      h.firstChild.textContent=k; h.lastChild.textContent=groups[k].length;
+      g.appendChild(h);
+      groups[k].sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+      groups[k].forEach(function(p){
+        g.appendChild(row(p,function(){location.href='./page.html?p='+encodeURIComponent(p.name)}));
+      });
+      box.appendChild(g);
+    });
+  }
+  function renderBooks(pages){
+    var box=el('booksList'), t=TXT[lang];
+    var books=pages.filter(function(p){return /^livre-.*-ens\.pdf$/i.test(String(p.name||''))});
+    el('books').hidden=false; el('booksT').textContent=t.books;
+    if(!books.length){ el('booksMsg').textContent=t.bkEmpty; return }
+    el('booksN').textContent=books.length+' '+t.nb;
+    books.sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+    books.forEach(function(p){ box.appendChild(row(p,function(){location.href='./page.html?p='+encodeURIComponent(p.name)})) });
+  }
+  var ob=document.getElementById('out');
+  if(ob){ var bye=function(){ if(!sess())return; try{localStorage.removeItem('pay_session')}catch(e){} location.href='./doroos.html'; };
+    ob.addEventListener('click',bye); ob.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();bye();} }); }
 
   document.querySelectorAll('.langpill button').forEach(function(b){
     if(b.dataset.l===lang)b.classList.add('on');
