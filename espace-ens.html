@@ -86,6 +86,16 @@ main{max-width:1360px;margin:0 auto;padding:26px 26px 40px}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,42,107,.11);border-color:#d7e3f7}
 .card .ct{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .card .btns{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.card.wide{width:calc((100% - 66px)/4)}
+.card.wide:hover{transform:none;box-shadow:0 4px 14px rgba(11,42,107,.05);border-color:var(--line)}
+.exgroups{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;max-height:134px;overflow:auto;padding-inline-end:4px;scrollbar-width:thin}
+.exg{border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fcfdff;align-self:start}
+.exg .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--navy);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.exg .h .c{font-size:11px;font-weight:800;color:#55688c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.exg a{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;color:#33456b;padding:6px 0;border-bottom:1px dashed #edf2fa;line-height:1.4}
+.exg a:last-child{border-bottom:0}
+.exg a:hover{color:var(--blue)}
+.exg a svg{width:14px;height:14px;flex:0 0 auto;margin-top:2px;color:#8aa0c4}
 .card .btns .btn{flex:1 1 0;text-align:center;padding-inline:10px}
 .card h3{margin:0;font-size:18px;line-height:1.35;color:var(--navy);font-weight:800}
 .card .ico{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
@@ -117,7 +127,7 @@ main{max-width:1360px;margin:0 auto;padding:26px 26px 40px}
 .mmsg a{color:var(--navy);font-weight:800}
 #player{width:100%;max-width:860px;margin:0 0 16px;border-radius:14px;background:#000}
 @media (max-width:1180px){.mgrid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:860px){.mgrid{grid-template-columns:1fr}}
+@media (max-width:860px){.mgrid{grid-template-columns:1fr}.exgroups{max-height:250px}}
 .nores{display:none;text-align:center;color:var(--mut);font-size:14px;margin:28px 0 0}
 footer{border-top:1px solid var(--line);background:#fff;padding:16px 26px;text-align:center;font-size:12.5px;color:var(--mut)}
 footer a{color:var(--navy);font-weight:700}
@@ -179,7 +189,7 @@ footer a{color:var(--navy);font-weight:700}
     <div class="art"><svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 7.8l5.9-.8z"/></svg><span class="halo"></span><img src="./t9-owl.png" alt=""></div>
   </section>
 
-  <section class="grid" id="grid"><a class="card" href="./page.html?p=jod-index.html" data-card="fiches" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="fiches" data-unit="fiches" hidden></span><div class="ct"><h3>Les jodadat</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span></div><p>Des fiches pédagogiques prêtes à l'emploi, pour toutes les matières et tous les niveaux.</p><span class="btn">Parcourir les fiches</span></a><div class="card soon" style="--c:#1a56c4;--c2:#2a6be0;--tint:#eaf2ff"><div class="ct"><h3>Cours en PPT</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M12 16.5V20"/><path d="M8.5 20h7"/></svg></span></div><p>Des présentations prêtes à projeter en classe.</p><span class="btn soon">Bientôt disponible</span></div><a class="card" href="./level.html" data-card="videos" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="videos" data-unit="leçons" hidden></span><div class="ct"><h3>Leçons en vidéo</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span></div><p>Les leçons filmées, à revoir en classe ou à la maison.</p><span class="btn">Voir les vidéos</span></a><a class="card" href="./osmose.html" style="--c:#d9690a;--c2:#ef8a1c;--tint:#fdf0e4"><div class="ct"><h3>Exercices OSM</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span></div><p>Des exercices interactifs, corrigés tout de suite.</p><span class="btn">Faire les exercices</span></a><a class="card" href="#books" data-card="manuels" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><span class="cnt" data-count="manuels" data-unit="manuels" hidden></span><div class="ct"><h3>Manuels scolaires</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h5.5A3.5 3.5 0 0 1 12 8v13a2.6 2.6 0 0 0-2.6-2.6H3z"/><path d="M21 4.5h-5.5A3.5 3.5 0 0 0 12 8v13a2.6 2.6 0 0 1 2.6-2.6H21z"/></svg></span></div><p>Manuels en édition enseignant, avec les corrigés.</p><span class="btn">Voir mes manuels</span></a><a class="card" href="./page.html?p=jod-act-index.html" data-card="act" style="--c:#d9690a;--c2:#ef8a1c;--tint:#fdf0e4"><span class="cnt" data-count="act" data-unit="fichiers" hidden></span><div class="ct"><h3>Idées d'activités</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.5l-4 3.4 1.1 5.6L12 15.9 7.9 18.5 9 12.9 5 9.5l5.1-1.9z"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="19" r="1.4"/></svg></span></div><p>Des activités pour les journées mondiales et les occasions nationales.</p><span class="btn">Découvrir les activités</span></a><div class="card" data-card="exams" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="exams" data-unit="sujets" hidden></span><div class="ct"><h3>Modèles d'examens</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h5"/><path d="M8 16.5l1.8 1.8 3.4-3.6"/></svg></span></div><p>Sujets régionaux et sujets du CM2, avec leur correction.</p><div class="btns"><a class="btn" href="./exams.html">Examens régionaux</a><a class="btn" href="./page.html?p=cm2-exam-ar-index.html">Sujets CM2</a></div></div><a class="card" href="./molakhasat.html" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><div class="ct"><h3>Résumés de leçons</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M10.5 8.2l4.4 2.6-4.4 2.6z" fill="currentColor" stroke="none"/></svg></span></div><p>Des résumés courts pour réviser vite.</p><span class="btn">Voir les résumés</span></a></section>
+  <section class="grid" id="grid"><a class="card" href="./page.html?p=jod-index.html" data-card="fiches" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="fiches" data-unit="fiches" hidden></span><div class="ct"><h3>Les jodadat</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span></div><p>Des fiches pédagogiques prêtes à l'emploi, pour toutes les matières et tous les niveaux.</p><span class="btn">Parcourir les fiches</span></a><div class="card soon" style="--c:#1a56c4;--c2:#2a6be0;--tint:#eaf2ff"><div class="ct"><h3>Cours en PPT</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M12 16.5V20"/><path d="M8.5 20h7"/></svg></span></div><p>Des présentations prêtes à projeter en classe.</p><span class="btn soon">Bientôt disponible</span></div><a class="card" href="./level.html" data-card="videos" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="videos" data-unit="leçons" hidden></span><div class="ct"><h3>Leçons en vidéo</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></span></div><p>Les leçons filmées, à revoir en classe ou à la maison.</p><span class="btn">Voir les vidéos</span></a><a class="card" href="./osmose.html" style="--c:#d9690a;--c2:#ef8a1c;--tint:#fdf0e4"><div class="ct"><h3>Exercices OSM</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span></div><p>Des exercices interactifs, corrigés tout de suite.</p><span class="btn">Faire les exercices</span></a><a class="card" href="#books" data-card="manuels" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><span class="cnt" data-count="manuels" data-unit="manuels" hidden></span><div class="ct"><h3>Manuels scolaires</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h5.5A3.5 3.5 0 0 1 12 8v13a2.6 2.6 0 0 0-2.6-2.6H3z"/><path d="M21 4.5h-5.5A3.5 3.5 0 0 0 12 8v13a2.6 2.6 0 0 1 2.6-2.6H21z"/></svg></span></div><p>Manuels en édition enseignant, avec les corrigés.</p><span class="btn">Voir mes manuels</span></a><a class="card" href="./page.html?p=jod-act-index.html" data-card="act" style="--c:#d9690a;--c2:#ef8a1c;--tint:#fdf0e4"><span class="cnt" data-count="act" data-unit="fichiers" hidden></span><div class="ct"><h3>Idées d'activités</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.5l-4 3.4 1.1 5.6L12 15.9 7.9 18.5 9 12.9 5 9.5l5.1-1.9z"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="19" r="1.4"/></svg></span></div><p>Des activités pour les journées mondiales et les occasions nationales.</p><span class="btn">Découvrir les activités</span></a><div class="card" data-card="exams" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="exams" data-unit="sujets" hidden></span><div class="ct"><h3>Modèles d'examens</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h5"/><path d="M8 16.5l1.8 1.8 3.4-3.6"/></svg></span></div><p>Vos sujets, rangés par niveau et par matière, avec leur correction.</p><div class="exgroups" id="exList"></div><p class="mmsg" id="exMsg"></p></div><a class="card" href="./molakhasat.html" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><div class="ct"><h3>Résumés de leçons</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M10.5 8.2l4.4 2.6-4.4 2.6z" fill="currentColor" stroke="none"/></svg></span></div><p>Des résumés courts pour réviser vite.</p><span class="btn">Voir les résumés</span></a></section>
 
   <section class="mine" id="mine" hidden>
     <h2><span id="mineT"></span><span class="n" id="mineN"></span></h2>
@@ -250,8 +260,8 @@ footer a{color:var(--navy);font-weight:700}
       if(!(typeof v==='number'&&v>0)) a.remove();
     });
   }
-  var TXT={fr:{mine:'Mes supports',mineP:'Mes leçons',n:'support(s)',np:'leçon(s)',empty:'Aucun support activé sur ce compte. Contactez l’administration.',login:'Connectez-vous avec votre nom d’utilisateur et votre code pour voir vos supports.',videoErr:'Impossible de charger la vidéo.',books:'Mes manuels (édition enseignant)',nb:'manuel(s)',bkEmpty:'Aucun manuel activé sur ce compte.'},
-           ar:{mine:'وسائلي',mineP:'دروسي',n:'وسيلة',np:'درسا',empty:'لا توجد وسائل مفعّلة في هذا الحساب. تواصل مع الإدارة.',login:'ادخل باسم المستخدم والرمز لرؤية وسائلك.',videoErr:'تعذر تحميل الفيديو.',books:'كتبي (نسخة الأستاذ)',nb:'كتابا',bkEmpty:'لا توجد كتب مفعّلة في هذا الحساب.'}};
+  var TXT={fr:{mine:'Mes supports',mineP:'Mes leçons',n:'support(s)',np:'leçon(s)',empty:'Aucun support activé sur ce compte. Contactez l’administration.',login:'Connectez-vous avec votre nom d’utilisateur et votre code pour voir vos supports.',videoErr:'Impossible de charger la vidéo.',books:'Mes manuels (édition enseignant)',nb:'manuel(s)',bkEmpty:'Aucun manuel activé sur ce compte.',exEmpty:'Aucun sujet d’examen pour vos niveaux.',exLogin:'Connectez-vous pour voir vos sujets d’examen.'},
+           ar:{mine:'وسائلي',mineP:'دروسي',n:'وسيلة',np:'درسا',empty:'لا توجد وسائل مفعّلة في هذا الحساب. تواصل مع الإدارة.',login:'ادخل باسم المستخدم والرمز لرؤية وسائلك.',videoErr:'تعذر تحميل الفيديو.',books:'كتبي (نسخة الأستاذ)',nb:'كتابا',bkEmpty:'لا توجد كتب مفعّلة في هذا الحساب.',exEmpty:'لا توجد نماذج امتحانات لمستوياتك.',exLogin:'ادخل إلى حسابك لعرض نماذج امتحاناتك.'}};
   var MODE=document.documentElement.getAttribute('data-mode')||'teacher';
   function el(id){return document.getElementById(id)}
   function esc(x){return String(x==null?'':x)}
@@ -269,11 +279,13 @@ footer a{color:var(--navy);font-weight:700}
     a.addEventListener('click',onclick); return a;
   }
   var SUB={ar:'العربية',fr:'الفرنسية',en:'الإنجليزية',math:'الرياضيات',phys:'الفيزياء والكيمياء',svt:'علوم الحياة والأرض',isl:'التربية الإسلامية',hist:'الاجتماعيات',geo:'الجغرافيا',philo:'الفلسفة',ict:'المعلوميات',sci:'النشاط العلمي',act:'الأنشطة',exp:'التجارب',civ:'التربية على المواطنة'};
+  var SUBF={ar:'Arabe',fr:'Français',en:'Anglais',math:'Mathématiques',phys:'Physique-Chimie',svt:'SVT',isl:'Éducation islamique',hist:'Histoire-Géo',geo:'Géographie',philo:'Philosophie',ict:'Informatique',sci:'Sciences',act:'Activités',exp:'Expériences',civ:'Éducation civique'};
+  function subName(k){k=String(k||'').toLowerCase();return (lang==='ar'?SUB[k]:SUBF[k])||SUB[k]||k}
   var LVL={'1ac':'1AC','2ac':'2AC','3ac':'3AC','tc':'TC','1bac':'1BAC','2bac':'2BAC',cp:'CP',ce1:'CE1',ce2:'CE2',ce3:'CE3',cm1:'CM1',cm2:'CM2',kitaba:'كتابة',qira:'قراءة',wa3i:'وعي',primaire:'ابتدائي'};
-  function subjOf(p){var s=p.subject;if(s&&SUB[String(s).toLowerCase()])return SUB[String(s).toLowerCase()];
+  function subjOf(p){var s=p.subject;if(s&&SUB[String(s).toLowerCase()])return subName(s);
     if(s)return String(s);
-    var m=String(p.name||'').match(/^jod-([a-z]+)-([a-z0-9]+)/i);if(!m)return '—';
-    return (SUB[m[1].toLowerCase()]||m[1])+' · '+(LVL[m[2].toLowerCase()]||m[2]);}
+    var m=String(p.name||'').match(/^(?:jod|livre)-([a-z]+)-([a-z0-9]+)/i);if(!m)return '—';
+    return subName(m[1])+' · '+(LVL[m[2].toLowerCase()]||m[2]);}
   function renderMine(pages,lessons){
     var box=el('mineList'), t=TXT[lang], s=sess();
     el('mine').hidden=false; el('mineT').textContent=(MODE==='pupil')?t.mineP:t.mine;
@@ -305,7 +317,7 @@ footer a{color:var(--navy);font-weight:700}
     });
   }
   (function(){
-    var s=sess(); if(!s) return;   /* signed out: no numbers, by design */
+    var s=sess(); if(!s){ var em=el('exMsg'); if(em) em.textContent=TXT[lang].exLogin; return }   /* signed out: no numbers, by design */
     var who=String(s.username||s.email||s.name||'').trim();
     if(who){ var hb=document.querySelector('.user b'); if(hb) hb.textContent=(lang==='ar'?'أهلا، ':'Bonjour, ')+who; }
     Promise.all([rpc('my_pages',{p_token:s.token}),rpc('my_lessons',{p_token:s.token})]).then(function(res){
@@ -316,10 +328,39 @@ footer a{color:var(--navy);font-weight:700}
       c.videos=lessons.filter(function(l){return l.active!==false&&/\.mp4$/i.test(String(l.storage_path||''))}).length;
       paint(c);
       try{renderMine(pages,lessons)}catch(e){}
-      if(MODE==='teacher'){try{renderBooks(pages)}catch(e){}}
+      if(MODE==='teacher'){try{renderBooks(pages)}catch(e){}
+        try{renderExams(pages)}catch(e){}}
     }).catch(function(){});
   })();
 
+  function examKey(p){
+    var n=String(p.name||'');
+    if(/^cm2-exam-/i.test(n)){var m=n.match(/^cm2-exam-([a-z]+)/i);return {lvl:'CM2',subj:subName(m?m[1]:'ar'),order:2}}
+    if(/^m3-/i.test(n))return {lvl:'3AC',subj:subName('math'),order:1};
+    if(/^s3-/i.test(n))return {lvl:'3AC',subj:subName('svt'),order:1};
+    return {lvl:'—',subj:'',order:3};
+  }
+  function renderExams(pages){
+    var box=el('exList'); if(!box) return;
+    var papers=pages.filter(function(p){return /^(m3|s3)-\d{4}-[^/]*\.html$|^cm2-exam-(?!.*index)[^/]*\.html$/i.test(String(p.name||''))});
+    var groups={},order={};
+    papers.forEach(function(p){var k=examKey(p);var key=k.lvl+' · '+k.subj;order[key]=k.order;(groups[key]=groups[key]||[]).push(p)});
+    var keys=Object.keys(groups);
+    if(!keys.length){ el('exMsg').textContent=TXT[lang].exEmpty; return }
+    keys.sort(function(a,b){return (order[a]-order[b])||a.localeCompare(b)});
+    keys.forEach(function(k){
+      var g=document.createElement('div'); g.className='exg';
+      var h=document.createElement('div'); h.className='h';
+      h.innerHTML='<span></span><span class="c"></span>';
+      h.firstChild.textContent=k; h.lastChild.textContent=groups[k].length;
+      g.appendChild(h);
+      groups[k].sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+      groups[k].forEach(function(p){
+        g.appendChild(row(p,function(){location.href='./page.html?p='+encodeURIComponent(p.name)}));
+      });
+      box.appendChild(g);
+    });
+  }
   function renderBooks(pages){
     var box=el('booksList'), t=TXT[lang];
     var books=pages.filter(function(p){return /^livre-.*-ens\.pdf$/i.test(String(p.name||''))});
