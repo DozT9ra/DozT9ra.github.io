@@ -1,6 +1,10 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مستواي · 9raSmart</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12386b">
+<link rel="icon" type="image/png" href="./3-owl192.png">
+<link rel="stylesheet" href="fonts/site-fonts.css?v=2">
 <style>
 :root{--o:#DF7102;--b:#012D76;--bg:#f6f8fc;--bd:#e3e8f1}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,19 +31,172 @@ h2{font-size:16px;color:var(--b);margin:18px 0 8px}
 .msg a{color:var(--o);font-weight:700}
 .book{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;text-decoration:none;color:#13203b;margin-bottom:8px;font-size:13.5px}
 footer{max-width:920px;margin:22px auto 0;padding:0 12px;font-size:12px;color:#93a0b4;text-align:center}
-.exm{display:block;margin:14px 0 0;background:linear-gradient(135deg,#DF7102,#f08c1e);color:#fff;text-decoration:none;border-radius:16px;padding:14px 16px;text-align:center}.exm .e1{display:block;font-weight:700;font-size:16px}.exm .e2{display:block;font-size:12.5px;opacity:.92;margin-top:2px}</style><link rel="stylesheet" href="fonts/site-fonts.css?v=2">
+.exm{display:block;margin:14px 0 0;background:linear-gradient(135deg,#DF7102,#f08c1e);color:#fff;text-decoration:none;border-radius:16px;padding:14px 16px;text-align:center}.exm .e1{display:block;font-weight:700;font-size:16px}.exm .e2{display:block;font-size:12.5px;opacity:.92;margin-top:2px}</style>
+<style>
+/* ===== space shell (same language as the admin build) ===== */
+:root{--n9navy:#12386b;--n9teal:#0e7c86;--n9line:#dfe7f1;--n9mut:#6b7c96;--n9tx:#12203a}
+body{background:#eef3f8}
+.n9top{background:#fff;border-bottom:1px solid var(--n9line);box-shadow:0 2px 10px rgba(11,42,107,.05);position:sticky;top:0;z-index:40}
+.n9top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:9px 16px;min-height:62px}
+.n9brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--n9navy);flex:0 0 auto}
+.n9brand img{width:34px;height:34px;border-radius:9px;flex:0 0 auto}
+.n9brand .bt{display:flex;flex-direction:column;line-height:1.2}
+.n9brand .bt b{font-size:15px;font-weight:800;color:var(--n9navy);white-space:nowrap}
+.n9brand .bt small{font-size:10.5px;color:var(--n9mut);font-weight:600;white-space:nowrap}
+.n9nav{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.n9nav a{font-size:13px;font-weight:700;color:#41567a;text-decoration:none;padding:9px 2px;border-bottom:2px solid transparent;white-space:nowrap}
+.n9nav a:hover,.n9nav a.on{color:var(--n9teal);border-bottom-color:var(--n9teal)}
+.n9srch{flex:1 1 150px;min-width:130px;display:flex}
+.n9srch input{width:100%;border:1px solid var(--n9line);border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;background:#f7fafd;color:var(--n9tx)}
+.n9srch input:focus{outline:2px solid rgba(14,124,134,.25);border-color:var(--n9teal);background:#fff}
+.n9ibtn{width:34px;height:34px;min-width:34px;border-radius:9px;border:1px solid var(--n9line);background:#f4f7fb;color:var(--n9navy);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;position:relative;padding:0}
+.n9ibtn:hover{background:#e8eff8}
+.n9ibtn svg{width:18px;height:18px}
+.n9who{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.n9who .av{width:30px;height:30px;border-radius:50%;background:#e8eff8;color:var(--n9navy);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.n9who .av svg{width:17px;height:17px}
+.n9who .un{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.n9who .un b{font-size:12.5px;color:var(--n9navy);font-weight:800;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.n9who .un small{font-size:10.5px;color:var(--n9mut);font-weight:600;white-space:nowrap}
+.n9note{position:absolute;top:44px;inset-inline-start:0;background:#fff;border:1px solid var(--n9line);border-radius:12px;box-shadow:0 10px 26px rgba(11,42,107,.14);padding:10px 14px;font-size:12px;color:#41567a;font-weight:700;white-space:nowrap;display:none}
+.n9note.on{display:block}
+.n9wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.n9hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;background:linear-gradient(100deg,#fdf8e6 0%,#f2f8fd 48%,#e6f1fa 100%);border:1px solid var(--n9line);border-radius:18px;padding:24px 26px;box-shadow:0 8px 26px rgba(11,42,107,.06);margin-bottom:16px}
+.n9kick{display:inline-block;font-size:11.5px;font-weight:800;color:#8a99b0;margin-bottom:2px}
+.n9heroT{font-size:26px;font-weight:800;color:var(--n9navy);margin:0;line-height:1.2}
+.n9heroS{font-size:13px;color:#5b6b88;margin:8px 0 0;line-height:1.7}
+.n9lv{display:inline-block;margin-top:10px;background:#fff;border:1px solid var(--n9line);border-radius:999px;padding:4px 14px;font-size:12.5px;font-weight:800;color:var(--n9navy)}
+.n9ticks{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:14px 0 0;padding:0}
+.n9ticks li{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#33475f}
+.n9ticks svg{width:15px;height:15px;color:#0f9d58;flex:0 0 auto}
+.n9owl{width:150px;height:auto;filter:drop-shadow(0 12px 20px rgba(18,56,107,.13))}
+.n9me{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--n9line);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:#3c4d6b;font-weight:700}
+.n9me a{color:#b45309;text-decoration:none}
+.n9me b{color:var(--n9navy);font-size:13px}
+.n9me #hSub{font-weight:600;color:var(--n9mut)}
+.n9cta{background:#f4f7fb;border:1px solid var(--n9line);color:var(--n9navy);border-radius:9px;padding:6px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.n9grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.n9card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--n9line);border-radius:16px;padding:15px 14px 13px;text-decoration:none;color:var(--n9navy);box-shadow:0 6px 20px rgba(11,42,107,.05);transition:transform .15s,box-shadow .15s,border-color .15s}
+.n9card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(11,42,107,.11);border-color:#cfdcea}
+.n9crow{display:flex;align-items:center;gap:9px}
+.n9cic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);flex:0 0 auto}
+.n9cic svg{width:19px;height:19px}
+.n9card b{font-size:14px;line-height:1.35;font-weight:800}
+.n9cd{font-size:11.5px;color:var(--n9mut);line-height:1.6;margin:7px 0 11px;min-height:2.8em}
+.n9cbtn{margin-top:auto;display:block;text-align:center;border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:800;color:#fff;background:var(--c)}
+.n9chip{display:inline-flex;align-items:center;gap:4px;background:#eef4fb;color:#12386b;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800;margin-top:8px;align-self:flex-start}
+.n9sec{background:#fff;border:1px solid var(--n9line);border-radius:16px;padding:16px 16px 6px;box-shadow:0 6px 20px rgba(11,42,107,.05);margin-bottom:14px}
+.n9sec>h2{font-size:15px;color:var(--n9navy);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.n9n{display:none;background:#eef4fb;color:#12386b;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:800}
+.n9rows{display:flex;flex-direction:column}
+.n9row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f1f5fc;font-size:13px}
+.n9row:last-child{border-bottom:0}
+.n9row .pi{width:26px;height:26px;border-radius:8px;background:#eef4fb;color:var(--n9teal);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:12px}
+.n9row .tx{min-width:0;flex:1}
+.n9row .tx b{display:block;font-size:13.5px;color:var(--n9tx);font-weight:700;line-height:1.45}
+.n9row .tx small{color:var(--n9mut);font-size:11.5px}
+.n9row a.wp,.n9row button.wp{background:#f4f7fb;border:1px solid var(--n9line);color:var(--n9navy);border-radius:9px;padding:6px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;flex:0 0 auto}
+.n9row a.wp:hover,.n9row button.wp:hover{border-color:var(--n9teal);color:var(--n9teal)}
+.n9foot{text-align:center;color:#8a99b0;font-size:11.5px;padding:14px 0 6px}
+@media(max-width:1000px){.n9grid{grid-template-columns:repeat(2,minmax(0,1fr))}.n9srch{display:none}}
+@media(max-width:760px){
+  .n9top .in{flex-wrap:wrap;gap:8px;padding:8px 12px;min-height:0}
+  .n9brand .bt small{display:none}
+  .n9brand{margin-inline-end:auto}
+  .n9nav{order:10;width:100%;gap:14px;overflow:auto;border-top:1px solid var(--n9line);margin-top:2px;padding-top:2px}
+  .n9nav a{font-size:11.5px;padding:7px 1px}
+  .n9who .un small{display:none}
+  .n9hero{padding:16px 14px;gap:10px;border-radius:16px}
+  .n9heroT{font-size:20px}
+  .n9heroS{font-size:12px}
+  .n9owl{width:96px}
+  .n9ticks{gap:6px 14px;margin-top:12px}
+  .n9ticks li{font-size:11.5px}
+  .n9wrap{padding:12px 12px 30px}
+  .n9grid{gap:12px}
+}
+@media(max-width:560px){.n9grid{grid-template-columns:minmax(0,1fr)}.n9cd{min-height:0}}
+</style>
 </head><body>
-<header><div class="top"><a class="brand" href="doroos.html"><img src="https://dozt9ra.github.io/3-owl192.png" alt=""><span>9raSmart</span></a><a class="lnk" href="doroos.html">دروسي</a></div></header>
-<div class="wrap">
-<h1 id="lvTitle">مستواي</h1>
-<p class="sub">المواد المتوفرة في مستواك. اختر مادة للبدء.</p>
-<div class="me" id="me" style="display:none"></div>
-<div id="subs" class="grid"></div><a class="exm" href="exams.html"><span class="e1">الامتحانات الجهوية الموحدة</span><span class="e2">مواضيع حقيقية مع التصحيح، في الوقت المحدد</span></a>
-<h2 id="bkTitle" style="display:none">الكتب</h2>
-<div id="books"></div>
-<div id="msg" class="msg" style="display:none"></div>
-</div>
-<footer>9raSmart · محتوى من إعدادنا</footer>
+<div class="n9top"><div class="in">
+  <a class="n9brand" href="./index.html"><img src="./3-owl192.png" alt="9raSmart"><span class="bt"><b data-ar="فضاء التلميذ" data-fr="فضاء التلميذ">فضاء التلميذ</b><small data-ar="بوابتك نحو النجاح والتميز" data-fr="بوابتك نحو النجاح والتميز">بوابتك نحو النجاح والتميز</small></span></a>
+  <nav class="n9nav"><a href="./index.html" data-ar="الرئيسية" data-fr="الرئيسية">الرئيسية</a><a href="#subs" class="on" data-ar="دروسي" data-fr="دروسي">دروسي</a><a href="./molakhasat.html" data-ar="الملخصات" data-fr="الملخصات">الملخصات</a><a href="./exams.html" data-ar="الامتحانات" data-fr="الامتحانات">الامتحانات</a><a href="mailto:contact@9rasmart.com" data-ar="تواصل معنا" data-fr="تواصل معنا">تواصل معنا</a></nav>
+  <div class="n9srch"><input id="n9q" type="search" placeholder="ابحث في هذا الفضاء..." data-ph-ar="ابحث في هذا الفضاء..." data-ph-fr="ابحث في هذا الفضاء..." aria-label="بحث"></div>
+  
+  <button class="n9ibtn" id="n9bell" type="button" aria-label="الإشعارات"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="n9note" id="n9note">لا توجد إشعارات جديدة</span></button>
+  <div class="n9who"><span class="av"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="un"><b id="n9whoN">أهلا</b><small id="n9whoS">حساب التلميذ</small></span></div>
+</div></div>
+<main class="n9wrap">
+  <section class="n9hero">
+    <div>
+      <span class="n9kick">9raSmart</span>
+      <h1 class="n9heroT">فضاء التلميذ</h1>
+      <p class="n9heroS">منصتك الذكية للتعلم، المراجعة، والتفوق الدراسي.</p>
+      <div class="n9lv" id="lvTitle">مستواي</div>
+      <ul class="n9ticks"><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-ar="دروس مشروحة بالفيديو" data-fr="دروس مشروحة بالفيديو">دروس مشروحة بالفيديو</span></li><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-ar="تمارين مع التصحيح" data-fr="تمارين مع التصحيح">تمارين مع التصحيح</span></li><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-ar="ملخصات ونماذج امتحانات" data-fr="ملخصات ونماذج امتحانات">ملخصات ونماذج امتحانات</span></li></ul>
+    </div>
+    <img class="n9owl" src="./t9-owl-orig.png" alt="">
+  </section>
+  <div class="n9me" id="me"></div>
+  <div class="n9grid" id="cards">
+  <a class="n9card" id="card-sub" href="#subs" style="--c:#2563eb;">
+    <span class="n9crow"><span class="n9cic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><b>دروسي والتمارين</b></span>
+    <span class="n9cd">اختر مادتك، والدروس والتمارين مع التصحيح في مكان واحد.</span><span class="n9chip" id="chip-sub" style="display:none"></span>
+    <span class="n9cbtn">اختر مادتك</span>
+  </a>
+  <a class="n9card" id="card-vid" href="#sec-vid" style="--c:#dc2626;display:none">
+    <span class="n9crow"><span class="n9cic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></span><b>فيديوهات الشرح</b></span>
+    <span class="n9cd">شروحات بالفيديو للدروس المفعلة في حسابك.</span><span class="n9chip" id="chip-vid" style="display:none"></span>
+    <span class="n9cbtn">شاهد الدروس</span>
+  </a>
+  <a class="n9card" id="" href="./molakhasat.html" style="--c:#16a34a;">
+    <span class="n9crow"><span class="n9cic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="13" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span><b>ملخصات الدروس</b></span>
+    <span class="n9cd">ملخصات مركزة للمراجعة قبل الفروض والامتحانات.</span>
+    <span class="n9cbtn">عرض الملخصات</span>
+  </a>
+  <a class="n9card" id="card-book" href="#books" style="--c:#c08a2e;display:none">
+    <span class="n9crow"><span class="n9cic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><b>الكتب والمراجع</b></span>
+    <span class="n9cd">كتب 9raSmart المفعّلة في حسابك، للتحميل والطباعة.</span><span class="n9chip" id="chip-book" style="display:none"></span>
+    <span class="n9cbtn">تصفح الكتب</span>
+  </a>
+  <a class="n9card" id="" href="./exams.html" style="--c:#0f766e;">
+    <span class="n9crow"><span class="n9cic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6a1 1 0 0 1 1 1v2H8V3a1 1 0 0 1 1-1z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><b>الامتحانات الجهوية</b></span>
+    <span class="n9cd">مواضيع حقيقية مع التصحيح، في الوقت المحدد.</span>
+    <span class="n9cbtn">تصفح الامتحانات</span>
+  </a>
+  <a class="n9card" id="" href="./lab.html" style="--c:#7c3aed;">
+    <span class="n9crow"><span class="n9cic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L5.5 18.5A2.5 2.5 0 0 0 7.7 22h8.6a2.5 2.5 0 0 0 2.2-3.5L14 9V3"/></svg></span><b>المختبر الافتراضي</b></span>
+    <span class="n9cd">تجارب تفاعلية في الفيزياء وعلوم الحياة.</span>
+    <span class="n9cbtn">ادخل المختبر</span>
+  </a>
+  <a class="n9card" id="" href="./test.html" style="--c:#4f46e5;">
+    <span class="n9crow"><span class="n9cic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><b>الرائز التشخيصي</b></span>
+    <span class="n9cd">اختبار قصير يبيّن لك الدروس التي تحتاج مراجعة.</span>
+    <span class="n9cbtn">اجتز الرائز</span>
+  </a>
+  <a class="n9card" id="card-lang" href="./learn/" style="--c:#d97706;display:none">
+    <span class="n9crow"><span class="n9cic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><b>تعلّم اللغات</b></span>
+    <span class="n9cd">دروس اللغات المفعّلة في اشتراكك.</span>
+    <span class="n9cbtn">ابدأ التعلم</span>
+  </a>
+  </div>
+  <section class="n9sec" id="sec-sub">
+    <h2>موادي <span class="n9n" id="nSub"></span></h2>
+    <div id="subs" class="grid"></div>
+  </section>
+  <section class="n9sec" id="sec-vid" style="display:none">
+    <h2>مقاطعي المرئية <span class="n9n" id="nVid"></span></h2>
+    <div id="lessons" class="n9rows"></div>
+    <video id="player" controls controlsList="nodownload" style="display:none;width:100%;border-radius:12px;margin:6px 0 10px"></video>
+  </section>
+  <a class="exm" href="exams.html"><span class="e1">الامتحانات الجهوية الموحدة</span><span class="e2">مواضيع حقيقية مع التصحيح، في الوقت المحدد</span></a>
+  <section class="n9sec" id="sec-book" style="display:none">
+    <h2 id="bkTitle" style="display:none">الكتب <span class="n9n" id="nBook"></span></h2>
+    <div id="books"></div>
+  </section>
+  <div id="msg" class="msg" style="display:none"></div>
+  <footer>جميع الحقوق محفوظة © 9raSmart — فضاء التلميذ</footer>
+</main>
 <script>
 (function(){
  var B='https://gcsopaaztaksghkaoqvm.supabase.co', PK='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
@@ -121,4 +278,79 @@ footer{max-width:920px;margin:22px auto 0;padding:0 12px;font-size:12px;color:#9
  }
  boot();
 })();
-</script></body></html>
+</script>
+
+<script>
+(function(){
+ var B='https://gcsopaaztaksghkaoqvm.supabase.co',PK='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
+ function sess(){try{return JSON.parse(localStorage.getItem('pay_session')||'null')}catch(e){return null}}
+ function $(i){return document.getElementById(i)}
+ function num(id,n){var e=$(id);if(!e)return;if(n>0){e.textContent=n;e.style.display='inline-flex'}else{e.textContent='';e.style.display='none'}}
+ function vis(id,on){var e=$(id);if(e)e.style.display=on?'':'none'}
+ function rpc(fn,b){
+   return fetch(B+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json','apikey':PK,'Content-Profile':'pay'},body:JSON.stringify(b)})
+     .then(function(r){return r.json()}).catch(function(){return null});
+ }
+ var LV={cp:'الأولى ابتدائي',ce1:'الثانية ابتدائي',ce2:'الثالثة ابتدائي',ce3:'الرابعة ابتدائي',cm1:'الخامسة ابتدائي',cm2:'السادسة ابتدائي','1ac':'الأولى إعدادي','2ac':'الثانية إعدادي','3ac':'الثالثة إعدادي',tc:'جذع مشترك','1bac':'أولى باك','2bac':'ثانية باك'};
+ function lvl(v){var m=String(v||'').toLowerCase().replace(/^level_/,'');return LV[m]||String(v||'')}
+ function say(t){var m=$('msg');if(m){m.textContent=t;m.style.display='block'}}
+ async function play(id){
+   var s=sess();if(!s||!s.token){vis('sec-sub',false);return;}
+   var r=await fetch(B+'/functions/v1/play',{method:'POST',headers:{'Content-Type':'application/json','apikey':PK},body:JSON.stringify({token:s.token,lesson_id:id})});
+   var d=null;try{d=await r.json()}catch(e){}
+   if(!d||!d.ok){say('تعذر تحميل الفيديو. أعد المحاولة.');return}
+   var v=$('player');v.src=d.url;v.style.display='block';v.scrollIntoView({behavior:'smooth'});
+ }
+ async function boot(){
+   var s=sess();if(!s||!s.token){vis('sec-sub',false);return;}
+   var pg=await rpc('my_pages',{p_token:s.token});
+   if(pg&&pg.ok&&pg.pages){
+     var pages=pg.pages;
+     var books=pages.filter(function(p){return /\.pdf$/i.test(p.name)});
+     var htmls=pages.filter(function(p){return /\.html$/i.test(p.name)});
+     num('nSub',htmls.length);num('chip-sub',htmls.length);
+     num('nBook',books.length);num('chip-book',books.length);
+     vis('card-book',books.length>0);vis('sec-book',books.length>0);
+     var lang=pages.some(function(p){return String(p.key||'')==='languages'});
+     vis('card-lang',lang);
+   }
+   var ml=await rpc('my_lessons',{p_token:s.token});
+   if(ml&&ml.ok&&ml.lessons){
+     var L=ml.lessons.filter(function(l){return String(l.subject||'').toLowerCase()!=='access'});
+     num('nVid',L.length);num('chip-vid',L.length);
+     vis('card-vid',L.length>0);vis('sec-vid',L.length>0);
+     var box=$('lessons');
+     if(box&&L.length){
+       box.innerHTML='';
+       L.forEach(function(l){
+         var d=document.createElement('div');d.className='n9row';
+         d.innerHTML='<span class="pi">\u25b6</span><span class="tx"><b></b><small></small></span><button type="button" class="wp">\u0645\u0634\u0627\u0647\u062f\u0629</button>';
+         d.querySelector('b').textContent=l.title||'';
+         d.querySelector('small').textContent=lvl(l.level)+' \u00b7 '+(l.subject||'');
+         d.querySelector('button').onclick=function(){play(l.id)};
+         box.appendChild(d);
+       });
+     }
+   }
+ }
+ boot();
+})();
+</script>
+
+
+<script>
+(function(){
+  var q=document.getElementById('n9q');
+  if(q)q.addEventListener('input',function(){
+    var v=q.value.trim();
+    document.querySelectorAll('.n9card').forEach(function(c){
+      c.style.display=(!v||c.textContent.indexOf(v)>-1)?'':'none';
+    });
+  });
+  var b=document.getElementById('n9bell'), n=document.getElementById('n9note');
+  if(b)b.addEventListener('click',function(e){e.stopPropagation();if(n)n.classList.toggle('on')});
+  document.addEventListener('click',function(){if(n)n.classList.remove('on')});
+})();
+</script>
+
+</body></html>
