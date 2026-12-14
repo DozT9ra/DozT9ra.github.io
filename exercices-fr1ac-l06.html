@@ -172,26 +172,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Je (parler) au futur :","parlerai","parle","parlais","parlerais",0,"Infinitif + -ai.",0],
-["Ils (être) au futur :","seront","seraient","sont","étaient",0,"seront.",0],
-["J'(avoir) au futur :","aurais","aurai","ai","avais",1,"j'aurai.",0],
-["« Je te visiterai demain » est au :","passé composé","conditionnel","présent","futur simple",3,"Action à venir.",0],
+["Ils (être) au futur :","seraient","seront","sont","étaient",1,"seront.",0],
+["J'(avoir) au futur :","aurais","avais","ai","aurai",3,"j'aurai.",0],
+["« Je te visiterai demain » est au :","futur simple","conditionnel","présent","passé composé",0,"Action à venir.",0],
 ["Nous (finir) au futur :","finirions","finissions","finirons","finissons",2,"Infinitif + -ons.",0]];
 const B2F=[["Les terminaisons du futur simple sont :","rai, ras, ra seulement","e, es, e, ons, ez, ent","ai, as, a, ons, ez, ont","ais, ais, ait, ions, iez, aient",2,"Ce sont les terminaisons du futur.",1],
-["Le futur de « aller » à la 1re personne est :","j'allerai","je vais","j'irai","j'irais",2,"Forme irrégulière.",1],
+["Le futur de « aller » à la 1re personne est :","j'allerai","j'irai","je vais","j'irais",1,"Forme irrégulière.",1],
 ["Le futur simple sert à exprimer :","une action passée","une promesse ou une prévision","un ordre","une hypothèse irréelle",1,"Deux emplois courants.",1],
-["« Demain, il fera beau » exprime :","un ordre","un souvenir","une prévision","une hypothèse",2,"Prévision météo.",1],
-["Elle (venir) au futur :","venait","viendra","viendrait","vient",1,"Forme irrégulière : viendra.",2],
-["Quel futur est mal formé ?","nous allerons","nous parlerons","je serai","tu auras",0,"aller fait « nous irons » : « allerons » est faux.",2]];
-const B1A=[["أنا (parler) في المستقبل:","parlerais","parlerai","parlais","parle",1,"مصدر + ai.",0],
+["« Demain, il fera beau » exprime :","une prévision","un souvenir","un ordre","une hypothèse",0,"Prévision météo.",1],
+["Elle (venir) au futur :","viendra","venait","viendrait","vient",0,"Forme irrégulière : viendra.",2],
+["Quel futur est mal formé ?","tu auras","nous parlerons","je serai","nous allerons",3,"aller fait « nous irons » : « allerons » est faux.",2]];
+const B1A=[["أنا (parler) في المستقبل:","parlerai","parlerais","parlais","parle",0,"مصدر + ai.",0],
 ["هم (être) في المستقبل:","sont","seront","étaient","seraient",1,"seront.",0],
-["أنا (avoir) في المستقبل:","aurais","ai","aurai","avais",2,"j'aurai.",0],
-["«سأزورك غدا» في:","الماضي المركب","الشرطي","المستقبل البسيط","المضارع",2,"حدث لاحق.",0],
-["نحن (finir) في المستقبل:","finissons","finirions","finissions","finirons",3,"مصدر + ons.",0]];
-const B2A=[["نهايات المستقبل البسيط:","ais, ais, ait, ions, iez, aient","ai, as, a, ons, ez, ont","e, es, e, ons, ez, ent","rai, ras, ra فقط",1,"نهايات المستقبل.",1],
-["مستقبل «aller» مع أنا:","j'irai","je vais","j'allerai","j'irais",0,"صيغة شاذة.",1],
-["المستقبل البسيط يعبر عن:","أمر","فرض غير واقعي","حدث ماض","وعد أو توقع",3,"استعمالان شائعان.",1],
-["«غدا سيكون الجو جميلا» يعبر عن:","فرض","أمر","توقع","ذكرى",2,"توقع جوي.",1],
-["هي (venir) في المستقبل:","venait","vient","viendra","viendrait",2,"صيغة شاذة: viendra.",2],
+["أنا (avoir) في المستقبل:","aurais","ai","avais","aurai",3,"j'aurai.",0],
+["«سأزورك غدا» في:","المستقبل البسيط","الشرطي","الماضي المركب","المضارع",0,"حدث لاحق.",0],
+["نحن (finir) في المستقبل:","finissons","finirions","finirons","finissions",2,"مصدر + ons.",0]];
+const B2A=[["نهايات المستقبل البسيط:","ais, ais, ait, ions, iez, aient","e, es, e, ons, ez, ent","ai, as, a, ons, ez, ont","rai, ras, ra فقط",2,"نهايات المستقبل.",1],
+["مستقبل «aller» مع أنا:","je vais","j'irai","j'allerai","j'irais",1,"صيغة شاذة.",1],
+["المستقبل البسيط يعبر عن:","أمر","وعد أو توقع","حدث ماض","فرض غير واقعي",1,"استعمالان شائعان.",1],
+["«غدا سيكون الجو جميلا» يعبر عن:","توقع","أمر","فرض","ذكرى",0,"توقع جوي.",1],
+["هي (venir) في المستقبل:","viendra","vient","venait","viendrait",0,"صيغة شاذة: viendra.",2],
 ["أي مستقبل خاطئ التصريف؟","tu auras","je serai","nous parlerons","nous allerons",3,"aller: nous irons، إذن allerons خطأ.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};

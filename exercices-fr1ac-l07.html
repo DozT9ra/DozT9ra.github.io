@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["« Les élèves (écrire) » :","écrivent","écrit","écrivez","écris",0,"Sujet au pluriel : -ent.",0],
+const B1F=[["« Les élèves (écrire) » :","écrivez","écrit","écrivent","écris",2,"Sujet au pluriel : -ent.",0],
 ["Quel pronom est la 2e personne du pluriel ?","vous","ils","nous","tu",0,"vous = 2e personne du pluriel.",0],
 ["« Elle (aller) » :","vont","va","vais","allez",1,"3e personne du singulier.",0],
-["« Nous (être) » :","êtes","suis","sont","sommes",3,"nous sommes.",0],
-["Le verbe s'accorde avec le sujet en :","rien","temps seulement","nombre et personne","genre seulement",2,"Deux critères.",0]];
-const B2F=[["« Le chien des voisins (aboyer) » :","aboyez","aboyons","aboie","aboient",2,"Le sujet est « le chien », au singulier.",1],
+["« Nous (être) » :","sommes","suis","sont","êtes",0,"nous sommes.",0],
+["Le verbe s'accorde avec le sujet en :","rien","temps seulement","genre seulement","nombre et personne",3,"Deux critères.",0]];
+const B2F=[["« Le chien des voisins (aboyer) » :","aboyez","aboyons","aboient","aboie",3,"Le sujet est « le chien », au singulier.",1],
 ["Les pronoms de la 3e personne du pluriel sont :","il, elle","je, tu","ils, elles","nous, vous",2,"Deux formes.",1],
-["« Toi et moi (partir) » :","partez","partons","partent","pars",1,"Toi et moi = nous.",1],
-["« Arrivent les filles » : le verbe s'accorde avec :","arrivent","personne","les filles","le locuteur",2,"Sujet inversé.",1],
+["« Toi et moi (partir) » :","partons","partez","partent","pars",0,"Toi et moi = nous.",1],
+["« Arrivent les filles » : le verbe s'accorde avec :","arrivent","les filles","personne","le locuteur",1,"Sujet inversé.",1],
 ["« Le groupe d'élèves (chanter) » :","chantons","chante","chantez","chantent",1,"Le noyau du sujet est « le groupe ».",2],
 ["Quelle phrase est correcte ?","Les enfants jouent dans la cour","Les enfants joue dans la cour","Les enfant jouent dans la cour","Les enfants jouons dans la cour",0,"Accord et pluriel du nom.",2]];
-const B1A=[["«Les élèves (écrire)»:","écris","écrivent","écrivez","écrit",1,"فاعل جمع: ent.",0],
-["أي ضمير للمخاطب الجمع؟","nous","vous","tu","ils",1,"vous = أنتم.",0],
-["«Elle (aller)»:","vont","vais","va","allez",2,"غائب مفرد.",0],
-["«Nous (être)»:","êtes","suis","sommes","sont",2,"nous sommes.",0],
+const B1A=[["«Les élèves (écrire)»:","écris","écrivez","écrivent","écrit",2,"فاعل جمع: ent.",0],
+["أي ضمير للمخاطب الجمع؟","vous","nous","tu","ils",0,"vous = أنتم.",0],
+["«Elle (aller)»:","vont","va","vais","allez",1,"غائب مفرد.",0],
+["«Nous (être)»:","sommes","suis","êtes","sont",0,"nous sommes.",0],
 ["الفعل يطابق الفاعل في:","الجنس فقط","لا شيء","الزمن فقط","العدد والشخص",3,"معياران.",0]];
-const B2A=[["«Le chien des voisins (aboyer)»:","aboient","aboie","aboyons","aboyez",1,"الفاعل «le chien» مفرد.",1],
-["ضمائر الغائب الجمع:","ils, elles","je, tu","il, elle","nous, vous",0,"صيغتان.",1],
-["«Toi et moi (partir)»:","partent","pars","partez","partons",3,"Toi et moi = nous.",1],
-["«Arrivent les filles»: الفعل يطابق:","المتكلم","arrivent","les filles","لا أحد",2,"فاعل مؤخر.",1],
-["«Le groupe d'élèves (chanter)»:","chantons","chantent","chante","chantez",2,"نواة الفاعل «le groupe».",2],
-["أي جملة صحيحة؟","Les enfants jouons dans la cour","Les enfant jouent dans la cour","Les enfants joue dans la cour","Les enfants jouent dans la cour",3,"مطابقة وجمع سليم.",2]];
+const B2A=[["«Le chien des voisins (aboyer)»:","aboient","aboyez","aboyons","aboie",3,"الفاعل «le chien» مفرد.",1],
+["ضمائر الغائب الجمع:","il, elle","je, tu","ils, elles","nous, vous",2,"صيغتان.",1],
+["«Toi et moi (partir)»:","partons","pars","partez","partent",0,"Toi et moi = nous.",1],
+["«Arrivent les filles»: الفعل يطابق:","المتكلم","les filles","arrivent","لا أحد",1,"فاعل مؤخر.",1],
+["«Le groupe d'élèves (chanter)»:","chantons","chante","chantent","chantez",1,"نواة الفاعل «le groupe».",2],
+["أي جملة صحيحة؟","Les enfants jouent dans la cour","Les enfant jouent dans la cour","Les enfants joue dans la cour","Les enfants jouons dans la cour",0,"مطابقة وجمع سليم.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

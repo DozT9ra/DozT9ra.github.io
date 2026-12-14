@@ -171,26 +171,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Combien d'étapes contient le schéma narratif d'un conte ?","6","5","4","3",1,"Situation initiale, élément perturbateur, péripéties, résolution, situation finale.",0],
-["« Il était une fois » est :","une description","une formule d'ouverture","une morale","un élément perturbateur",1,"C'est la formule qui ouvre le conte.",0],
-["L'étape où un événement change la vie du héros s'appelle :","la situation finale","le canevas","l'élément perturbateur","l'auxiliaire",2,"Il rompt l'équilibre du début.",0],
+const B1F=[["Combien d'étapes contient le schéma narratif d'un conte ?","5","6","4","3",0,"Situation initiale, élément perturbateur, péripéties, résolution, situation finale.",0],
+["« Il était une fois » est :","une description","une morale","une formule d'ouverture","un élément perturbateur",2,"C'est la formule qui ouvre le conte.",0],
+["L'étape où un événement change la vie du héros s'appelle :","la situation finale","le canevas","l'auxiliaire","l'élément perturbateur",3,"Il rompt l'équilibre du début.",0],
 ["Quel temps emploie-t-on pour le décor et les habitudes ?","le futur","l'imparfait","le passé simple","le présent",1,"L'imparfait décrit ; le passé simple raconte les actions.",0],
-["Dans un conte, la fée qui aide le héros est :","le héros","un opposant","l'objet de la quête","un auxiliaire",3,"Elle aide le héros à réussir.",1]];
+["Dans un conte, la fée qui aide le héros est :","un auxiliaire","un opposant","l'objet de la quête","le héros",0,"Elle aide le héros à réussir.",1]];
 const B2F=[["Le canevas d'un conte contient :","les cinq étapes en quelques phrases","seulement la morale","la biographie de l'auteur","le texte complet avec dialogues",0,"C'est le squelette du récit, pas le récit.",1],
-["Quelle suite est dans le bon ordre ?","situation finale, péripéties, situation initiale, résolution, élément perturbateur","situation initiale, élément perturbateur, péripéties, résolution, situation finale","élément perturbateur, situation initiale, situation finale, péripéties, résolution","péripéties, situation initiale, résolution, élément perturbateur, situation finale",1,"C'est l'ordre du schéma narratif.",1],
+["Quelle suite est dans le bon ordre ?","situation initiale, élément perturbateur, péripéties, résolution, situation finale","situation finale, péripéties, situation initiale, résolution, élément perturbateur","élément perturbateur, situation initiale, situation finale, péripéties, résolution","péripéties, situation initiale, résolution, élément perturbateur, situation finale",0,"C'est l'ordre du schéma narratif.",1],
 ["« Un pêcheur pauvre vit seul avec sa fille » correspond à :","la résolution","les péripéties","la situation finale","la situation initiale",3,"On présente le cadre, avant le trouble.",1],
 ["Une morale, dans un conte, sert à :","présenter les personnages","décrire un lieu","donner une leçon","compter les étapes",2,"La morale exprime ce que l'histoire apprend.",2],
-["Quelle phrase appartient au passé simple ?","Le génie sortit du coffre.","Le génie sortait du coffre chaque nuit.","Le génie sortira du coffre.","Le génie sort du coffre.",0,"Action unique et achevée : passé simple.",2],
-["Le canevas doit rester court parce que :","il remplace le conte","il contient la morale seulement","il est lu par le héros","il sert de plan avant la rédaction",3,"On écrit une ou deux phrases par étape.",2]];
+["Quelle phrase appartient au passé simple ?","Le génie sortait du coffre chaque nuit.","Le génie sortit du coffre.","Le génie sortira du coffre.","Le génie sort du coffre.",1,"Action unique et achevée : passé simple.",2],
+["Le canevas doit rester court parce que :","il remplace le conte","il sert de plan avant la rédaction","il est lu par le héros","il contient la morale seulement",1,"On écrit une ou deux phrases par étape.",2]];
 const B1A=[["كم مرحلة في المخطط السردي للحكاية؟","5","3","6","4",0,"الوضعية الأولية، العنصر الناقل، الأحداث المتغيّرة، الحلّ، الوضعية النهائية.",0],
-["«Il était une fois» هي:","وصف","صيغة افتتاح","عنصر ناقل","عبرة",1,"هي الصيغة التي تُفتح بها الحكاية.",0],
-["المرحلة التي يغيّر فيها حدثٌ حياة البطل تسمى:","المخطط","الوضعية النهائية","العنصر الناقل","المساعد",2,"يُخلّ بتوازن البداية.",0],
+["«Il était une fois» هي:","وصف","عنصر ناقل","صيغة افتتاح","عبرة",2,"هي الصيغة التي تُفتح بها الحكاية.",0],
+["المرحلة التي يغيّر فيها حدثٌ حياة البطل تسمى:","المخطط","الوضعية النهائية","المساعد","العنصر الناقل",3,"يُخلّ بتوازن البداية.",0],
 ["أي زمن نستعمل للوصف والعادات؟","الماضي البسيط","الماضي الناقص","المستقبل","المضارع",1,"الماضي الناقص يصف، والماضي البسيط يحكي الأحداث.",0],
-["الجنّية التي تساعد البطل هي:","معارض","موضوع البحث","البطل","مساعد",3,"تساعد البطل على النجاح.",1]];
+["الجنّية التي تساعد البطل هي:","مساعد","موضوع البحث","البطل","معارض",0,"تساعد البطل على النجاح.",1]];
 const B2A=[["مخطط الحكاية يحتوي:","المراحل الخمس في بضع جمل","العبرة فقط","سيرة المؤلف","النص الكامل مع الحوار",0,"هو هيكل الحكي لا الحكي نفسه.",1],
-["أي ترتيب صحيح؟","الوضعية النهائية، الأحداث، الوضعية الأولية، الحلّ، العنصر الناقل","العنصر الناقل، الوضعية الأولية، الوضعية النهائية، الأحداث، الحلّ","الأحداث، الوضعية الأولية، الحلّ، العنصر الناقل، الوضعية النهائية","الوضعية الأولية، العنصر الناقل، الأحداث المتغيّرة، الحلّ، الوضعية النهائية",3,"هذا هو ترتيب المخطط السردي.",1],
-["«صيّاد فقير يعيش وحده مع ابنته» يوافق:","الوضعية الأولية","الحلّ","الأحداث المتغيّرة","الوضعية النهائية",0,"تقديم الإطار قبل الاضطراب.",1],
-["العبرة في الحكاية تهدف إلى:","عدّ المراحل","تقديم الشخصيات","وصف مكان","تقديم درس",3,"العبرة تعبّر عمّا تعلّمناه.",2],
+["أي ترتيب صحيح؟","الوضعية الأولية، العنصر الناقل، الأحداث المتغيّرة، الحلّ، الوضعية النهائية","العنصر الناقل، الوضعية الأولية، الوضعية النهائية، الأحداث، الحلّ","الأحداث، الوضعية الأولية، الحلّ، العنصر الناقل، الوضعية النهائية","الوضعية النهائية، الأحداث، الوضعية الأولية، الحلّ، العنصر الناقل",0,"هذا هو ترتيب المخطط السردي.",1],
+["«صيّاد فقير يعيش وحده مع ابنته» يوافق:","الوضعية النهائية","الحلّ","الأحداث المتغيّرة","الوضعية الأولية",3,"تقديم الإطار قبل الاضطراب.",1],
+["العبرة في الحكاية تهدف إلى:","عدّ المراحل","تقديم الشخصيات","تقديم درس","وصف مكان",2,"العبرة تعبّر عمّا تعلّمناه.",2],
 ["أي جملة في الماضي البسيط؟","Le génie sortait du coffre chaque nuit.","Le génie sortit du coffre.","Le génie sort du coffre.","Le génie sortira du coffre.",1,"حدث واحد منتهٍ: الماضي البسيط.",2],
 ["يبقى المخطط قصيرًا لأنه:","يقرأه البطل","خطة قبل الكتابة","يعوّض الحكاية","يحتوي العبرة فقط",1,"نكتب جملة أو جملتين في كل مرحلة.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];

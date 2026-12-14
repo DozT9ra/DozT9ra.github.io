@@ -172,27 +172,27 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["J'(manger) au passé composé :","ai mangé","suis mangé","a mangé","est mangé",0,"manger se conjugue avec avoir.",0],
-["Elle (partir) au passé composé :","est partie","est parti","a partie","a parti",0,"partir avec être, accord au féminin.",0],
-["L'auxiliaire de « ils sont arrivés » est :","faire","être","avoir","aller",1,"arriver se conjugue avec être.",0],
-["Avec avoir, le participe passé s'accorde :","toujours avec le sujet","jamais","toujours avec l'objet","avec le COD placé avant",3,"Règle de l'accord avec avoir.",0],
-["Quel verbe se conjugue avec être ?","chanter","finir","venir","manger",2,"venir est un verbe de mouvement.",0]];
-const B2F=[["Le passé composé se forme avec :","participe seul","infinitif + terminaison","auxiliaire au présent + participe passé","auxiliaire à l'imparfait + participe",2,"Deux éléments : auxiliaire et participe.",1],
-["Participe passé de « faire » :","fairé","fais","fait","faisu",2,"Forme irrégulière : fait.",1],
-["« Nous avons fini » : l'auxiliaire est :","être","avoir","aller","avoir été",1,"finir avec avoir.",1],
-["« Les livres que j'ai lus » : l'accord se fait avec :","j'","ai","les livres","aucun",2,"Le COD est placé avant.",1],
-["« Elles sont allées » : pourquoi -es ?","sans raison","accord avec le sujet féminin pluriel","parce qu'il y a avoir","parce que le verbe est irrégulier",1,"Avec être, accord avec le sujet.",2],
+["Elle (partir) au passé composé :","a partie","est parti","est partie","a parti",2,"partir avec être, accord au féminin.",0],
+["L'auxiliaire de « ils sont arrivés » est :","être","faire","avoir","aller",0,"arriver se conjugue avec être.",0],
+["Avec avoir, le participe passé s'accorde :","toujours avec le sujet","avec le COD placé avant","toujours avec l'objet","jamais",1,"Règle de l'accord avec avoir.",0],
+["Quel verbe se conjugue avec être ?","chanter","finir","manger","venir",3,"venir est un verbe de mouvement.",0]];
+const B2F=[["Le passé composé se forme avec :","auxiliaire au présent + participe passé","infinitif + terminaison","participe seul","auxiliaire à l'imparfait + participe",0,"Deux éléments : auxiliaire et participe.",1],
+["Participe passé de « faire » :","fairé","fait","fais","faisu",1,"Forme irrégulière : fait.",1],
+["« Nous avons fini » : l'auxiliaire est :","être","avoir été","aller","avoir",3,"finir avec avoir.",1],
+["« Les livres que j'ai lus » : l'accord se fait avec :","j'","les livres","ai","aucun",1,"Le COD est placé avant.",1],
+["« Elles sont allées » : pourquoi -es ?","sans raison","parce qu'il y a avoir","accord avec le sujet féminin pluriel","parce que le verbe est irrégulier",2,"Avec être, accord avec le sujet.",2],
 ["Quelle phrase est fausse ?","Elle a partie","Elle est partie","Ils sont partis","Nous avons mangé",0,"a partie est incorrect.",2]];
-const B1A=[["أنا (manger) في الماضي المركب:","est mangé","ai mangé","a mangé","suis mangé",1,"manger مع avoir.",0],
-["هي (partir) في الماضي المركب:","a partie","est partie","a parti","est parti",1,"partir مع être ومطابقة المؤنث.",0],
-["الفعل المساعد في «ils sont arrivés»:","faire","avoir","être","aller",2,"arriver مع être.",0],
-["مع avoir، اسم المفعول يطابق:","الفاعل دائما","لا شيء","المفعول به المباشر المتقدم","المفعول دائما",2,"قاعدة avoir.",0],
+const B1A=[["أنا (manger) في الماضي المركب:","ai mangé","est mangé","a mangé","suis mangé",0,"manger مع avoir.",0],
+["هي (partir) في الماضي المركب:","a partie","a parti","est partie","est parti",2,"partir مع être ومطابقة المؤنث.",0],
+["الفعل المساعد في «ils sont arrivés»:","être","avoir","faire","aller",0,"arriver مع être.",0],
+["مع avoir، اسم المفعول يطابق:","الفاعل دائما","المفعول به المباشر المتقدم","لا شيء","المفعول دائما",1,"قاعدة avoir.",0],
 ["أي فعل يأخذ être؟","manger","chanter","finir","venir",3,"فعل حركة.",0]];
-const B2A=[["يتكون الماضي المركب من:","مساعد في الماضي الناقص + اسم المفعول","مساعد في المضارع + اسم المفعول","مصدر + نهاية","اسم المفعول فقط",1,"عنصران.",1],
-["اسم المفعول من «faire»:","fait","fais","fairé","faisu",0,"صيغة شاذة.",1],
+const B2A=[["يتكون الماضي المركب من:","مساعد في المضارع + اسم المفعول","مساعد في الماضي الناقص + اسم المفعول","مصدر + نهاية","اسم المفعول فقط",0,"عنصران.",1],
+["اسم المفعول من «faire»:","fais","fait","fairé","faisu",1,"صيغة شاذة.",1],
 ["«Nous avons fini»: المساعد هو:","aller","avoir été","être","avoir",3,"finir مع avoir.",1],
-["«Les livres que j'ai lus»: المطابقة مع:","لا شيء","j'","les livres","ai",2,"المفعول متقدم.",1],
+["«Les livres que j'ai lus»: المطابقة مع:","لا شيء","les livres","j'","ai",1,"المفعول متقدم.",1],
 ["«Elles sont allées»: سبب es:","بلا سبب","الفعل شاذ","مطابقة الفاعل مؤنث جمع","وجود avoir",2,"مع être نطابق الفاعل.",2],
-["أي جملة خاطئة؟","Nous avons mangé","Ils sont partis","Elle est partie","Elle a partie",3,"a partie خطأ.",2]];
+["أي جملة خاطئة؟","Elle a partie","Ils sont partis","Elle est partie","Nous avons mangé",0,"a partie خطأ.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

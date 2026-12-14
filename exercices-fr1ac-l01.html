@@ -172,27 +172,27 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Une phrase commence par :","une majuscule","une minuscule","un chiffre","un espace",0,"La phrase commence toujours par une majuscule.",0],
-["« Où vas-tu ? » est une phrase :","interrogative","impérative","déclarative","exclamative",0,"Elle pose une question et se termine par un point d'interrogation.",0],
+["« Où vas-tu ? » est une phrase :","exclamative","impérative","déclarative","interrogative",3,"Elle pose une question et se termine par un point d'interrogation.",0],
 ["« Ferme la porte. » est une phrase :","exclamative","impérative","interrogative","déclarative",1,"Elle exprime un ordre.",0],
-["« Quel beau jour ! » est une phrase :","déclarative","impérative","interrogative","exclamative",3,"Elle exprime un sentiment et finit par un point d'exclamation.",0],
-["Une phrase déclarative se termine par :","une virgule","des points de suspension","un point","un point d'interrogation",2,"Elle affirme ou nie, et se ferme par un point.",0]];
-const B2F=[["Une phrase simple contient :","aucun verbe","trois verbes conjugués","un seul verbe conjugué","deux verbes conjugués",2,"Simple veut dire un seul verbe conjugué.",1],
-["« Il pleut, je prends mon parapluie. » contient :","un verbe conjugué","trois verbes conjugués","deux verbes conjugués","aucun verbe",2,"pleut et prends : deux verbes.",1],
+["« Quel beau jour ! » est une phrase :","déclarative","impérative","exclamative","interrogative",2,"Elle exprime un sentiment et finit par un point d'exclamation.",0],
+["Une phrase déclarative se termine par :","un point","des points de suspension","une virgule","un point d'interrogation",0,"Elle affirme ou nie, et se ferme par un point.",0]];
+const B2F=[["Une phrase simple contient :","un seul verbe conjugué","trois verbes conjugués","aucun verbe","deux verbes conjugués",0,"Simple veut dire un seul verbe conjugué.",1],
+["« Il pleut, je prends mon parapluie. » contient :","deux verbes conjugués","trois verbes conjugués","un verbe conjugué","aucun verbe",0,"pleut et prends : deux verbes.",1],
 ["La virgule sert à :","terminer la phrase","séparer des éléments","poser une question","remplacer le point",1,"Elle sépare les parties d'une énumération ou d'une proposition.",1],
 ["Les deux-points annoncent :","la fin du texte","une question","une explication ou un dialogue","une négation",2,"Ils introduisent une explication, une liste ou des paroles.",1],
-["« Viens ici ! » est une phrase :","nominale","impérative exclamative","interrogative","déclarative",1,"Ordre + sentiment : les deux marques sont là.",2],
-["Quelle suite est correcte ?","majuscule au début, point à la fin","point au début, majuscule à la fin","virgule au début, point à la fin","minuscule au début, virgule à la fin",0,"C'est la règle de base de la phrase.",2]];
-const B1A=[["الجملة تبدأ بـ:","فراغ","حرف كبير","رقم","حرف صغير",1,"الجملة تبدأ دائما بحرف كبير.",0],
-["«إلى أين تذهب؟» جملة:","خبرية","استفهامية","تعجبية","أمرية",1,"تطرح سؤالا وتنتهي بعلامة استفهام.",0],
-["«أغلق الباب.» جملة:","تعجبية","استفهامية","أمرية","خبرية",2,"تعبر عن أمر.",0],
+["« Viens ici ! » est une phrase :","nominale","déclarative","interrogative","impérative exclamative",3,"Ordre + sentiment : les deux marques sont là.",2],
+["Quelle suite est correcte ?","point au début, majuscule à la fin","majuscule au début, point à la fin","virgule au début, point à la fin","minuscule au début, virgule à la fin",1,"C'est la règle de base de la phrase.",2]];
+const B1A=[["الجملة تبدأ بـ:","حرف كبير","فراغ","رقم","حرف صغير",0,"الجملة تبدأ دائما بحرف كبير.",0],
+["«إلى أين تذهب؟» جملة:","خبرية","أمرية","تعجبية","استفهامية",3,"تطرح سؤالا وتنتهي بعلامة استفهام.",0],
+["«أغلق الباب.» جملة:","تعجبية","أمرية","استفهامية","خبرية",1,"تعبر عن أمر.",0],
 ["«يا لجمال اليوم!» جملة:","خبرية","أمرية","تعجبية","استفهامية",2,"تعبر عن انفعال وتنتهي بعلامة تعجب.",0],
-["الجملة الخبرية تنتهي بـ:","علامة استفهام","فاصلة","نقط الحذف","نقطة",3,"تخبر أو تنفي وتنتهي بنقطة.",0]];
-const B2A=[["الجملة البسيطة تحتوي على:","فعلين مصرحين","فعل مصرح واحد","ثلاثة أفعال","بدون فعل",1,"البسيطة = فعل مصرح واحد.",1],
+["الجملة الخبرية تنتهي بـ:","نقطة","فاصلة","نقط الحذف","علامة استفهام",0,"تخبر أو تنفي وتنتهي بنقطة.",0]];
+const B2A=[["الجملة البسيطة تحتوي على:","فعل مصرح واحد","فعلين مصرحين","ثلاثة أفعال","بدون فعل",0,"البسيطة = فعل مصرح واحد.",1],
 ["«تمطر، آخذ مظلتي» تحتوي على:","فعلين مصرحين","ثلاثة أفعال","فعل واحد","بدون فعل",0,"تمطر وآخذ: فعلان.",1],
-["الفاصلة تفيد:","طرح سؤال","تعويض النقطة","إنهاء الجملة","فصل العناصر",3,"تفصل عناصر التعداد أو الجمل.",1],
+["الفاصلة تفيد:","طرح سؤال","فصل العناصر","إنهاء الجملة","تعويض النقطة",1,"تفصل عناصر التعداد أو الجمل.",1],
 ["النقطتان تعلنان:","نفيا","نهاية النص","شرحا أو حوارا","سؤالا",2,"تعلنان شرحا أو لائحة أو كلاما منقولا.",1],
-["«تعال هنا!» جملة:","اسمية","خبرية","أمرية تعجبية","استفهامية",2,"أمر وانفعال معا.",2],
-["أي ترتيب صحيح؟","حرف صغير في البداية وفاصلة في النهاية","فاصلة في البداية ونقطة في النهاية","نقطة في البداية وحرف كبير في النهاية","حرف كبير في البداية ونقطة في النهاية",3,"قاعدة الجملة الأساسية.",2]];
+["«تعال هنا!» جملة:","اسمية","خبرية","استفهامية","أمرية تعجبية",3,"أمر وانفعال معا.",2],
+["أي ترتيب صحيح؟","حرف صغير في البداية وفاصلة في النهاية","حرف كبير في البداية ونقطة في النهاية","نقطة في البداية وحرف كبير في النهاية","فاصلة في البداية ونقطة في النهاية",1,"قاعدة الجملة الأساسية.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

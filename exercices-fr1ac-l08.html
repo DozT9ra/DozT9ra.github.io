@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["« Il ___ un vélo. »","a","à","as","ah",0,"Verbe avoir.",0],
-["« Il va ___ l'école. »","à","as","a","ha",0,"Préposition.",0],
-["« Paul ___ gentil. »","ait","est","et","es",1,"Verbe être.",0],
+const B1F=[["« Il ___ un vélo. »","as","à","a","ah",2,"Verbe avoir.",0],
+["« Il va ___ l'école. »","as","à","a","ha",1,"Préposition.",0],
+["« Paul ___ gentil. »","est","ait","et","es",0,"Verbe être.",0],
 ["« Ils ___ un chien. »","on","sont","son","ont",3,"avoir avec ils.",0],
-["« ___ livre est neuf. »","Ont","On","Son","Sont",2,"Déterminant possessif.",0]];
-const B2F=[["« Ali ___ Sami jouent. »","ai","es","et","est",2,"Conjonction.",1],
-["« ___ part demain. »","Ont","Sont","On","Son",2,"Pronom indéfini.",1],
-["« Elles ___ prêtes. »","son","sont","ont","on",1,"Être avec elles.",1],
-["Pour choisir entre a et à, on peut :","remplacer par « était »","compter les lettres","remplacer par « avait »","changer le temps",2,"Si « avait » convient, c'est a.",1],
-["« Il pense ___ toi. »","ah","à","as","a",1,"Préposition.",2],
-["« ___ frère et ___ sœur sont là. »","Son / sa","Sont / son","On / ont","Ont / son",0,"Deux déterminants possessifs.",2]];
-const B1A=[["«Il ___ un vélo.»","ah","a","as","à",1,"فعل avoir.",0],
+["« ___ livre est neuf. »","Son","On","Ont","Sont",0,"Déterminant possessif.",0]];
+const B2F=[["« Ali ___ Sami jouent. »","ai","et","es","est",1,"Conjonction.",1],
+["« ___ part demain. »","Ont","Sont","Son","On",3,"Pronom indéfini.",1],
+["« Elles ___ prêtes. »","son","ont","sont","on",2,"Être avec elles.",1],
+["Pour choisir entre a et à, on peut :","remplacer par « avait »","compter les lettres","remplacer par « était »","changer le temps",0,"Si « avait » convient, c'est a.",1],
+["« Il pense ___ toi. »","à","ah","as","a",0,"Préposition.",2],
+["« ___ frère et ___ sœur sont là. »","Sont / son","Son / sa","On / ont","Ont / son",1,"Deux déterminants possessifs.",2]];
+const B1A=[["«Il ___ un vélo.»","ah","as","a","à",2,"فعل avoir.",0],
 ["«Il va ___ l'école.»","a","à","ha","as",1,"حرف جر.",0],
-["«Paul ___ gentil.»","ait","et","est","es",2,"فعل être.",0],
-["«Ils ___ un chien.»","on","sont","ont","son",2,"avoir مع ils.",0],
-["«___ livre est neuf.»","Sont","Ont","On","Son",3,"محدد ملكي.",0]];
+["«Paul ___ gentil.»","est","et","ait","es",0,"فعل être.",0],
+["«Ils ___ un chien.»","on","sont","son","ont",3,"avoir مع ils.",0],
+["«___ livre est neuf.»","Son","Ont","On","Sont",0,"محدد ملكي.",0]];
 const B2A=[["«Ali ___ Sami jouent.»","est","et","es","ai",1,"رابط.",1],
-["«___ part demain.»","On","Sont","Ont","Son",0,"ضمير غير معين.",1],
-["«Elles ___ prêtes.»","ont","on","son","sont",3,"être مع elles.",1],
-["للتمييز بين a و à نستعمل:","تغيير الزمن","التعويض بـ «était»","التعويض بـ «avait»","عد الحروف",2,"إذا صح «avait» فالصواب a.",1],
-["«Il pense ___ toi.»","ah","a","à","as",2,"حرف جر.",2],
-["«___ frère et ___ sœur sont là.»","Ont / son","On / ont","Sont / son","Son / sa",3,"محددان ملكيان.",2]];
+["«___ part demain.»","Son","Sont","Ont","On",3,"ضمير غير معين.",1],
+["«Elles ___ prêtes.»","ont","on","sont","son",2,"être مع elles.",1],
+["للتمييز بين a و à نستعمل:","التعويض بـ «avait»","التعويض بـ «était»","تغيير الزمن","عد الحروف",0,"إذا صح «avait» فالصواب a.",1],
+["«Il pense ___ toi.»","à","a","ah","as",0,"حرف جر.",2],
+["«___ frère et ___ sœur sont là.»","Ont / son","Son / sa","Sont / son","On / ont",1,"محددان ملكيان.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

@@ -171,26 +171,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Un récit court raconte :","trois histoires","une seule histoire","une morale seule","un dialogue seul",1,"On coupe ce qui n'avance pas.",0],
-["Combien d'étapes dans le récit ?","sept","quatre","deux","cinq",3,"De la situation initiale à la situation finale.",0],
-["Le décor s'écrit :","au futur","à l'imparfait","au passé simple","à l'impératif",1,"L'imparfait installe le décor.",0],
+const B1F=[["Un récit court raconte :","trois histoires","un dialogue seul","une morale seule","une seule histoire",3,"On coupe ce qui n'avance pas.",0],
+["Combien d'étapes dans le récit ?","cinq","quatre","deux","sept",0,"De la situation initiale à la situation finale.",0],
+["Le décor s'écrit :","au futur","au passé simple","à l'imparfait","à l'impératif",2,"L'imparfait installe le décor.",0],
 ["Les actions s'écrivent :","à l'imparfait","au passé simple","au conditionnel","au présent",1,"Il fait avancer le récit.",0],
-["Une phrase doit contenir :","trois histoires","une action principale","cinq verbes","une morale",1,"On découpe les phrases longues.",0]];
-const B2F=[["Quelle phrase est la plus claire ?","Il ouvrit la porte et vit que la pièce était vide et qu'un bruit venait du grenier et il monta.","Il ouvrit la porte, la pièce étant vide, un bruit venant du grenier, il monta donc.","Il ouvrit la porte. La pièce était vide.","Ouvrant la porte, la pièce vide, un bruit, il monta.",2,"Deux phrases courtes valent mieux qu'une longue.",1],
-["La morale s'écrit :","au passé simple","à l'imparfait","au futur antérieur","au présent",3,"Vérité générale.",1],
-["Pour éviter « il, il, il », on emploie :","un dialogue","un adverbe","un nom ou un groupe nominal","une morale",2,"Le jeune homme, le berger.",1],
-["Quelle étape manque si le conte s'arrête après les épreuves ?","les péripéties","le dénouement et la situation finale","l'élément perturbateur","la situation initiale",1,"Le récit doit se fermer.",2],
+["Une phrase doit contenir :","une action principale","trois histoires","cinq verbes","une morale",0,"On découpe les phrases longues.",0]];
+const B2F=[["Quelle phrase est la plus claire ?","Il ouvrit la porte. La pièce était vide.","Il ouvrit la porte, la pièce étant vide, un bruit venant du grenier, il monta donc.","Il ouvrit la porte et vit que la pièce était vide et qu'un bruit venait du grenier et il monta.","Ouvrant la porte, la pièce vide, un bruit, il monta.",0,"Deux phrases courtes valent mieux qu'une longue.",1],
+["La morale s'écrit :","au passé simple","au présent","au futur antérieur","à l'imparfait",1,"Vérité générale.",1],
+["Pour éviter « il, il, il », on emploie :","un dialogue","un nom ou un groupe nominal","un adverbe","une morale",1,"Le jeune homme, le berger.",1],
+["Quelle étape manque si le conte s'arrête après les épreuves ?","les péripéties","la situation initiale","l'élément perturbateur","le dénouement et la situation finale",3,"Le récit doit se fermer.",2],
 ["Un récit de quinze lignes contient environ :","dix péripéties","un seul dialogue et rien d'autre","deux ou trois péripéties","aucune péripétie",2,"Trop d'épreuves allongent inutilement.",2]];
-const B1A=[["الحكاية القصيرة تحكي:","ثلاث حكايات","حكاية واحدة","عبرة فقط","حوارًا فقط",1,"نحذف ما لا يُقدّم الحدث.",0],
-["كم مرحلة في الحكاية؟","أربع","سبع","اثنتان","خمس",3,"من الوضعية الأولية إلى النهائية.",0],
-["يُكتب الوصف:","بصيغة الأمر","بالماضي الناقص","بالمستقبل","بالماضي البسيط",1,"الماضي الناقص يُقرّر الوصف.",0],
-["تُكتب الأحداث:","بالشرط","بالمضارع","بالماضي البسيط","بالماضي الناقص",2,"يدفع الحكاية إلى الأمام.",0],
-["تحتوي الجملة على:","خمسة أفعال","عبرة","حدث رئيسي واحد","ثلاث حكايات",2,"نفصل الجمل الطويلة.",0]];
-const B2A=[["أي جملة أوضح؟","Ouvrant la porte, la pièce vide, un bruit, il monta.","Il ouvrit la porte et vit que la pièce était vide et qu'un bruit venait du grenier et il monta.","Il ouvrit la porte, la pièce étant vide, un bruit venant du grenier, il monta donc.","Il ouvrit la porte. La pièce était vide.",3,"جملتان قصيرتان أفضل من جملة طويلة.",1],
-["تُكتب العبرة:","بالماضي البسيط","بالماضي الناقص","بالمستقبل التام","بالمضارع",3,"حقيقة عامة.",1],
+const B1A=[["الحكاية القصيرة تحكي:","ثلاث حكايات","حوارًا فقط","عبرة فقط","حكاية واحدة",3,"نحذف ما لا يُقدّم الحدث.",0],
+["كم مرحلة في الحكاية؟","خمس","سبع","اثنتان","أربع",0,"من الوضعية الأولية إلى النهائية.",0],
+["يُكتب الوصف:","بصيغة الأمر","بالمستقبل","بالماضي الناقص","بالماضي البسيط",2,"الماضي الناقص يُقرّر الوصف.",0],
+["تُكتب الأحداث:","بالشرط","بالماضي البسيط","بالمضارع","بالماضي الناقص",1,"يدفع الحكاية إلى الأمام.",0],
+["تحتوي الجملة على:","حدث رئيسي واحد","عبرة","خمسة أفعال","ثلاث حكايات",0,"نفصل الجمل الطويلة.",0]];
+const B2A=[["أي جملة أوضح؟","Il ouvrit la porte. La pièce était vide.","Il ouvrit la porte et vit que la pièce était vide et qu'un bruit venait du grenier et il monta.","Il ouvrit la porte, la pièce étant vide, un bruit venant du grenier, il monta donc.","Ouvrant la porte, la pièce vide, un bruit, il monta.",0,"جملتان قصيرتان أفضل من جملة طويلة.",1],
+["تُكتب العبرة:","بالماضي البسيط","بالمضارع","بالمستقبل التام","بالماضي الناقص",1,"حقيقة عامة.",1],
 ["لتجنّب تكرار «il» نستعمل:","عبرة","اسمًا أو مجموعة اسمية","حالًا","حوارًا",1,"le jeune homme, le berger.",1],
-["أي مرحلة تنقص إذا توقفت الحكاية بعد الأحداث؟","الحل والوضعية النهائية","العنصر الناقل","الوضعية الأولية","الأحداث",0,"يجب أن تُغلق الحكاية.",2],
-["حكاية من خمسة عشر سطرًا تحتوي نحو:","حوارًا واحدًا فقط","لا حدث","عشرة أحداث","حدثين أو ثلاثة",3,"كثرة الاختبارات تُطيل بلا فائدة.",2]];
+["أي مرحلة تنقص إذا توقفت الحكاية بعد الأحداث؟","الأحداث","العنصر الناقل","الوضعية الأولية","الحل والوضعية النهائية",3,"يجب أن تُغلق الحكاية.",2],
+["حكاية من خمسة عشر سطرًا تحتوي نحو:","حوارًا واحدًا فقط","لا حدث","حدثين أو ثلاثة","عشرة أحداث",2,"كثرة الاختبارات تُطيل بلا فائدة.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

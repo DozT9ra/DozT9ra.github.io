@@ -173,24 +173,24 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Dans un conte, l'animal est :","une fiche de zoologie","une morale","un décor","un personnage",3,"Adjuvant ou opposant.",0],
 ["« Bondir » est un verbe :","de mouvement","de perception","de parole","d'état",0,"Il décrit la démarche.",0],
-["« Le pelage » désigne :","son nid","son cri","le poil de l'animal","sa patte",2,"Le pelage couvre le corps.",0],
-["« Rugir » est le cri :","du lion","du cheval","du chien","de l'oiseau",0,"Le lion rugit.",0],
+["« Le pelage » désigne :","son nid","le poil de l'animal","son cri","sa patte",1,"Le pelage couvre le corps.",0],
+["« Rugir » est le cri :","du chien","du cheval","du lion","de l'oiseau",2,"Le lion rugit.",0],
 ["Combien d'axes suffisent ?","trois","aucun","dix","un",0,"Apparence, mouvement, intention.",0]];
-const B2F=[["Quelle phrase donne une intention à l'animal ?","Le loup est un mammifère.","Le loup flaira la piste et s'arrêta net.","Le loup mesure un mètre.","Le loup vit en meute.",1,"Il cherche, il hésite.",1],
-["Quelle phrase est une fiche d'encyclopédie ?","Le renard s'approcha sans bruit.","Le renard est un mammifère carnivore de la famille des canidés.","Le renard s'assit et attendit.","Le renard le regarda de ses yeux jaunes.",1,"Rien n'entre dans l'histoire.",1],
+const B2F=[["Quelle phrase donne une intention à l'animal ?","Le loup flaira la piste et s'arrêta net.","Le loup est un mammifère.","Le loup mesure un mètre.","Le loup vit en meute.",0,"Il cherche, il hésite.",1],
+["Quelle phrase est une fiche d'encyclopédie ?","Le renard s'approcha sans bruit.","Le renard le regarda de ses yeux jaunes.","Le renard s'assit et attendit.","Le renard est un mammifère carnivore de la famille des canidés.",3,"Rien n'entre dans l'histoire.",1],
 ["« Soudain, une ombre bondit » est une entrée :","par le regard du héros","par une apparition","par une morale","par la parole",1,"L'animal surgit.",1],
-["« Tel un serpent » est :","un adverbe","une morale","un dialogue","une comparaison",3,"Tel + nom.",2],
-["Un animal décoratif est un animal qui :","parle au héros","traverse le récit sans rien changer","menace le héros","aide le héros",1,"Il ne sert à rien : on le coupe.",2]];
-const B1A=[["في الحكاية، الحيوان:","بطاقة علم حيوان","شخصية","ديكور","عبرة",1,"مساعد أو معارض.",0],
-["«bondir» فعل:","حال","كلام","حركة","إدراك",2,"يصف المشية.",0],
-["«le pelage» يعني:","فرو الحيوان","صوته","قائمته","عشّه",0,"الفرو يغطّي الجسد.",0],
-["«rugir» صوت:","الكلب","الأسد","الحصان","الطائر",1,"الأسد يزأر.",0],
-["كم محورًا يكفي؟","لا شيء","عشرة","واحد","ثلاثة",3,"الهيئة والحركة والنيّة.",0]];
-const B2A=[["أي جملة تُعطي الحيوان نيّة؟","Le loup mesure un mètre.","Le loup flaira la piste et s'arrêta net.","Le loup est un mammifère.","Le loup vit en meute.",1,"يبحث ويتردّد.",1],
-["أي جملة بطاقة موسوعة؟","Le renard le regarda de ses yeux jaunes.","Le renard s'assit et attendit.","Le renard est un mammifère carnivore de la famille des canidés.","Le renard s'approcha sans bruit.",2,"لا شيء يدخل الحكاية.",1],
-["«Soudain, une ombre bondit» مدخل:","بالظهور","بالكلام","بالعبرة","بنظرة البطل",0,"الحيوان يظهر.",1],
-["«Tel un serpent» هي:","عبرة","حوار","تشبيه","حال",2,"tel + اسم.",2],
-["الحيوان الزخرفي هو الذي:","يهدد البطل","يخاطب البطل","يساعد البطل","يعبر الحكاية دون تغيير شيء",3,"لا يخدم شيئًا: نحذفه.",2]];
+["« Tel un serpent » est :","un adverbe","une comparaison","un dialogue","une morale",1,"Tel + nom.",2],
+["Un animal décoratif est un animal qui :","parle au héros","menace le héros","traverse le récit sans rien changer","aide le héros",2,"Il ne sert à rien : on le coupe.",2]];
+const B1A=[["في الحكاية، الحيوان:","بطاقة علم حيوان","عبرة","ديكور","شخصية",3,"مساعد أو معارض.",0],
+["«bondir» فعل:","حركة","كلام","حال","إدراك",0,"يصف المشية.",0],
+["«le pelage» يعني:","صوته","فرو الحيوان","قائمته","عشّه",1,"الفرو يغطّي الجسد.",0],
+["«rugir» صوت:","الكلب","الحصان","الأسد","الطائر",2,"الأسد يزأر.",0],
+["كم محورًا يكفي؟","ثلاثة","عشرة","واحد","لا شيء",0,"الهيئة والحركة والنيّة.",0]];
+const B2A=[["أي جملة تُعطي الحيوان نيّة؟","Le loup flaira la piste et s'arrêta net.","Le loup mesure un mètre.","Le loup est un mammifère.","Le loup vit en meute.",0,"يبحث ويتردّد.",1],
+["أي جملة بطاقة موسوعة؟","Le renard le regarda de ses yeux jaunes.","Le renard s'assit et attendit.","Le renard s'approcha sans bruit.","Le renard est un mammifère carnivore de la famille des canidés.",3,"لا شيء يدخل الحكاية.",1],
+["«Soudain, une ombre bondit» مدخل:","بالكلام","بالظهور","بالعبرة","بنظرة البطل",1,"الحيوان يظهر.",1],
+["«Tel un serpent» هي:","عبرة","تشبيه","حوار","حال",1,"tel + اسم.",2],
+["الحيوان الزخرفي هو الذي:","يهدد البطل","يخاطب البطل","يعبر الحكاية دون تغيير شيء","يساعد البطل",2,"لا يخدم شيئًا: نحذفه.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

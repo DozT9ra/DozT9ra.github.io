@@ -172,27 +172,27 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Nous (chanter) au présent :","chantons","chantez","chantent","chantes",0,"Avec nous : -ons.",0],
-["Ils (être) au présent :","sont","êtes","sommes","est",0,"La forme est irrégulière : ils sont.",0],
-["J'(avoir) au présent :","avons","ai","as","a",1,"j'ai, sans -s.",0],
-["« Le soleil se lève à l'est » est au :","passé composé","impératif","futur","présent",3,"Vérité générale au présent.",0],
-["Tu (chanter) au présent :","chantons","chantez","chantes","chante",2,"Avec tu : -es.",0]];
-const B2F=[["Elle (être) au présent :","sont","sommes","est","es",2,"Troisième personne du singulier.",1],
-["Vous (avoir) au présent :","avons","as","avez","ont",2,"Avec vous : avez.",1],
-["Les verbes en -er ont pour terminaison à la 3e personne du pluriel :","-ont","-ent","-ant","-e",1,"Ils chantent : -ent, qui ne s'entend pas.",1],
-["« Je mange une pomme » exprime :","une action passée","une action future","une action au moment où on parle","un ordre",2,"C'est le présent d'énonciation.",1],
-["« Chaque matin, je bois du lait » exprime :","un passé lointain","une habitude","un futur","un ordre",1,"Présent d'habitude.",2],
-["Quelle forme est fausse ?","je chantez","je chante","nous chantons","ils chantent",0,"Avec je : chante.",2]];
-const B1A=[["نحن (chanter) في المضارع:","chantes","chantons","chantent","chantez",1,"مع نحن: ons.",0],
-["هم (être) في المضارع:","sommes","sont","est","êtes",1,"صيغة شاذة: ils sont.",0],
-["أنا (avoir) في المضارع:","avons","as","ai","a",2,"j'ai بلا s.",0],
-["«تشرق الشمس من الشرق» زمنها:","الماضي المركب","الأمر","المضارع","المستقبل",2,"حقيقة عامة في المضارع.",0],
-["أنت (chanter) في المضارع:","chante","chantons","chantez","chantes",3,"مع tu: es.",0]];
+["Ils (être) au présent :","sommes","êtes","sont","est",2,"La forme est irrégulière : ils sont.",0],
+["J'(avoir) au présent :","avons","a","as","ai",3,"j'ai, sans -s.",0],
+["« Le soleil se lève à l'est » est au :","passé composé","présent","futur","impératif",1,"Vérité générale au présent.",0],
+["Tu (chanter) au présent :","chantes","chantez","chantons","chante",0,"Avec tu : -es.",0]];
+const B2F=[["Elle (être) au présent :","sont","est","sommes","es",1,"Troisième personne du singulier.",1],
+["Vous (avoir) au présent :","avez","as","avons","ont",0,"Avec vous : avez.",1],
+["Les verbes en -er ont pour terminaison à la 3e personne du pluriel :","-ont","-e","-ant","-ent",3,"Ils chantent : -ent, qui ne s'entend pas.",1],
+["« Je mange une pomme » exprime :","une action au moment où on parle","une action future","une action passée","un ordre",0,"C'est le présent d'énonciation.",1],
+["« Chaque matin, je bois du lait » exprime :","un passé lointain","un futur","une habitude","un ordre",2,"Présent d'habitude.",2],
+["Quelle forme est fausse ?","je chante","je chantez","nous chantons","ils chantent",1,"Avec je : chante.",2]];
+const B1A=[["نحن (chanter) في المضارع:","chantons","chantes","chantent","chantez",0,"مع نحن: ons.",0],
+["هم (être) في المضارع:","sommes","est","sont","êtes",2,"صيغة شاذة: ils sont.",0],
+["أنا (avoir) في المضارع:","avons","as","a","ai",3,"j'ai بلا s.",0],
+["«تشرق الشمس من الشرق» زمنها:","الماضي المركب","المضارع","الأمر","المستقبل",1,"حقيقة عامة في المضارع.",0],
+["أنت (chanter) في المضارع:","chantes","chantons","chantez","chante",0,"مع tu: es.",0]];
 const B2A=[["هي (être) في المضارع:","es","est","sommes","sont",1,"غائب مفرد.",1],
 ["أنتم (avoir) في المضارع:","avez","as","avons","ont",0,"مع vous: avez.",1],
 ["نهاية أفعال المجموعة الأولى مع الغائب الجمع:","ant","e","ont","ent",3,"ils chantent: ent لا تُسمع.",1],
-["«آكل تفاحة» يعبر عن:","أمر","حدث ماض","حدث في لحظة الكلام","حدث مستقبلي",2,"مضارع الإنجاز.",1],
+["«آكل تفاحة» يعبر عن:","حدث في لحظة الكلام","حدث ماض","أمر","حدث مستقبلي",0,"مضارع الإنجاز.",1],
 ["«كل صباح أشرب الحليب» يعبر عن:","ماض بعيد","أمر","عادة","مستقبل",2,"مضارع العادة.",2],
-["أي صيغة خاطئة؟","ils chantent","nous chantons","je chante","je chantez",3,"مع je: chante.",2]];
+["أي صيغة خاطئة؟","ils chantent","je chantez","je chante","nous chantons",1,"مع je: chante.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

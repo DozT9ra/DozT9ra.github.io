@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Dans « la petite fille », le noyau du groupe nominal est :","fille","la","petite","aucun",0,"Le nom est le noyau ; le déterminant et l'adjectif l'accompagnent.",0],
-["« mon » est un déterminant :","possessif","démonstratif","défini","numéral",0,"Il indique la possession.",0],
-["« ces » est un déterminant :","partitif","démonstratif","possessif","indéfini",1,"Il montre, il désigne.",0],
-["Accorde : des robes (vert)","vert","verts","verte","vertes",3,"Féminin pluriel : -es.",0],
-["L'adjectif qualificatif exprime :","un temps","un lieu","une qualité du nom","une action",2,"Il précise le nom.",0]];
-const B2F=[["Le déterminant précède :","la préposition","l'adverbe","le nom","le verbe",2,"Le déterminant introduit le nom.",1],
-["« le, la, les » sont des déterminants :","indéfinis","démonstratifs","définis","possessifs",2,"Ils définissent le nom.",1],
-["Dans « un grand jardin », l'adjectif est :","jardin","grand","un","aucun",1,"grand qualifie jardin.",1],
-["Le pluriel de « un cheval » est :","des chevals","des cheval","des chevaux","les cheval",2,"Pluriel irrégulier en -aux.",1],
-["L'adjectif s'accorde en :","temps","genre et nombre","genre seulement","nombre seulement",1,"Il suit le nom en genre et en nombre.",2],
+const B1F=[["Dans « la petite fille », le noyau du groupe nominal est :","petite","la","fille","aucun",2,"Le nom est le noyau ; le déterminant et l'adjectif l'accompagnent.",0],
+["« mon » est un déterminant :","numéral","démonstratif","défini","possessif",3,"Il indique la possession.",0],
+["« ces » est un déterminant :","démonstratif","partitif","possessif","indéfini",0,"Il montre, il désigne.",0],
+["Accorde : des robes (vert)","vert","vertes","verte","verts",1,"Féminin pluriel : -es.",0],
+["L'adjectif qualificatif exprime :","une qualité du nom","un lieu","un temps","une action",0,"Il précise le nom.",0]];
+const B2F=[["Le déterminant précède :","la préposition","le nom","l'adverbe","le verbe",1,"Le déterminant introduit le nom.",1],
+["« le, la, les » sont des déterminants :","indéfinis","démonstratifs","possessifs","définis",3,"Ils définissent le nom.",1],
+["Dans « un grand jardin », l'adjectif est :","grand","jardin","un","aucun",0,"grand qualifie jardin.",1],
+["Le pluriel de « un cheval » est :","des chevals","des chevaux","des cheval","les cheval",1,"Pluriel irrégulier en -aux.",1],
+["L'adjectif s'accorde en :","temps","genre seulement","genre et nombre","nombre seulement",2,"Il suit le nom en genre et en nombre.",2],
 ["Dans « des fleurs bleues », « bleues » est :","un adjectif accordé","un nom","un déterminant","un verbe",0,"Accord au féminin pluriel.",2]];
-const B1A=[["في «الفتاة الصغيرة»، نواة المركب الاسمي:","لا شيء","الفتاة","الصغيرة","ال",1,"الاسم هو النواة، والمحدد والنعت يتبعانه.",0],
-["«ـي» في «كتابي» محدد:","تعريفية","ملكية","عددية","إشارية",1,"يدل على الملكية.",0],
-["«هذه» محدد:","جزئي","ملكي","إشاري","تنكيري",2,"يدل على الإشارة.",0],
-["طابق: أزهار (أحمر)","أحمر","حُمر","حمراء","حمراءَ",2,"مؤنث جمع.",0],
-["النعت يضيف:","حدثا","زمانا","مكانا","صفة للاسم",3,"يحدد الاسم.",0]];
+const B1A=[["في «الفتاة الصغيرة»، نواة المركب الاسمي:","لا شيء","الصغيرة","الفتاة","ال",2,"الاسم هو النواة، والمحدد والنعت يتبعانه.",0],
+["«ـي» في «كتابي» محدد:","تعريفية","إشارية","عددية","ملكية",3,"يدل على الملكية.",0],
+["«هذه» محدد:","إشاري","ملكي","جزئي","تنكيري",0,"يدل على الإشارة.",0],
+["طابق: أزهار (أحمر)","أحمر","حمراء","حُمر","حمراءَ",1,"مؤنث جمع.",0],
+["النعت يضيف:","صفة للاسم","زمانا","مكانا","حدثا",0,"يحدد الاسم.",0]];
 const B2A=[["المحدد يسبق:","الفعل","الاسم","الظرف","حرف الجر",1,"المحدد يقدم الاسم.",1],
-["«le, la, les» محددات:","تعريفية","إشارية","تنكيرية","ملكية",0,"تعرف الاسم.",1],
-["في «حديقة كبيرة»، النعت هو:","في","لا شيء","حديقة","كبيرة",3,"كبيرة تصف الحديقة.",1],
-["جمع «حصان» في الفرنسية:","les cheval","des chevals","des chevaux","des cheval",2,"جمع شاذ.",1],
+["«le, la, les» محددات:","ملكية","إشارية","تنكيرية","تعريفية",3,"تعرف الاسم.",1],
+["في «حديقة كبيرة»، النعت هو:","كبيرة","لا شيء","حديقة","في",0,"كبيرة تصف الحديقة.",1],
+["جمع «حصان» في الفرنسية:","les cheval","des chevaux","des chevals","des cheval",1,"جمع شاذ.",1],
 ["النعت يطابق الاسم في:","الزمن","العدد فقط","الجنس والعدد","الجنس فقط",2,"يتبع الاسم في الجنس والعدد.",2],
-["في «أزهار زرقاء» (des fleurs bleues):","فعل","محدد","اسم","نعت مطابق",3,"مطابقة مؤنث جمع.",2]];
+["في «أزهار زرقاء» (des fleurs bleues):","نعت مطابق","محدد","اسم","فعل",0,"مطابقة مؤنث جمع.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

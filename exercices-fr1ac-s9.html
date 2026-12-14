@@ -172,24 +172,24 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Décrire un lieu sert à :","compter les pièces","donner une adresse","créer une atmosphère","donner la morale",2,"L'atmosphère agit sur le personnage.",0],
-["« Au fond, à droite, au loin » sont :","des verbes","des connecteurs de temps","des repères de lieu","des adjectifs",2,"Ils situent dans l'espace.",0],
-["Combien de sens suffisent ?","aucun","deux","cinq","un seul",1,"Deux sens bien choisis.",0],
-["La description suit :","un ordre (général vers détail)","l'alphabet","la morale","la rime",0,"Le lecteur doit se repérer.",0],
+["« Au fond, à droite, au loin » sont :","des verbes","des repères de lieu","des connecteurs de temps","des adjectifs",1,"Ils situent dans l'espace.",0],
+["Combien de sens suffisent ?","deux","aucun","cinq","un seul",0,"Deux sens bien choisis.",0],
+["La description suit :","la rime","l'alphabet","la morale","un ordre (général vers détail)",3,"Le lecteur doit se repérer.",0],
 ["« comme une cage » est :","une comparaison","une morale","un adverbe","un dialogue",0,"Comme + nom.",0]];
-const B2F=[["Quelle description est la plus efficace ?","Il poussa la porte. Une odeur de cendre froide le saisit ; au fond, une table cassée.","C'était un bel endroit, très beau, vraiment beau.","Il y avait une table, deux chaises, un lit et une armoire.","La pièce était belle et grande.",0,"Deux sens, un repère, un détail.",1],
-["La description d'un lieu se fait :","à l'impératif","à l'imparfait","au passé simple","au futur",1,"Imparfait de description.",1],
+const B2F=[["Quelle description est la plus efficace ?","La pièce était belle et grande.","C'était un bel endroit, très beau, vraiment beau.","Il y avait une table, deux chaises, un lit et une armoire.","Il poussa la porte. Une odeur de cendre froide le saisit ; au fond, une table cassée.",3,"Deux sens, un repère, un détail.",1],
+["La description d'un lieu se fait :","à l'impératif","au passé simple","à l'imparfait","au futur",2,"Imparfait de description.",1],
 ["« Le plancher craquait » fait appel :","au goût","à l'ouïe","à la vue","au toucher",1,"Un bruit : l'ouïe.",1],
 ["Un lieu décrit sans personnage qui le regarde :","ressemble à une liste","est plus vivant","donne la morale","accélère le récit",0,"Le regard guide la description.",2],
-["Quel ordre suit : « le plafond, les murs, le sol » ?","d'un point à l'autre","du passé au présent","du général au détail","du haut vers le bas",3,"Haut, milieu, bas.",2]];
+["Quel ordre suit : « le plafond, les murs, le sol » ?","du haut vers le bas","du passé au présent","du général au détail","d'un point à l'autre",0,"Haut, milieu, bas.",2]];
 const B1A=[["وصف المكان يخدم:","عدّ الغرف","إعطاء عنوان","صناعة الجوّ","تقديم العبرة",2,"الجوّ يؤثّر في الشخصية.",0],
 ["«au fond, à droite, au loin» هي:","أفعال","علامات مكان","صفات","مؤشّرات زمن",1,"تحدّد الموضع في الفضاء.",0],
-["كم حاسة تكفي؟","خمس","لا شيء","واحدة فقط","اثنتان",3,"حاستان مختارتان بعناية.",0],
-["يتبع الوصف:","الأبجدية","القافية","ترتيبًا (من العام إلى التفصيل)","العبرة",2,"يجب أن يتوجّه القارئ.",0],
+["كم حاسة تكفي؟","اثنتان","لا شيء","واحدة فقط","خمس",0,"حاستان مختارتان بعناية.",0],
+["يتبع الوصف:","الأبجدية","القافية","العبرة","ترتيبًا (من العام إلى التفصيل)",3,"يجب أن يتوجّه القارئ.",0],
 ["«comme une cage» هي:","تشبيه","حوار","عبرة","حال",0,"comme + اسم.",0]];
-const B2A=[["أي وصف أكثر فاعلية؟","La pièce était belle et grande.","Il y avait une table, deux chaises, un lit et une armoire.","Il poussa la porte. Une odeur de cendre froide le saisit ; au fond, une table cassée.","C'était un bel endroit, très beau, vraiment beau.",2,"حاستان وعلامة مكان وتفصيل.",1],
+const B2A=[["أي وصف أكثر فاعلية؟","La pièce était belle et grande.","Il y avait une table, deux chaises, un lit et une armoire.","C'était un bel endroit, très beau, vraiment beau.","Il poussa la porte. Une odeur de cendre froide le saisit ; au fond, une table cassée.",3,"حاستان وعلامة مكان وتفصيل.",1],
 ["يُكتب وصف المكان:","بالمستقبل","بالماضي البسيط","بالماضي الناقص","بصيغة الأمر",2,"الناقص للوصف.",1],
-["«Le plancher craquait» يخاطب:","اللمس","الذوق","السمع","البصر",2,"صوت: السمع.",1],
-["مكان موصوف دون شخص ينظر إليه:","أكثر حياة","يعطي العبرة","يشبه لائحة","يُسرّع الحكاية",2,"النظرة تقود الوصف.",2],
+["«Le plancher craquait» يخاطب:","اللمس","السمع","الذوق","البصر",1,"صوت: السمع.",1],
+["مكان موصوف دون شخص ينظر إليه:","يشبه لائحة","يعطي العبرة","أكثر حياة","يُسرّع الحكاية",0,"النظرة تقود الوصف.",2],
 ["أي ترتيب يتبع: «السقف، الجدران، الأرض»؟","من الأعلى إلى الأسفل","من الماضي إلى المضارع","من العام إلى التفصيل","من نقطة إلى أخرى",0,"أعلى، وسط، أسفل.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};

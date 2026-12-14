@@ -172,25 +172,25 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Dans un récit, le portrait sert à :","éclairer l'action","arrêter l'histoire","donner la morale","compter les personnages",0,"Il prépare la suite.",0],
-["Le portrait se fait :","au futur","à l'imparfait","au passé simple","à l'impératif",1,"L'imparfait décrit.",0],
+["Le portrait se fait :","à l'imparfait","au futur","au passé simple","à l'impératif",0,"L'imparfait décrit.",0],
 ["L'action qui encadre le portrait est :","au conditionnel","au passé simple","au présent","à l'imparfait",1,"Le passé simple fait avancer.",0],
-["Combien de détails garde-t-on ?","deux ou trois","aucun","vingt","dix",0,"Peu de détails, mais justes.",0],
-["« Apercevoir » est un verbe :","de parole","de mouvement","d'état","de perception",3,"Il introduit ce que le personnage voit.",0]];
-const B2F=[["Quel procédé insère ce portrait : « Il s'avança en boitant » ?","par une morale","par une parole","par le regard","par une action",3,"Le personnage agit en se montrant.",1],
-["Quel détail annonce la pauvreté ?","un regard bleu","une voix douce","un manteau déchiré","une grande taille",2,"Le vêtement dit la condition.",1],
-["Quelle phrase est une fiche d'identité à éviter ?","Il boitait bas.","Il avait un manteau déchiré.","Ses yeux fuyaient.","Il s'appelait Ali, avait 40 ans, mesurait 1 m 80 et habitait la rue des Roses.",3,"Nom, âge, taille, adresse : rien ne sert au récit.",1],
-["« Il semblait fatigué » est :","un verbe d'action","un connecteur","un adjectif","un verbe de perception",3,"Sembler introduit une impression.",2],
+["Combien de détails garde-t-on ?","dix","aucun","vingt","deux ou trois",3,"Peu de détails, mais justes.",0],
+["« Apercevoir » est un verbe :","de parole","de mouvement","de perception","d'état",2,"Il introduit ce que le personnage voit.",0]];
+const B2F=[["Quel procédé insère ce portrait : « Il s'avança en boitant » ?","par une morale","par une action","par le regard","par une parole",1,"Le personnage agit en se montrant.",1],
+["Quel détail annonce la pauvreté ?","un manteau déchiré","une voix douce","un regard bleu","une grande taille",0,"Le vêtement dit la condition.",1],
+["Quelle phrase est une fiche d'identité à éviter ?","Il boitait bas.","Il s'appelait Ali, avait 40 ans, mesurait 1 m 80 et habitait la rue des Roses.","Ses yeux fuyaient.","Il avait un manteau déchiré.",1,"Nom, âge, taille, adresse : rien ne sert au récit.",1],
+["« Il semblait fatigué » est :","un verbe d'action","un connecteur","un verbe de perception","un adjectif",2,"Sembler introduit une impression.",2],
 ["Un portrait bien inséré :","s'arrête dès que l'action reprend","remplace le récit","dure deux pages","donne la morale",0,"Il ne casse pas le rythme.",2]];
-const B1A=[["في الحكاية، البورتريه يخدم:","إيقاف الحكاية","إضاءة الحدث","تقديم العبرة","عدّ الشخصيات",1,"يُهيّئ ما سيأتي.",0],
-["يُكتب البورتريه:","بصيغة الأمر","بالماضي البسيط","بالمستقبل","بالماضي الناقص",3,"الماضي الناقص للوصف.",0],
-["الحدث المحيط بالبورتريه:","بالماضي الناقص","بالشرط","بالمضارع","بالماضي البسيط",3,"الماضي البسيط يُدفع الحدث.",0],
-["كم تفصيلًا نحتفظ به؟","اثنان أو ثلاثة","عشرة","لا شيء","عشرون",0,"تفاصيل قليلة لكن دقيقة.",0],
+const B1A=[["في الحكاية، البورتريه يخدم:","إضاءة الحدث","إيقاف الحكاية","تقديم العبرة","عدّ الشخصيات",0,"يُهيّئ ما سيأتي.",0],
+["يُكتب البورتريه:","بالماضي الناقص","بالماضي البسيط","بالمستقبل","بصيغة الأمر",0,"الماضي الناقص للوصف.",0],
+["الحدث المحيط بالبورتريه:","بالماضي الناقص","بالماضي البسيط","بالمضارع","بالشرط",1,"الماضي البسيط يُدفع الحدث.",0],
+["كم تفصيلًا نحتفظ به؟","عشرون","عشرة","لا شيء","اثنان أو ثلاثة",3,"تفاصيل قليلة لكن دقيقة.",0],
 ["«apercevoir» فعل:","كلام","حال","إدراك","حركة",2,"يُقدّم ما يراه الشخص.",0]];
-const B2A=[["أي طريقة تُدرج هذا البورتريه: «Il s'avança en boitant»؟","بفعل","بكلام","بنظرة","بعبرة",0,"الشخص يتصرّف فيُرى.",1],
-["أي تفصيل يُنبئ بالفقر؟","قامة طويلة","معطف ممزّق","نظرة زرقاء","صوت رقيق",1,"اللباس يقول الحال.",1],
+const B2A=[["أي طريقة تُدرج هذا البورتريه: «Il s'avança en boitant»؟","بكلام","بفعل","بنظرة","بعبرة",1,"الشخص يتصرّف فيُرى.",1],
+["أي تفصيل يُنبئ بالفقر؟","معطف ممزّق","قامة طويلة","نظرة زرقاء","صوت رقيق",0,"اللباس يقول الحال.",1],
 ["أي جملة بطاقة تعريف يجب تجنّبها؟","Ses yeux fuyaient.","Il s'appelait Ali, avait 40 ans, mesurait 1 m 80 et habitait la rue des Roses.","Il boitait bas.","Il avait un manteau déchiré.",1,"الاسم والسن والقامة والعنوان: لا يخدم الحكاية.",1],
-["«Il semblait fatigué» هي:","فعل حركة","فعل إدراك","صفة","مؤشّر ربط",1,"sembler يُقدّم انطباعًا.",2],
-["البورتريه المُدرج جيدًا:","يقدّم العبرة","يتوقف بمجرد عودة الحدث","يعوّض السرد","يمتد صفحتين",1,"لا يكسر الإيقاع.",2]];
+["«Il semblait fatigué» هي:","فعل حركة","صفة","فعل إدراك","مؤشّر ربط",2,"sembler يُقدّم انطباعًا.",2],
+["البورتريه المُدرج جيدًا:","يتوقف بمجرد عودة الحدث","يقدّم العبرة","يعوّض السرد","يمتد صفحتين",0,"لا يكسر الإيقاع.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

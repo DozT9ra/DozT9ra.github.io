@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Un portrait valorisant donne du personnage :","une image neutre","aucune image","une image négative","une image positive",3,"Valorisant : qualités et détails avantageux.",0],
-["« Il était » est l'imparfait du verbe :","aller","avoir","faire","être",3,"Être : j'étais, il était.",0],
-["« Ils avaient » est l'imparfait du verbe :","avoir","être","aller","venir",0,"Avoir : j'avais, ils avaient.",0],
-["Un adjectif dévalorisant est :","cruel","patient","loyal","généreux",0,"Cruel donne une image négative.",0],
-["Les vêtements d'un personnage servent à :","compter les personnages","donner la morale","raconter la fin","situer sa condition et son métier",3,"Un manteau déchiré dit la pauvreté.",1]];
-const B2F=[["Quel ordre suit un portrait physique ?","taille, visage, yeux, cheveux, allure","vêtements, morale, âge, frères","allure, cheveux, morale, yeux","yeux, morale, taille, vêtements",0,"On va du général au détail.",1],
+const B1F=[["Un portrait valorisant donne du personnage :","une image positive","aucune image","une image négative","une image neutre",0,"Valorisant : qualités et détails avantageux.",0],
+["« Il était » est l'imparfait du verbe :","aller","être","faire","avoir",1,"Être : j'étais, il était.",0],
+["« Ils avaient » est l'imparfait du verbe :","aller","être","avoir","venir",2,"Avoir : j'avais, ils avaient.",0],
+["Un adjectif dévalorisant est :","généreux","patient","loyal","cruel",3,"Cruel donne une image négative.",0],
+["Les vêtements d'un personnage servent à :","situer sa condition et son métier","donner la morale","raconter la fin","compter les personnages",0,"Un manteau déchiré dit la pauvreté.",1]];
+const B2F=[["Quel ordre suit un portrait physique ?","vêtements, morale, âge, frères","taille, visage, yeux, cheveux, allure","allure, cheveux, morale, yeux","yeux, morale, taille, vêtements",1,"On va du général au détail.",1],
 ["« Nous étions pauvres. » Le verbe est :","être à l'imparfait","être au passé simple","être au présent","avoir à l'imparfait",0,"Nous étions : imparfait de être.",1],
-["Un portrait moral se prouve par :","un dialogue inventé","une liste d'adjectifs","une date exacte","un exemple qui montre le trait",3,"Le détail rend le caractère crédible.",2],
-["Quelle phrase est un portrait dévalorisant ?","Elle avait un sourire lumineux.","Il était généreux et patient.","Il avait un regard dur et ne partageait jamais rien.","Elle avait une robe brodée d'or.",2,"Regard dur et refus de partager : image négative.",2],
-["L'autoportrait, c'est :","la morale du conte","la description d'un lieu","le portrait du roi","le portrait que l'on fait de soi-même",3,"Auto = soi-même.",2],
-["Quelle phrase est incorrecte ?","Il était grand.","Elle était grande.","Il étais grand.","Ils étaient grands.",2,"Avec il : était, sans s.",2]];
-const B1A=[["البورتريه الإيجابي يعطي الشخصية:","صورة محايدة","صورة إيجابية","لا صورة","صورة سلبية",1,"الإيجابي: محاسن وتفاصيل ممدوحة.",0],
+["Un portrait moral se prouve par :","un dialogue inventé","une liste d'adjectifs","un exemple qui montre le trait","une date exacte",2,"Le détail rend le caractère crédible.",2],
+["Quelle phrase est un portrait dévalorisant ?","Elle avait un sourire lumineux.","Il était généreux et patient.","Elle avait une robe brodée d'or.","Il avait un regard dur et ne partageait jamais rien.",3,"Regard dur et refus de partager : image négative.",2],
+["L'autoportrait, c'est :","le portrait que l'on fait de soi-même","la description d'un lieu","le portrait du roi","la morale du conte",0,"Auto = soi-même.",2],
+["Quelle phrase est incorrecte ?","Il était grand.","Il étais grand.","Elle était grande.","Ils étaient grands.",1,"Avec il : était, sans s.",2]];
+const B1A=[["البورتريه الإيجابي يعطي الشخصية:","صورة إيجابية","صورة محايدة","لا صورة","صورة سلبية",0,"الإيجابي: محاسن وتفاصيل ممدوحة.",0],
 ["«Il était» ماضٍ ناقص للفعل:","aller","être","avoir","faire",1,"être: j'étais, il était.",0],
 ["«Ils avaient» ماضٍ ناقص للفعل:","aller","venir","avoir","être",2,"avoir: j'avais, ils avaient.",0],
-["الصفة السلبية هي:","généreux","cruel","loyal","patient",1,"cruel تعطي صورة سلبية.",0],
-["لباس الشخصية يخدم:","تقديم العبرة","تحديد وضعها ومهنتها","عدّ الشخصيات","حكاية النهاية",1,"معطف ممزّق يدل على الفقر.",1]];
+["الصفة السلبية هي:","généreux","patient","loyal","cruel",3,"cruel تعطي صورة سلبية.",0],
+["لباس الشخصية يخدم:","تحديد وضعها ومهنتها","تقديم العبرة","عدّ الشخصيات","حكاية النهاية",0,"معطف ممزّق يدل على الفقر.",1]];
 const B2A=[["أي ترتيب يتبع البورتريه الجسدي؟","الهيئة، الشعر، العبرة، العينان","القامة، الوجه، العينان، الشعر، الهيئة","العينان، العبرة، القامة، اللباس","اللباس، العبرة، السن، الإخوة",1,"من العام إلى التفصيل.",1],
-["«Nous étions pauvres.» الفعل:","avoir في الماضي الناقص","être في الماضي الناقص","être في الماضي البسيط","être في المضارع",1,"Nous étions: ماضٍ ناقص من être.",1],
-["البورتريه الأخلاقي يُبرهن بـ:","تاريخ دقيق","مثال يُظهر الخصلة","حوار مخترع","لائحة صفات",1,"التفصيل يجعل الخلق مقنعًا.",2],
-["أي جملة بورتريه سلبي؟","Elle avait un sourire lumineux.","Il avait un regard dur et ne partageait jamais rien.","Elle avait une robe brodée d'or.","Il était généreux et patient.",1,"نظرة قاسية ورفض المشاركة: صورة سلبية.",2],
-["البورتريه الذاتي هو:","بورتريه الملك","عبرة الحكاية","بورتريه الإنسان لنفسه","وصف مكان",2,"Auto تعني «ذات».",2],
-["أي جملة غير صحيحة؟","Il était grand.","Elle était grande.","Il étais grand.","Ils étaient grands.",2,"مع il: était دون s.",2]];
+["«Nous étions pauvres.» الفعل:","être في الماضي الناقص","avoir في الماضي الناقص","être في الماضي البسيط","être في المضارع",0,"Nous étions: ماضٍ ناقص من être.",1],
+["البورتريه الأخلاقي يُبرهن بـ:","تاريخ دقيق","حوار مخترع","مثال يُظهر الخصلة","لائحة صفات",2,"التفصيل يجعل الخلق مقنعًا.",2],
+["أي جملة بورتريه سلبي؟","Elle avait un sourire lumineux.","Il était généreux et patient.","Elle avait une robe brodée d'or.","Il avait un regard dur et ne partageait jamais rien.",3,"نظرة قاسية ورفض المشاركة: صورة سلبية.",2],
+["البورتريه الذاتي هو:","بورتريه الإنسان لنفسه","عبرة الحكاية","بورتريه الملك","وصف مكان",0,"Auto تعني «ذات».",2],
+["أي جملة غير صحيحة؟","Il était grand.","Il étais grand.","Elle était grande.","Ils étaient grands.",1,"مع il: était دون s.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}
