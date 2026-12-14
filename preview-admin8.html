@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لوحة الإدارة | 9raSmart</title>
-<script src="./6-admin-i18n.js?v=12"></script>
+<script src="./6-admin-i18n.js?v=13"></script>
 <link rel="icon" type="image/png" href="./3-owl192.png">
 <link rel="manifest" href="./admin.webmanifest">
 <meta name="theme-color" content="#2563eb">
@@ -145,6 +145,8 @@ html,body{background:var(--bg2)}
 .l{font-size:12px;font-weight:700;color:#5b6b88;display:block;margin:10px 0 5px}
 input,select{width:100%;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;background:#fbfdff;color:#12203a}
 input:focus,select:focus{outline:2px solid rgba(14,124,134,.25);border-color:var(--teal)}
+textarea{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;background:#fbfdff;color:#12203a;resize:vertical;min-height:64px}
+textarea:focus{outline:2px solid rgba(14,124,134,.25);border-color:var(--teal)}
 button{font:inherit;cursor:pointer}
 .full{width:100%;background:linear-gradient(180deg,#1c4f8f,#12386b);color:#fff;border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:800}
 .full:hover{filter:brightness(1.06)}
@@ -239,6 +241,20 @@ button{font:inherit;cursor:pointer}
 .lbtn{margin-top:auto;width:100%;background:linear-gradient(180deg,#1c4f8f,#12386b);color:#fff;border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:800;text-align:center}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .quick button.on{background:#12386b;border-color:#12386b;color:#fff}
+.qcard{border:1px solid var(--line2);border-radius:14px;padding:14px;margin-top:10px;background:#fff}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.qstate{background:#e9f7ee;color:#177245;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800}
+.qstate.off{background:#fdeaea;color:#b91c1c}
+.qtext{font-size:13.5px;font-weight:700;line-height:1.6;margin:4px 0 8px}
+.qch{display:flex;flex-wrap:wrap;gap:6px}
+.qch span{background:#f4f7fb;border:1px solid var(--line2);border-radius:9px;padding:4px 10px;font-size:12px}
+.qch span.ok{background:#e9f7ee;border-color:#bfe3cd;color:#177245;font-weight:800}
+.qexp{font-size:11.5px;color:#6b7c96;margin-top:8px}
+.qacts{display:flex;gap:8px;margin-top:10px}
+.chRow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.chRow input[type=text]{flex:1}
+.chKey{width:34px;text-align:center;font-weight:800;color:#12386b}
+
 .cap{font-size:11.5px;color:#6b7c96;font-weight:800;margin:12px 0 2px}
 
 .view{display:none}
@@ -377,6 +393,19 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
           <b>الإحصائيات</b>
           <span class="ld">أرقام المنصة والتقارير الشاملة</span>
           <span class="lbtn">عرض الإحصائيات</span>
+        </a>
+        <a class="lcard" href="#" onclick="return goQsm()">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <b>QSM</b>
+          <span class="ld">الاختبارات التفاعلية والتقييمات</span>
+          <span class="lchip"><b id="chipQsmN">0</b><span>سؤال</span></span>
+          <span class="lbtn">إدارة QSM</span>
+        </a>
+        <a class="lcard" href="#" onclick="return goAddQ()">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span>
+          <b>إضافة سؤال</b>
+          <span class="ld">إضافة وتصنيف الأسئلة في بنك الأسئلة</span>
+          <span class="lbtn">إضافة سؤال جديد</span>
         </a>
       </div>
       <div class="quick">
@@ -554,6 +583,42 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
       <button class="sm" onclick="changeMyPass()" style="margin-top:6px">تغيير كلمة المرور</button>
     </div>
     </section>
+    <section class="view" id="v-qsm" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>QSM</b></div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">بنك الأسئلة</h2><button class="sm" onclick="goAddQ()">إضافة سؤال</button></div>
+        <p class="sub">الأسئلة المخزّنة في قاعدة البيانات، وهي نفسها التي يقرأها التلميذ في التمارين.</p>
+        <div class="quick" id="qsmLevels"></div>
+        <div id="qsmList"></div>
+      </div>
+    </section>
+    <section class="view" id="v-addq" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>إضافة سؤال</b></div>
+      <div class="card">
+        <h2 id="aqTitle">إضافة سؤال</h2>
+        <p class="sub">يُحفظ السؤال في بنك الأسئلة ويظهر في QSM مباشرة.</p>
+        <label class="l">المستوى</label>
+        <div class="quick" id="aqLevels"></div>
+        <label class="l">المادة</label>
+        <div class="quick" id="aqSubjects"></div>
+        <label class="l">الدرس (اختياري)</label>
+        <input id="aqLesson" placeholder="2ac-math-l01">
+        <label class="l">نص السؤال</label>
+        <textarea id="aqPrompt" rows="3"></textarea>
+        <label class="l">الاختيارات</label>
+        <div id="aqChoices"></div>
+        <button class="sm ghost" onclick="aqAddChoice()">إضافة اختيار</button>
+        <label class="l">الجواب الصحيح</label>
+        <select id="aqAnswer"></select>
+        <label class="l">الشرح (اختياري)</label>
+        <textarea id="aqExp" rows="2"></textarea>
+        <div class="row" style="margin-top:14px;gap:8px">
+          <button id="aqSave" onclick="aqSave()">حفظ السؤال</button>
+          <button class="sm ghost" onclick="aqReset()">مسح الحقول</button>
+        </div>
+        <p class="small" id="aqMsg"></p>
+      </div>
+    </section>
     <section class="view" id="v-stats" style="display:none">
       <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>الإحصائيات</b></div>
       <div class="card" id="stWrap">
@@ -647,6 +712,9 @@ function showView(v){
   if(v==='videos'){ const d=document.querySelector('#v-videos details'); if(d) d.open=true }
   if(v==='pages'){ const d=document.querySelector('#v-pages details'); if(d) d.open=true }
   if(v==='events'){ try{renderEvents()}catch(e){} }
+  if(v==='stats'){ try{renderStats2()}catch(e){} }
+  if(v==='qsm'){ try{renderQsm()}catch(e){} }
+  if(v==='labo'){ try{loadLabo()}catch(e){} }
   window.scrollTo(0,0);
 }
 function go(v){ showView(v); return false }
@@ -878,6 +946,149 @@ function markSeen(){
 }
 function copyCode(){ navigator.clipboard && navigator.clipboard.writeText(lastCode) }
 
+var QLEVELS=[['1ac','1AC'],['2ac','2AC'],['3ac','3AC'],['tc','TC'],['1bac','1BAC'],['2bac','2BAC']];
+var questions=[], qLevel='', aqEditId=null, aqLevel='2ac', aqSubject='math', aqKeys=['a','b'];
+function goQsm(){ showView('qsm'); loadQuestions(); return false }
+function goAddQ(){ showView('addq'); aqInit(); return false }
+function qLevelLabel(v){ var m={}; QLEVELS.forEach(function(x){m[x[0]]=x[1]}); return m[v]||String(v||'').toUpperCase() }
+function qErr(r){
+  var d=r&&r.data||{};
+  return String(d.error||d.code||(r&&r.error&&r.error.message)||'تعذر تنفيذ العملية.');
+}
+async function loadQuestions(){
+  var box=$('qsmList'); if(box) box.innerHTML='<p class="small">جار التحميل...</p>';
+  var args={}; if(qLevel) args.p_level=qLevel;
+  var r=await pay.rpc('admin_list_questions',args);
+  if(!r.data||!r.data.ok){ if(box) box.innerHTML='<p class="small">'+esc(qErr(r))+'</p>'; return }
+  questions=r.data.questions||[];
+  var c=$('chipQsmN'); if(c) c.textContent=questions.length;
+  renderQsm();
+}
+function renderQsm(){
+  var lv=$('qsmLevels');
+  if(lv && !lv.innerHTML){
+    lv.innerHTML='<button class="sm ghost'+(qLevel?'':' on')+'" onclick="setQLevel(\'\')">الكل</button>'+
+      QLEVELS.map(function(x){ return '<button class="sm ghost" id="ql-'+x[0]+'" onclick="setQLevel(\''+x[0]+'\')">'+x[1]+'</button>' }).join('');
+  }
+  if(lv){
+    ['', '1ac','2ac','3ac','tc','1bac','2bac'].forEach(function(k){
+      var b=lv.querySelector(k?('#ql-'+k):'button');
+      if(b && k===qLevel) b.classList.add('on'); else if(b && k==='') b.classList.toggle('on', qLevel==='');
+    });
+  }
+  var box=$('qsmList'); if(!box) return;
+  if(!questions.length){ box.innerHTML='<p class="small">لا توجد أسئلة بعد.</p>'; return }
+  box.innerHTML=questions.map(function(q,i){
+    var ch=(q.choices||[]).map(function(c){
+      var ok=String(c.k).toLowerCase()===String(q.answer).toLowerCase();
+      return '<span class="'+(ok?'ok':'')+'">'+esc(c.k)+') '+esc(c.t)+(ok?' ✓':'')+'</span>';
+    }).join('');
+    return '<div class="qcard">'+
+      '<div class="qhead"><span class="laboLv">'+esc(qLevelLabel(q.level))+'</span>'+
+      (q.subject?'<span class="laboSub">'+esc(SUBJLAB[q.subject]||q.subject)+'</span>':'')+
+      (q.lesson?'<span class="small" dir="ltr">'+esc(q.lesson)+'</span>':'')+
+      '<span class="qstate'+(q.active?'':' off')+'">'+(q.active?'مفعّل':'مخفي')+'</span></div>'+
+      '<div class="qtext">'+esc(q.prompt)+'</div>'+
+      '<div class="qch">'+ch+'</div>'+
+      (q.explanation?'<div class="qexp">'+esc(q.explanation)+'</div>':'')+
+      '<div class="qacts"><button class="sm ghost" onclick="aqEditAt('+i+')">تعديل</button>'+
+      '<button class="sm danger" onclick="qDelAt('+i+')">حذف</button></div></div>';
+  }).join('');
+}
+function setQLevel(l){ qLevel=l||''; loadQuestions() }
+async function qDelAt(i){
+  var q=questions[i]; if(!q) return;
+  if(!(await uiConfirm('هل تريد حذف هذا السؤال نهائيا؟'))) return;
+  var r=await pay.rpc('admin_delete_question',{p_id:q.id});
+  if(!r.data||!r.data.ok){ uiAlert(qErr(r)); return }
+  loadQuestions();
+}
+function aqInit(){
+  aqEditId=null;
+  var t=$('aqTitle'); if(t) t.textContent='إضافة سؤال';
+  var lv=$('aqLevels');
+  if(lv && !lv.innerHTML){
+    lv.innerHTML=QLEVELS.map(function(x){ return '<button class="sm ghost" id="al-'+x[0]+'" onclick="aqSetLevel(\''+x[0]+'\')">'+x[1]+'</button>' }).join('');
+  }
+  var sb=$('aqSubjects');
+  if(sb && !sb.innerHTML){
+    sb.innerHTML=SUBJECTS.map(function(x){ return '<button class="sm ghost" id="as-'+x[0]+'" onclick="aqSetSubject(\''+x[0]+'\')">'+x[1]+'</button>' }).join('');
+  }
+  aqPaint();
+  if(!$('aqChoices').innerHTML) aqReset();
+}
+function aqPaint(){
+  QLEVELS.forEach(function(x){ var b=$('al-'+x[0]); if(b) b.classList.toggle('on', x[0]===aqLevel) });
+  SUBJECTS.forEach(function(x){ var b=$('as-'+x[0]); if(b) b.classList.toggle('on', x[0]===aqSubject) });
+}
+function aqSetLevel(l){ aqLevel=l; aqPaint() }
+function aqSetSubject(v){ aqSubject=v; aqPaint() }
+function aqReset(){
+  aqEditId=null;
+  var t=$('aqTitle'); if(t) t.textContent='إضافة سؤال';
+  if($('aqLesson')) $('aqLesson').value='';
+  if($('aqPrompt')) $('aqPrompt').value='';
+  if($('aqExp')) $('aqExp').value='';
+  if($('aqMsg')) $('aqMsg').textContent='';
+  aqKeys=['a','b'];
+  aqRenderChoices(['','']);
+}
+function aqRenderChoices(vals){
+  var box=$('aqChoices'); if(!box) return;
+  box.innerHTML=aqKeys.map(function(k,i){
+    return '<div class="chRow"><span class="chKey">'+k+'</span><input type="text" class="aqCh" data-k="'+k+'" value="'+esc(vals&&vals[i]||'')+'" placeholder="نص الاختيار"></div>';
+  }).join('');
+  var sel=$('aqAnswer');
+  if(sel) sel.innerHTML=aqKeys.map(function(k){ return '<option value="'+k+'">'+k+'</option>' }).join('');
+}
+function aqAddChoice(){
+  if(aqKeys.length>=4) return;
+  var cur=[].slice.call(document.querySelectorAll('.aqCh')).map(function(e){return e.value});
+  aqKeys.push(String.fromCharCode(97+aqKeys.length));
+  aqRenderChoices(cur.concat(['']));
+}
+function aqEditAt(i){
+  var q=questions[i]; if(!q) return;
+  aqEditId=q.id; aqLevel=q.level||'2ac'; aqSubject=q.subject||'math';
+  showView('addq'); aqInit();
+  var t=$('aqTitle'); if(t) t.textContent='تعديل سؤال';
+  $('aqLesson').value=q.lesson||'';
+  $('aqPrompt').value=q.prompt||'';
+  $('aqExp').value=q.explanation||'';
+  var ch=q.choices||[];
+  aqKeys=ch.map(function(c){return String(c.k)}); if(aqKeys.length<2) aqKeys=['a','b'];
+  aqRenderChoices(ch.map(function(c){return c.t}));
+  if($('aqAnswer')) $('aqAnswer').value=String(q.answer);
+  aqPaint();
+  if($('aqMsg')) $('aqMsg').textContent='';
+}
+async function aqSave(){
+  var msg=$('aqMsg');
+  var prompt=($('aqPrompt').value||'').trim();
+  var chs=[].slice.call(document.querySelectorAll('.aqCh')).map(function(e){ return {k:e.getAttribute('data-k'), t:(e.value||'').trim()} });
+  var answer=($('aqAnswer').value||'a').toLowerCase();
+  var bad=null;
+  if(prompt.length<3) bad='اكتب نص السؤال.';
+  if(chs.filter(function(c){return c.t}).length<2) bad='اكتب اختيارين على الأقل.';
+  if(chs.some(function(c){return !c.t})) bad='لا تترك اختيارا فارغا.';
+  if(bad){ if(msg){ msg.style.color='#b91c1c'; msg.textContent=bad } return }
+  var payload={ p_level:aqLevel, p_subject:aqSubject, p_lesson:($('aqLesson').value||'').trim(),
+                p_prompt:prompt, p_choices:chs, p_answer:answer,
+                p_explanation:($('aqExp').value||'').trim() };
+  if(msg){ msg.style.color='#1d4ed8'; msg.textContent='جار الحفظ...' }
+  var r;
+  if(aqEditId){ payload.p_id=aqEditId; r=await pay.rpc('admin_update_question',payload) }
+  else { r=await pay.rpc('admin_create_question',payload) }
+  if(!r.data||!r.data.ok){
+    if(msg){ msg.style.color='#b91c1c'; msg.textContent=qErr(r) }
+    return;
+  }
+  if(msg){ msg.style.color='#177245'; msg.textContent = aqEditId ? 'تم تعديل السؤال.' : 'تمت إضافة السؤال.' }
+  aqEditId=null;
+  if($('aqTitle')) $('aqTitle').textContent='إضافة سؤال';
+  loadQuestions();
+  setTimeout(function(){ showView('qsm') }, 700);
+}
 function goLabo(){ showView('labo'); loadLabo(); return false }
 function goStats(){ showView('stats'); renderStats2(); return false }
 var laboData=null, laboLevel='';
@@ -934,7 +1145,34 @@ function stBars(obj,labelFn,limit){
   }).join('') || '<p class="small">لا توجد بيانات.</p>';
 }
 function stPlanName(k){ return k==='copper'?'النحاسية':k==='silver'?'الفضية':k==='gold'?'الذهبية':'بلا باقة' }
-function stLevelName(k){ return String(k||'—').replace(/^level_/,'').toUpperCase() }
+var ST_LV={'cp':['الأولى ابتدائي','1re année primaire'],'ce1':['الثانية ابتدائي','2e année primaire'],'ce2':['الثالثة ابتدائي','3e année primaire'],'ce3':['الرابعة ابتدائي','4e année primaire'],'cm1':['الخامسة ابتدائي','5e année primaire'],'cm2':['السادسة ابتدائي','6e année primaire'],'1ac':['1 إعدادي (1AC)','1re collège (1AC)'],'2ac':['2 إعدادي (2AC)','2e collège (2AC)'],'3ac':['3 إعدادي (3AC)','3e collège (3AC)'],'tc':['جذع مشترك (TC)','Tronc commun (TC)'],'1bac':['أولى باك (1BAC)','1re bac (1BAC)'],'2bac':['ثانية باك (2BAC)','2e bac (2BAC)'],'ens':['نسخة الأستاذ','Version enseignant'],'languages':['اللغات','Langues'],'primary':['الابتدائي','Primaire']};
+var ST_BR={'sciexp':['العلوم التجريبية','Sciences expérimentales'],'scimath':['العلوم الرياضية','Sciences mathématiques'],'st':['العلوم والتكنولوجيات','Sciences et technologies'],'eco':['العلوم الاقتصادية والتدبير','Sciences économiques'],'lettres':['الآداب والعلوم الإنسانية','Lettres et sciences humaines'],'arts':['الفنون التطبيقية','Arts appliqués'],'orig':['التعليم الأصيل','Enseignement originel'],'sma':['العلوم الرياضية (أ)','Sciences maths (A)'],'smb':['العلوم الرياضية (ب)','Sciences maths (B)'],'spc':['العلوم الفيزيائية (PC)','Sciences physiques (PC)'],'svt':['علوم الحياة والأرض (SVT)','SVT'],'agro':['العلوم الزراعية','Sciences agronomiques'],'ste':['العلوم والتكنولوجيات الكهربائية (STE)','STE'],'stm':['العلوم والتكنولوجيات الميكانيكية (STM)','STM'],'gestion':['علوم التدبير المحاسباتي','Gestion comptable'],'humaines':['العلوم الإنسانية','Sciences humaines'],'tcs':['جذع مشترك علمي','Tronc commun scientifique'],'tcsfr':['جذع مشترك علمي، خيار فرنسية','TC scientifique, option française'],'tclsh':['جذع مشترك آداب وعلوم إنسانية','TC lettres'],'tct':['جذع مشترك تكنولوجي','TC technologique']};
+var ST_PERM={'jodadat':['الجذاذات','Fiches pédagogiques'],'languages':['اللغات','Langues'],'decks':['العروض التقديمية','Présentations'],'regional_3ac':['الامتحان الجهوي (3AC)','Examen régional (3AC)'],'access':['الوصول','Accès'],'lesson':['الدروس','Leçons'],'videos':['الفيديوهات','Vidéos'],'pages':['الصفحات','Pages']};
+function stNorm(k){ return String(k==null?'':k).toLowerCase().replace(/^(level_|regional_)/,'').trim() }
+function stLevelLabel(k){
+  var t=stNorm(k); if(!t) return FRL?'Autres':'أخرى';
+  var parts=t.split('.'); var base=ST_LV[parts[0]]; var br=parts[1]?ST_BR[parts[1]]:null;
+  if(!base && !br) return null;
+  var n=FRL?1:0;
+  if(base && br) return base[n]+' — '+br[n];
+  if(base) return base[n];
+  return br[n];
+}
+function stPermLabel(k){
+  var raw=String(k||'');
+  if(ST_PERM[raw]) return ST_PERM[raw][FRL?1:0];
+  if(!/^level_/.test(raw) && ST_PERM[stNorm(raw)]) return ST_PERM[stNorm(raw)][FRL?1:0];
+  var lv=stLevelLabel(raw); if(lv) return lv;
+  return null;
+}
+function stMerge(obj,labelFn){
+  var out={};
+  Object.keys(obj).forEach(function(k){
+    var lb=labelFn(k); var key=(lb==null)?'__other':lb;
+    out[key]=(out[key]||0)+obj[k];
+  });
+  return out;
+}
 function renderStats2(){
   if(!$('stWrap')) return;
   var acc=accounts||[], les=lessons||[], pgs=pages||[], ev=events||[];
@@ -949,8 +1187,8 @@ function renderStats2(){
     '<div class="cap">حسب النوع</div>'+stBars(roles,function(k){ return k==='pupil'?'التلاميذ':'الأساتذة' })+
     '<div class="cap">حسب الحالة</div>'+stBars({'active':active},function(){ return 'حسابات نشطة' })+
     '<div class="cap">حسب الباقة</div>'+stBars(plans,stPlanName);
-  $('stLevels').innerHTML=stBars(stCount(les,function(l){return l.level||'—'}),stLevelName,10);
-  $('stPerms').innerHTML=stBars(stCount(pgs,function(p){return p.perm_key||'—'}),null,10);
+  $('stLevels').innerHTML=stBars(stMerge(stCount(les,function(l){return l.level||''}),stLevelLabel),function(k){ return k==='__other'?(FRL?'Autres':'أخرى'):k },10);
+  $('stPerms').innerHTML=stBars(stMerge(stCount(pgs,function(p){return p.perm_key||''}),stPermLabel),function(k){ return k==='__other'?(FRL?'Autres':'أخرى'):k },10);
   var list=ev.slice(0,10);
   $('stEvents').innerHTML=list.length? list.map(function(e){
     return '<div class="ev"><div><span dir="ltr">'+esc(e.email)+'</span> · '+esc(EVT[e.kind]||e.kind)+'</div><small>'+new Date(e.ts).toLocaleString(FRL?'fr':'ar',{dateStyle:'short',timeStyle:'short'})+'</small></div>';
