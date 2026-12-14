@@ -316,9 +316,9 @@ document.addEventListener('click',async function(e){
     hide('sec-vid');hide('sec-book');hide('sec-extra');
     var r=await pay.rpc('my_pages',{p_token:s.token});
     var pages=(r.data&&r.data.ok)?(r.data.pages||[]):[];
-    var jod=pages.filter(function(p){return /jod|jada|جذاذ/i.test(p.name+' '+(p.key||''))});
+    var jod=pages.filter(function(p){return /jod|jada|جذاذ/i.test(p.name+' '+(p.key||''))&&!/-index\.html$/i.test(p.name)});
     var groups={};jod.forEach(function(p){
-      var s=p.subject?labelOf(p.subject):(L2()==='ar'?'مواد أخرى':'Autres'), lv=levelOf(p), k=s+'|'+lv;
+      var s=p.subject?labelOf(p.subject):(L2()==='ar'?'الأنشطة':'Activités'), lv=levelOf(p), k=s+'|'+lv;
       if(!groups[k])groups[k]={s:s,lv:lv,items:[]};
       groups[k].items.push(p);
     });
