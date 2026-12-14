@@ -12,7 +12,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="9raSmart Admin">
 <link rel="apple-touch-icon" href="./6-admin-icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root{--b:#2563eb;--bd:#1d4ed8;--b2:#1e3a8a;--or:#f97316;--bg:#eef2fb;--card:#fff;--tx:#0f172a;--mut:#64748b;--red:#b91c1c;--ok:#047857;--line:#e2e8f0;--sh:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(37,99,235,.07)}
@@ -125,6 +124,7 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
 @media(display-mode:standalone){body{overscroll-behavior-y:none}}
 #n9off{position:fixed;inset-inline:0;bottom:0;background:#b91c1c;color:#fff;padding:8px 12px;font:700 13px Cairo,system-ui,sans-serif;text-align:center;display:none;z-index:99999}
 </style>
+<link rel="stylesheet" href="fonts/site-fonts.css">
 </head>
 <body>
 <div class="top"><div class="in"><img src="./3-owl192.png" alt=""><h1>لوحة إدارة 9raSmart<small id="hsub"></small></h1><button class="ghost sm" id="infoBtn" onclick="toggleInfo()" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="ghost sm" id="bell" onclick="toggleEvents()" style="display:none;position:relative">

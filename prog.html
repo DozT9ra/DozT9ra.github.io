@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>البرمجة · 9raSmart</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="9raSmart · قسم البرمجة: تعلّم البرمجة من الصفر حتى الاحتراف، دروس مرتبة مع الشرح والكود والتطبيق.">
+<link rel="icon" type="image/png" href="./3-owl192.png">
+<style>
+:root{--ds-ink:#2b1f1a;--ds-ink-2:#6b5d55;--ds-page:#fdfbf9;--b:#012d76;--o:#df7102;--bd:#eadfd2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ds-page);color:var(--ds-ink);font-family:"Noto Sans Arabic","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:20px 18px 48px;min-height:100vh}
+/* section header */
+.hub-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:12px;border-bottom:3px solid var(--o);margin-bottom:8px}
+.hub-sec-logo{display:block;align-self:center;margin:0 auto 10px;width:104px;height:auto}
+@media(min-width:768px){.hub-sec-logo{width:128px}}
+.hub-title{font-size:28px;line-height:1.3;color:var(--b);margin:4px 0 0;font-weight:700}
+.hub-sub{margin:0;color:var(--ds-ink-2)}
+/* groups and cards */
+.ds-group h2{font-size:20px;margin:24px 0 10px}
+.hub-card{border:1px solid var(--bd);border-radius:16px;padding:16px;margin:0 0 12px;background:#fff}
+.hub-desc{margin:0 0 4px}
+.hub-stats{margin:0;color:var(--ds-ink-2);font-size:13px;font-weight:600}
+.ds-closing{margin-top:32px;padding-top:16px;border-top:1px solid var(--bd);color:var(--ds-ink-2);font-size:14px}
+.ds-closing a{color:var(--b)}
+</style>
+<link rel="stylesheet" href="fonts/site-fonts.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hub-head">
+    <img class="hub-sec-logo"
+         src="./logo-prog-208.png"
+         srcset="./logo-prog-208.png 208w, ./logo-prog-256.png 256w"
+         sizes="(min-width:768px) 128px, 104px"
+         width="104" height="110"
+         alt="9raSmart · البرمجة"
+         decoding="async">
+    <h1 class="hub-title" data-k="title">البرمجة</h1>
+    <p class="hub-sub" data-k="sub">هاد القسم خاص بتعلّم البرمجة من الصفر حتى الاحتراف. الدروس كتزاد واحد بواحد، وكل درس فيه الشرح والكود والتطبيق.</p>
+  </header>
+
+  <section class="ds-group">
+    <h2 data-k="courses">الكورسات</h2>
+    <div class="hub-card">
+      <p class="hub-desc" data-k="empty">الكورس الأول كيتوجد دابا. غادي يبان هنا أول ما يكون واجد، بنفس ترتيب دروس اللغات.</p>
+      <p class="hub-stats" data-k="soon">قريبا</p>
+    </div>
+  </section>
+
+  <p class="ds-closing" data-k="closing">9raSmart · مسارات تدريبية، ماشي شهادة رسمية.</p>
+</div>
+
+<script src="./nav.js"></script>
+<script>
+(function(){
+  var S={
+    ar:{title:'البرمجة',sub:'هاد القسم خاص بتعلّم البرمجة من الصفر حتى الاحتراف. الدروس كتزاد واحد بواحد، وكل درس فيه الشرح والكود والتطبيق.',courses:'الكورسات',empty:'الكورس الأول كيتوجد دابا. غادي يبان هنا أول ما يكون واجد، بنفس ترتيب دروس اللغات.',soon:'قريبا',closing:'9raSmart · مسارات تدريبية، ماشي شهادة رسمية.',t:'البرمجة · 9raSmart',logo:'9raSmart · البرمجة'},
+    fr:{title:'Programmation',sub:'Cette section est consacrée à l\u2019apprentissage de la programmation, de zéro jusqu\u2019au niveau professionnel. Les leçons arrivent une par une, chacune avec son explication, son code et son exercice.',courses:'Les cours',empty:'Le premier cours est en préparation. Il apparaîtra ici dès qu\u2019il sera prêt, dans le même ordre que les cours de langues.',soon:'Bientôt',closing:'9raSmart · parcours d\u2019entraînement, pas un certificat officiel.',t:'Programmation · 9raSmart',logo:'9raSmart · Programmation'}
+  };
+  var L='ar';try{var s=localStorage.getItem('9s_lang');if(s==='fr')L='fr'}catch(e){}
+  var d=S[L];
+  document.documentElement.lang=L;
+  document.documentElement.dir=(L==='ar')?'rtl':'ltr';
+  document.querySelectorAll('[data-k]').forEach(function(e){var k=e.getAttribute('data-k');if(d[k])e.textContent=d[k]});
+  document.title=d.t;
+  var lg=document.querySelector('.hub-sec-logo');if(lg)lg.alt=d.logo;
+})();
+</script>
+</body>
+</html>

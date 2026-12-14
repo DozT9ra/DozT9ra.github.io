@@ -4,8 +4,8 @@ if(/snap|scratch/i.test(location.pathname))return;
 if(/\/(index\.html)?$/.test(location.pathname))return;
 var WA='https://wa.me/212693929716';
 var S={
-fr:{home:'Accueil',p:'Primaire',m:'Collège',h:'Lycée',lg:'Langues',lab:'Laboratoire',t:'Espace enseignants',d:'Connexion',st:'Élève',te:'Enseignant',dir:'Mot du directeur',co:'Connexion',ins:'Inscription',srch:'Rechercher une leçon ...',go:'Chercher',lvl:'Niveaux',more:'Pages',ct:'Contact',av:'Avis des utilisateurs',menu:'Menu',dark:'Mode nuit'},
-ar:{home:'الرئيسية',p:'الابتدائي',m:'الإعدادي',h:'الثانوي',lg:'اللغات',lab:'المختبر',t:'فضاء الأساتذة',d:'الدخول',st:'تلميذ',te:'أستاذ',dir:'كلمة المدير',co:'لدي كود',ins:'اطلب كودك',srch:'قلب على درس ...',go:'قلب',lvl:'المستويات',more:'صفحات',ct:'تواصل معنا',av:'آراء المستخدمين',menu:'القائمة',dark:'الوضع الليلي'}};
+fr:{home:'Accueil',p:'Primaire',m:'Collège',h:'Lycée',lg:'Langues',pg:'Programmation',lab:'Laboratoire',t:'Espace enseignants',d:'Connexion',st:'Élève',te:'Enseignant',dir:'Mot du directeur',co:'Connexion',ins:'Inscription',srch:'Rechercher une leçon ...',go:'Chercher',lvl:'Niveaux',more:'Pages',ct:'Contact',av:'Avis des utilisateurs',menu:'Menu',dark:'Mode nuit'},
+ar:{home:'الرئيسية',p:'الابتدائي',m:'الإعدادي',h:'الثانوي',lg:'اللغات',pg:'البرمجة',lab:'المختبر',t:'فضاء الأساتذة',d:'الدخول',st:'تلميذ',te:'أستاذ',dir:'كلمة المدير',co:'لدي كود',ins:'اطلب كودك',srch:'قلب على درس ...',go:'قلب',lvl:'المستويات',more:'صفحات',ct:'تواصل معنا',av:'آراء المستخدمين',menu:'القائمة',dark:'الوضع الليلي'}};
 function cur(){return document.documentElement.lang=='fr'?'fr':'ar'}
 var css='#n9nav{position:sticky;top:0;z-index:999;background:#fff;box-shadow:0 2px 14px rgba(11,42,107,.08);font-family:Cairo,system-ui,sans-serif;direction:inherit}'
 +'#n9nav *{box-sizing:border-box}'
@@ -54,6 +54,7 @@ function render(h){
  +'<details><summary>'+t.d+'</summary><a href="./doroos.html">'+t.st+'</a><a href="./teachers.html">'+t.te+'</a></details>'
  +'<details><summary>'+t.lvl+'</summary><a href="./hub.html#p">'+t.p+'</a><a href="./hub.html#m">'+t.m+'</a><a href="./hub.html#h">'+t.h+'</a></details>'
  +'<details><summary>'+t.lg+'</summary><a href="./learn/">'+t.lg+'</a></details>'
+ +'<details><summary>'+t.pg+'</summary><a href="./prog.html">'+t.pg+'</a></details>'
  +'<details><summary>'+t.more+'</summary><a href="./lab.html">'+t.lab+'</a><a href="./directeur.html">'+t.dir+'</a><a href="./index.html#reviews">'+t.av+'</a><a href="./index.html#contact">'+t.ct+'</a><a href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a></details>';
  h.querySelector('.n9bg').setAttribute('aria-label',t.menu);
  p.querySelectorAll('[data-sl]').forEach(function(b){b.onclick=function(){setLang(b.getAttribute('data-sl'))}});
