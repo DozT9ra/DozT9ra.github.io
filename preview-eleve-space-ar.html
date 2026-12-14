@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فضاء التلميذ | 9raSmart</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12386b">
+<link rel="icon" type="image/png" href="./3-owl192.png">
+<link rel="stylesheet" href="fonts/site-fonts.css?v=2">
+<style>
+:root{--navy:#12386b;--teal:#0e7c86;--line:#dfe7f1;--bg:#eef3f8;--mut:#6b7c96;--tx:#12203a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans Arabic','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100vh}
+a{color:inherit}
+/* ---- top bar (admin7 / 4657 shell) ---- */
+.top{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(11,42,107,.05);position:sticky;top:0;z-index:20}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:9px 16px;min-height:62px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--navy);flex:0 0 auto}
+@media(max-width:760px){.brand{margin-inline-end:auto}}
+.brand img{width:34px;height:34px;border-radius:9px;flex:0 0 auto}
+.brand .bt{display:flex;flex-direction:column;line-height:1.2}
+.brand .bt b{font-size:15px;font-weight:800;color:var(--navy);white-space:nowrap}
+.brand .bt small{font-size:10.5px;color:var(--mut);font-weight:600;white-space:nowrap}
+.mainnav{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.mainnav a{font-size:13px;font-weight:700;color:#41567a;text-decoration:none;padding:9px 2px;border-bottom:2px solid transparent;white-space:nowrap}
+.mainnav a:hover,.mainnav a.on{color:var(--teal);border-bottom-color:var(--teal)}
+.srch{flex:1 1 160px;min-width:140px;display:flex}
+.srch input{width:100%;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;background:#f7fafd;color:var(--tx)}
+.srch input:focus{outline:2px solid rgba(14,124,134,.25);border-color:var(--teal);background:#fff}
+.ibtn{width:34px;height:34px;min-width:34px;border-radius:9px;border:1px solid var(--line);background:#f4f7fb;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;position:relative;padding:0}
+.ibtn:hover{background:#e8eff8}
+.ibtn svg{width:18px;height:18px}
+.who{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.who .av{width:30px;height:30px;border-radius:50%;background:#e8eff8;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.who .av svg{width:17px;height:17px}
+.who .un{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.who .un b{font-size:12.5px;color:var(--navy);font-weight:800;white-space:nowrap}
+.who .un small{font-size:10.5px;color:var(--mut);font-weight:600;white-space:nowrap}
+.note{position:absolute;top:44px;inset-inline-start:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 26px rgba(11,42,107,.14);padding:10px 14px;font-size:12px;color:#41567a;font-weight:700;white-space:nowrap;display:none}
+.note.on{display:block}
+/* ---- page ---- */
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;background:linear-gradient(100deg,#fdf8e6 0%,#f2f8fd 48%,#e6f1fa 100%);border:1px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:0 8px 26px rgba(11,42,107,.06);margin-bottom:18px}
+.heroT{font-size:27px;font-weight:800;color:var(--navy);margin:0;line-height:1.2}
+.heroS{font-size:13.5px;color:#5b6b88;margin:9px 0 0;line-height:1.7}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:16px 0 0;padding:0}
+.ticks li{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#33475f}
+.ticks svg{width:15px;height:15px;color:#0f9d58;flex:0 0 auto}
+.heroImg{width:186px;height:auto;filter:drop-shadow(0 12px 20px rgba(18,56,107,.13))}
+/* ---- card grid ---- */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px 14px;text-decoration:none;color:var(--navy);box-shadow:0 6px 20px rgba(11,42,107,.05);transition:transform .15s,box-shadow .15s,border-color .15s}
+.kcard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(11,42,107,.11);border-color:#cfdcea}
+.krow{display:flex;align-items:center;gap:9px}
+.kic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);flex:0 0 auto}
+.kic svg{width:20px;height:20px}
+.kcard b{font-size:14.5px;line-height:1.35;font-weight:800}
+.kd{font-size:11.5px;color:var(--mut);line-height:1.65;margin:8px 0 12px;min-height:2.9em}
+.kbtn{margin-top:auto;display:block;text-align:center;border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:800;color:#fff;background:var(--c)}
+.kcard:hover .kbtn{filter:brightness(1.06)}
+.foot{text-align:center;color:#8a99b0;font-size:11.5px;padding:20px 0 6px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.srch{display:none}}
+@media(max-width:760px){
+  .top .in{flex-wrap:wrap;gap:8px;padding:8px 12px;min-height:0}
+  .brand .bt small{display:none}
+  .mainnav{order:10;width:100%;gap:14px;overflow:auto;border-top:1px solid var(--line);margin-top:2px;padding-top:2px}
+  .mainnav a{font-size:11.5px;padding:7px 1px}
+  .who{margin-inline-start:auto}
+  .who .un small{display:none}
+  .hero{padding:18px 16px;gap:12px;border-radius:16px}
+  .heroT{font-size:21px}
+  .heroS{font-size:12px}
+  .heroImg{width:104px}
+  .ticks{gap:6px 14px;margin-top:12px}
+  .ticks li{font-size:11.5px}
+  .wrap{padding:12px 12px 30px}
+  .grid{gap:12px}
+}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.kd{min-height:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="./index.html"><img src="./3-owl192.png" alt="9raSmart"><span class="bt"><b>فضاء التلميذ</b><small>بوابتك نحو النجاح والتميز</small></span></a>
+  <nav class="mainnav"><a href="./index.html" class="on">الرئيسية</a><a href="./level.html">دروسي</a><a href="./molakhasat.html">الملخصات</a><a href="./exams.html">الامتحانات</a><a href="mailto:contact@9rasmart.com">تواصل معنا</a></nav>
+  <div class="srch"><input id="q" type="search" placeholder="ابحث في هذا الفضاء..." aria-label="بحث"></div>
+  <button class="ibtn" id="bell" type="button" aria-label="الإشعارات"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="note" id="note">لا توجد إشعارات جديدة</span></button>
+  <div class="who"><span class="av"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="un"><b>أهلا</b><small>حساب التلميذ</small></span></div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1 class="heroT">فضاء التلميذ</h1>
+      <p class="heroS">منصتك الذكية للتعلم، المراجعة، والتفوق الدراسي</p>
+      <ul class="ticks"><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>دروس مشروحة بالفيديو</li><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>تمارين مع التصحيح</li><li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>ملخصات ونماذج امتحانات</li></ul>
+    </div>
+    <img class="heroImg" src="./t9-owl-orig.png" alt="">
+  </section>
+  <div class="grid">
+    <a class="kcard" style="--c:#2563eb" href="./doroos.html">
+      <span class="krow"><span class="kic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><b>دروسي اليومية</b></span>
+      <span class="kd">دروسك ومقرراتك في مكان واحد، حسب مستواك.</span>
+      <span class="kbtn">ابدأ الدراسة</span>
+    </a>
+    <a class="kcard" style="--c:#f59e0b" href="./level.html">
+      <span class="krow"><span class="kic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><b>تمارين تفاعلية</b></span>
+      <span class="kd">اختر مادتك، وحل تمارين كل درس مع التصحيح الفوري.</span>
+      <span class="kbtn">حل التمارين</span>
+    </a>
+    <a class="kcard" style="--c:#16a34a" href="./molakhasat.html">
+      <span class="krow"><span class="kic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="13" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span><b>ملخصات الدروس</b></span>
+      <span class="kd">ملخصات مركزة للمراجعة قبل الفروض والامتحانات.</span>
+      <span class="kbtn">عرض الملخصات</span>
+    </a>
+    <a class="kcard" style="--c:#0f766e" href="./exams.html">
+      <span class="krow"><span class="kic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6a1 1 0 0 1 1 1v2H8V3a1 1 0 0 1 1-1z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><b>الامتحانات الجهوية</b></span>
+      <span class="kd">مواضيع حقيقية مع التصحيح، في الوقت المحدد.</span>
+      <span class="kbtn">تصفح الامتحانات</span>
+    </a>
+    <a class="kcard" style="--c:#c08a2e" href="./level.html#books">
+      <span class="krow"><span class="kic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><b>الكتب والمراجع</b></span>
+      <span class="kd">كتب 9raSmart من إعدادنا، للتحميل والطباعة.</span>
+      <span class="kbtn">تصفح الكتب</span>
+    </a>
+    <a class="kcard" style="--c:#7c3aed" href="./lab.html">
+      <span class="krow"><span class="kic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L5.5 18.5A2.5 2.5 0 0 0 7.7 22h8.6a2.5 2.5 0 0 0 2.2-3.5L14 9V3"/></svg></span><b>المختبر الافتراضي</b></span>
+      <span class="kd">تجارب تفاعلية في الفيزياء وعلوم الحياة.</span>
+      <span class="kbtn">ادخل المختبر</span>
+    </a>
+    <a class="kcard" style="--c:#dc2626" href="./test.html">
+      <span class="krow"><span class="kic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><b>الرائز التشخيصي</b></span>
+      <span class="kd">اختبار قصير يبيّن لك الدروس التي تحتاج مراجعة.</span>
+      <span class="kbtn">اجتز الرائز</span>
+    </a>
+    <a class="kcard" style="--c:#4f46e5" href="./learn/">
+      <span class="krow"><span class="kic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><b>تعلّم اللغات</b></span>
+      <span class="kd">الإنجليزية والفرنسية والإسبانية والألمانية.</span>
+      <span class="kbtn">ابدأ التعلم</span>
+    </a>
+  </div>
+  <p class="foot">جميع الحقوق محفوظة © 9raSmart — فضاء التلميذ</p>
+</main>
+<script>
+var q=document.getElementById('q');
+q.addEventListener('input',function(){
+  var v=q.value.trim();
+  document.querySelectorAll('.kcard').forEach(function(c){
+    c.style.display=(!v||c.textContent.indexOf(v)>-1)?'':'none';
+  });
+});
+document.getElementById('bell').addEventListener('click',function(e){
+  e.stopPropagation();document.getElementById('note').classList.toggle('on');
+});
+document.addEventListener('click',function(){document.getElementById('note').classList.remove('on')});
+</script>
+</body>
+</html>
