@@ -46,6 +46,7 @@ const fmt = (v, d) => v.toFixed(d).replace('.', ',');
 const dB = d => fmt(d, 2) + ' m';
 
 Bench.create({
+  portraitFit: 1.15,
   duration: 8.6,
   build: function (b) {
     const { B, scene, pbr, group, cast, tex, glassMat, liquidMat, liquidProfile, lathe, T, contact, labelFont } = b;

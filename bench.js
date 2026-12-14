@@ -434,12 +434,30 @@ function liquidProfile(r, top, bottomY) {
       casters: casters.length,
       cam: [camera.alpha.toFixed(2), camera.beta.toFixed(2), camera.radius.toFixed(2)]
     });
-    window.__seek = function (t) { apply(t); scene.render(); };
+    /* the bench is composed for a landscape frame. A portrait frame - how the lab shows it on
+       a phone - narrows the horizontal field, so the right-hand part of the scene, the label
+       card, falls outside the picture. Pulling the camera back by the missing width keeps the
+       whole composition in view. The base radius is read once, after the page has built, so a
+       page that wants more room sets its own camera and passes portraitFit on top; the radius
+       is always recomputed from that base, never multiplied frame after frame. Landscape is
+       left exactly as composed. */
+    const PF = opts.portraitFit || 1;
+    let fBase = camera.radius, fCur = 1;
+    const fitAspect = function () {
+      const a = engine.getRenderWidth() / Math.max(1, engine.getRenderHeight());
+      const f = a < 1.5 ? Math.min(2.0, 1.5 / Math.max(0.35, a)) * PF : 1;
+      /* every page drives its own camera from apply(), so the radius seen here is the page's
+         own value: when it differs from the one we last scaled, adopt it as the new base
+         instead of compounding. Landscape gets f = 1 and is never touched. */
+      if (Math.abs(camera.radius - fBase * fCur) > 1e-5) { fBase = camera.radius; fCur = 1; }
+      if (f !== fCur) { camera.radius = fBase * f; fCur = f; }
+    };
+    window.__seek = function (t) { apply(t); fitAspect(); scene.render(); };
     window.__duration = opts.duration || 8;
     window.__ready = false;
-    engine.runRenderLoop(() => { if (!window.__paused) { apply(window.__t || 0); scene.render(); } });
+    engine.runRenderLoop(() => { if (!window.__paused) { apply(window.__t || 0); fitAspect(); scene.render(); } });
     window.addEventListener('resize', () => engine.resize());
-    scene.executeWhenReady(() => { apply(window.__t || 0); scene.render(); window.__ready = true; });
+    scene.executeWhenReady(() => { apply(window.__t || 0); fitAspect(); scene.render(); window.__ready = true; });
     return api;
   }
   return { create: create };

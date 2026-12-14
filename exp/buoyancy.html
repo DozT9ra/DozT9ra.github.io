@@ -65,6 +65,7 @@ const fmt = (v, d) => v.toFixed(d === undefined ? 1 : d).replace('.', ',');
 const LIVE = { level: H0 };
 
 Bench.create({
+  portraitFit: 1.40,   /* the clamp arm reaches the frame edge in landscape; a phone frame needs more room */
   duration: 7.0,
   build: function (b) {
     const { B, scene, pbr, lathe, group, cast, contact, tex, glassMat, liquidMat, liquidProfile } = b;
