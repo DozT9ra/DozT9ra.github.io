@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les trois états de la matière · Physique-Chimie 1AC · 9raSmart</title>
+<link rel="icon" type="image/png" href="https://9rasmart.com/3-owl192.png">
+<link rel="stylesheet" href="https://9rasmart.com/fonts/site-fonts.css?v=2">
+<style>
+:root{--blue:#1a56e0;--navy:#0b2a6b;--yel:#ffc021;--gold:#b07d05;--ink:#13294f;--mut:#5b6b88;--bg:#eef3fc;--card:#fff;--bd:#e3e9f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Cairo,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.9;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{color:var(--blue)}
+.topbar{background:#fff;border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--navy);font-weight:800;font-size:17px}
+.brand img{height:34px;width:34px;border-radius:10px;background:#fff;padding:2px;border:1px solid var(--bd)}
+.sp{flex:1}
+.langs{display:flex;gap:6px}
+.langs button{border:1.5px solid var(--bd);background:#fff;color:var(--navy);padding:5px 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.langs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.back{display:none}
+.hero{background:linear-gradient(135deg,var(--navy),#123f9c 55%,var(--blue));color:#fff;padding:22px 14px 26px;border-radius:0 0 24px 24px}
+.hero .in{max-width:860px;margin:0 auto}
+.crumb{font-size:12.5px;opacity:.85;margin:0 0 8px}
+.hero h1{margin:0;font-size:25px;line-height:1.45;font-weight:800}
+.hero .sub{margin:6px 0 0;font-size:14px;opacity:.92}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:12.5px}
+.chip.gold{background:var(--yel);border-color:var(--yel);color:#3a2a00;font-weight:800}
+.wrap{max-width:860px;margin:0 auto;padding:14px 12px 40px}
+.vidcard{background:#0b0f19;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(11,42,107,.18);margin-top:-14px;position:relative}
+.vidcard video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vidcap{background:#fff;border:1px solid var(--bd);border-top:0;border-radius:0 0 18px 18px;padding:9px 14px;font-size:12.5px;color:var(--mut);margin:0 0 4px}
+.blk{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px 20px;margin-top:14px;box-shadow:0 4px 14px rgba(11,42,107,.05)}
+.blk h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:19px;color:var(--navy);line-height:1.4}
+.blk h2 .num{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(160deg,var(--yel),#f5a300);color:#3a2a00;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(245,163,0,.35)}
+.blk p{margin:0 0 10px;font-size:15.5px}
+.blk p:last-child{margin-bottom:0}
+.goals,.props,.errs{margin:0;padding:0;list-style:none}
+.goals li,.props li,.errs li{position:relative;padding-inline-start:22px;margin:0 0 9px;font-size:15.5px}
+.goals li:before{content:"";position:absolute;inset-inline-start:2px;top:11px;width:8px;height:8px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+.props li:before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:4px;height:18px;border-radius:4px;background:linear-gradient(180deg,var(--yel),var(--gold))}
+.errs li{padding-inline-start:24px}
+.errs li:before{content:"!";position:absolute;inset-inline-start:0;top:3px;width:17px;height:17px;border-radius:50%;background:#fde8e8;color:#b02a2a;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.tblwrap{overflow-x:auto;margin:12px 0 4px;-webkit-overflow-scrolling:touch}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+table.tbl th{background:var(--navy);color:#fff;font-weight:700;text-align:start;padding:9px 10px;font-size:13px}
+table.tbl td{border-bottom:1px solid var(--bd);padding:9px 10px;text-align:start}
+table.tbl tr:nth-child(even) td{background:#f7faff}
+.def{background:#fff8e6;border:1px solid #f2dfae;border-inline-start:5px solid var(--yel);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:12px}
+.steps{margin:0;padding-inline-start:20px}
+.steps li{margin:0 0 10px;font-size:15.5px}
+.flow{margin-top:12px;padding:12px;background:#f4f8ff;border:1px dashed #c9d8f5;border-radius:14px;text-align:center;font-weight:700;color:var(--navy)}
+.flow .fl{line-height:2.2}
+.flow .st{display:inline-block;background:#fff;border:1.5px solid #c9d8f5;border-radius:10px;padding:2px 12px;margin:3px 4px;font-weight:800;color:var(--navy);font-size:14px}
+.flow .ar{display:inline-block;color:var(--gold);font-weight:700;font-size:13px;margin:0 2px}
+.flow .fl.small{font-size:13px;font-weight:600;color:#3c5488;margin-top:4px}
+.retenir{background:linear-gradient(180deg,#fffdf5,#fff8e6);border-color:#f2dfae}
+.retenir h2 .num{background:linear-gradient(160deg,var(--navy),#123f9c);color:#fff}
+.retenir ul{margin:0;padding:0;list-style:none}
+.retenir li{position:relative;padding-inline-start:20px;margin:0 0 10px;font-size:15.5px}
+.retenir li:before{content:"";position:absolute;inset-inline-start:2px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.qtext{background:#f4f8ff;border:1px solid #d9e4f8;border-radius:14px;padding:12px 14px;font-size:15px}
+.exo{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-top:10px;background:#fbfdff}
+.exo p{margin:0 0 8px;font-size:15.5px}
+.exo details{background:#f1f5fc;border-radius:11px;padding:8px 12px;font-size:14.5px}
+.exo summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:13.5px}
+.exo details p{margin:6px 0 0}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 4px 4px}
+.qhead h2{margin:0;font-size:19px;color:var(--navy)}
+.qhead .cnt{font-size:12.5px;color:var(--mut)}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px;box-shadow:0 3px 10px rgba(11,42,107,.04)}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:var(--mut)}
+.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}.l2{background:#fde8e8;color:#b02a2a}
+.qt{font-weight:700;margin-bottom:10px;font-size:15.5px}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:10px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:15px;cursor:pointer;color:inherit}
+.opt.ok{background:#e3f6e8;border-color:#1c9a4a;font-weight:700}
+.opt.no{background:#fde8e8;border-color:#d23b3b}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--yel)}
+.ex.show{display:block}
+.foot{max-width:860px;margin:22px auto 0;padding:0 14px;font-size:12px;color:var(--mut);text-align:center}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.orn{display:flex;justify-content:center;margin:16px 0 0;opacity:.55}
+.orn svg{width:120px;height:22px}
+[dir=rtl] .flow .fl{font-family:'IBM Plex Sans Arabic',Cairo,sans-serif}
+@media (max-width:560px){
+  .hero{padding:16px 12px 22px;border-radius:0 0 18px 18px}
+  .hero h1{font-size:20px}
+  .hero .sub{font-size:12.5px}
+  .wrap{padding:10px 9px 34px}
+  .blk{padding:14px 14px;border-radius:16px}
+  .blk h2{font-size:16.5px}
+  .blk p,.goals li,.props li,.errs li,.steps li,.retenir li{font-size:14.5px}
+  .qt,.opt,.exo p,.qtext,.def{font-size:14px}
+  .tblwrap{overflow:visible}
+  table.tbl{min-width:0;width:100%;font-size:14px}
+  table.tbl thead{display:none}
+  table.tbl tr{display:block;border:1px solid var(--bd);border-radius:14px;margin:0 0 9px;background:#fff;padding:9px 12px}
+  table.tbl tr:nth-child(even) td{background:transparent}
+  table.tbl td{display:flex;justify-content:space-between;gap:10px;border:0;padding:3px 0;text-align:end}
+  table.tbl td:before{content:attr(data-l);color:var(--mut);font-weight:700;text-align:start}
+  table.tbl td:first-child{display:block;font-weight:800;color:var(--navy);text-align:start;border-bottom:1px dashed var(--bd);padding:0 0 5px;margin-bottom:3px}
+  table.tbl td:first-child:before{content:""}
+  .topbar{padding:8px 10px}
+  .brand{font-size:15px}
+  .brand img{height:28px;width:28px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="https://9rasmart.com/doroos.html"><img src="https://9rasmart.com/3-owl192.png" alt="">9raSmart</a>
+  <span class="sp"></span>
+  <div class="langs"><button type="button" data-l="ar">ع</button><button type="button" data-l="fr" class="on">FR</button></div>
+</div>
+
+<div id="frview">
+<header class="hero"><div class="in">
+  <p class="crumb">Physique-Chimie · 1re année collège · Leçon 2</p>
+  <h1>Les trois états de la matière</h1>
+  <p class="sub">Le résumé de la leçon, à lire en deux minutes avant un contrôle.</p>
+  <div class="chips"><span class="chip gold">Résumé · 2 min</span><span class="chip">Révision</span></div>
+</div></header>
+<div class="wrap">
+<section class="blk">
+<h2><span class="num">1</span>L'essentiel en une phrase</h2>
+<p>La matière existe sous trois états, et elle passe de l'un à l'autre quand on la chauffe ou quand on la refroidit.</p>
+</section>
+
+<section class="blk">
+<h2><span class="num">2</span>Les trois états</h2>
+<table class="tbl">
+<thead><tr><th>État</th><th>Forme</th><th>Volume</th><th>Exemple</th></tr></thead>
+<tbody>
+<tr><td>Solide</td><td data-l="Forme">propre</td><td data-l="Volume">propre</td><td data-l="Exemple">glaçon</td></tr>
+<tr><td>Liquide</td><td data-l="Forme">celle du récipient</td><td data-l="Volume">propre</td><td data-l="Exemple">eau</td></tr>
+<tr><td>Gaz</td><td data-l="Forme">aucune, il remplit tout</td><td data-l="Volume">aucun volume propre</td><td data-l="Exemple">air</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="blk">
+<h2><span class="num">3</span>Les cinq changements d'état</h2>
+<ul class="props">
+<li><b>Fusion</b> : solide &#8594; liquide (le glaçon fond).</li>
+<li><b>Solidification</b> : liquide &#8594; solide (l'eau gèle).</li>
+<li><b>Vaporisation</b> : liquide &#8594; gaz (le linge sèche, l'eau bout).</li>
+<li><b>Liquéfaction</b> : gaz &#8594; liquide (la buée sur un miroir froid).</li>
+<li><b>Sublimation</b> : solide &#8594; gaz (la glace sèche).</li>
+</ul>
+</section>
+
+<section class="blk retenir">
+<h2><span class="num">4</span>Deux températures à connaître</h2>
+<ul>
+<li>La glace fond à <b>0 °C</b>, l'eau gèle à <b>0 °C</b>.</li>
+<li>L'eau pure bout à <b>100 °C</b> (pression normale).</li>
+<li>Pendant le changement d'état, la température reste constante et la masse ne change pas.</li>
+</ul>
+</section>
+
+<section class="blk">
+<h2><span class="num">5</span>Trois pièges</h2>
+<ul class="errs">
+<li>La vapeur d'eau est <b>invisible</b> ; le panache blanc, ce sont des gouttelettes.</li>
+<li><b>Fondre</b> (changer d'état) n'est pas <b>se dissoudre</b> (former un mélange).</li>
+<li>L'eau qui bout ne disparaît pas : elle passe à l'état de gaz, la masse se conserve.</li>
+</ul>
+</section>
+
+<p class="vidcap" style="border:1px solid var(--bd);border-radius:14px;background:#fff;margin-top:14px">Résumé de la leçon 2. La leçon complète, avec la vidéo, l'explication détaillée et les 8 questions, se trouve dans le cours.</p>
+
+  <div class="orn"><svg viewBox="0 0 120 22" fill="none"><path d="M6 11h30" stroke="#b07d05" stroke-width="1.4" stroke-linecap="round"/><path d="M84 11h30" stroke="#b07d05" stroke-width="1.4" stroke-linecap="round"/><rect x="52" y="3" width="16" height="16" rx="3" transform="rotate(45 60 11)" stroke="#0b2a6b" stroke-width="1.4"/><circle cx="60" cy="11" r="3" fill="#fbbf24"/></svg></div>
+</div>
+<div class="foot">9raSmart · Physique-Chimie 1re année collège · Leçon 2 · Résumé</div>
+</div>
+
+<div id="arview" style="display:none">
+<header class="hero"><div class="in">
+  <p class="crumb">الفيزياء والكيمياء · الأولى إعدادي · الدرس 2</p>
+  <h1>الحالات الفيزيائية الثلاث للمادة</h1>
+  <p class="sub">خلاصة الدرس، تقرأها في دقيقتين قبل الفرض.</p>
+  <div class="chips"><span class="chip gold">خلاصة · دقيقتان</span><span class="chip">مراجعة</span></div>
+</div></header>
+<div class="wrap">
+<section class="blk">
+<h2><span class="num">1</span>الخلاصة في جملة واحدة</h2>
+<p>المادة توجد في ثلاث حالات، وتنتقل من حالة إلى أخرى عندما نسخنها أو نبردها.</p>
+</section>
+
+<section class="blk">
+<h2><span class="num">2</span>الحالات الثلاث</h2>
+<table class="tbl">
+<thead><tr><th>الحالة</th><th>الشكل</th><th>الحجم</th><th>مثال</th></tr></thead>
+<tbody>
+<tr><td>صلبة</td><td data-l="الشكل">خاص</td><td data-l="الحجم">خاص</td><td data-l="مثال">ثلج</td></tr>
+<tr><td>سائلة</td><td data-l="الشكل">شكل الإناء</td><td data-l="الحجم">خاص</td><td data-l="مثال">ماء</td></tr>
+<tr><td>غازية</td><td data-l="الشكل">لا شكل، يشغل كل شيء</td><td data-l="الحجم">لا حجم خاص</td><td data-l="مثال">هواء</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="blk">
+<h2><span class="num">3</span>تغيرات الحالة الخمسة</h2>
+<ul class="props">
+<li><b>الانصهار</b>: صلب &#8594; سائل (الثلج يذوب).</li>
+<li><b>التجمد</b>: سائل &#8594; صلب (الماء يتجمد).</li>
+<li><b>التبخر</b>: سائل &#8594; غاز (الغسيل يجف، الماء يغلي).</li>
+<li><b>التكاثف</b>: غاز &#8594; سائل (البخار على مرآة باردة).</li>
+<li><b>التصعيد</b>: صلب &#8594; غاز (الثلج الجاف).</li>
+</ul>
+</section>
+
+<section class="blk retenir">
+<h2><span class="num">4</span>درجتا حرارة يجب حفظهما</h2>
+<ul>
+<li>ينصهر الثلج في <b><span class="ltr">0 °C</span></b>، ويتجمد الماء في <b><span class="ltr">0 °C</span></b>.</li>
+<li>يغلي الماء النقي في <b><span class="ltr">100 °C</span></b> (عند الضغط العادي).</li>
+<li>أثناء تغير الحالة تبقى درجة الحرارة ثابتة والكتلة لا تتغير.</li>
+</ul>
+</section>
+
+<section class="blk">
+<h2><span class="num">5</span>ثلاثة أخطاء شائعة</h2>
+<ul class="errs">
+<li>بخار الماء <b>غير مرئي</b>؛ العمود الأبيض هو قطرات ماء.</li>
+<li><b>الانصهار</b> (تغير حالة) ليس هو <b>الذوبان</b> (تشكيل خليط).</li>
+<li>الماء الذي يغلي لا يختفي: ينتقل إلى الحالة الغازية، والكتلة تنحفظ.</li>
+</ul>
+</section>
+
+<p class="vidcap" style="border:1px solid var(--bd);border-radius:14px;background:#fff;margin-top:14px">خلاصة الدرس 2. الدرس الكامل، مع الفيديو والشرح المفصل والأسئلة الثمانية، موجود في الدرس.</p>
+
+  <div class="orn"><svg viewBox="0 0 120 22" fill="none"><path d="M6 11h30" stroke="#b07d05" stroke-width="1.4" stroke-linecap="round"/><path d="M84 11h30" stroke="#b07d05" stroke-width="1.4" stroke-linecap="round"/><rect x="52" y="3" width="16" height="16" rx="3" transform="rotate(45 60 11)" stroke="#0b2a6b" stroke-width="1.4"/><circle cx="60" cy="11" r="3" fill="#fbbf24"/></svg></div>
+</div>
+<div class="foot">9raSmart · الفيزياء والكيمياء · الأولى إعدادي · الدرس 2 · خلاصة</div>
+</div>
+
+<script>
+const QFR=[
+ ["Un corps qui a une forme et un volume propres :","Solide","Liquide","Gaz","Vapeur",0,"État solide.",0],
+ ["Un liquide :","A un volume propre et prend la forme du récipient","A une forme propre","Se comprime beaucoup","N'a pas de volume",0,"Propriété des liquides.",0],
+ ["Un gaz :","Se comprime et occupe tout le récipient","Ne se comprime pas","A une forme propre","A un volume propre",0,"Propriété des gaz.",0],
+ ["Passage de la glace à l'eau liquide :","Fusion","Solidification","Vaporisation","Liquéfaction",0,"Par chauffage.",0],
+ ["La solidification est :","Passage de liquide à solide","De solide à liquide","De gaz à liquide","De liquide à gaz",0,"À 0 °C pour l'eau.",1],
+ ["Température d'ébullition de l'eau pure à pression normale :","100 °C","0 °C","50 °C","37 °C",0,"Constante pendant l'ébullition.",1],
+ ["Température de fusion de la glace :","0 °C","100 °C","-10 °C","10 °C",0,"Constante pendant la fusion.",1],
+ ["La sublimation est le passage de :","Solide à gaz directement","Liquide à gaz","Gaz à liquide","Liquide à solide",0,"Comme la glace sèche.",2]
+];
+const QAR=[
+ ["الجسم الذي له شكل وحجم خاصان:","صلب","سائل","غاز","بخار",0,"حالة صلبة.",0],
+ ["السائل:","حجمه ثابت وشكله شكل الإناء","شكله ثابت","ينضغط كثيرا","ليس له حجم",0,"خاصية السوائل.",0],
+ ["الغاز:","ينضغط ويملأ الإناء","لا ينضغط","له شكل ثابت","له حجم ثابت",0,"خاصية الغازات.",0],
+ ["انتقال الماء من الحالة الصلبة إلى السائلة:","الانصهار","التجمد","التبخر","التكاثف",0,"بالتسخين.",0],
+ ["التجمد هو:","انتقال من سائل إلى صلب","من صلب إلى سائل","من غاز إلى سائل","من سائل إلى غاز",0,"عند 0 °C للماء.",1],
+ ["درجة غليان الماء النقي عند الضغط العادي:","100 °C","0 °C","50 °C","37 °C",0,"ثابتة أثناء الغليان.",1],
+ ["درجة انصهار الجليد:","0 °C","100 °C","-10 °C","10 °C",0,"ثابتة أثناء الانصهار.",1],
+ ["التصعيد:","صلب إلى غاز مباشرة","سائل إلى غاز","غاز إلى سائل","سائل إلى صلب",0,"مثل الثلج الجاف.",2]
+];
+const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"],QWF=["Question","السؤال"];
+function draw(box,data,lv,lab,qw){
+  box.innerHTML="";
+  data.forEach(function(d,i){
+    const el=document.createElement("div");el.className="q";
+    const h=document.createElement("div");h.className="qh";
+    h.innerHTML='<span>'+qw+' '+(i+1)+'</span><span class="lv l'+d[7]+'">'+lv[d[7]]+'</span>';
+    el.appendChild(h);
+    const t=document.createElement("div");t.className="qt";t.textContent=d[0];el.appendChild(t);
+    d.slice(1,5).forEach(function(o,j){
+      const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o;
+      b.onclick=function(){
+        if(el.dataset.done)return;el.dataset.done="1";
+        const all=el.querySelectorAll(".opt");
+        all[d[5]].classList.add("ok");if(j!==d[5])b.classList.add("no");
+        const e=document.createElement("div");e.className="ex show";e.textContent=lab+" "+d[6];el.appendChild(e);
+      };
+      el.appendChild(b);
+    });
+    box.appendChild(el);
+  });
+}
+
+
+function setLang(l){
+  const fr=l!=="ar";
+  document.getElementById("frview").style.display=fr?"":"none";
+  document.getElementById("arview").style.display=fr?"none":"";
+  document.documentElement.lang=fr?"fr":"ar";
+  document.documentElement.dir=fr?"ltr":"rtl";
+  document.body.dir=fr?"ltr":"rtl";
+  document.querySelectorAll(".langs button").forEach(function(b){b.className=(b.dataset.l===l)?"on":""});
+}
+document.querySelectorAll(".langs button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+setLang((location.hash||"").replace("#","")==="ar"?"ar":"fr");
+</script>
+</body>
+</html>
