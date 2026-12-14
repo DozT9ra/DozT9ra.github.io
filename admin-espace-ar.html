@@ -484,6 +484,8 @@ footer a{color:var(--navy);font-weight:700}
     t.needCls=(lang==='ar')?'اختر مستوى واحدا على الأقل.':'Choisissez au moins un niveau.';
     t.done=(lang==='ar')?'أُنشئ الحساب. أنشئ رمز الدخول من الجدول.':'Compte créé. Générez le code depuis le tableau.';
     t.err=(lang==='ar')?'تعذّر إنشاء الحساب.':'Création impossible.';
+    t.partial=(lang==='ar')?'أُنشئ الحساب ولم تُسجَّل الحقوق. اضغط «إنشاء الحساب» مرة أخرى: سيُعاد استعمال نفس الحساب بلا تكرار.':'Compte enregistré, droits non appliqués. Cliquez de nouveau sur « Créer le compte » : le même compte sera réutilisé, sans doublon.';
+    t.taken=(lang==='ar')?'اسم المستخدم مستعمل.':'Cet identifiant est déjà utilisé.';
     t.code=(lang==='ar')?'رمز الدخول':'Code de connexion';
     t.codeOnce=(lang==='ar')?'يُعرض مرة واحدة فقط، انسخه الآن.':'Affiché une seule fois, copiez-le maintenant.';
     t.accounts=(lang==='ar')?'الحسابات':'Comptes';
@@ -527,6 +529,7 @@ footer a{color:var(--navy);font-weight:700}
     el('admBtn').textContent=t.loginBtn; el('admBtn').addEventListener('click',adminLogin);
     el('tchBtn').addEventListener('click',createTeacher);
     el('pupBtn').addEventListener('click',createPupil);
+    adminBoot();
   }
   function planLab(k){
     var ar=(lang==='ar');
@@ -563,6 +566,13 @@ footer a{color:var(--navy);font-weight:700}
     box.innerHTML='<table><thead><tr><th>'+t.colName+'</th><th>'+t.colUser+'</th><th>'+t.colRole+'</th><th>'+t.colWhat+'</th><th>'+t.colStatus+'</th><th>'+t.colAct+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
     [].forEach.call(box.querySelectorAll('[data-code]'),function(b){ b.addEventListener('click',function(){ issueCode(b.getAttribute('data-code')) }) });
   }
+  function aok(r){ return !!(r && r.ok!==false && !r.message && !r.code) }
+  async function findAcc(un,name){
+    await loadAccounts();
+    var l=accs();
+    if(un){ var m=l.filter(function(a){return a.username===un}); if(m.length) return m[0] }
+    var n=l.filter(function(a){return a.label===name}); return n.length?n[0]:null;
+  }
   async function arpc(fn,args){
     try{
       var res=await fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',
@@ -586,21 +596,23 @@ footer a{color:var(--navy);font-weight:700}
   async function adminLogin(){
     var t=A, m=el('admMail').value.trim(), p=el('admPass').value, msg=el('admMsg');
     msg.textContent='';
-    if(!SB||!m||!p){ msg.textContent=t.badLogin; return }
-    var res=await SB.auth.signInWithPassword({email:m,password:p});
-    if(res&&res.error){ msg.textContent=t.badLogin; return }
-    var d=await aarpc('admin_list_accounts');
-    if(!d||d.ok===false){ msg.textContent=t.notAdmin; try{await SB.auth.signOut()}catch(e){} return }
+    if(!m||!p){ msg.textContent=t.badLogin; return }
+    msg.textContent=t.waiting;
+    var d=await authLogin(m,p);
+    if(!d){ msg.textContent=t.badLogin; return }
+    var r=await arpc('admin_list_accounts',{});
+    if(!aok(r)){ AJWT=null; try{localStorage.removeItem('adm_jwt')}catch(e){} msg.textContent=t.notAdmin; return }
+    window.__accs=(r.accounts)||[];
+    el('admPass').value='';
     showAdmin(m);
   }
   async function adminBoot(){
     var t=A;
-    if(!SB){ adminGate(t.gateMsg); return }
-    var s=null; try{ var g=await SB.auth.getSession(); s=(g&&g.data&&g.data.session)||null }catch(e){}
-    if(!s){ showLogin(); return }
-    var d=await aarpc('admin_list_accounts');
-    if(!d||d.ok===false){ showLogin(t.notAdmin); return }
-    showAdmin((s.user&&s.user.email)||'');
+    if(!AJWT){ showLogin(); return }
+    var r=await arpc('admin_list_accounts',{});
+    if(!aok(r)){ AJWT=null; try{localStorage.removeItem('adm_jwt')}catch(e){} showLogin(); return }
+    window.__accs=(r.accounts)||[];
+    showAdmin('');
   }
   function showLogin(err){
     el('adm').hidden=false;
@@ -661,14 +673,19 @@ footer a{color:var(--navy);font-weight:700}
     msg.textContent=t.waiting;
     var email='t.'+Date.now()+'@9rasmart.local';
     var r=await arpc('admin_create_account',{p_email:email,p_role:'teacher',p_label:name,p_username:un||null,p_subject:sj,p_plan:null});
-    if(!r||r.ok===false){ msg.textContent=t.err; return }
-    showCode(r.code);
+    var acc=null;
+    if(aok(r)){ showCode(r.code); acc=await findAcc(un,name) }
+    else { acc=un?await findAcc(un,null):null; if(!acc){ msg.textContent=(r&&r.code==='23505')?t.taken:t.err; return } }
+    if(!acc){ msg.textContent=t.err; return }
+    var g1=await arpc('admin_set_entitlements',{p_account:acc.id,p_lessons:lvs.concat(allBranchKeys(lvs)).concat(['jodadat'])});
+    if(!aok(g1)){ msg.textContent=t.partial; return }
+    var g2=await arpc('admin_set_subject',{p_account:acc.id,p_subject:sj});
+    if(!aok(g2)){ msg.textContent=t.partial; return }
     await loadAccounts();
-    var acc=accs().filter(function(a){return a.username===un||a.label===name})[0];
-    if(acc){ await arpc('admin_set_entitlements',{p_account:acc.id,p_lessons:lvs.concat(allBranchKeys(lvs)).concat(['jodadat'])});
-             await arpc('admin_set_subject',{p_account:acc.id,p_subject:sj}); }
+    var chk=accs().filter(function(a){return a.id===acc.id})[0]||{};
+    var seen=String(chk.level||chk.levels||chk.class||chk.classe||'')+' '+String(chk.subject||'');
+    if(seen.indexOf(lvs[0])<0||seen.indexOf(sj)<0){ msg.textContent=t.partial; return }
     msg.textContent=t.done; el('tchName').value=''; el('tchUser').value='';
-    await loadAccounts();
   }
   async function createPupil(){
     var t=A, name=el('pupName').value.trim(), un=el('pupUser').value.trim();
@@ -678,17 +695,19 @@ footer a{color:var(--navy);font-weight:700}
     msg.textContent=t.waiting;
     var email='p.'+Date.now()+'@9rasmart.local';
     var r=await arpc('admin_create_account',{p_email:email,p_role:'pupil',p_label:name,p_username:un||null,p_subject:null,p_plan:pl});
-    if(!r||r.ok===false){ msg.textContent=t.err; return }
-    showCode(r.code);
+    var acc=null;
+    if(aok(r)){ showCode(r.code); acc=await findAcc(un,name) }
+    else { acc=un?await findAcc(un,null):null; if(!acc){ msg.textContent=(r&&r.code==='23505')?t.taken:t.err; return } }
+    if(!acc){ msg.textContent=t.err; return }
+    var need=(APLANS.filter(function(p){return p[0]===pl})[0]||[0,0])[1];
+    var keys=[lv].concat(br?[br]:[]).concat(ALANGS.slice(0,need));
+    var g=await arpc('admin_set_entitlements',{p_account:acc.id,p_lessons:keys});
+    if(!aok(g)){ msg.textContent=t.partial; return }
     await loadAccounts();
-    var acc=accs().filter(function(a){return a.username===un||a.label===name})[0];
-    if(acc){
-      var need=(APLANS.filter(function(p){return p[0]===pl})[0]||[0,0])[1];
-      var keys=[lv].concat(br?[br]:[]).concat(ALANGS.slice(0,need));
-      await arpc('admin_set_entitlements',{p_account:acc.id,p_lessons:keys});
-    }
+    var chk=accs().filter(function(a){return a.id===acc.id})[0]||{};
+    var seen=String(chk.level||chk.levels||chk.class||chk.classe||'');
+    if(seen.indexOf(lv)<0){ msg.textContent=t.partial; return }
     msg.textContent=t.done; el('pupName').value=''; el('pupUser').value='';
-    await loadAccounts();
   }
 
   document.querySelectorAll('.langpill button').forEach(function(b){
