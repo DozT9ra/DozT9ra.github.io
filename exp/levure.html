@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Fermentation alcoolique de la levure</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,480px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="التخمر الكحولي عند الخميرة">Fermentation alcoolique de la levure</b> · <span id="hudstep">levure + glucose dans le ballon</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* the model: the temperature sets how fast the yeast ferments. One number, RATE (bubbles per
+   minute), draws every bubble in the flask, carries the gas into the limewater, turns the
+   limewater milky and prints itself in the HUD. ?temp= is the variable; the yeast stops
+   working when the solution freezes or when it is too hot. */
+const TEMP = Math.min(70, Math.max(0, parseFloat(Q.get('temp') || '35') || 35));
+const SUCRE = Q.get('sucre') !== '0';        /* without sugar there is nothing to ferment */
+const AIR = Q.get('air') !== '0';            /* ?air=0 puts a layer of oil on the must */
+const ALIVE = TEMP > 4 && TEMP < 52;
+const RATE = (ALIVE && SUCRE)
+  ? Math.max(1, Math.round((AIR ? 110 : 68) * Math.exp(-Math.pow((TEMP - 35) / (TEMP <= 35 ? 20 : 7), 2))))
+  : 0;
+const T0 = 0.90;                    /* the yeast starts working, then the first bubble */
+const TRAVEL = 0.95;                /* s a bubble takes from the flask to the limewater */
+const N_MILKY = 14;                  /* bubbles that turn the limewater fully milky */
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+const dC = v => fmt(v, 0) + ' °C';
+const dCar = v => fmt(v, 0) + ' درجة مئوية';
+
+Bench.create({
+  duration: 9.2,
+  build: function (b) {
+    const { B, scene, pbr, group, cast, tex, glassMat, liquidMat, liquidProfile, lathe, T, contact, labelFont, lang } = b;
+
+    const steel = pbr('steel', '#8a95a3', 0.82, 0.30);
+    const steelD = pbr('steeld', '#5a646f', 0.78, 0.38);
+    const rubber = pbr('rub', '#20262e', 0.05, 0.60);
+    const wood = pbr('wood', '#a8845a', 0.02, 0.62);
+
+    /* ------------------------------------------------------------------ the flask */
+    const FX = -0.052, FZ = 0.020;
+    const flask = lathe('flask', [
+      [0.0006, 0.000], [0.0380, 0.000], [0.0420, 0.006], [0.0385, 0.024],
+      [0.0320, 0.058], [0.0215, 0.094], [0.0150, 0.114], [0.0145, 0.120], [0.0145, 0.142],
+      [0.0132, 0.144],
+      [0.0132, 0.120], [0.0137, 0.114], [0.0202, 0.094], [0.0307, 0.058],
+      [0.0372, 0.024], [0.0367, 0.008], [0.0006, 0.008]
+    ], glassMat('glass-flask', '#eef6ff', 0.055, 0.10), 96, false);
+    flask.position.set(FX, 0, FZ); cast(flask);
+    contact(FX, FZ, 0.115);
+
+    /* the yeast solution: conical, following the inside of the flask, so no empty wedge
+       is left between the liquid and the glass */
+    const mustMat = liquidMat('liq-must', SUCRE ? '#c2a06a' : '#d9cdb4');
+    const must = lathe('must', [
+      [0.0006, 0.009], [0.0330, 0.009], [0.0356, 0.014],
+      [0.0300, 0.048], [0.0288, 0.062],
+      [0.0150, 0.0648], [0.0070, 0.0652], [0.0006, 0.0654]
+    ], mustMat, 96, true);
+    must.position.set(FX, 0, FZ);
+    mustMat.setFloat('surfaceY', 0.064);
+    mustMat.setFloat('absorbK', 22.0);
+    mustMat.setFloat('aMin', 0.48);
+    mustMat.setFloat('aMax', 0.93);
+
+    /* without air the must is covered with a layer of oil: the yeast then ferments
+       instead of respiring, and no oxygen reaches the solution */
+    if (!AIR) {
+      const oilMat = liquidMat('liq-oil', '#d9b64a');
+      const oil = lathe('oil', liquidProfile(0.0284, 0.070, 0.060), oilMat, 64, true);
+      oil.position.set(FX, 0, FZ);
+      oilMat.setFloat('surfaceY', 0.070);
+      oilMat.setFloat('absorbK', 34.0);
+      oilMat.setFloat('aMin', 0.30);
+      oilMat.setFloat('aMax', 0.62);
+    }
+
+    /* ------------------------------------------------- the stopper and the delivery tube */
+    const stopper = B.MeshBuilder.CreateCylinder('stop', { diameterTop: 0.0300, diameterBottom: 0.0240, height: 0.018, tessellation: 40 }, scene);
+    stopper.material = rubber; stopper.position.set(FX, 0.140, FZ); cast(stopper);
+
+    const TX = FX + 0.108, TZ = FZ + 0.004;
+    const pts = [
+      new B.Vector3(FX, 0.146, FZ),
+      new B.Vector3(FX, 0.170, FZ),
+      new B.Vector3(FX + 0.030, 0.177, FZ + 0.001),
+      new B.Vector3(TX, 0.158, TZ),
+      new B.Vector3(TX, 0.110, TZ),
+      new B.Vector3(TX, 0.056, TZ)
+    ];
+    const curve = B.Curve3.CreateCatmullRomSpline(pts, 64).getPoints();
+    const deliv = B.MeshBuilder.CreateTube('deliv', { path: curve, radius: 0.0032, tessellation: 14, cap: B.Mesh.NO_CAP }, scene);
+    const delivMat = pbr('delivm', '#dfeaf4', 0.06, 0.16, 0.46);
+    deliv.material = delivMat; cast(deliv);
+
+    /* ------------------------------------------- the test tube of limewater in its holder */
+    const holder = lathe('holder', [
+      [0.0006, 0.000], [0.0170, 0.000], [0.0175, 0.003], [0.0175, 0.036],
+      [0.0165, 0.038], [0.0122, 0.038], [0.0122, 0.006], [0.0006, 0.006]
+    ], wood, 48, false);
+    holder.position.set(TX, 0, TZ); cast(holder);
+    contact(TX, TZ, 0.062);
+
+    const tube = lathe('ltube', [
+      [0.0006, 0.002], [0.0070, 0.002], [0.0098, 0.005], [0.0105, 0.010],
+      [0.0105, 0.096], [0.0100, 0.100],
+      [0.0090, 0.100], [0.0090, 0.012], [0.0086, 0.008], [0.0060, 0.004], [0.0006, 0.004]
+    ], glassMat('glass-lt', '#f4faff', 0.055, 0.12), 64, false);
+    tube.position.set(TX, 0, TZ); cast(tube);
+
+    const limeMat = liquidMat('liq-lime', '#cfe6ea');
+    const lime = lathe('lime', liquidProfile(0.0089, 0.076, 0.006), limeMat, 48, true);
+    lime.position.set(TX, 0, TZ);
+    limeMat.setFloat('surfaceY', 0.076);
+    limeMat.setFloat('absorbK', 26.0);
+    limeMat.setFloat('aMin', 0.12);
+    limeMat.setFloat('aMax', 0.30);
+
+    /* ---------------------------------------------------------------- the label card */
+    const cardMat = new B.StandardMaterial('cardm', scene);
+    const cardTex = tex('cardt', 1152, 336, (c, w, h) => {
+      c.fillStyle = '#f6f4ee'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = 'rgba(40,52,68,0.30)'; c.lineWidth = 4;
+      c.strokeRect(3, 3, w - 6, h - 6);
+      const RTL = lang === 'ar';
+      const CX = RTL ? w - 40 : 40;
+      c.fillStyle = '#1b2430'; c.textAlign = RTL ? 'right' : 'left'; c.textBaseline = 'middle';
+      c.font = labelFont(62);
+      c.fillText(SUCRE ? T('levure + glucose', 'خميرة + غلوكوز') : T('levure seule', 'خميرة فقط'), CX, 84);
+      c.fillText(T('solution à ' + dC(TEMP), 'محلول عند ' + dCar(TEMP))
+                 + (AIR ? '' : T(' · sans air', ' · بدون هواء')), CX, 176);
+      c.font = labelFont(48);
+      c.fillStyle = '#4a5766';
+      c.fillText(T('eau de chaux', 'ماء الجير'), CX, 268);
+    });
+    cardMat.diffuseTexture = cardTex; cardMat.emissiveTexture = cardTex;
+    cardMat.emissiveColor = new B.Color3(0.10, 0.10, 0.10);
+    cardMat.disableLighting = true;
+    const CARX = FX + 0.150, CARZ = FZ - 0.018, CARY = -0.34;
+    const card = B.MeshBuilder.CreatePlane('card', { width: 0.086, height: 0.0251 }, scene);
+    card.material = cardMat;
+    card.position.set(CARX, 0.0205, CARZ);
+    card.rotation.y = CARY;
+    for (const dx of [-0.036, 0.036]) {
+      const foot = B.MeshBuilder.CreateBox('cfoot' + dx, { width: 0.010, height: 0.007, depth: 0.011 }, scene);
+      foot.material = steelD; foot.position.set(CARX + dx * Math.cos(CARY), 0.0055, CARZ - dx * Math.sin(CARY)); cast(foot);
+    }
+
+    /* ------------------------------------------------------- bubbles: flask and limewater */
+    const bubbles = [], ang = [];
+    for (let i = 0; i < 16; i++) {
+      const s = B.MeshBuilder.CreateSphere('bub' + i, { diameter: 0.0030, segments: 10 }, scene);
+      const bm = pbr('bubm' + i, '#fbf7ec', 0, 0.12);
+      bm.alpha = 0.80;
+      bm.emissiveColor = new B.Color3(0.50, 0.47, 0.40);
+      s.material = bm; s.setEnabled(false);
+      bubbles.push(s); ang.push(i * 2.39996);
+    }
+    const gas = [], gang = [];
+    for (let i = 0; i < 10; i++) {
+      const s = B.MeshBuilder.CreateSphere('g' + i, { diameter: 0.0022, segments: 10 }, scene);
+      const gm = pbr('gm' + i, '#ffffff', 0, 0.10);
+      gm.alpha = 0.85;
+      gm.emissiveColor = new B.Color3(0.62, 0.66, 0.66);
+      s.material = gm; s.setEnabled(false);
+      gas.push(s); gang.push(i * 1.7);
+    }
+
+    b.refs = { bubbles, ang, gas, gang, mustMat, limeMat, lime, fx: FX, fz: FZ, tx: TX, tz: TZ,
+               c0: B.Color3.FromHexString('#cfe6ea'), c1: B.Color3.FromHexString('#ffffff') };
+    b.camera.fov = 0.34;
+    b.camera.alpha = -1.555;
+    b.camera.beta = 1.070;
+    b.camera.radius = 0.790;
+    b.camera.target.set(FX + 0.042, 0.090, FZ);
+  },
+
+  apply: function (t, b) {
+    const B = b.B, R = b.refs, clamp01 = b.clamp01, seg = b.seg, ease = b.EASE.out;
+    const v = RATE / 60;                       /* bubbles per second of screen time */
+    const n = (RATE <= 0 || t <= T0) ? 0 : Math.floor((t - T0) * v);
+    const nDel = (RATE <= 0 || t <= T0 + TRAVEL) ? 0 : Math.floor((t - T0 - TRAVEL) * v);
+
+    /* bubbles rising in the flask, one per bubble counted */
+    const top = 0.062;
+    for (let i = 0; i < R.bubbles.length; i++) {
+      const s = R.bubbles[i];
+      const t0 = T0 + (i + 1) / (v || 1);
+      const dt = t - t0;
+      if (v <= 0 || dt < 0 || dt > TRAVEL) { s.setEnabled(false); continue; }
+      s.setEnabled(true);
+      const p = dt / TRAVEL;
+      const y = 0.014 + p * (top - 0.014);
+      const rad = 0.026 * (1 - clamp01(p * 0.55)) + 0.0015;
+      s.position.set(R.fx + Math.cos(R.ang[i]) * rad, y, R.fz - Math.abs(Math.sin(R.ang[i])) * rad * 0.85 - 0.003);
+    }
+
+    /* the same gas arriving in the limewater, then rising to its surface */
+    for (let i = 0; i < R.gas.length; i++) {
+      const s = R.gas[i];
+      const t0 = T0 + TRAVEL + (i + 1) / (v || 1);
+      const dt = t - t0;
+      if (v <= 0 || dt < 0 || dt > 0.85) { s.setEnabled(false); continue; }
+      s.setEnabled(true);
+      const p = dt / 0.85;
+      s.position.set(R.tx + Math.cos(R.gang[i]) * 0.0035, 0.058 + p * 0.015, R.tz + Math.sin(R.gang[i]) * 0.0035);
+    }
+
+    /* the limewater turns milky from the gas actually delivered, not from a timer */
+    const turb = clamp01(nDel / N_MILKY);
+    R.limeMat.setColor3('tint', B.Color3.Lerp(R.c0, R.c1, turb));
+    R.limeMat.setFloat('aMin', 0.12 + 0.80 * turb);
+    R.limeMat.setFloat('aMax', 0.30 + 0.69 * turb);
+    R.limeMat.setFloat('absorbK', 26.0 - 20.0 * turb);
+
+    const k = ease(seg(t, 0.2, 7.8));
+    b.camera.radius = 0.790 * (1 - 0.045 * k);
+    b.camera.target.set(R.fx + 0.042 + 0.004 * k, 0.090, R.fz);
+  },
+
+  steps: function (t, b) {
+    const T = b.T;
+    const v = RATE / 60;
+    const n = (RATE <= 0 || t <= T0) ? 0 : Math.floor((t - T0) * v);
+    if (t < T0) return T('levure + glucose dans le ballon · le tube plonge dans l’eau de chaux',
+                         'خميرة + غلوكوز في الدورق · الأنبوب يغمر في ماء الجير');
+    if (!SUCRE) return T('sans sucre la levure n’a rien à consommer · aucun gaz, l’eau de chaux reste claire',
+                         'بدون سكر لا تجد الخميرة ما تستهلكه · لا غاز، ويبقى ماء الجير صافياً');
+    if (RATE <= 0) return T('à ' + dC(TEMP) + ' la levure ne fermente pas · aucun gaz ne se dégage, l’eau de chaux reste claire',
+                            'عند ' + dCar(TEMP) + ' لا تتخمر الخميرة · لا يتصاعد أي غاز، ويبقى ماء الجير صافياً');
+    return T(n + ' bulles en ' + fmt(t - T0, 1) + ' s ≈ ' + RATE + ' bulles/min à ' + dC(TEMP)
+             + (AIR ? ' · avec air : respiration' : ' · sans air : fermentation')
+             + ' · le CO₂ dégagé trouble l’eau de chaux',
+             n + ' فقاعة في ' + fmt(t - T0, 1) + ' ثانية ≈ ' + RATE + ' فقاعة/دقيقة عند ' + dCar(TEMP)
+             + (AIR ? ' · مع الهواء: تنفس' : ' · بدون هواء: تخمر')
+             + ' · ثاني أكسيد الكربون المتصاعد يعكّر ماء الجير');
+  }
+});
+</script>
+</body>
+</html>

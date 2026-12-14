@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Osmose : cellule dans une solution</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,480px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="التناضح: خلية في محلول">Osmose : cellule dans une solution</b> · <span id="hudstep">cellule végétale dans l’eau</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* the model: the solution's concentration, with the cell taken as 1, sets how much water
+   crosses the membrane and which way. One number, VREL, is the cell's volume relative to
+   its state in an isotonic solution; it scales the membrane and the vacuole, sets the
+   arrows, and prints itself in the HUD as a percentage. ?c= is the variable, ?type= the cell. */
+const TYPE = (Q.get('type') || 'vegetale').toLowerCase();
+const GLOB = TYPE.indexOf('glob') === 0 || TYPE === 'rbc';
+const C = Math.min(2.4, Math.max(0, parseFloat(Q.get('c') || '1') || (Q.get('c') === '0' ? 0 : 1)));
+const VREL = Math.min(1.40, Math.max(0.62, 1 + 0.34 * (1 - C)));   /* final volume, isotonic = 1 */
+const FLUX = VREL - 1;                                             /* >0 water in, <0 water out */
+const T0 = 0.80;                                                   /* the cell is in the solution */
+const T1 = 4.60;                                                   /* volume change is over */
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+const dB = v => fmt(v, 1) + ' ×';
+/* a multiplication sign and a percent sign next to Arabic do not compose: Arabic says
+   "2,0 مرة" and "34 بالمائة" in words */
+const dBAr = v => fmt(v, 1) + ' مرة';
+const pct = v => (v >= 0 ? '+' : '−') + fmt(Math.abs(v) * 100, 0) + ' %';
+/* Arabic does not carry a leading sign on a percentage: it says the change in a word,
+   so nothing has to compose a minus sign inside a right-to-left sentence */
+const pctAr = v => (v >= 0 ? 'زيادة ' : 'نقصان ') + fmt(Math.abs(v) * 100, 0) + ' بالمائة';
+
+Bench.create({
+  duration: 8.0,
+  build: function (b) {
+    const { B, scene, pbr, group, cast, tex, glassMat, liquidMat, liquidProfile, lathe, T, contact, labelFont, lang } = b;
+
+    const steelD = pbr('steeld', '#5a646f', 0.78, 0.38);
+
+    /* ------------------------------------------------------------ the beaker of solution */
+    const BX = 0.000, BZ = 0.020;
+    /* no vessel: a cell seen clearly is worth more than a cell behind glass. The solution
+       is a faint stain on the bench, tinted by its concentration, and the arrows carry the
+       water that crosses the membrane. */
+    const stainTex = tex('stain', 256, 256, (c, w, h) => {
+      const g = c.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+      g.addColorStop(0, 'rgba(255,255,255,0.95)');
+      g.addColorStop(0.55, 'rgba(255,255,255,0.55)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      c.clearRect(0, 0, w, h);
+      c.fillStyle = g; c.beginPath(); c.arc(w / 2, h / 2, w / 2, 0, 6.3); c.fill();
+    });
+    const stainMat = new B.StandardMaterial('stainm', scene);
+    stainMat.diffuseTexture = stainTex; stainMat.opacityTexture = stainTex;
+    stainMat.emissiveTexture = stainTex;
+    stainMat.disableLighting = true;
+    stainMat.backFaceCulling = false;
+    stainMat.alpha = 0.30;
+    stainMat.emissiveColor = new B.Color3(0.62, 0.80, 0.88);
+    stainMat.diffuseColor = new B.Color3(0.62, 0.80, 0.88);
+    const stain = B.MeshBuilder.CreatePlane('stain', { width: 0.130, height: 0.130 }, scene);
+    stain.material = stainMat;
+    stain.rotation.x = Math.PI / 2;
+    stain.position.set(BX, 0.0012, BZ);
+    stain.isPickable = false;
+
+    /* --------------------------------------------------------------- the plant cell */
+    /* a boxy cell, the way the lesson draws it: a wall with real thickness that keeps its
+       shape, the membrane just inside it, one large central vacuole, the nucleus at the edge.
+       When water leaves, the membrane and the vacuole pull away from the wall and the gap
+       between them is empty, which is the whole point of the picture. */
+    const plant = group('plant', BX, 0.002, BZ);
+    const CW = 0.062, CH = 0.052, CD = 0.046, WT = 0.0042;   /* cell size and wall thickness */
+    const wallMat = pbr('wallm', '#7f9f5e', 0.0, 0.94, 0.26);
+    const panels = (g, w, h, d, t, mat) => {
+      const add = (sw, sh, sd, x, y, z) => {
+        const m = B.MeshBuilder.CreateBox('pn', { width: sw, height: sh, depth: sd }, scene);
+        m.material = mat; m.parent = g; m.position.set(x, y, z); cast(m);
+        return m;
+      };
+      add(w, h, t, 0, h / 2, d / 2 - t / 2);
+      add(w, h, t, 0, h / 2, -d / 2 + t / 2);
+      add(t, h, d, w / 2 - t / 2, h / 2, 0);
+      add(t, h, d, -w / 2 + t / 2, h / 2, 0);
+      add(w, t, d, 0, t / 2, 0);
+      add(w, t, d, 0, h - t / 2, 0);
+    };
+    panels(plant, CW, CH, CD, WT, wallMat);
+
+    const inner = group('inner', 0, 0, 0);
+    inner.parent = plant;
+    const memMat = pbr('memm', '#f7efdd', 0.0, 0.94, 0.16);
+    panels(inner, CW - WT * 2 - 0.004, CH - WT * 2 - 0.004, CD - WT * 2 - 0.004, 0.0012, memMat);
+
+    const vacMat = pbr('vacm', '#2b7cc4', 0.0, 0.95, 1.0);
+    vacMat.emissiveColor = new B.Color3(0.05, 0.16, 0.30);
+    const vac = B.MeshBuilder.CreateSphere('vac', { diameter: 1, segments: 36 }, scene);
+    vac.material = vacMat;
+    vac.scaling.set(CW - WT * 2 - 0.016, CH - WT * 2 - 0.016, CD - WT * 2 - 0.016);
+    vac.parent = inner; vac.position.y = (CH - WT * 2) / 2 + 0.001; cast(vac);
+
+    const nuc = B.MeshBuilder.CreateSphere('nuc', { diameter: 0.0082, segments: 20 }, scene);
+    nuc.material = pbr('nucm', '#8d6fa8', 0.0, 0.60);
+    nuc.parent = inner;
+    nuc.position.set(CW / 2 - WT - 0.0092, CH / 2 + 0.0025, CD / 2 - WT - 0.0105);
+    cast(nuc);
+
+    /* ------------------------------------------------------------ the red blood cell */
+    const glob = group('glob', BX, 0.024, BZ);
+    const rbc = B.MeshBuilder.CreateSphere('rbc', { diameter: 0.046, segments: 40 }, scene);
+    const rbcMat = pbr('rbcm', '#b8353a', 0.02, 0.46, 0.94);
+    rbc.material = rbcMat;
+    rbc.scaling.set(1, 0.34, 1);
+    rbc.parent = glob; cast(rbc);
+    glob.setEnabled(GLOB);
+    plant.setEnabled(!GLOB);
+    /* a red blood cell has no wall, no vacuole and no nucleus: in that mode nothing of
+       the plant cell may be on screen at all */
+    inner.setEnabled(!GLOB);
+
+    /* ------------------------------------------------------------- water crossing over */
+    const arrows = [];
+    for (let i = 0; i < 10; i++) {
+      const a = group('arw' + i, BX, 0.014 + (i % 4) * 0.0055, BZ);
+      const am = pbr('am' + i, '#3f9fd8', 0.05, 0.28, 0.95);
+      am.emissiveColor = new B.Color3(0.18, 0.45, 0.66);
+      const cone = B.MeshBuilder.CreateCylinder('ac' + i, { diameterTop: 0.0002, diameterBottom: 0.0062, height: 0.014, tessellation: 14 }, scene);
+      cone.material = am; cone.parent = a;
+      const ang = i * 2.39996;
+      a.rotation.y = -ang;
+      a.setEnabled(false);
+      arrows.push(a);
+    }
+
+    /* ---------------------------------------------------------------- the label card */
+    const cardMat = new B.StandardMaterial('cardm', scene);
+    const cardTex = tex('cardt', 1152, 336, (c, w, h) => {
+      c.fillStyle = '#f6f4ee'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = 'rgba(40,52,68,0.30)'; c.lineWidth = 4;
+      c.strokeRect(3, 3, w - 6, h - 6);
+      const RTL = lang === 'ar';
+      const CX = RTL ? w - 40 : 40;
+      c.fillStyle = '#1b2430'; c.textAlign = RTL ? 'right' : 'left'; c.textBaseline = 'middle';
+      c.font = labelFont(62);
+      c.fillText(GLOB ? T('globule rouge', 'كرية دموية حمراء') : T('cellule végétale', 'خلية نباتية'), CX, 84);
+      c.fillText(T('solution ' + dB(C), 'محلول ' + dBAr(C)), CX, 176);
+      c.font = labelFont(48);
+      c.fillStyle = '#4a5766';
+      c.fillText(T('l’eau ' + (FLUX > 0.02 ? 'entre' : FLUX < -0.02 ? 'sort' : 'ne bouge pas'),
+                   'الماء ' + (FLUX > 0.02 ? 'يدخل' : FLUX < -0.02 ? 'يخرج' : 'لا يتحرك')), CX, 268);
+    });
+    cardMat.diffuseTexture = cardTex; cardMat.emissiveTexture = cardTex;
+    cardMat.emissiveColor = new B.Color3(0.10, 0.10, 0.10);
+    cardMat.disableLighting = true;
+    const CARX = BX + 0.042, CARZ = BZ - 0.052, CARY = -0.34;
+    const card = B.MeshBuilder.CreatePlane('card', { width: 0.062, height: 0.0181 }, scene);
+    card.material = cardMat;
+    card.position.set(CARX, 0.0175, CARZ);
+    card.rotation.y = CARY;
+    for (const dx of [-0.025, 0.025]) {
+      const foot = B.MeshBuilder.CreateBox('cfoot' + dx, { width: 0.009, height: 0.006, depth: 0.011 }, scene);
+      foot.material = steelD; foot.position.set(CARX + dx * Math.cos(CARY), 0.0045, CARZ - dx * Math.sin(CARY)); cast(foot);
+    }
+
+    b.refs = { plant, glob, inner, vac, vacMat, stainMat, rbc, rbcMat, arrows, bx: BX, bz: BZ };
+    b.camera.fov = 0.34;
+    b.camera.alpha = -1.545;
+    b.camera.beta = 1.060;
+    b.camera.radius = 0.400;
+    b.camera.target.set(BX + 0.004, 0.026, BZ);
+  },
+
+  apply: function (t, b) {
+    const B = b.B, R = b.refs, clamp01 = b.clamp01, seg = b.seg, ease = b.EASE.out;
+
+    /* one number: the cell's volume right now. It scales the membrane and the vacuole,
+       and the HUD prints the same number. */
+    const v = 1 + (VREL - 1) * ease(seg(t, T0, T1));
+    const f = v - 1;
+
+    if (!GLOB) {
+      /* the wall does not move; the membrane pulls away from it when water leaves,
+         and presses against it when water enters */
+      /* the wall does not move. The membrane, the vacuole and the nucleus shrink together
+         inside it, so what opens between them and the wall is empty space. */
+      const k = Math.min(1, Math.max(0, 0.56 + 0.44 * (v - 0.62) / 0.78));
+      R.inner.scaling.set(k, k, k);
+    } else {
+      /* a red blood cell swells into a sphere, and shrivels when the solution is strong */
+      /* in a dilute solution the cell takes up water and rounds into a sphere; in a
+         concentrated one it loses water, shrinks and flattens */
+      const k = Math.min(1.12, Math.max(0.66, v));
+      /* the cell rests on the bench: a swollen one grows upward instead of sinking
+         into the stain plane */
+      R.glob.position.y = 0.023 * k + 0.0012;
+      R.rbc.scaling.set(k, k >= 1 ? k : 0.34 * k, k);
+    }
+
+    /* the stain's colour carries the concentration, from distilled water to very salty */
+    const cA = B.Color3.FromHexString('#bfe0ee'), cB = B.Color3.FromHexString('#e0b878');
+    const tint = B.Color3.Lerp(cA, cB, Math.min(1, C / 2));
+    R.stainMat.emissiveColor = tint;
+    R.stainMat.diffuseColor = tint;
+
+    /* water crossing the membrane: as many arrows as the flow is strong, pointing the way */
+    const strength = Math.min(1, Math.abs(f) / 0.30);
+    const shown = (Math.abs(f) < 0.015 || t < T0) ? 0 : Math.round(2 + 8 * strength);
+    for (let i = 0; i < R.arrows.length; i++) {
+      const a = R.arrows[i];
+      if (i >= shown) { a.setEnabled(false); continue; }
+      a.setEnabled(true);
+      const ph = (t * 0.5 + i * 0.41) % 1;
+      /* a red blood cell swells past the ring when it takes up water, so the inward
+         arrows start outside whatever radius the cell has right now */
+      const rr = (f > 0 ? (R.glob ? 0.023 * R.rbc.scaling.x + 0.022 : 0.050 - 0.014 * ph)
+                         : 0.036 + 0.014 * ph) + 0.004 * Math.sin(i * 1.7);
+      a.position.set(R.bx + Math.cos(-a.rotation.y) * rr, a.position.y, R.bz + Math.sin(-a.rotation.y) * rr);
+      const cone = a.getChildMeshes()[0];
+      cone.rotation.z = (f > 0 ? 1 : -1) * Math.PI / 2;   /* the cone points toward the cell when water enters */
+    }
+
+    const k = ease(seg(t, 0.2, 7.4));
+    b.camera.radius = 0.400 * (1 - 0.035 * k);
+    b.camera.target.set(R.bx + 0.004, 0.026 + 0.002 * k, R.bz);
+  },
+
+  steps: function (t, b) {
+    const T = b.T;
+    const v = 1 + (VREL - 1) * b.EASE.out(b.seg(t, T0, T1));
+    const cellName = GLOB ? T('globule rouge', 'الكُرية الدموية الحمراء') : T('cellule végétale', 'الخلية النباتية');
+    if (t < T0) return T(cellName + ' dans la solution · concentration ' + dB(C),
+                         cellName + ' في المحلول · التركيز ' + dBAr(C));
+    if (Math.abs(v - 1) < 0.015) return T('solution isotonique (' + dB(C) + ') · l’eau entre et sort autant : le volume ne change pas',
+                                          'محلول متساوي التوتر (' + dBAr(C) + ') · الماء يدخل ويخرج بالتساوي: الحجم لا يتغير');
+    if (v > 1) return T('solution diluée (' + dB(C) + ') · l’eau entre dans la cellule · volume ' + pct(v - 1),
+                        'محلول مخفف (' + dBAr(C) + ') · الماء يدخل الخلية · الحجم ' + pctAr(v - 1));
+    return T('solution concentrée (' + dB(C) + ') · l’eau sort de la cellule · volume ' + pct(v - 1),
+             'محلول مركّز (' + dBAr(C) + ') · الماء يخرج من الخلية · الحجم ' + pctAr(v - 1));
+  }
+});
+</script>
+</body>
+</html>
