@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Géométrie des molécules</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="هندسة الجزيئات">Géométrie des molécules</b> · <span id="hudstep">la maquette sur son support</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* The four molecules of the lesson, built from the real bond angles: the atom positions are
+   the scene, and the angle printed on the card is measured back from those same positions,
+   never typed in beside them. */
+const BL = 0.0140;                       /* bond length, metres */
+const TET = 1 / Math.sqrt(3);
+const T52 = 52.25 * Math.PI / 180;       /* half of the H–O–H angle */
+const P68 = 68.2 * Math.PI / 180;        /* NH3 bonds from the C3 axis, gives 107° H–N–H */
+const EL = { C: '#3d434b', H: '#f4f7fa', O: '#d4483c', N: '#3f6fd8' };
+const ELR = { C: 0.00280, H: 0.00195, O: 0.00265, N: 0.00270 };
+
+const MOLS = [
+  { fr: 'Méthane', ar: 'الميثان', sym: 'CH₄', geoFr: 'Tétraédrique', geoAr: 'رباعي الأوجه', bond: 'H–C–H',
+    atoms: [
+      { el: 'C', p: [0, 0, 0] },
+      { el: 'H', p: [TET * BL, TET * BL, TET * BL] },
+      { el: 'H', p: [TET * BL, -TET * BL, -TET * BL] },
+      { el: 'H', p: [-TET * BL, TET * BL, -TET * BL] },
+      { el: 'H', p: [-TET * BL, -TET * BL, TET * BL] }
+    ] },
+  { fr: 'Eau', ar: 'الماء', sym: 'H₂O', geoFr: 'Coudée', geoAr: 'منحنية', bond: 'H–O–H',
+    atoms: [
+      { el: 'O', p: [0, 0, 0] },
+      { el: 'H', p: [Math.sin(T52) * BL, Math.cos(T52) * BL, 0] },
+      { el: 'H', p: [-Math.sin(T52) * BL, Math.cos(T52) * BL, 0] }
+    ] },
+  { fr: 'Dioxyde de carbone', ar: 'ثنائي أكسيد الكربون', sym: 'CO₂', geoFr: 'Linéaire', geoAr: 'مستقيمة', bond: 'O–C–O',
+    atoms: [
+      { el: 'C', p: [0, 0, 0] },
+      { el: 'O', p: [BL, 0, 0] },
+      { el: 'O', p: [-BL, 0, 0] }
+    ] },
+  { fr: 'Ammoniac', ar: 'الأمونياك', sym: 'NH₃', geoFr: 'Pyramidale', geoAr: 'هرمية', bond: 'H–N–H',
+    atoms: [
+      { el: 'N', p: [0, 0, 0] },
+      { el: 'H', p: [Math.sin(P68) * Math.cos(0) * BL, -Math.cos(P68) * BL, Math.sin(P68) * Math.sin(0) * BL] },
+      { el: 'H', p: [Math.sin(P68) * Math.cos(2.0944) * BL, -Math.cos(P68) * BL, Math.sin(P68) * Math.sin(2.0944) * BL] },
+      { el: 'H', p: [Math.sin(P68) * Math.cos(4.1888) * BL, -Math.cos(P68) * BL, Math.sin(P68) * Math.sin(4.1888) * BL] }
+    ] }
+];
+const S = Math.max(0, Math.min(3, parseInt(Q.get('s') || '0', 10) || 0));
+const MOL = MOLS[S];
+const nf = v => v.toFixed(1).replace('.', ',');
+
+/* the atoms keep their real coordinates around the central atom, because the bond vectors
+   the angle is measured from start there; only the lowest point is found, so the model
+   rests on the top of the rod instead of floating */
+(function () {
+  let lo = 1e9;
+  for (const a of MOL.atoms) lo = Math.min(lo, a.p[1] - ELR[a.el]);
+  MOL.lo = lo;
+})();
+
+Bench.create({
+  duration: 6.0,
+  build: function (b) {
+    const { B, scene, pbr, group, cast, contact } = b;
+
+    /* ------------------------------------------------ the stand the model sits on */
+    const steel = pbr('st-steel', '#5d6772', 0.55, 0.55);
+    const base = B.MeshBuilder.CreateCylinder('st-base', { diameter: 0.036, height: 0.0060, tessellation: 48 }, scene);
+    base.material = steel;
+    base.position.set(0, 0.0030, 0);
+    cast(base);
+    contact(0, 0, 0.058);
+    const rod = B.MeshBuilder.CreateCylinder('st-rod', { diameter: 0.0040, height: 0.0250, tessellation: 20 }, scene);
+    rod.material = steel;
+    rod.position.set(0, 0.0185, 0);
+    cast(rod);
+
+    /* ------------------------------------------------------------- the molecule */
+    const mol = group('mol', 0, 0.0310 - MOL.lo, 0);
+    const matCache = {};
+    const matOf = el => matCache[el] || (matCache[el] = pbr('el-' + el, EL[el], 0.28, el === 'H' ? 0.05 : 0.15));
+
+    const atoms = [];
+    MOL.atoms.forEach(function (a, i) {
+      const s = B.MeshBuilder.CreateSphere('at' + i, { diameter: ELR[a.el] * 2, segments: 22 }, scene);
+      s.material = matOf(a.el);
+      s.position.set(a.p[0], a.p[1], a.p[2]);
+      s.parent = mol;
+      s.isPickable = false;
+      atoms.push(s);
+    });
+
+    /* the sticks: one per bond, from the central atom out */
+    const bondMat = pbr('bond', '#c9d2dc', 0.40, 0.20);
+    const up = new B.Vector3(0, 1, 0);
+    MOL.atoms.slice(1).forEach(function (a, i) {
+      const to = new B.Vector3(a.p[0], a.p[1], a.p[2]);
+      const h = to.length();
+      const st = B.MeshBuilder.CreateCylinder('bd' + i, { diameter: 0.00200, height: h, tessellation: 16 }, scene);
+      st.material = bondMat;
+      st.position.copyFrom(to.scale(0.5));
+      const dir = to.normalize();
+      const axis = B.Vector3.Cross(up, dir);
+      const ang = Math.acos(Math.max(-1, Math.min(1, B.Vector3.Dot(up, dir))));
+      st.rotationQuaternion = B.Quaternion.RotationAxis(axis.length() < 1e-7 ? new B.Vector3(1, 0, 0) : axis, ang);
+      st.parent = mol;
+      st.isPickable = false;
+    });
+
+    /* the measured angle: taken from the two bond vectors, used both for the arc and the card */
+    const v1 = new B.Vector3(MOL.atoms[1].p[0], MOL.atoms[1].p[1], MOL.atoms[1].p[2]).normalize();
+    const v2 = new B.Vector3(MOL.atoms[2].p[0], MOL.atoms[2].p[1], MOL.atoms[2].p[2]).normalize();
+    const ANG = Math.acos(Math.max(-1, Math.min(1, B.Vector3.Dot(v1, v2)))) * 180 / Math.PI;
+    /* the two hydrogen/oxygen sticks the angle is measured between, for the arc's plane */
+    const nrm = B.Vector3.Cross(v1, v2).normalize();
+    const perp = B.Vector3.Cross(nrm, v1).normalize();
+    const arcR = BL * 0.55;
+    const arcPts = [];
+    const ARC_N = 40;
+    for (let k = 0; k <= ARC_N; k++) {
+      const th = (ANG * Math.PI / 180) * (k / ARC_N);
+      arcPts.push(v1.scale(Math.cos(th) * arcR).add(perp.scale(Math.sin(th) * arcR)));
+    }
+    const arc = B.MeshBuilder.CreateLines('arc', { points: arcPts, updatable: true }, scene);
+    arc.color = new B.Color3(1, 0.72, 0.18);
+    arc.parent = mol;
+
+    /* the card in front of the stand: name, angle and geometry, one language only */
+    const cardDt = new B.DynamicTexture('mol-card', { width: 760, height: 340 }, scene, true);
+    { const c0 = cardDt.getContext(); c0.fillStyle = '#0d1522'; c0.fillRect(0, 0, 760, 340); cardDt.update(); }
+    cardDt.uScale = -1; cardDt.uOffset = 1;
+    const cardMat = new B.StandardMaterial('mol-cardm', scene);
+    cardMat.diffuseTexture = cardDt; cardMat.emissiveTexture = cardDt;
+    cardMat.opacityTexture = cardDt; cardMat.disableLighting = true; cardMat.backFaceCulling = false;
+    const card = B.MeshBuilder.CreatePlane('mol-cardp', { width: 0.046, height: 0.0194 }, scene);
+    card.material = cardMat;
+    card.position.set(0, 0.0125, -0.026);
+    card.rotation.y = Math.PI;
+
+    b.refs = { mol, atoms, arc, arcPts, cardDt, ANG, v1, perp, arcR };
+  },
+
+  apply: function (t, b) {
+    const B = b.B, R = b.refs, ease = b.EASE.out, seg = b.seg;
+
+    /* the model is set on the rod, then its atoms take their places one after another */
+    const set = ease(seg(t, 0.20, 0.90));
+    R.mol.position.y = (0.0310 - MOL.lo) + 0.010 * (1 - set);
+    R.atoms.forEach(function (s, i) {
+      const k = ease(seg(t, 0.55 + 0.14 * i, 1.05 + 0.14 * i));
+      s.scaling.setAll(0.55 + 0.45 * k);
+    });
+
+    /* a slow turn so the angle is seen in depth, then it holds for reading */
+    const turn = ease(seg(t, 0.90, 4.20));
+    R.mol.rotation.y = -0.62 + 0.34 * turn;
+    R.mol.rotation.x = 0.0;
+
+    /* the arc sweeps the measured angle, and stops exactly at it */
+    const f = ease(seg(t, 2.40, 4.20));
+    const k = Math.max(1, Math.round(R.arcPts.length * f));
+    const pts = R.arcPts.slice(0, k).map(function (p) { return p.clone(); });
+    if (pts.length > 1) B.MeshBuilder.CreateLines('arc', { points: pts, instance: R.arc }, b.scene);
+
+    /* the card prints the same angle the arc sweeps */
+    const c = R.cardDt.getContext();
+    c.fillStyle = '#0d1522'; c.fillRect(0, 0, 760, 340);
+    c.textAlign = 'center';
+    c.fillStyle = '#8fd3ff'; c.font = 'bold 46px system-ui, sans-serif';
+    c.fillText(b.T(MOL.fr + ' · ' + MOL.sym, MOL.ar + ' · ' + MOL.sym), 380, 74);
+    c.fillStyle = '#ffd166'; c.font = 'bold 62px "Courier New", monospace';
+    c.fillText((b.lang === 'ar' ? '' : MOL.bond + ' = ') + nf(R.ANG) + '°', 380, 168);
+    c.fillStyle = '#e8eefc';
+    if (b.lang === 'ar') {
+      c.font = 'bold 40px "Noto Sans Arabic", system-ui, sans-serif';
+      c.fillText('الزاوية بين رابطتين', 380, 246);
+      c.font = 'bold 44px "Noto Sans Arabic", system-ui, sans-serif';
+      c.fillText(MOL.geoAr, 380, 312);
+    } else {
+      c.font = 'bold 40px system-ui, sans-serif';
+      c.fillText('angle entre deux liaisons', 380, 246);
+      c.font = 'bold 46px system-ui, sans-serif';
+      c.fillText(MOL.geoFr, 380, 312);
+    }
+    R.cardDt.update();
+
+    /* camera: on the model, pulled back enough for the whole molecule on a phone */
+    const aspect = b.engine.getRenderWidth() / Math.max(1, b.engine.getRenderHeight());
+    const fitF = aspect < 1.5 ? Math.min(2.0, 1.5 / Math.max(0.35, aspect)) : 1;
+    const rise = ease(seg(t, 0.20, 5.60));
+    b.camera.radius = (0.118 - 0.006 * rise) / fitF;
+    b.camera.alpha = -1.545 + 0.020 * rise;
+    b.camera.beta = 1.280 - 0.030 * rise;
+    b.camera.target.set(0, 0.030 + 0.004 * rise, 0);
+  },
+
+  steps: function (t, b) {
+    const T = b.T;
+    if (t < 0.95) return T('on pose la maquette sur son support', 'نضع المجسم على حامله');
+    if (t < 2.40) return T('les atomes prennent leur place dans l’espace', 'تتوزع الذرات في الفضاء');
+    if (t < 4.20) return T('on mesure l’angle entre deux liaisons', 'نقيس الزاوية بين رابطتين');
+    if (b.lang === 'ar') return T('', 'الهندسة ' + MOL.geoAr + '، والزاوية ' + nf(b.refs.ANG) + ' درجة');
+    return T('géométrie ' + MOL.geoFr.toLowerCase() + ', angle ' + nf(b.refs.ANG) + '°', '');
+  }
+});
+</script>
+</body>
+</html>
