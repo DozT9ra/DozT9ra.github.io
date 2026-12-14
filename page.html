@@ -45,9 +45,11 @@ async function s9Check(token,qid,choice){
     var r=await fetch(U+'/rest/v1/rpc/my_check_answer',{method:'POST',headers:{'Content-Type':'application/json','apikey':K,'Authorization':'Bearer '+K,'Accept-Profile':'pay','Content-Profile':'pay'},body:JSON.stringify({p_token:token,p_question:qid,p_choice:choice})});
     if(!r.ok) return null;
     var d=await r.json();
-    if(!d||d.ok!==true) return null;
-    if(d.correct===true) return true;
-    if(d.correct===false) return false;
+    if(typeof d==='boolean') return d;
+    if(d&&typeof d==='object'){
+      if(d.correct===true) return true;
+      if(d.correct===false) return false;
+    }
     return null;
   }catch(e){ return null }
 }
