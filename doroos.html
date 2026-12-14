@@ -531,6 +531,8 @@ document.addEventListener('click',async function(e){
     if(hb&&hero)hero.style.display=(hb.style.display==='none')?'none':'';
   }
   function hook(){
+    var nv=document.getElementById('n9nav');
+    if(nv)nv.style.setProperty('display','none','important');
     ['showList','showTeacher'].forEach(function(n){
       var f=window[n];if(typeof f!=='function')return;
       window[n]=function(){var r=f.apply(this,arguments);showHero();return r};
@@ -547,6 +549,7 @@ document.addEventListener('click',async function(e){
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else hook();
   setTimeout(hook,500);
+  setTimeout(hook,1500);
 })();
 </script>
 </body></html>

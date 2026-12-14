@@ -295,14 +295,20 @@ body{background:#eef3f8}
  function lvl(v){var m=String(v||'').toLowerCase().replace(/^level_/,'');return LV[m]||String(v||'')}
  function say(t){var m=$('msg');if(m){m.textContent=t;m.style.display='block'}}
  async function play(id){
-   var s=sess();if(!s||!s.token){vis('sec-sub',false);return;}
+   var s=sess();
+   var wn=$('n9whoN'),ws=$('n9whoS');
+   if(s&&s.token&&wn){wn.textContent=s.username||s.email||'\u0623\u0647\u0644\u0627';if(ws)ws.textContent=(s.role==='teacher')?'\u062d\u0633\u0627\u0628 \u0627\u0644\u0623\u0633\u062a\u0627\u0630':'\u062d\u0633\u0627\u0628 \u0627\u0644\u062a\u0644\u0645\u064a\u0630'}
+   if(!s||!s.token){vis('sec-sub',false);return;}
    var r=await fetch(B+'/functions/v1/play',{method:'POST',headers:{'Content-Type':'application/json','apikey':PK},body:JSON.stringify({token:s.token,lesson_id:id})});
    var d=null;try{d=await r.json()}catch(e){}
    if(!d||!d.ok){say('تعذر تحميل الفيديو. أعد المحاولة.');return}
    var v=$('player');v.src=d.url;v.style.display='block';v.scrollIntoView({behavior:'smooth'});
  }
  async function boot(){
-   var s=sess();if(!s||!s.token){vis('sec-sub',false);return;}
+   var s=sess();
+   var wn=$('n9whoN'),ws=$('n9whoS');
+   if(s&&s.token&&wn){wn.textContent=s.username||s.email||'\u0623\u0647\u0644\u0627';if(ws)ws.textContent=(s.role==='teacher')?'\u062d\u0633\u0627\u0628 \u0627\u0644\u0623\u0633\u062a\u0627\u0630':'\u062d\u0633\u0627\u0628 \u0627\u0644\u062a\u0644\u0645\u064a\u0630'}
+   if(!s||!s.token){vis('sec-sub',false);return;}
    var pg=await rpc('my_pages',{p_token:s.token});
    if(pg&&pg.ok&&pg.pages){
      var pages=pg.pages;
