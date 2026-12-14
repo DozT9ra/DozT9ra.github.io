@@ -580,6 +580,8 @@ footer a{color:var(--navy);font-weight:700}
     var n=l.filter(function(a){return a.label===name}); return n.length?n[0]:null;
   }
   async function arpc(fn,args){
+    try{ if(!AJWT) AJWT=localStorage.getItem('adm_jwt')||null }catch(e){}
+    if(!AJWT) return {ok:false,error:'no_session'};
     try{
       var res=await fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',
         headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+(AJWT||KEY),'Content-Profile':'pay','Accept-Profile':'pay'},
@@ -610,6 +612,7 @@ footer a{color:var(--navy);font-weight:700}
     if(!aok(r)){ AJWT=null; try{localStorage.removeItem('adm_jwt')}catch(e){} msg.textContent=t.notAdmin; return }
     window.__accs=(r.accounts)||[];
     el('admPass').value=''; msg.textContent='';
+    try{localStorage.setItem('adm_mail',m)}catch(e){}
     showAdmin(m);
   }
   async function adminBoot(){
@@ -619,7 +622,8 @@ footer a{color:var(--navy);font-weight:700}
     if(!aok(r)){ AJWT=null; try{localStorage.removeItem('adm_jwt')}catch(e){} showLogin(); return }
     window.__accs=(r.accounts)||[];
     renderAccounts();
-    showAdmin('',true);
+    var mail=null; try{ mail=localStorage.getItem('adm_mail')||null }catch(e){}
+    showAdmin(mail||'administrateur',true);
   }
   function showLogin(err){
     el('adm').hidden=false;
@@ -684,7 +688,8 @@ footer a{color:var(--navy);font-weight:700}
     var r=await arpc('admin_create_account',{p_email:email,p_role:'teacher',p_label:name,p_username:un||null,p_subject:sj,p_plan:null});
     var acc=null;
     if(aok(r)){ showCode(r.code); acc=await findAcc(un,name) }
-    else { acc=un?await findAcc(un,null):null; if(!acc){ msg.textContent=(r&&r.code==='23505')?t.taken:t.err; return } }
+    else { var dup=(r&&(r.error==='username_taken'||r.code==='23505')); if(!dup){ msg.textContent=t.err; return }
+           acc=un?await findAcc(un,null):null; if(!acc){ msg.textContent=t.taken; return } }
     if(!acc){ msg.textContent=t.err; return }
     var g1=await arpc('admin_set_entitlements',{p_account:acc.id,p_lessons:lvs.concat(allBranchKeys(lvs)).concat(['jodadat'])});
     if(!aok(g1)){ msg.textContent=t.partial; return }
@@ -706,11 +711,13 @@ footer a{color:var(--navy);font-weight:700}
     var r=await arpc('admin_create_account',{p_email:email,p_role:'pupil',p_label:name,p_username:un||null,p_subject:null,p_plan:pl});
     var acc=null;
     if(aok(r)){ showCode(r.code); acc=await findAcc(un,name) }
-    else { acc=un?await findAcc(un,null):null; if(!acc){ msg.textContent=(r&&r.code==='23505')?t.taken:t.err; return } }
+    else { var dup=(r&&(r.error==='username_taken'||r.code==='23505')); if(!dup){ msg.textContent=t.err; return }
+           acc=un?await findAcc(un,null):null; if(!acc){ msg.textContent=t.taken; return } }
     if(!acc){ msg.textContent=t.err; return }
     var need=(APLANS.filter(function(p){return p[0]===pl})[0]||[0,0])[1];
     var keys=[lv].concat(br?[br]:[]).concat(ALANGS.slice(0,need));
     var g=await arpc('admin_set_entitlements',{p_account:acc.id,p_lessons:keys});
+    if(!aok(g)){ g=await arpc('admin_set_entitlements',{p_account:acc.id,p_lessons:[lv].concat(br?[br]:[])}) }
     if(!aok(g)){ msg.textContent=t.partial; return }
     await loadAccounts();
     var chk=accs().filter(function(a){return a.id===acc.id})[0]||{};
