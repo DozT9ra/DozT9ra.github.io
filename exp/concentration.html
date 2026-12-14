@@ -13,7 +13,7 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 #hud b{color:#8fd3ff}
 #hudval{display:block;margin-top:4px;color:#b9c9e4;font-weight:500}
 </style>
-<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+</head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud"><b>Concentration molaire</b> · <span id="hudstep">on pèse le solide</span><span id="hudval"></span></div>
@@ -121,12 +121,19 @@ Bench.create({
     dish.parent = watch; cast(dish);
     /* the heap of solid on it */
     const heapMat = pbr('heap', SI === 1 ? '#2f7fbe' : '#f2f5f7', 0, 0.92);
+    /* a real heap, not a film: a steep flank, a shoulder at the foot and a domed top,
+       so it reads as a solid with thickness at phone size */
     const heapProfile = [
-      [0.0006, 0.0040], [0.0090, 0.0041], [0.0150, 0.0050], [0.0170, 0.0072],
-      [0.0150, 0.0088], [0.0080, 0.0096], [0.0006, 0.0098]
+      [0.0006, 0.0041], [0.0070, 0.0042], [0.0118, 0.0047], [0.0142, 0.0058],
+      [0.0156, 0.0076], [0.0152, 0.0096], [0.0130, 0.0114], [0.0090, 0.0126],
+      [0.0048, 0.0133], [0.0006, 0.0135]
     ];
     const heap = lathe('heap', heapProfile, heapMat, 48, true);
     heap.parent = watch; cast(heap);
+    /* the foot of the heap catches its own edge, so the pile does not melt into the dish */
+    const heapFoot = B.MeshBuilder.CreateTorus('heap-foot', { diameter: 0.0300, thickness: 0.0016, tessellation: 48 }, scene);
+    heapFoot.material = pbr('heap-foot-m', SI === 1 ? '#26699b' : '#dfe5ea', 0, 0.95);
+    heapFoot.parent = watch; heapFoot.position.y = 0.0044; heapFoot.isPickable = false; cast(heapFoot);
     contact(-0.078, 0.001, 0.050);
 
     /* a spatula lying beside it */

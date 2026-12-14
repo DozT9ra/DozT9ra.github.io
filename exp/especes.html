@@ -12,7 +12,7 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
   backdrop-filter:blur(6px);max-width:min(92vw,430px)}
 #hud b{color:#8fd3ff}
 </style>
-<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+</head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud"><b>Identifier une espèce chimique</b> · <span id="hudstep">trois tests, trois réactifs</span></div>
@@ -112,16 +112,29 @@ Bench.create({
     lmB.setFloat('surfaceY', 0.0098 + 0.0102);
 
     /* ---- tube C: salt water, silver nitrate drops make a white cloud */
-    const lmC = liquidMat('liq-c', '#c2dbea');
-    lmC.setFloat('absorbK', 12.0); lmC.setFloat('aMin', 0.42); lmC.setFloat('aMax', 0.64);
+    /* the salt water has to read as a clear solution: at the old 0.42/0.64 it was so pale
+       and so opaque that the whole column looked like white liquid, and the precipitate
+       had nothing to appear against */
+    const lmC = liquidMat('liq-c', '#d8ebf5');
+    lmC.setFloat('absorbK', 7.0); lmC.setFloat('aMin', 0.16); lmC.setFloat('aMax', 0.32);
     const liqC = lathe('liq-c', liquidProfile(0.0057, 0.0560, 0.0032), lmC, 72, true);
     liqC.parent = tubes.c.g; liqC.isPickable = false;
     lmC.setFloat('surfaceY', 0.0560 + 0.0102);
-    const cloudMat = liquidMat('cloud', '#dde8e6');
-    cloudMat.setFloat('absorbK', 22.0); cloudMat.setFloat('aMin', 0.46); cloudMat.setFloat('aMax', 0.74);
-    const cloud = lathe('cloud', liquidProfile(0.0055, 0.0260, 0.0034), cloudMat, 72, true);
+    /* the precipitate is a layer, not a full tube: it settles into the bottom third and
+       gets dense there, so the salt water above it still reads as a clear column */
+    const cloudMat = liquidMat('cloud', '#e6eeec');
+    cloudMat.setFloat('absorbK', 42.0); cloudMat.setFloat('aMin', 0.62); cloudMat.setFloat('aMax', 0.94);
+    const CLOUD_Y0 = 0.0034, CLOUD_TOP = 0.0156;
+    const cloud = lathe('cloud', liquidProfile(0.0055, CLOUD_TOP, CLOUD_Y0), cloudMat, 72, true);
     cloud.parent = tubes.c.g; cloud.isPickable = false;
-    cloudMat.setFloat('surfaceY', 0.0260 + 0.0102);
+    cloudMat.setFloat('surfaceY', CLOUD_TOP + 0.0102);
+    /* specks of precipitate falling through the clear liquid above the layer */
+    const specks = [];
+    for (let i = 0; i < 7; i++) {
+      const sp = B.MeshBuilder.CreateSphere('speck' + i, { diameter: 0.0009, segments: 6 }, scene);
+      sp.material = pbr('speck-m', '#f2f7f6', 0, 0.9);
+      sp.parent = tubes.c.g; sp.isPickable = false; sp.setEnabled(false); specks.push(sp);
+    }
 
     /* ------------------------------------------------------- the stand and tools */
     const steel = pbr('steel', '#3a434e', 0.8, 0.36);
@@ -164,7 +177,7 @@ Bench.create({
     b.refs = {
       C3: B.Color3,
       tubes, lmA, lmB, lmC, liqA, liqB, liqC, bubbles, powder, powderMat,
-      cloud, cloudMat, arm, drop, gasTube, drops
+      cloud, cloudMat, specks, CLOUD_Y0, CLOUD_TOP, arm, drop, gasTube, drops
     };
   },
 
@@ -221,12 +234,26 @@ Bench.create({
     R.liqB.scaling.y = Math.max(0.02, wet);
     R.lmB.setFloat('surfaceY', 0.0102 + 0.0066 * Math.max(0.02, wet));
 
-    /* ---- test 3: silver nitrate drops make a white cloud in the salt water */
-    const prec = ease(seg(t, 6.9, 8.4));
+    /* ---- test 3: silver nitrate drops make a white precipitate in the salt water */
+    const prec = ease(seg(t, 6.9, 8.6));
+    const cs = Math.max(0.02, prec);
     R.cloud.setEnabled(prec > 0.02);
-    R.cloud.scaling.y = Math.max(0.02, prec);
-    R.cloudMat.setFloat('surfaceY', 0.0102 + 0.0260 * Math.max(0.02, prec));
-    R.cloudMat.setFloat('aMin', 0.46 * prec);
+    R.cloud.scaling.y = cs;
+    /* the layer's own top, so the absorption ramp starts at the real surface instead of
+       saturating the whole column white */
+    R.cloudMat.setFloat('surfaceY', 0.0102 + R.CLOUD_Y0 + (R.CLOUD_TOP - R.CLOUD_Y0) * cs);
+    R.cloudMat.setFloat('aMin', 0.62 * prec);
+    for (let i = 0; i < R.specks.length; i++) {
+      const sp = R.specks[i];
+      const on = t > 6.95 && t < 8.9;
+      sp.setEnabled(on);
+      if (on) {
+        const ph = ((t - 6.95) / 1.5 + i / R.specks.length) % 1;
+        const top = R.CLOUD_Y0 + (R.CLOUD_TOP - R.CLOUD_Y0) * cs;
+        sp.position.set(0.0030 * Math.sin(i * 2.3), top + (0.0500 - top) * (1 - ph), 0.0030 * Math.cos(i * 1.7));
+        sp.scaling.setAll(0.7 + 0.5 * Math.sin(Math.PI * ph));
+      }
+    }
 
     /* the drops fall from the dropper's tip into the tube below it */
     for (let i = 0; i < R.drops.length; i++) {

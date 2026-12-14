@@ -12,7 +12,7 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
   backdrop-filter:blur(6px);max-width:min(92vw,420px)}
 #hud b{color:#8fd3ff}
 </style>
-<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+</head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud"><b>Décantation &amp; filtration</b> · <span id="hudstep">eau boueuse dans le filtre</span></div>
@@ -167,10 +167,13 @@ Bench.create({
     /* the residue builds on the paper while the muddy water runs through */
     R.residueMat.alpha = 0.58 * ease(seg(t, 1.6, 4.2));
 
-    /* the filtrate rises in the beaker */
-    const lvl = 0.0026 + 0.0480 * ease(seg(t, 1.9, 6.2));
-    R.bLiq.scaling.y = (lvl - 0.0026) / (0.0300 - 0.0026);
-    R.bLiqMat.setFloat('surfaceY', lvl);
+    /* the receiving beaker starts empty and fills as the drops land. The mesh is
+       switched off until there is real depth: at zero scale it still drew its bottom
+       face, which read as a film of liquid already sitting in the beaker. */
+    const lvl = 0.0026 + 0.0480 * ease(seg(t, 1.7, 6.3));
+    R.bLiq.setEnabled(lvl > 0.0042);
+    R.bLiq.scaling.y = Math.max(0.0001, (lvl - 0.0026) / (0.0300 - 0.0026));
+    R.bLiqMat.setFloat('surfaceY', Math.max(0.0030, lvl));
 
     /* drops leave the stem every 0.42 s once the funnel is running */
     const flowing = t > 1.7 && t < 6.4;

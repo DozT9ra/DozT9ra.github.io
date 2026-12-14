@@ -12,7 +12,7 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
   backdrop-filter:blur(6px);max-width:min(92vw,450px)}
 #hud b{color:#8fd3ff}
 </style>
-<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+</head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud"><b>Synthèse d’un ester</b> · <span id="hudstep">chauffage à reflux</span></div>
@@ -108,10 +108,27 @@ Bench.create({
     collar.material = steel; collar.position.set(0, 0.196, Z); collar.rotation.x = Math.PI / 2; cast(collar);
 
     /* --------------------------------------------- vapour and returning droplets */
+    /* the vapour: a haze column inside the inner tube plus denser wisps climbing it.
+       Wisps alone were too faint to read as boiling at phone size. */
+    /* the vapour is a plume: a tapering column that the liquid shader fades with height
+       (dense where it leaves the flask, thin where it condenses), with small wisps inside
+       it. Big opaque spheres read as beads on a string, which is not vapour. */
+    const VAP_TOP = COND_Y1 - 0.014, VAP_BOT = COND_Y0 + 0.008;
+    const hazeMat = liquidMat('vap-haze', '#eef7fc');
+    hazeMat.setFloat('absorbK', 14.0);
+    hazeMat.setFloat('aMin', 0.06); hazeMat.setFloat('aMax', 0.0);
+    const haze = lathe('vap-haze', [
+      [0.0006, VAP_BOT], [0.0042, VAP_BOT], [0.0048, VAP_BOT + 0.006],
+      [0.0044, VAP_BOT + (VAP_TOP - VAP_BOT) * 0.35], [0.0036, VAP_BOT + (VAP_TOP - VAP_BOT) * 0.70],
+      [0.0024, VAP_TOP - 0.004], [0.0010, VAP_TOP], [0.0006, VAP_TOP - 0.001]
+    ], hazeMat, 40, true);
+    haze.position.set(0, 0, Z);
+    haze.isPickable = false; haze.setEnabled(false);
+    hazeMat.setFloat('surfaceY', VAP_TOP);
     const vap = [];
-    for (let i = 0; i < 8; i++) {
-      const m = pbr('vap' + i, '#eef6fa', 0, 1.0); m.alpha = 0.34;
-      const s = B.MeshBuilder.CreateSphere('vap' + i, { diameter: 0.0038, segments: 10 }, scene);
+    for (let i = 0; i < 22; i++) {
+      const m = pbr('vap' + i, '#f6fbfe', 0, 1.0); m.alpha = 0.3;
+      const s = B.MeshBuilder.CreateSphere('vap' + i, { diameter: 0.0032, segments: 10 }, scene);
       s.material = m; s.isPickable = false; s.setEnabled(false); vap.push(s);
     }
     const drops = [];
@@ -126,7 +143,7 @@ Bench.create({
       s.material = pbr('bubm', '#ffffff', 0, 0.10); s.isPickable = false; s.setEnabled(false); bubbles.push(s);
     }
 
-    b.refs = { vap, drops, bubbles, mix, mixMat, fillY };
+    b.refs = { vap, drops, bubbles, mix, mixMat, fillY, haze, hazeMat };
   },
 
   apply: function (t, b) {
@@ -148,14 +165,18 @@ Bench.create({
     }
 
     /* vapour climbing the inner tube of the condenser */
+    const vh = ease(seg(t, 1.4, 3.0)) * (1 - 0.55 * ease(seg(t, 7.0, 8.4)));
+    R.haze.setEnabled(vh > 0.02);
+    R.hazeMat.setFloat('aMax', 0.62 * vh);
+    R.hazeMat.setFloat('aMin', 0.05 + 0.06 * vh);
     for (let i = 0; i < R.vap.length; i++) {
       const s = R.vap[i];
-      s.setEnabled(boil && t < 7.6);
+      s.setEnabled(boil && t < 8.0);
       if (boil) {
-        const ph = ((t - 1.6) / 2.4 + i * 0.125) % 1;
-        s.position.set(0.0018 * Math.sin(i * 3.1 + t * 4), COND_Y0 + 0.004 + (COND_Y1 - COND_Y0 - 0.02) * ph, Z + 0.0018 * Math.cos(i * 2.3 + t * 3));
-        s.scaling.setAll(0.7 + 0.9 * ph);
-        s.material.alpha = 0.22 * Math.sin(Math.PI * Math.min(1, ph * 1.15));
+        const ph = ((t - 1.6) / 2.4 + i * 0.0455) % 1;
+        s.position.set(0.0020 * Math.sin(i * 3.1 + t * 4), COND_Y0 + 0.004 + (COND_Y1 - COND_Y0 - 0.02) * ph, Z + 0.0020 * Math.cos(i * 2.3 + t * 3));
+        s.scaling.setAll(0.7 + 0.7 * ph);
+        s.material.alpha = 0.30 * Math.sin(Math.PI * Math.min(1, ph * 1.1)) * vh;
       }
     }
 
