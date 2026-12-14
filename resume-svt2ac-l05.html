@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les déformations tectoniques · SVT 2e année collège · 9raSmart</title>
+<link rel="icon" type="image/png" href="https://9rasmart.com/3-owl192.png">
+<link rel="stylesheet" href="https://9rasmart.com/fonts/site-fonts.css?v=2">
+<style>
+:root{--blue:#1a56e0;--navy:#0b2a6b;--yel:#ffc021;--gold:#b07d05;--ink:#13294f;--mut:#5b6b88;--bg:#eef3fc;--card:#fff;--bd:#e3e9f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Cairo,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.9;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{color:var(--blue)}
+.topbar{background:#fff;border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--navy);font-weight:800;font-size:17px}
+.brand img{height:34px;width:34px;border-radius:10px;background:#fff;padding:2px;border:1px solid var(--bd)}
+.sp{flex:1}
+.langs{display:flex;gap:6px}
+.langs button{border:1.5px solid var(--bd);background:#fff;color:var(--navy);padding:5px 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.langs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.back{display:none}
+.hero{background:linear-gradient(135deg,var(--navy),#123f9c 55%,var(--blue));color:#fff;padding:22px 14px 26px;border-radius:0 0 24px 24px}
+.hero .in{max-width:860px;margin:0 auto}
+.crumb{font-size:12.5px;opacity:.85;margin:0 0 8px}
+.hero h1{margin:0;font-size:25px;line-height:1.45;font-weight:800}
+.hero .sub{margin:6px 0 0;font-size:14px;opacity:.92}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:12.5px}
+.chip.gold{background:var(--yel);border-color:var(--yel);color:#3a2a00;font-weight:800}
+.wrap{max-width:860px;margin:0 auto;padding:14px 12px 40px}
+.vidcard{background:#0b0f19;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(11,42,107,.18);margin-top:-14px;position:relative}
+.vidcard video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vidcap{background:#fff;border:1px solid var(--bd);border-top:0;border-radius:0 0 18px 18px;padding:9px 14px;font-size:12.5px;color:var(--mut);margin:0 0 4px}
+.blk{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px 20px;margin-top:14px;box-shadow:0 4px 14px rgba(11,42,107,.05)}
+.blk h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:19px;color:var(--navy);line-height:1.4}
+.blk h2 .num{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(160deg,var(--yel),#f5a300);color:#3a2a00;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(245,163,0,.35)}
+.blk p{margin:0 0 10px;font-size:15.5px}
+.blk p:last-child{margin-bottom:0}
+.goals,.props,.errs{margin:0;padding:0;list-style:none}
+.goals li,.props li,.errs li{position:relative;padding-inline-start:22px;margin:0 0 9px;font-size:15.5px}
+.goals li:before{content:"";position:absolute;inset-inline-start:2px;top:11px;width:8px;height:8px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+.props li:before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:4px;height:18px;border-radius:4px;background:linear-gradient(180deg,var(--yel),var(--gold))}
+.errs li{padding-inline-start:24px}
+.errs li:before{content:"!";position:absolute;inset-inline-start:0;top:3px;width:17px;height:17px;border-radius:50%;background:#fde8e8;color:#b02a2a;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.tblwrap{overflow-x:auto;margin:12px 0 4px;-webkit-overflow-scrolling:touch}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+table.tbl th{background:var(--navy);color:#fff;font-weight:700;text-align:start;padding:9px 10px;font-size:13px}
+table.tbl td{border-bottom:1px solid var(--bd);padding:9px 10px;text-align:start}
+table.tbl tr:nth-child(even) td{background:#f7faff}
+.def{background:#fff8e6;border:1px solid #f2dfae;border-inline-start:5px solid var(--yel);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:12px}
+.steps{margin:0;padding-inline-start:20px}
+.steps li{margin:0 0 10px;font-size:15.5px}
+.flow{margin-top:12px;padding:12px;background:#f4f8ff;border:1px dashed #c9d8f5;border-radius:14px;text-align:center;font-weight:700;color:var(--navy)}
+.flow .fl{line-height:2.2}
+.flow .st{display:inline-block;background:#fff;border:1.5px solid #c9d8f5;border-radius:10px;padding:2px 12px;margin:3px 4px;font-weight:800;color:var(--navy);font-size:14px}
+.flow .ar{display:inline-block;color:var(--gold);font-weight:700;font-size:13px;margin:0 2px}
+.flow .fl.small{font-size:13px;font-weight:600;color:#3c5488;margin-top:4px}
+.retenir{background:linear-gradient(180deg,#fffdf5,#fff8e6);border-color:#f2dfae}
+.retenir h2 .num{background:linear-gradient(160deg,var(--navy),#123f9c);color:#fff}
+.retenir ul{margin:0;padding:0;list-style:none}
+.retenir li{position:relative;padding-inline-start:20px;margin:0 0 10px;font-size:15.5px}
+.retenir li:before{content:"";position:absolute;inset-inline-start:2px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.qtext{background:#f4f8ff;border:1px solid #d9e4f8;border-radius:14px;padding:12px 14px;font-size:15px}
+.exo{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-top:10px;background:#fbfdff}
+.exo p{margin:0 0 8px;font-size:15.5px}
+.exo details{background:#f1f5fc;border-radius:11px;padding:8px 12px;font-size:14.5px}
+.exo summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:13.5px}
+.exo details p{margin:6px 0 0}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 4px 4px}
+.qhead h2{margin:0;font-size:19px;color:var(--navy)}
+.qhead .cnt{font-size:12.5px;color:var(--mut)}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px;box-shadow:0 3px 10px rgba(11,42,107,.04)}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:var(--mut)}
+.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}.l2{background:#fde8e8;color:#b02a2a}
+.qt{font-weight:700;margin-bottom:10px;font-size:15.5px}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:10px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:15px;cursor:pointer;color:inherit}
+.opt:active{background:#e8f0ff}
+.opt.ok{background:#e3f6e8;border-color:#1c9a4a;font-weight:700}
+.opt .mk{margin-inline-start:auto;font-weight:800;font-size:16px;line-height:1}
+.opt.no{background:#fde8e8;border-color:#d23b3b}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--yel)}
+.ex.show{display:block}
+.foot{max-width:860px;margin:22px auto 0;padding:0 14px;font-size:12px;color:var(--mut);text-align:center}
+.tabsbar{display:flex;gap:8px;margin:16px 0 6px}
+.tabsbar .tab{flex:1;padding:11px 8px;border:1.5px solid var(--bd);background:#fff;border-radius:14px;font:inherit;font-size:13.5px;font-weight:700;color:var(--navy);cursor:pointer}
+.tabsbar .tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scorebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 4px 2px;font-weight:800;color:var(--navy);font-size:14px}
+.scorebar .hint{font-weight:400;color:var(--mut);font-size:12px}
+#sc1ar,#sc2ar{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.actsrow{display:flex;gap:10px;margin:16px 0 4px}
+.s9btn{flex:1;min-height:50px;border-radius:999px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy);padding:0 8px}
+.s9btn.primary{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(11,42,107,.22)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.orn{display:flex;justify-content:center;margin:16px 0 0;opacity:.55}
+.orn svg{width:120px;height:22px}
+[dir=rtl] .flow .fl{font-family:'IBM Plex Sans Arabic',Cairo,sans-serif}
+@media (max-width:560px){
+  .hero{padding:16px 12px 22px;border-radius:0 0 18px 18px}
+  .hero h1{font-size:20px}
+  .hero .sub{font-size:12.5px}
+  .wrap{padding:10px 9px 34px}
+  .blk{padding:14px 14px;border-radius:16px}
+  .blk h2{font-size:16.5px}
+  .blk p,.goals li,.props li,.errs li,.steps li,.retenir li{font-size:14.5px}
+  .qt,.opt,.exo p,.qtext,.def{font-size:14px}
+  .tblwrap{overflow:visible}
+  table.tbl{min-width:0;width:100%;font-size:14px}
+  table.tbl thead{display:none}
+  table.tbl tr{display:block;border:1px solid var(--bd);border-radius:14px;margin:0 0 9px;background:#fff;padding:9px 12px}
+  table.tbl tr:nth-child(even) td{background:transparent}
+  table.tbl td{display:flex;justify-content:space-between;gap:10px;border:0;padding:3px 0;text-align:end}
+  table.tbl td:before{content:attr(data-l);color:var(--mut);font-weight:700;text-align:start}
+  table.tbl td:first-child{display:block;font-weight:800;color:var(--navy);text-align:start;border-bottom:1px dashed var(--bd);padding:0 0 5px;margin-bottom:3px}
+  table.tbl td:first-child:before{content:""}
+  .topbar{padding:8px 10px}
+  .brand{font-size:15px}
+  .brand img{height:28px;width:28px}
+}
+</style>
+<script src="./ui.js?v=9s9"></script>
+</head>
+<body>
+<body>
+<div class="topbar">
+  <a class="brand" href="https://9rasmart.com/doroos.html"><img src="https://9rasmart.com/3-owl192.png" alt="">9raSmart</a>
+  <span class="sp"></span>
+  <div class="langs"><button type="button" data-l="ar">ع</button><button type="button" data-l="fr" class="on">FR</button></div>
+</div>
+<div id="frview">
+<header class="hero"><div class="in">
+  <p class="crumb">SVT · 2e année collège · Leçon 5</p>
+  <h1>Les déformations tectoniques</h1>
+  <p class="sub">Distinguer plis et failles, et comprendre comment les contraintes transforment les roches.</p>
+  <div class="chips"><span class="chip gold">Résumé</span><span class="chip">Explication détaillée</span><span class="chip">À retenir</span></div>
+</div></header>
+<div class="wrap">
+<section class="blk">
+<h2><span class="num">1</span>L'essentiel en une phrase</h2>
+<p>Sous l'effet des <b>contraintes</b> liées au mouvement des plaques, les roches se <b>déforment</b> : souplement en <b>plis</b>, ou en se cassant en <b>failles</b>.</p>
+</section>
+<section class="blk">
+<h2><span class="num">2</span>Les plis</h2>
+<p>Quand les roches sont souples, elles se plissent. Un <b>anticlinal</b> est une voûte (plis vers le haut), un <b>synclinal</b> est un creux (plis vers le bas). Un pli est <b>droit</b>, <b>incliné</b> ou <b>déversé</b> selon l'intensité de la contrainte.</p>
+</section>
+<section class="blk">
+<h2><span class="num">3</span>Les failles</h2>
+<p>Quand les roches sont rigides, elles cassent. On distingue :<ul class="props"><li>la faille <b>normale</b> (extension : les blocs s'écartent) ;</li><li>la faille <b>inverse</b> (compression : un bloc chevauche l'autre) ;</li><li>la faille de <b>décrochement</b> (coulissage horizontal).</li></ul>Le rejet est le déplacement relatif des deux blocs.</p>
+</section>
+<section class="blk">
+<h2><span class="num">4</span>Ce qui décide : pli ou faille ?</h2>
+<p>Le comportement dépend de la <b>température</b> (une roche chaude se plie plus facilement), de la <b>pression</b>, de la <b>vitesse</b> de la déformation et de la <b>nature</b> de la roche. En profondeur, les roches se plissent ; près de la surface, elles cassent.</p>
+</section>
+<section class="blk">
+<h2><span class="num">5</span>Lire une coupe géologique</h2>
+<p>Sur une coupe, on repère les <b>couches</b>, leur <b>pendage</b>, les plis et les failles, puis on reconstitue l'<b>histoire</b> des événements : dépôt, plissement, fracturation, érosion. Une faille qui recoupe un pli est <b>postérieure</b> au pli.</p>
+</section>
+</div>
+<div style="max-width:860px;margin:14px auto 0;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap"><a href="5-svt2ac.html" style="flex:1 1 auto;text-align:center;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 12px;border-radius:12px;border:1px solid #012D76;color:#012D76;background:#fff">الدرس / La leçon</a><a href="molakhasat.html" style="flex:1 1 auto;text-align:center;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 12px;border-radius:12px;border:1px solid #012D76;color:#012D76;background:#fff">كل الملخصات / Résumés</a></div>
+<div class="foot">9raSmart · SVT · 2e année collège · Leçon 5 · Résumé</div>
+</div>
+
+<div id="arview" style="display:none">
+<header class="hero"><div class="in">
+  <p class="crumb">علوم الحياة والأرض · الثانية إعدادي · الدرس 5</p>
+  <h1>التشوهات التكتونية</h1>
+  <p class="sub">التمييز بين الطيّات والصدوع، وفهم كيف تحوّل الإجهادات الصخور.</p>
+  <div class="chips"><span class="chip gold">ملخص</span><span class="chip">شرح مفصّل</span><span class="chip">للتذكّر</span></div>
+</div></header>
+<div class="wrap">
+<section class="blk">
+<h2><span class="num">1</span>الخلاصة في جملة</h2>
+<p>تحت تأثير <b>الإجهادات</b> الناتجة عن حركة الصفائح <b>تتشوّه</b> الصخور: بمرونة في شكل <b>طيّات</b>، أو بالتكسر في شكل <b>صدوع</b>.</p>
+</section>
+<section class="blk">
+<h2><span class="num">2</span>الطيّات</h2>
+<p>عندما تكون الصخور مرنة تتطوّى. <b>المحدّب</b> قبو (الطيّة نحو الأعلى) و<b>المقعّر</b> حوض (الطيّة نحو الأسفل). وتكون الطيّة <b>قائمة</b> أو <b>مائلة</b> أو <b>منقلبة</b> حسب شدّة الإجهاد.</p>
+</section>
+<section class="blk">
+<h2><span class="num">3</span>الصدوع</h2>
+<p>عندما تكون الصخور صلبة تتكسّر. ونميّز:<ul class="props"><li>الصدع <b>العادي</b> (تمدد: تتباعد الكتل)؛</li><li>الصدع <b>المعكوس</b> (انضغاط: كتلة تعلو الأخرى)؛</li><li>صدع <b>الانزلاق</b> (انزلاق أفقي).</li></ul>والإزاحة هي التباعد النسبي بين الكتلتين.</p>
+</section>
+<section class="blk">
+<h2><span class="num">4</span>ما الذي يحدّد: طيّة أم صدع؟</h2>
+<p>يتوقّف السلوك على <b>الحرارة</b> (الصخرة الساخنة تتطوّى أسهل) و<b>الضغط</b> و<b>سرعة</b> التشوّه و<b>طبيعة</b> الصخرة. في العمق تتطوّى الصخور، وقرب السطح تتكسّر.</p>
+</section>
+<section class="blk">
+<h2><span class="num">5</span>قراءة مقطع جيولوجي</h2>
+<p>في المقطع نحدّد <b>الطبقات</b> و<b>ميلها</b> والطيّات والصدوع، ثم نعيد بناء <b>تاريخ</b> الأحداث: الترسّب، التطوّي، التكسّر، التعرية. والصدع الذي يقطع طيّة يكون <b>لاحقًا</b> لها.</p>
+</section>
+</div>
+<div style="max-width:860px;margin:14px auto 0;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap"><a href="5-svt2ac.html" style="flex:1 1 auto;text-align:center;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 12px;border-radius:12px;border:1px solid #012D76;color:#012D76;background:#fff">الدرس / La leçon</a><a href="molakhasat.html" style="flex:1 1 auto;text-align:center;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 12px;border-radius:12px;border:1px solid #012D76;color:#012D76;background:#fff">كل الملخصات / Résumés</a></div>
+<div class="foot">9raSmart · علوم الحياة والأرض · الثانية إعدادي · الدرس 5 · ملخص</div>
+</div>
+
+<script>
+function setLang(l){
+  const fr=l!=="ar";
+  document.getElementById("frview").style.display=fr?"":"none";
+  document.getElementById("arview").style.display=fr?"none":"";
+  document.documentElement.lang=fr?"fr":"ar";
+  document.documentElement.dir=fr?"ltr":"rtl";
+  document.body.dir=fr?"ltr":"rtl";
+  document.querySelectorAll(".langs button").forEach(function(b){b.className=(b.dataset.l===l)?"on":""});
+}
+document.querySelectorAll(".langs button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+setLang((location.hash||"").replace("#","")==="ar"?"ar":"fr");
+</script>
+</body>
+</html>
