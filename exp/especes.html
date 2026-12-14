@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Identification d'espèces chimiques</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,430px)}
+#hud b{color:#8fd3ff}
+</style>
+<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Identifier une espèce chimique</b> · <span id="hudstep">trois tests, trois réactifs</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Z = 0.020;
+const RX = { a: 0.038, b: 0.000, c: -0.038 };   /* the three tubes, left to right in the rack */
+const ROD_X = 0.135;
+const ARM_Y = 0.128;
+const TIP_Y = 0.084;
+
+Bench.create({
+  duration: 9.2,
+  build: function (b) {
+    const { B, scene, pbr, glassMat, lathe, group, cast, contact, tex, liquidMat, liquidProfile } = b;
+
+    /* ------------------------------------------------------------------ the rack */
+    const woodTex = tex('wood', 512, 512, (c, w, h) => {
+      c.fillStyle = '#c9a678'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 900; i++) {
+        const y = Math.random() * h;
+        c.strokeStyle = 'rgba(150,116,74,' + (0.05 + Math.random() * 0.12) + ')';
+        c.lineWidth = 1 + Math.random() * 2.5;
+        c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(w * 0.3, y + 6, w * 0.7, y - 6, w, y + 2); c.stroke();
+      }
+    });
+    woodTex.hasAlpha = false;
+    const wood = pbr('wood', '#c9a678', 0.02, 0.62);
+    wood.albedoTexture = woodTex;
+    const RD = 0.052;
+    function bar(w, h, x, y) {
+      const m = B.MeshBuilder.CreateBox('rack', { width: w, height: h, depth: RD }, scene);
+      m.material = wood; m.position.set(x, y, Z);
+      m.receiveShadows = true; cast(m); return m;
+    }
+    bar(0.132, 0.006, 0, 0.009);
+    bar(0.006, 0.050, -0.066, 0.031);
+    bar(0.006, 0.050, 0.066, 0.031);
+    bar(0.012, 0.006, -0.057, 0.053);
+    bar(0.012, 0.006, -0.019, 0.053);
+    bar(0.012, 0.006, 0.019, 0.053);
+    bar(0.012, 0.006, 0.057, 0.053);
+    contact(0, 0.020, 0.145);
+
+    /* ----------------------------------------------------------------- the tubes */
+    const tubeProfile = [
+      [0.0008, 0.0010], [0.0030, 0.0002], [0.0056, 0.0012], [0.0068, 0.0038],
+      [0.0072, 0.0095], [0.0072, 0.0620], [0.0074, 0.0700], [0.0080, 0.0728],
+      [0.0077, 0.0740], [0.0066, 0.0734], [0.0060, 0.0700], [0.0060, 0.0620],
+      [0.0060, 0.0095], [0.0052, 0.0046], [0.0028, 0.0022], [0.0008, 0.0026]
+    ];
+    const ringMat = pbr('foot-ring', '#2a2014', 0, 1.0);
+    const slotMat = pbr('slot', '#241a10', 0, 1.0);
+    const tubes = {};
+    for (const key of ['a', 'b', 'c']) {
+      const x = RX[key];
+      const g = group('tube' + key, x, 0.0102, Z);
+      const glass = lathe('tube-glass' + key, tubeProfile, glassMat('tg' + key, '#f4faff', 0.018, 0.16), 112);
+      glass.parent = g; cast(glass);
+      for (const sx of [-1, 1]) {
+        const gap = B.MeshBuilder.CreateBox('slot', { width: 0.0058, height: 0.0060, depth: RD }, scene);
+        gap.material = slotMat; gap.position.set(x + sx * 0.0101, 0.0530, Z); gap.isPickable = false;
+      }
+      const ring = B.MeshBuilder.CreateCylinder('foot' + key, { diameter: 0.0202, height: 0.0003, tessellation: 44 }, scene);
+      ring.material = ringMat; ring.position.set(x, 0.0122, Z);
+      tubes[key] = { g, glass };
+    }
+
+    /* ---- tube A: limewater, the gas arrives through a glass delivery tube */
+    const lmA = liquidMat('liq-a', '#c2dbea');
+    lmA.setFloat('absorbK', 12.0); lmA.setFloat('aMin', 0.42); lmA.setFloat('aMax', 0.64);
+    const liqA = lathe('liq-a', liquidProfile(0.0057, 0.0480, 0.0032), lmA, 72, true);
+    liqA.parent = tubes.a.g; liqA.isPickable = false;
+    lmA.setFloat('surfaceY', 0.0480 + 0.0102);
+    const bubbles = [];
+    for (let i = 0; i < 7; i++) {
+      const s = B.MeshBuilder.CreateSphere('bub' + i, { diameter: 0.0018, segments: 8 }, scene);
+      s.material = pbr('bubmat', '#f2fbfd', 0, 0.10);
+      s.isPickable = false; bubbles.push(s);
+    }
+
+    /* ---- tube B: white anhydrous copper sulphate that turns blue with water */
+    const powderMat = pbr('powder', '#f3f5f6', 0, 0.95);
+    const powderProfile = [
+      [0.0006, 0.0032], [0.0038, 0.0034], [0.0052, 0.0042], [0.0054, 0.0054],
+      [0.0034, 0.0062], [0.0006, 0.0064]
+    ];
+    const powder = lathe('powder', powderProfile, powderMat, 48, true);
+    powder.parent = tubes.b.g; cast(powder);
+    const lmB = liquidMat('liq-b', '#2f7fd0');
+    lmB.setFloat('absorbK', 30.0); lmB.setFloat('aMin', 0.30); lmB.setFloat('aMax', 0.80);
+    const liqB = lathe('liq-b', liquidProfile(0.0057, 0.0098, 0.0032), lmB, 72, true);
+    liqB.parent = tubes.b.g; liqB.isPickable = false;
+    lmB.setFloat('surfaceY', 0.0098 + 0.0102);
+
+    /* ---- tube C: salt water, silver nitrate drops make a white cloud */
+    const lmC = liquidMat('liq-c', '#c2dbea');
+    lmC.setFloat('absorbK', 12.0); lmC.setFloat('aMin', 0.42); lmC.setFloat('aMax', 0.64);
+    const liqC = lathe('liq-c', liquidProfile(0.0057, 0.0560, 0.0032), lmC, 72, true);
+    liqC.parent = tubes.c.g; liqC.isPickable = false;
+    lmC.setFloat('surfaceY', 0.0560 + 0.0102);
+    const cloudMat = liquidMat('cloud', '#dde8e6');
+    cloudMat.setFloat('absorbK', 22.0); cloudMat.setFloat('aMin', 0.46); cloudMat.setFloat('aMax', 0.74);
+    const cloud = lathe('cloud', liquidProfile(0.0055, 0.0260, 0.0034), cloudMat, 72, true);
+    cloud.parent = tubes.c.g; cloud.isPickable = false;
+    cloudMat.setFloat('surfaceY', 0.0260 + 0.0102);
+
+    /* ------------------------------------------------------- the stand and tools */
+    const steel = pbr('steel', '#3a434e', 0.8, 0.36);
+    const foot = B.MeshBuilder.CreateBox('foot', { width: 0.085, height: 0.011, depth: 0.068 }, scene);
+    foot.material = steel; foot.position.set(ROD_X, 0.0055, Z); foot.receiveShadows = true; cast(foot);
+    const rod = B.MeshBuilder.CreateCylinder('rod', { diameter: 0.0095, height: 0.172, tessellation: 28 }, scene);
+    rod.material = steel; rod.position.set(ROD_X, 0.086, Z); cast(rod);
+    const arm = B.MeshBuilder.CreateBox('arm', { width: 1, height: 0.007, depth: 0.009 }, scene);
+    arm.material = steel; cast(arm);
+
+    /* the dropper bottle, hanging from the arm's end */
+    const drop = group('dropper', 0.0, ARM_Y, Z);
+    const dropBody = B.MeshBuilder.CreateCylinder('drop-body', { diameter: 0.019, height: 0.026, tessellation: 28 }, scene);
+    dropBody.material = glassMat('dg', '#e2edf4', 0.022, 0.30);
+    dropBody.parent = drop; dropBody.position.y = -0.013; cast(dropBody);
+    const dropTip = B.MeshBuilder.CreateCylinder('drop-tip', { diameterTop: 0.0075, diameterBottom: 0.0034, height: 0.018, tessellation: 20 }, scene);
+    dropTip.material = glassMat('dt', '#e2edf4', 0.022, 0.36);
+    dropTip.parent = drop; dropTip.position.y = -0.035; cast(dropTip);
+    const collar = B.MeshBuilder.CreateBox('collar', { width: 0.010, height: 0.010, depth: 0.013 }, scene);
+    collar.material = steel; collar.parent = drop; collar.position.y = 0.001; cast(collar);
+    const reagentMat = liquidMat('reagent', '#dfeaf2');
+    reagentMat.setFloat('absorbK', 10.0); reagentMat.setFloat('aMin', 0.45); reagentMat.setFloat('aMax', 0.68);
+    const reagent = lathe('reagent', liquidProfile(0.0085, 0.0200, 0.0), reagentMat, 40, true);
+    reagent.parent = drop; reagent.position.y = -0.026; reagent.isPickable = false;
+    reagentMat.setFloat('surfaceY', ARM_Y - 0.026 + 0.0200);
+
+    /* the glass delivery tube that carries the gas into tube A */
+    const gasTube = B.MeshBuilder.CreateCylinder('gas-tube', { diameter: 0.0042, height: 0.100, tessellation: 18 }, scene);
+    gasTube.material = glassMat('gt', '#f4faff', 0.016, 0.18);
+    gasTube.position.set(RX.a, 0.078, Z); gasTube.isPickable = false; cast(gasTube);
+
+    /* the falling drops */
+    const drops = [];
+    for (let i = 0; i < 4; i++) {
+      const d = B.MeshBuilder.CreateSphere('drop' + i, { diameter: 0.0028, segments: 10 }, scene);
+      d.material = pbr('dropmat' + i, '#e8f4fa', 0, 0.10);
+      d.isPickable = false; drops.push(d);
+    }
+
+    b.refs = {
+      C3: B.Color3,
+      tubes, lmA, lmB, lmC, liqA, liqB, liqC, bubbles, powder, powderMat,
+      cloud, cloudMat, arm, drop, gasTube, drops
+    };
+  },
+
+  apply: function (t, b) {
+    const R = b.refs;
+    const C3 = R.C3;
+    const ease = b.EASE.out, seg = b.seg;
+
+    /* which test is running: 0 = gas into limewater, 1 = water on the anhydrous salt,
+       2 = silver nitrate on the chlorides */
+    const stage = t < 3.2 ? 0 : (t < 6.4 ? 1 : 2);
+    const toolX = stage === 0 ? RX.a : (stage === 1 ? RX.b : RX.c);
+
+    /* the arm slides along the stand to the tube being tested */
+    const ax = ease(seg(t, 0.0, 0.6)) * 0 + toolX;
+    const armLen = Math.max(0.004, ROD_X - (ax + 0.010));
+    R.arm.scaling.x = armLen;
+    R.arm.position.set(ax + 0.010 + armLen / 2, ARM_Y, Z);
+    R.drop.position.set(ax, ARM_Y, Z);
+
+    /* only the gas test uses the delivery tube; the other two use the dropper */
+    R.gasTube.setEnabled(stage === 0);
+    R.drop.setEnabled(stage !== 0);
+
+    /* camera: settle on the rack, then drift to each tube in turn */
+    const k = ease(seg(t, 0.0, 9.2));
+    b.camera.radius = 0.372 - 0.024 * k;
+    b.camera.alpha = -1.318 - 0.026 * k;
+    b.camera.beta = 1.286 - 0.018 * k;
+    const tx = stage === 0 ? RX.a * 0.75 : (stage === 1 ? RX.b : RX.c * 0.75);
+    b.camera.target.set(tx, 0.072 + 0.004 * k, Z);
+
+    /* ---- test 1: bubbles rise and the limewater goes milky */
+    const milky = ease(seg(t, 0.5, 2.6));
+    R.lmA.setColor3('tint', C3.Lerp(C3.FromHexString('#c2dbea'), C3.FromHexString('#e2ecea'), milky));
+    R.lmA.setFloat('absorbK', 10.0 + 14.0 * milky);
+    R.lmA.setFloat('aMin', 0.42 + 0.10 * milky);
+    R.lmA.setFloat('aMax', 0.64 + 0.14 * milky);
+    for (let i = 0; i < R.bubbles.length; i++) {
+      const s = R.bubbles[i];
+      const on = t > 0.35 && t < 3.0;
+      s.setEnabled(on);
+      if (on) {
+        const ph = ((t - 0.35) / 1.1 + i / R.bubbles.length) % 1;
+        s.position.set(RX.a + 0.0012 * Math.sin(i * 2.1 + t * 9), 0.0140 + 0.0330 * ph, Z + 0.0014 * Math.cos(i * 1.7 + t * 7));
+        s.scaling.setAll(0.7 + 0.6 * ph);
+      }
+    }
+
+    /* ---- test 2: a drop of water falls and the white powder turns blue */
+    const wet = ease(seg(t, 3.9, 5.4));
+    R.powderMat.albedoColor = C3.Lerp(C3.FromHexString('#f3f5f6'), C3.FromHexString('#2f7fd0'), wet);
+    R.liqB.setEnabled(wet > 0.02);
+    R.liqB.scaling.y = Math.max(0.02, wet);
+    R.lmB.setFloat('surfaceY', 0.0102 + 0.0066 * Math.max(0.02, wet));
+
+    /* ---- test 3: silver nitrate drops make a white cloud in the salt water */
+    const prec = ease(seg(t, 6.9, 8.4));
+    R.cloud.setEnabled(prec > 0.02);
+    R.cloud.scaling.y = Math.max(0.02, prec);
+    R.cloudMat.setFloat('surfaceY', 0.0102 + 0.0260 * Math.max(0.02, prec));
+    R.cloudMat.setFloat('aMin', 0.46 * prec);
+
+    /* the drops fall from the dropper's tip into the tube below it */
+    for (let i = 0; i < R.drops.length; i++) {
+      const d = R.drops[i];
+      const start = stage === 1 ? 3.55 : 6.55;
+      const ph = ((t - start) / 0.34 + i * 0.25) % 1;
+      const on = stage !== 0 && t > start && t < start + 0.9 && ph < 0.9;
+      d.setEnabled(on);
+      if (on) {
+        d.position.set(toolX, TIP_Y - (TIP_Y - 0.030) * (ph / 0.9), Z);
+        d.scaling.y = 1.0 + 0.5 * (ph / 0.9);
+      }
+    }
+  },
+
+  steps: function (t) {
+    if (t < 1.5) return 'on fait barboter le gaz dans l’eau de chaux';
+    if (t < 3.2) return 'l’eau de chaux se trouble : c’est du dioxyde de carbone';
+    if (t < 4.9) return 'quelques gouttes d’eau sur le sulfate de cuivre anhydre';
+    if (t < 6.4) return 'le solide blanc devient bleu : il y a de l’eau';
+    if (t < 7.9) return 'du nitrate d’argent dans une solution d’eau salée';
+    return 'un précipité blanc se forme : il y a des ions chlorure';
+  }
+});
+</script>
+</body>
+</html>

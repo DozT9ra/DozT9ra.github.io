@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Équilibre sous deux forces</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,440px)}
+#hud b{color:#8fd3ff}
+</style>
+<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Équilibre sous deux forces</b> · <span id="hudstep">un solide suspendu à un ressort</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+const Z = 0.020;
+const MASS = Math.min(0.5, Math.max(0.05, parseFloat(Q.get('m') || '0.2')));
+const K = [20, 40, 80].indexOf(parseFloat(Q.get('k') || '40')) >= 0 ? parseFloat(Q.get('k') || '40') : 40;
+const G = 9.8;
+const P = MASS * G;              /* weight in N */
+const DL = P / K;                /* spring extension in m */
+const L0 = 0.100;                /* natural length of the spring */
+const TOP = 0.395;               /* where the spring hangs from the arm */
+const ROD_X = 0.150;
+const ARM_X = 0.020;
+
+Bench.create({
+  duration: 6.4,
+  build: function (b) {
+    const { B, scene, pbr, lathe, group, cast, contact, tex, glassMat } = b;
+
+    const steel = pbr('steel', '#3a434e', 0.8, 0.36);
+    const brass = pbr('brass', '#b98b3d', 0.85, 0.34);
+    const chrome = pbr('chrome', '#c9d2da', 0.9, 0.22);
+
+    /* ------------------------------------------------------------------ the stand */
+    const foot = B.MeshBuilder.CreateBox('foot', { width: 0.110, height: 0.012, depth: 0.085 }, scene);
+    foot.material = steel; foot.position.set(ROD_X, 0.006, Z); foot.receiveShadows = true; cast(foot);
+    const rod = B.MeshBuilder.CreateCylinder('rod', { diameter: 0.0105, height: 0.410, tessellation: 28 }, scene);
+    rod.material = steel; rod.position.set(ROD_X, 0.205, Z); cast(rod);
+    const armLen = ROD_X - ARM_X;
+    const arm = B.MeshBuilder.CreateBox('arm', { width: armLen + 0.012, height: 0.008, depth: 0.010 }, scene);
+    arm.material = steel; arm.position.set(ARM_X + armLen / 2, 0.402, Z); cast(arm);
+    /* the boss where the arm grips the rod */
+    const boss = B.MeshBuilder.CreateCylinder('boss', { diameter: 0.019, height: 0.020, tessellation: 20 }, scene);
+    boss.material = steel; boss.position.set(ROD_X, 0.402, Z); cast(boss);
+
+    /* ----------------------------------------------------------------- the spring */
+    /* a helix, built at its natural length and stretched by scaling y */
+    const path = [];
+    const coils = 13, segs = coils * 18;
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const a = u * coils * Math.PI * 2;
+      path.push(new B.Vector3(0.0105 * Math.cos(a), -u * L0, 0.0105 * Math.sin(a)));
+    }
+    const springMat = chrome;
+    const spring = B.MeshBuilder.CreateTube('spring', { path: path, radius: 0.0013, tessellation: 10, cap: B.Mesh.CAP_ALL }, scene);
+    spring.material = springMat;
+    spring.position.set(ARM_X, TOP, Z);
+    cast(spring);
+    /* the loop that ties the spring to the arm */
+    const eyeTop = B.MeshBuilder.CreateTorus('eyetop', { diameter: 0.010, thickness: 0.0018, tessellation: 24 }, scene);
+    eyeTop.material = chrome; eyeTop.position.set(ARM_X, TOP + 0.004, Z); eyeTop.rotation.x = Math.PI / 2; cast(eyeTop);
+
+    /* ------------------------------------------------------------- the suspended mass */
+    const hanger = group('mass', ARM_X, TOP - L0, Z);
+    const eye = B.MeshBuilder.CreateTorus('eye', { diameter: 0.009, thickness: 0.0016, tessellation: 22 }, scene);
+    eye.material = chrome; eye.parent = hanger; eye.position.y = -0.002; eye.rotation.x = Math.PI / 2; cast(eye);
+    const hook = B.MeshBuilder.CreateCylinder('hook', { diameter: 0.0034, height: 0.012, tessellation: 14 }, scene);
+    hook.material = chrome; hook.parent = hanger; hook.position.y = -0.010; cast(hook);
+    const weight = B.MeshBuilder.CreateCylinder('weight', { diameter: 0.034, height: 0.032, tessellation: 40 }, scene);
+    weight.material = brass; weight.parent = hanger; weight.position.y = -0.032; cast(weight);
+    const weightLip = B.MeshBuilder.CreateCylinder('weightlip', { diameter: 0.036, height: 0.004, tessellation: 40 }, scene);
+    weightLip.material = brass; weightLip.parent = hanger; weightLip.position.y = -0.016; cast(weightLip);
+
+    /* --------------------------------------------------- the two force arrows */
+    function arrow(name, dir) {
+      const g = group(name, 0, 0, 0);
+      const shaftMat = new B.StandardMaterial(name + 'm', scene);
+      shaftMat.disableLighting = true;
+      shaftMat.emissiveColor = B.Color3.FromHexString(dir > 0 ? '#3f9cff' : '#ff6a4d');
+      shaftMat.alpha = 0.95;
+      const shaft = B.MeshBuilder.CreateCylinder(name + 's', { diameter: 0.0040, height: 1, tessellation: 14 }, scene);
+      shaft.material = shaftMat; shaft.parent = g; shaft.isPickable = false;
+      const head = B.MeshBuilder.CreateCylinder(name + 'h', { diameterTop: 0, diameterBottom: 0.0115, height: 0.013, tessellation: 18 }, scene);
+      head.material = shaftMat; head.parent = g; head.isPickable = false;
+      /* the group is built pointing up; the down arrow is flipped */
+      g.rotation.z = dir > 0 ? 0 : Math.PI;
+      return { g, shaft, head, mat: shaftMat };
+    }
+    const aT = arrow('arrowT', 1);    /* tension, upwards */
+    const aP = arrow('arrowP', -1);   /* weight, downwards */
+
+    b.refs = { spring, hanger, aT, aP, weight };
+  },
+
+  apply: function (t, b) {
+    const R = b.refs;
+    const ease = b.EASE.out, seg = b.seg;
+
+    /* the mass settles on the spring between 0.7 s and 2.2 s */
+    const drop = ease(seg(t, 0.6, 2.2));
+    const ext = DL * drop;
+    R.spring.scaling.y = (L0 + ext) / L0;
+    const bottom = TOP - L0 - ext;
+    R.hanger.position.y = bottom;
+
+    /* the arrows grow with the force, both the same length: they are equal */
+    const grow = ease(seg(t, 2.3, 3.4));
+    const len = (0.032 + 0.100 * (MASS / 0.5)) * grow;
+    const cy = bottom - 0.032;          /* the centre of the suspended solid */
+    for (const a of [R.aT, R.aP]) {
+      a.g.position.set(ARM_X + 0.004, cy, Z + 0.056);
+      a.g.setEnabled(grow > 0.01);
+      a.shaft.scaling.y = Math.max(0.0001, len - 0.013);
+      a.shaft.position.y = (len - 0.013) / 2;
+      a.head.position.y = len - 0.0065;
+    }
+
+    /* camera: from the clamp down to the mass, then back to read the arrows */
+    const k = ease(seg(t, 0.0, 6.4));
+    b.camera.radius = 1.020 - 0.180 * k;
+    b.camera.alpha = -1.352 - 0.026 * k;
+    b.camera.beta = 1.412 - 0.060 * k;
+    b.camera.target.set(0.062, 0.300 - 0.115 * ease(seg(t, 1.4, 4.4)), Z);
+  },
+
+  steps: function (t) {
+    const m = MASS.toFixed(2).replace('.', ',');
+    const p = P.toFixed(2).replace('.', ',');
+    const dl = (DL * 100).toFixed(1).replace('.', ',');
+    if (t < 0.8) return 'on suspend la masse au ressort · m = ' + m + ' kg · k = ' + K + ' N/m';
+    if (t < 2.3) return 'le ressort s’allonge de ΔL = mg/k = ' + dl + ' cm';
+    if (t < 3.5) return 'à l’équilibre : P = T = ' + p + ' N';
+    return 'même valeur, même direction, sens opposés → le solide reste immobile';
+  }
+});
+</script>
+</body>
+</html>

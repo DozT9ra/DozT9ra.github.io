@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Transformations physiques et chimiques</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,440px)}
+#hud b{color:#8fd3ff}
+</style>
+<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Transformation physique ou chimique ?</b> · <span id="hudstep">trois chauffes, trois résultats</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Z = 0.020;
+const X1 = -0.108, X2 = 0.000, X3 = 0.108;   /* the three stations */
+const RING_Y = 0.055;                          /* the tripod ring the beaker stands on */
+const BEAKER_Y = 0.0565;
+
+Bench.create({
+  duration: 10.4,
+  build: function (b) {
+    const { B, scene, pbr, glassMat, lathe, group, cast, contact, tex, liquidMat, liquidProfile } = b;
+
+    const steel = pbr('steel', '#3a434e', 0.8, 0.36);
+    const iron = pbr('iron', '#4b525b', 0.75, 0.45);
+    const beakerProfile = [
+      [0.0006, 0.0010], [0.0224, 0.0008], [0.0258, 0.0016], [0.0268, 0.0042],
+      [0.0268, 0.0490], [0.0274, 0.0512], [0.0268, 0.0524], [0.0258, 0.0518],
+      [0.0258, 0.0048], [0.0248, 0.0024], [0.0006, 0.0026]
+    ];
+
+    /* --------------------------------------------------------------- the tripod */
+    function tripod(x) {
+      for (let i = 0; i < 3; i++) {
+        const a = i * Math.PI * 2 / 3 + 0.4;
+        const leg = B.MeshBuilder.CreateCylinder('leg', { diameter: 0.0042, height: 0.058, tessellation: 12 }, scene);
+        leg.material = iron;
+        leg.position.set(x + 0.026 * Math.cos(a), 0.029, Z + 0.026 * Math.sin(a));
+        leg.rotation.z = -0.10 * Math.cos(a); leg.rotation.x = 0.10 * Math.sin(a);
+        cast(leg);
+      }
+      const ring = B.MeshBuilder.CreateTorus('ring', { diameter: 0.058, thickness: 0.0034, tessellation: 48 }, scene);
+      ring.material = iron; ring.position.set(x, RING_Y, Z); cast(ring);
+    }
+
+    /* --------------------------------------------------------------- the burner */
+    const flames = {};
+    function burner(x, key) {
+      const base = B.MeshBuilder.CreateCylinder('bbase', { diameter: 0.030, height: 0.004, tessellation: 24 }, scene);
+      base.material = iron; base.position.set(x, 0.002, Z); cast(base);
+      const body = B.MeshBuilder.CreateCylinder('bbody', { diameter: 0.0155, height: 0.032, tessellation: 24 }, scene);
+      body.material = iron; body.position.set(x, 0.020, Z); cast(body);
+      const collar = B.MeshBuilder.CreateCylinder('bcollar', { diameter: 0.0125, height: 0.008, tessellation: 20 }, scene);
+      collar.material = steel; collar.position.set(x, 0.038, Z); cast(collar);
+      /* the flame: an emissive cone, lit only while its station is being heated */
+      const fmat = new B.StandardMaterial('flame' + key, scene);
+      fmat.disableLighting = true;
+      fmat.emissiveColor = B.Color3.FromHexString('#ffb347');
+      fmat.alpha = 0.62; fmat.backFaceCulling = false;
+      const fmatIn = new B.StandardMaterial('flamein' + key, scene);
+      fmatIn.disableLighting = true;
+      fmatIn.emissiveColor = B.Color3.FromHexString('#9fd4ff');
+      fmatIn.alpha = 0.75; fmatIn.backFaceCulling = false;
+      const f = group('flame' + key, x, 0.042, Z);
+      const outer = B.MeshBuilder.CreateCylinder('fo', { diameterTop: 0.0025, diameterBottom: 0.0125, height: 0.024, tessellation: 20 }, scene);
+      outer.material = fmat; outer.parent = f; outer.position.y = 0.012; outer.isPickable = false;
+      const inner = B.MeshBuilder.CreateCylinder('fi', { diameterTop: 0.0012, diameterBottom: 0.0062, height: 0.015, tessellation: 18 }, scene);
+      inner.material = fmatIn; inner.parent = f; inner.position.y = 0.008; inner.isPickable = false;
+      f.setEnabled(false);
+      flames[key] = f;
+    }
+    tripod(X1); burner(X1, '1');
+    tripod(X3); burner(X3, '3');
+    burner(X2, '2');
+
+    /* ------------------------------------------------------- station 1: water */
+    const waterG = group('b1', X1, BEAKER_Y, Z);
+    const bk1 = lathe('bk1', beakerProfile, glassMat('bk1', '#f4faff', 0.018, 0.15), 96);
+    bk1.parent = waterG; cast(bk1);
+    const wMat = liquidMat('water1', '#cfe8f2');
+    wMat.setFloat('absorbK', 11.0); wMat.setFloat('aMin', 0.20); wMat.setFloat('aMax', 0.40);
+    const water1 = lathe('water1', liquidProfile(0.0258, 0.0400, 0.0026), wMat, 84, true);
+    water1.parent = waterG; water1.isPickable = false;
+    wMat.setFloat('surfaceY', BEAKER_Y + 0.0400);
+
+    /* ------------------------------------------------------- station 2: paper */
+    /* the strip is held in a clamp on a stand behind the burner */
+    const rodX = 0.052;
+    const foot = B.MeshBuilder.CreateBox('pfoot', { width: 0.070, height: 0.010, depth: 0.058 }, scene);
+    foot.material = steel; foot.position.set(rodX, 0.005, Z + 0.048); foot.receiveShadows = true; cast(foot);
+    const rod = B.MeshBuilder.CreateCylinder('prod', { diameter: 0.0085, height: 0.180, tessellation: 24 }, scene);
+    rod.material = steel; rod.position.set(rodX, 0.090, Z + 0.048); cast(rod);
+    const arm = B.MeshBuilder.CreateBox('parm', { width: 0.062, height: 0.006, depth: 0.008 }, scene);
+    arm.material = steel; arm.position.set(rodX - 0.031, 0.132, Z + 0.030); cast(arm);
+    const jaw = B.MeshBuilder.CreateBox('pjaw', { width: 0.008, height: 0.014, depth: 0.014 }, scene);
+    jaw.material = steel; jaw.position.set(X2, 0.126, Z); cast(jaw);
+
+    const paperMat = pbr('paper', '#f0ead9', 0, 0.90);
+    const paperH = 0.072;
+    const paper = B.MeshBuilder.CreateBox('paper', { width: 0.026, height: paperH, depth: 0.0012 }, scene);
+    paper.material = paperMat; paper.position.set(X2, 0.126 - paperH / 2, Z);
+    paper.receiveShadows = true; cast(paper);
+
+    /* --------------------------------------------------- station 3: salt water */
+    const saltG = group('b3', X3, BEAKER_Y, Z);
+    const bk3 = lathe('bk3', beakerProfile, glassMat('bk3', '#f4faff', 0.018, 0.15), 96);
+    bk3.parent = saltG; cast(bk3);
+    const sMat = liquidMat('saltwater', '#d5e9f2');
+    sMat.setFloat('absorbK', 13.0); sMat.setFloat('aMin', 0.24); sMat.setFloat('aMax', 0.46);
+    const water3 = lathe('water3', liquidProfile(0.0258, 0.0400, 0.0026), sMat, 84, true);
+    water3.parent = saltG; water3.isPickable = false;
+    sMat.setFloat('surfaceY', BEAKER_Y + 0.0400);
+    const crustMat = pbr('crust', '#e4e9ec', 0, 0.96);
+    const crustProfile = [
+      [0.0006, 0.0027], [0.0120, 0.0028], [0.0176, 0.0032], [0.0198, 0.0040],
+      [0.0176, 0.0047], [0.0100, 0.0051], [0.0006, 0.0052]
+    ];
+    const crust = lathe('crust', crustProfile, crustMat, 48, true);
+    crust.parent = saltG; cast(crust);
+
+    /* --------------------------------------------------- steam and smoke puffs */
+    function puffs(n, hex, size) {
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const m = pbr('puff' + hex + i, hex, 0, 1.0);
+        m.alpha = 0.45;
+        const s = B.MeshBuilder.CreateSphere('puff' + i, { diameter: size, segments: 10 }, scene);
+        s.material = m; s.isPickable = false; s.setEnabled(false); out.push(s);
+      }
+      return out;
+    }
+    const steam = puffs(11, '#eef7fb', 0.0052);
+    const smoke = puffs(9, '#6b6f74', 0.0042);
+
+    b.refs = {
+      C3: B.Color3,
+      flames, wMat, water1, paper, paperMat, sMat, water3, crust, crustMat,
+      steam, smoke, paperH
+    };
+  },
+
+  apply: function (t, b) {
+    const R = b.refs;
+    const C3 = R.C3;
+    const ease = b.EASE.out, seg = b.seg;
+
+    /* ---- station 1: the water boils, steam leaves, the level falls */
+    const heat1 = t > 0.55 && t < 3.9;
+    const heat2 = t > 4.0 && t < 7.0;
+    const heat3 = t > 7.1;
+    R.flames['1'].setEnabled(heat1);
+    R.flames['2'].setEnabled(heat2);
+    R.flames['3'].setEnabled(heat3);
+    const flick = 0.92 + 0.08 * Math.sin(t * 23.0);
+    R.flames['1'].scaling.set(1, flick, 1);
+    R.flames['2'].scaling.set(1, 0.92 + 0.08 * Math.sin(t * 19.0 + 1), 1);
+    R.flames['3'].scaling.set(1, 0.92 + 0.08 * Math.sin(t * 21.0 + 2), 1);
+
+    const boil1 = ease(seg(t, 0.9, 3.4));
+    R.water1.scaling.y = 1 - 0.42 * boil1;
+    R.wMat.setFloat('surfaceY', BEAKER_Y + 0.0400 * (1 - 0.42 * boil1));
+
+    /* ---- station 2: the strip chars from the bottom and shrinks */
+    const char = ease(seg(t, 4.4, 6.9));
+    R.paperMat.albedoColor = C3.Lerp(C3.FromHexString('#f0ead9'), C3.FromHexString('#26221c'), char);
+    R.paper.scaling.y = 1 - 0.13 * char;
+    R.paper.position.y = 0.126 - R.paperH * (1 - 0.13 * char) / 2;
+
+    /* ---- station 3: the water leaves, the salt stays and crystallises */
+    const boil3 = ease(seg(t, 7.5, 9.9));
+    R.water3.scaling.y = 1 - 0.46 * boil3;
+    R.sMat.setFloat('surfaceY', BEAKER_Y + 0.0400 * (1 - 0.46 * boil3));
+    R.crust.setEnabled(boil3 > 0.30);
+    R.crust.scaling.setAll(Math.min(1, (boil3 - 0.30) / 0.55));
+
+    /* ---- steam over the first beaker */
+    for (let i = 0; i < R.steam.length; i++) {
+      const s = R.steam[i];
+      const on = t > 1.2 && t < 3.6;
+      s.setEnabled(on);
+      if (on) {
+        const ph = ((t - 1.2) / 1.5 + i * 0.16) % 1;
+        s.position.set(X1 + 0.010 * Math.sin(i * 2.3 + t * 3), BEAKER_Y + 0.050 + 0.055 * ph, Z + 0.010 * Math.cos(i * 1.9 + t * 2));
+        s.scaling.setAll(0.7 + 1.4 * ph);
+        s.material.alpha = 0.30 * (1 - ph);
+      }
+    }
+    /* ---- smoke over the charring strip */
+    for (let i = 0; i < R.smoke.length; i++) {
+      const s = R.smoke[i];
+      const on = t > 4.6 && t < 7.0;
+      s.setEnabled(on);
+      if (on) {
+        const ph = ((t - 4.6) / 1.6 + i * 0.15) % 1;
+        const edge = 0.126 - R.paperH * (1 - 0.13 * char);
+        s.position.set(X2 + 0.008 * Math.sin(i * 2.7 + t * 4), edge - 0.004 + 0.072 * ph, Z + 0.017 + 0.005 * Math.cos(i * 2.1 + t * 3));
+        s.scaling.setAll(0.6 + 1.5 * ph);
+        s.material.alpha = 0.26 * (1 - ph);
+      }
+    }
+
+    /* ---- camera: three stations, one after the other */
+    const k = ease(seg(t, 0.0, 10.4));
+    b.camera.radius = 0.640 - 0.150 * k;
+    b.camera.alpha = -1.335 - 0.020 * k;
+    b.camera.beta = 1.300 - 0.016 * k;
+    const s1 = ease(seg(t, 3.7, 4.4)), s2 = ease(seg(t, 7.0, 7.7));
+    const cx = X1 * (1 - s1) + X2 * (s1 * (1 - s2)) + X3 * s2;
+    b.camera.target.set(cx * 0.86, 0.072, Z);
+  },
+
+  steps: function (t) {
+    if (t < 0.7) return 'trois chauffes, trois résultats à comparer';
+    if (t < 1.9) return 'on chauffe de l’eau distillée dans un bécher';
+    if (t < 4.0) return 'elle bout, la vapeur s’échappe : il reste de l’eau → transformation physique';
+    if (t < 5.4) return 'on chauffe une bande de papier';
+    if (t < 7.1) return 'elle noircit, la fumée et la cendre apparaissent : le papier n’est plus là → transformation chimique';
+    if (t < 8.4) return 'on chauffe de l’eau salée';
+    return 'l’eau s’évapore, le sel cristallise au fond → transformation physique';
+  }
+});
+</script>
+</body>
+</html>

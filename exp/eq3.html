@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Équilibre sous trois forces</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,450px)}
+#hud b{color:#8fd3ff}
+</style>
+<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Équilibre sous trois forces</b> · <span id="hudstep">une lampe suspendue par deux fils</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+const Z = 0.020;
+const MASS = [0.2, 0.5, 1.0].indexOf(parseFloat(Q.get('m'))) >= 0 ? parseFloat(Q.get('m')) : 0.5;
+const A = Math.min(0.45, Math.max(0.10, parseFloat(Q.get('a') || '0.20')));   /* half the hook spacing */
+const G = 9.8;
+const P = MASS * G;
+const RAIL_Y = 0.600;      /* the ceiling rail the hooks hang from */
+const RING_Y = 0.340;      /* where the two strings meet above the lamp */
+const H = RAIL_Y - RING_Y; /* vertical drop */
+const ALPHA = Math.atan2(A, H);
+const T = P / (2 * Math.cos(ALPHA));   /* tension in each string */
+
+Bench.create({
+  duration: 6.0,
+  build: function (b) {
+    const { B, scene, pbr, lathe, group, cast, tex } = b;
+    const steel = pbr('steel', '#3a434e', 0.8, 0.36);
+
+    /* ------------------------------------------------------------- the ceiling rail */
+    const rail = B.MeshBuilder.CreateBox('rail', { width: 1.10, height: 0.020, depth: 0.040 }, scene);
+    rail.material = pbr('rail', '#cfd6dd', 0.10, 0.55);
+    rail.position.set(0, RAIL_Y + 0.010, Z); rail.receiveShadows = true; cast(rail);
+    const plate = B.MeshBuilder.CreateBox('plate', { width: 1.10, height: 0.006, depth: 0.070 }, scene);
+    plate.material = rail.material; plate.position.set(0, RAIL_Y - 0.003, Z); cast(plate);
+
+    /* the two hooks, at ±A */
+    const hooks = [];
+    for (const sx of [-1, 1]) {
+      const eye = B.MeshBuilder.CreateTorus('hook', { diameter: 0.016, thickness: 0.003, tessellation: 22 }, scene);
+      eye.material = steel; eye.position.set(sx * A, RAIL_Y - 0.008, Z);
+      eye.rotation.x = Math.PI / 2; cast(eye);
+      hooks.push(eye);
+    }
+
+    /* ------------------------------------------------------------------ the strings */
+    function string(name) {
+      const m = B.MeshBuilder.CreateCylinder(name, { diameter: 0.0026, height: 1, tessellation: 12 }, scene);
+      m.material = pbr('cord', '#e8e2d4', 0, 0.85);
+      m.isPickable = false; return m;
+    }
+    const s1 = string('string1'), s2 = string('string2');
+
+    /* -------------------------------------------------------------------- the lamp */
+    const lamp = group('lamp', 0, RING_Y, Z);
+    const ring = B.MeshBuilder.CreateTorus('ring', { diameter: 0.018, thickness: 0.0026, tessellation: 24 }, scene);
+    ring.material = steel; ring.parent = lamp; ring.rotation.x = Math.PI / 2; cast(ring);
+    const shade = B.MeshBuilder.CreateCylinder('shade', { diameterTop: 0.014, diameterBottom: 0.086, height: 0.050, tessellation: 40 }, scene);
+    const shadeMat = pbr('shade', '#2f6fb0', 0.30, 0.35);
+    shade.material = shadeMat; shade.parent = lamp; shade.position.y = -0.042; cast(shade);
+    const shadeRim = B.MeshBuilder.CreateTorus('rim', { diameter: 0.084, thickness: 0.0026, tessellation: 44 }, scene);
+    shadeRim.material = shadeMat; shadeRim.parent = lamp; shadeRim.position.y = -0.067; shadeRim.rotation.x = Math.PI / 2; cast(shadeRim);
+    const bulbMat = new B.StandardMaterial('bulb', scene);
+    bulbMat.disableLighting = true;
+    bulbMat.emissiveColor = B.Color3.FromHexString('#ffe6b0');
+    bulbMat.alpha = 0.96;
+    const bulb = B.MeshBuilder.CreateSphere('bulb', { diameter: 0.040, segments: 22 }, scene);
+    bulb.material = bulbMat; bulb.parent = lamp; bulb.position.y = -0.082;
+
+    /* ------------------------------------------------------------- the three arrows */
+    function arrow(name, hex) {
+      const g = group(name, 0, 0, 0);
+      const mat = new B.StandardMaterial(name + 'm', scene);
+      mat.disableLighting = true;
+      mat.emissiveColor = B.Color3.FromHexString(hex);
+      mat.alpha = 0.95;
+      const shaft = B.MeshBuilder.CreateCylinder(name + 's', { diameter: 0.0042, height: 1, tessellation: 14 }, scene);
+      shaft.material = mat; shaft.parent = g; shaft.isPickable = false;
+      const head = B.MeshBuilder.CreateCylinder(name + 'h', { diameterTop: 0, diameterBottom: 0.0125, height: 0.014, tessellation: 18 }, scene);
+      head.material = mat; head.parent = g; head.isPickable = false;
+      return { g, shaft, head };
+    }
+    const aP = arrow('aP', '#ff6a4d');
+    const aT1 = arrow('aT1', '#3f9cff');
+    const aT2 = arrow('aT2', '#3f9cff');
+
+    b.refs = { s1, s2, lamp, aP, aT1, aT2, hooks, shade, bulb };
+  },
+
+  apply: function (t, b) {
+    const R = b.refs;
+    const ease = b.EASE.out, seg = b.seg;
+
+    /* place a cylinder between two points */
+    function span(mesh, x1, y1, x2, y2, z) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.sqrt(dx * dx + dy * dy);
+      mesh.scaling.y = len;
+      mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, z);
+      mesh.rotation.z = Math.atan2(-dx, dy);
+    }
+
+    const drop = ease(seg(t, 0.4, 2.0));       /* the lamp is hung */
+    const ringY = RAIL_Y - 0.010 - (RAIL_Y - 0.010 - RING_Y) * drop;
+    R.lamp.position.y = ringY;
+    span(R.s1, -A, RAIL_Y - 0.008, 0, ringY, Z);
+    span(R.s2, A, RAIL_Y - 0.008, 0, ringY, Z);
+
+    /* the arrows: weight down from the lamp's centre, one tension along each string */
+    const grow = ease(seg(t, 2.1, 3.2));
+    const cy = ringY - 0.082;
+    const kT = 0.035;   /* metres of arrow per newton, shared by all three arrows */
+    const lenP = Math.max(0.022, P * kT) * grow;
+    const lenT = Math.max(0.022, T * kT) * grow;
+
+    function setArrow(a, cx, cyy, angle, len) {
+      a.g.setEnabled(grow > 0.01);
+      a.g.position.set(cx, cyy, Z - 0.070);
+      a.g.rotation.z = angle;
+      a.shaft.scaling.y = Math.max(0.0001, len - 0.014);
+      a.shaft.position.y = (len - 0.014) / 2;
+      a.head.position.y = len - 0.007;
+    }
+    setArrow(R.aP, 0, cy, Math.PI, lenP);                       /* straight down */
+    setArrow(R.aT1, 0, cy, -ALPHA, lenT);                       /* up to the left */
+    setArrow(R.aT2, 0, cy, ALPHA, lenT);                        /* up to the right */
+
+    /* camera: settle on the lamp, then pull back to read the whole triangle */
+    const k = ease(seg(t, 0.0, 6.0));
+    b.camera.radius = 0.900 + 0.160 * k;
+    b.camera.alpha = -1.352 - 0.016 * k;
+    b.camera.beta = 1.442 - 0.030 * k;
+    b.camera.target.set(0, 0.430 - 0.040 * k, Z);
+  },
+
+  steps: function (t) {
+    const a = A.toFixed(2).replace('.', ',');
+    const al = (ALPHA * 180 / Math.PI).toFixed(0);
+    const p = P.toFixed(2).replace('.', ',');
+    const tt = T.toFixed(2).replace('.', ',');
+    if (t < 0.9) return 'lampe m = ' + MASS.toFixed(2).replace('.', ',') + ' kg suspendue par deux fils · a = ' + a + ' m';
+    if (t < 2.2) return 'les fils s’écartent de α = ' + al + '° par rapport à la verticale';
+    if (t < 3.4) return 'poids P = ' + p + ' N · chaque tension T = ' + tt + ' N';
+    return 'la somme vectorielle des trois forces est nulle : la lampe reste immobile';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Tests d'identification des ions</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,420px)}
+#hud b{color:#8fd3ff}
+</style>
+<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Tests des ions</b> · <span id="hudstep">trois solutions, trois couleurs</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+Bench.create({
+  duration: 4.6,
+  build: function (b) {
+    const { B, scene, pbr, glassMat, lathe, group, cast, contact, tex, liquidMat, liquidProfile } = b;
+
+    /* --- the rack: a wooden block with three wells */
+    const woodTex = tex('wood', 512, 512, (c, w, h) => {
+      c.fillStyle = '#c9a678'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 900; i++) {
+        const y = Math.random() * h;
+        c.strokeStyle = 'rgba(150,116,74,' + (0.05 + Math.random() * 0.12) + ')';
+        c.lineWidth = 1 + Math.random() * 2.5;
+        c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(w * 0.3, y + 6, w * 0.7, y - 6, w, y + 2); c.stroke();
+      }
+    });
+    woodTex.hasAlpha = false;
+    const wood = pbr('wood', '#c9a678', 0.02, 0.62);
+    wood.albedoTexture = woodTex;
+    /* the rack: a bottom plate the tubes rest on, two side plates, and four crossbars
+       that leave one square opening per tube, so each tube passes through the top. */
+    const RZ = 0.020, RD = 0.052;
+    function bar(w, h, x, y) {
+      const m = B.MeshBuilder.CreateBox('rack', { width: w, height: h, depth: RD }, scene);
+      m.material = wood; m.position.set(x, y, RZ);
+      m.receiveShadows = true; cast(m); return m;
+    }
+    bar(0.132, 0.006, 0, 0.009);                 /* bottom plate, tubes stand on it */
+    bar(0.006, 0.050, -0.066, 0.031);            /* side plates */
+    bar(0.006, 0.050,  0.066, 0.031);
+    bar(0.012, 0.006, -0.057, 0.053);            /* crossbars: 26 mm openings at -0.038, 0, +0.038 */
+    bar(0.012, 0.006, -0.019, 0.053);
+    bar(0.012, 0.006,  0.019, 0.053);
+    bar(0.012, 0.006,  0.057, 0.053);
+    contact(0, 0.020, 0.145);
+
+    /* --- three test tubes, each with its own solution */
+    const SOL = [
+      { x: -0.038, hex: '#2f6fd0', name: 'Cu²⁺' },
+      { x:  0.000, hex: '#2f9a5a', name: 'Fe²⁺' },
+      { x:  0.038, hex: '#8f4a12', name: 'Fe³⁺' }
+    ];
+    const tubeProfile = [
+      [0.0008, 0.0010], [0.0030, 0.0002], [0.0056, 0.0012], [0.0068, 0.0038],
+      [0.0072, 0.0095], [0.0072, 0.0620], [0.0074, 0.0700], [0.0080, 0.0728],
+      [0.0077, 0.0740], [0.0066, 0.0734], [0.0060, 0.0700], [0.0060, 0.0620],
+      [0.0060, 0.0095], [0.0052, 0.0046], [0.0028, 0.0022], [0.0008, 0.0026]
+    ];
+    const ringMat = pbr('foot-ring', '#2a2014', 0, 1.0);
+    const slotMat = pbr('slot', '#241a10', 0, 1.0);
+    const tubes = [];
+    for (const s of SOL) {
+      const g = group('tube' + s.name, s.x, 0.0102, 0.020);   /* the foot sits 1.8 mm into the plate, no gap */
+      const glass = lathe('tube-glass' + s.name, tubeProfile, glassMat('tg' + s.name, '#f4faff', 0.018, 0.16), 112);
+      glass.parent = g; cast(glass);
+      const lm = liquidMat('liq' + s.name, s.hex);
+      lm.needAlphaBlending = function () { return false; };   /* a strong solution in a 16 mm tube hides what is behind it */
+      const liq = lathe('tube-liq' + s.name, liquidProfile(0.0057, 0.0620, 0.0032), lm, 72, true);
+      liq.parent = g; liq.position.y = 0.0000; liq.isPickable = false;
+      lm.setFloat('surfaceY', 0.0620);
+      /* the slot between the tube and each rail end is a shadowed gap, not a lit face:
+         fill it with dark so the glass does not pick up a pale box through its edge. */
+      for (const sx of [-1, 1]) {
+        const gap = B.MeshBuilder.CreateBox('slot', { width: 0.0058, height: 0.0060, depth: RD }, scene);
+        gap.material = slotMat;
+        gap.position.set(s.x + sx * 0.0101, 0.0530, RZ);
+        gap.isPickable = false;
+      }
+      /* the dark ring the hole holds around the foot, so the tube sits in the plate */
+      const ring = B.MeshBuilder.CreateCylinder('foot' + s.name, { diameter: 0.0202, height: 0.0003, tessellation: 44 }, scene);
+      ring.material = ringMat;
+      ring.position.set(s.x, 0.0122, 0.020);
+      tubes.push({ g, liq, lm, glass });
+    }
+    b.tubes = tubes;
+
+  },
+  apply: function (t, b) {
+    const k = b.EASE.out(b.seg(t, 0.0, 1.3));
+    b.camera.radius = 0.320 - 0.040 * k;
+    b.camera.alpha = -1.33 - 0.05 * k;
+    b.camera.beta = 1.252 - 0.028 * k;
+    /* each solution rises in its tube in turn, and the camera slides to the one being named */
+    let tx = 0;
+    for (let i = 0; i < b.tubes.length; i++) {
+      const tb = b.tubes[i];
+      const a = 0.45 + i * 1.15;
+      const g = Math.max(0.0004, b.EASE.out(b.seg(t, a, a + 0.95)));
+      tb.liq.scaling.y = g;
+      tb.lm.setFloat('surfaceY', 0.0620 * Math.max(0.0004, g));
+      if (t >= a - 0.30 && t < a + 1.10) tx = tb.g.position.x * 0.7;
+    }
+    b.camera.target.set(tx, 0.050, 0.020);
+  },
+  steps: function (t) {
+    if (t < 1.60) return 'sulfate de cuivre : solution bleue → ions Cu²⁺';
+    if (t < 2.75) return 'sulfate de fer II : solution verte → ions Fe²⁺';
+    return 'chlorure de fer III : solution rouille → ions Fe³⁺';
+  }
+});
+</script>
+</body>
+</html>

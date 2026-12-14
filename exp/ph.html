@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Mesure du pH</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,420px)}
+#hud b{color:#8fd3ff}
+</style>
+<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Mesure du pH</b> · <span id="hudstep">bécher : 20 mL d'eau distillée + indicateur universel</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+let stream = null;                 /* the stream of juice from the burette tip, rebuilt each frame */
+
+Bench.create({
+  duration: 8.0,
+  build: function (b) {
+    const { B, scene, camera, shadows, casters, M, pbr, glassMat, tex, lathe, group, cast, contact,
+            liquidMat, EASE, seg, clamp01 } = b;
+
+/* --- beaker 250 mL: 70 mm dia, 95 mm tall, 4 mm wall, lip, spout */
+const BX = -0.010, BZ = 0.010;
+const beaker = lathe('beaker', [
+  [0.0008, 0.0035], [0.0120, 0.0035], [0.0240, 0.0055], [0.0315, 0.0100],
+  [0.0342, 0.0170], [0.0348, 0.0350], [0.0350, 0.0620], [0.0354, 0.0860],
+  [0.0360, 0.0930], [0.0356, 0.0948], [0.0344, 0.0946], [0.0338, 0.0920],
+  [0.0334, 0.0860], [0.0330, 0.0620], [0.0326, 0.0350], [0.0322, 0.0165],
+  [0.0316, 0.0110], [0.0292, 0.0090], [0.0160, 0.0082], [0.0008, 0.0080]
+], M.glass, 160);
+beaker.position.set(BX, 0, BZ);
+cast(beaker);
+contact(BX, BZ, 0.115);
+
+/* graduations: a printed patch on the front of the glass, not a ring round it */
+const gradTex = tex('grad', 512, 512, (c, w, h) => {
+  c.clearRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(255,255,255,1)'; c.fillStyle = 'rgba(255,255,255,1)';
+  c.font = 'bold 30px system-ui, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
+  for (let i = 1; i <= 8; i++) {
+    const y = h - 30 - i * 58;
+    const long = i % 2 === 0;
+    c.lineWidth = long ? 6 : 3.5;
+    c.beginPath(); c.moveTo(30, y); c.lineTo(30 + (long ? 120 : 66), y); c.stroke();
+    if (long) c.fillText(String(i * 25), 168, y);
+  }
+});
+const gradMat = new B.StandardMaterial('grad-mat', scene);
+gradMat.diffuseTexture = gradTex;
+gradMat.opacityTexture = gradTex;
+gradMat.emissiveColor = new B.Color3(0.85, 0.9, 0.95);
+gradMat.disableLighting = true;
+gradMat.backFaceCulling = false;
+const grad = B.MeshBuilder.CreatePlane('grad', { width: 0.030, height: 0.060, sideOrientation: B.Mesh.DOUBLESIDE }, scene);
+grad.material = gradMat;
+grad.position.set(BX - 0.0125, 0.052, BZ - 0.0312);
+grad.rotation.y = -0.38;
+grad.isPickable = false;
+
+/* --- liquid: meniscus, level and colour driven by the state */
+/* --- liquid: the bench liquid shader (depth absorption + meniscus profile).
+   The alpha ramp is set to the values the approved sample used, so the solution keeps
+   the weight it had: thin and bright at the surface, denser toward the bottom. */
+const LIQ_R = 0.0318;
+const LIQ_TOP = 0.0790;                 /* the rim of the meniscus, where it meets the glass */
+const liqMat = liquidMat('ph-liq', '#6fae4f');
+liqMat.setFloat('aMin', 0.26);
+liqMat.setFloat('aMax', 0.74);
+const liquid = lathe('liquid', [
+  [0.0008, 0.0000], [0.0150, 0.0000], [0.0250, 0.0012], [0.0296, 0.0028],
+  [LIQ_R - 0.0004, 0.0052], [LIQ_R, 0.0090], [LIQ_R + 0.0002, 0.0300], [LIQ_R + 0.0004, 0.0600],
+  [LIQ_R + 0.0006, 0.0720], [LIQ_R + 0.0005, 0.0778], [LIQ_R + 0.0004, LIQ_TOP],
+  [LIQ_R - 0.0018, 0.0788], [LIQ_R - 0.0052, 0.0780], [LIQ_R - 0.0105, 0.0773],
+  [0.0140, 0.0770], [0.0008, 0.0769]
+], liqMat, 120, true);
+liquid.isPickable = false;
+liquid.receiveShadows = false;
+/* glass stirring rod, lying in front of the beaker */
+const rod = B.MeshBuilder.CreateCylinder('rod', { diameter: 0.0055, height: 0.13, tessellation: 24 }, scene);
+rod.material = M.glassRod;
+rod.position.set(-0.02, 0.0032, -0.055);
+rod.rotation.set(0, 0.34, Math.PI / 2 - 0.02);
+cast(rod);
+
+/* --- reagent bottles: 100 mL tall form, shoulder, long neck, cap, short label */
+const BOTTLE = {
+  profile: [
+    [0.0008, 0.0000], [0.0148, 0.0000], [0.0196, 0.0020], [0.0210, 0.0060],
+    [0.0210, 0.0780], [0.0206, 0.0860], [0.0180, 0.0955], [0.0118, 0.1035],
+    [0.0090, 0.1075], [0.0088, 0.1290], [0.0084, 0.1310],
+    [0.0076, 0.1310], [0.0076, 0.1075], [0.0110, 0.1030], [0.0172, 0.0948],
+    [0.0198, 0.0860], [0.0202, 0.0780], [0.0202, 0.0070], [0.0188, 0.0028], [0.0008, 0.0022]
+  ]
+};
+function bottle(name, x, z, tint, labelFr, labelAr, capHex, rot) {
+  const g = group(name, x, 0, z);
+  contact(x, z, 0.062);
+  g.rotation.y = rot || 0;
+  const body = lathe(name + '-body', BOTTLE.profile, glassMat(name + '-glass', '#f2f8ff', 0.024));
+  body.parent = g; cast(body);
+  const lblTex = tex(name + '-lbl', 1536, 320, (c, w, h) => {
+    c.fillStyle = '#faf8f2'; c.fillRect(0, 0, w, h);
+    c.save(); c.translate(w, 0); c.scale(-1, 1);
+    for (let k = 0; k < 3; k++) {
+      const x0 = k * 512;
+      c.strokeStyle = '#c3ccd6'; c.lineWidth = 4; c.strokeRect(x0 + 6, 6, 500, 308);
+      c.textAlign = 'center';
+      /* fit each line inside its cell, otherwise it runs into the next copy and is cut */
+      let fs = 54;
+      c.fillStyle = '#111827';
+      do { c.font = 'bold ' + fs + 'px system-ui, sans-serif'; fs -= 2; }
+      while (c.measureText(labelFr).width > 430 && fs > 22);
+      c.fillText(labelFr, x0 + 256, 106);
+      let fa = 46;
+      c.fillStyle = '#2f3b4b';
+      do { c.font = fa + 'px system-ui, sans-serif'; fa -= 2; }
+      while (c.measureText(labelAr).width > 430 && fa > 20);
+      c.fillText(labelAr, x0 + 256, 172);
+      c.fillStyle = '#64748b'; c.font = '32px system-ui, sans-serif';
+      c.fillText('100 mL', x0 + 256, 250);
+    }
+    c.restore();
+  });
+  const lbl = B.MeshBuilder.CreateCylinder(name + '-label', { diameter: 0.0432, height: 0.030, tessellation: 72, cap: B.Mesh.NO_CAP }, scene);
+  const lblMat = pbr(name + '-lblmat', '#faf8f2', 0, 0.76);
+  lblMat.albedoTexture = lblTex;
+  lblMat.alphaIndex = 5;
+  lbl.material = lblMat;
+  lbl.parent = g; lbl.position.set(0, 0.0480, 0);
+  const capMat = pbr(name + '-capmat', capHex, 0.08, 0.4);
+  const cap = lathe(name + '-cap', [
+    [0.0008, 0.0000], [0.0090, 0.0000], [0.0094, 0.0016], [0.0094, 0.0140],
+    [0.0088, 0.0160], [0.0008, 0.0160]
+  ], capMat, 96);
+  cap.parent = g; cap.position.set(0, 0.1295, 0);
+  cast(cap);
+  const inner = lathe(name + '-inner', [
+    [0.0008, 0.0024], [0.0186, 0.0030], [0.0196, 0.0062], [0.0196, 0.0580], [0.0008, 0.0580]
+  ], pbr(name + '-sol', tint, 0, 0.14, 0.58));
+  inner.material.alphaIndex = 8;
+  inner.parent = g;
+  inner.isPickable = false;
+  return g;
+}
+const bottles = [
+  bottle('citron',   -0.208, 0.108, '#e8c62f', 'Jus de citron', 'عصير الليمون', '#8a6d1f', 0.26),
+  bottle('vinaigre', -0.142, 0.126, '#b8823f', 'Vinaigre', 'الخل', '#6b4a24', 0.16),
+  bottle('eau',      -0.076, 0.138, '#cfe7f0', 'Eau pure', 'ماء خالص', '#3f5b6b', 0.08),
+  bottle('javel',    -0.010, 0.144, '#d3e8bf', 'Eau de Javel', 'ماء جافيل', '#2f6b3f', 0.0)
+];
+
+/* --- burette: the juice is delivered from a clamped burette above the beaker, so the
+   bottle stays on the bench and nothing pours itself. */
+const BUR = { x: BX, z: BZ, tip: 0.1075, cock: 0.1240, top: 0.3340 };
+const BUR_BORE = 0.0043;
+const burette = group('burette', BUR.x, 0, BUR.z);
+const burGlass = glassMat('bur-glass', '#f7fbff', 0.018, 0.11);
+const burTube = lathe('bur-tube', [
+  [0.0048, 0.1150], [0.0064, 0.1195], [0.0069, 0.1270], [0.0069, 0.3300], [0.0064, 0.3340],
+  [0.0049, 0.3340], [0.0047, 0.3300], [0.0047, 0.1270], [0.0044, 0.1195], [0.0044, 0.1150]
+], burGlass, 112);
+burTube.parent = burette; cast(burTube);
+const burTip = lathe('bur-tip', [
+  [0.0007, 0.1075], [0.0014, 0.1092], [0.0028, 0.1125], [0.0044, 0.1158],
+  [0.0038, 0.1158], [0.0022, 0.1118], [0.0010, 0.1090], [0.0005, 0.1075]
+], burGlass, 64);
+burTip.parent = burette; cast(burTip);
+/* stopcock barrel, the white key and its handle */
+const cockBarrel = B.MeshBuilder.CreateCylinder('cock-barrel', { diameter: 0.0130, height: 0.0140, tessellation: 48 }, scene);
+cockBarrel.material = pbr('cockbarrel-m', '#eef4f8', 0.02, 0.22, 0.34);
+  cockBarrel.material.alphaIndex = 39;
+  cockBarrel.parent = burette;
+cockBarrel.position.set(0, BUR.cock, 0); cockBarrel.rotation.x = Math.PI / 2;
+const cockKey = B.MeshBuilder.CreateCylinder('cock-key', { diameter: 0.0098, height: 0.0170, tessellation: 40 }, scene);
+cockKey.material = pbr('ptfe', '#dfe7ee', 0.02, 0.40);
+cockKey.parent = burette; cockKey.position.set(0, BUR.cock, -0.0062);
+cockKey.rotation.x = Math.PI / 2;
+const cockPivot = group('cock-pivot', 0, BUR.cock, -0.0140);
+cockPivot.parent = burette;
+const cockHandle = B.MeshBuilder.CreateBox('cock-handle', { width: 0.022, height: 0.0055, depth: 0.0060 }, scene);
+cockHandle.material = pbr('ptfe2', '#d5dee6', 0.02, 0.40);
+cockHandle.parent = cockPivot; cockHandle.position.set(0.0092, 0, 0);
+const cockGrip = B.MeshBuilder.CreateBox('cock-grip', { width: 0.0045, height: 0.0075, depth: 0.0070 }, scene);
+cockGrip.material = pbr('ptfe3', '#cdd7e0', 0.02, 0.44);
+cockGrip.parent = cockPivot; cockGrip.position.set(0.0200, 0, 0);
+/* the juice column inside the tube: it drops as the burette empties */
+const burCol = B.MeshBuilder.CreateCylinder('bur-col', { diameter: BUR_BORE * 2, height: 1, tessellation: 40 }, scene);
+burCol.material = pbr('bur-juice', '#e8c62f', 0, 0.08, 0.82);
+burCol.material.alphaIndex = 9;
+burCol.parent = burette; burCol.isPickable = false;
+const burMen = B.MeshBuilder.CreateSphere('bur-men', { diameter: BUR_BORE * 2 + 0.0002, segments: 24 }, scene);
+burMen.material = pbr('bur-men-m', '#f0d75c', 0, 0.06, 0.9);
+burMen.material.alphaIndex = 9;
+burMen.parent = burette; burMen.scaling.y = 0.34; burMen.isPickable = false;
+/* printed scale on the front of the tube */
+const burGradTex = tex('burgrad', 128, 1024, (c, w, h) => {
+  c.clearRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(255,255,255,0.85)'; c.fillStyle = 'rgba(255,255,255,0.9)';
+  c.font = 'bold 22px system-ui, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
+  for (let i = 0; i <= 20; i++) {
+    const y = 22 + i * 48, long = i % 5 === 0;
+    c.lineWidth = long ? 4 : 2;
+    c.beginPath(); c.moveTo(6, y); c.lineTo(6 + (long ? 44 : 22), y); c.stroke();
+    if (long) c.fillText(String(i * 5), 56, y);
+  }
+});
+const hiTex = tex('burhi', 64, 8, (c, w, h) => {
+  c.clearRect(0, 0, w, h);
+  const g = c.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, 'rgba(255,255,255,0)');
+  g.addColorStop(0.38, 'rgba(255,255,255,0.85)');
+  g.addColorStop(0.55, 'rgba(255,255,255,0.95)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+});
+const hiMat = new B.StandardMaterial('burhi-m', scene);
+hiMat.diffuseTexture = hiTex;
+hiMat.opacityTexture = hiTex;
+hiMat.emissiveTexture = hiTex;
+hiMat.emissiveColor = new B.Color3(0.85, 0.88, 0.92);
+hiMat.disableLighting = true;
+hiMat.alphaMode = B.Engine.ALPHA_ADD;
+hiMat.backFaceCulling = false;
+const burHi = B.MeshBuilder.CreatePlane('bur-hi', { width: 0.0034, height: 0.205, sideOrientation: B.Mesh.DOUBLESIDE }, scene);
+burHi.material = hiMat;
+burHi.parent = burette; burHi.position.set(-0.0016, 0.222, -0.0058);
+burHi.isPickable = false;
+const burGradMat = new B.StandardMaterial('burgrad-m', scene);
+burGradMat.diffuseTexture = burGradTex;
+burGradMat.opacityTexture = burGradTex;
+burGradMat.emissiveColor = new B.Color3(0.9, 0.94, 0.98);
+burGradMat.disableLighting = true;
+burGradMat.backFaceCulling = false;
+const burGrad = B.MeshBuilder.CreatePlane('burgrad', { width: 0.0092, height: 0.100, sideOrientation: B.Mesh.DOUBLESIDE }, scene);
+burGrad.material = burGradMat;
+burGrad.parent = burette; burGrad.position.set(0, 0.200, -0.0063);
+burGrad.isPickable = false;
+
+/* --- pH meter */
+contact(0.128, 0.070, 0.105);
+const meter = group('meter', 0.128, 0, 0.070);
+meter.rotation.y = -0.34;
+const meterBody = B.MeshBuilder.CreateBox('meter-body', { width: 0.074, height: 0.135, depth: 0.026 }, scene);
+meterBody.material = M.plastic;
+meterBody.parent = meter;
+meterBody.position.set(0, 0.068, 0);
+meterBody.rotation.x = -0.08;
+cast(meterBody);
+const bezel = B.MeshBuilder.CreateBox('meter-bezel', { width: 0.064, height: 0.046, depth: 0.006 }, scene);
+bezel.material = pbr('bezel-m', '#0f141b', 0.25, 0.30);
+bezel.parent = meterBody; bezel.position.set(0, 0.032, -0.0125);
+
+const lcdTex = new B.DynamicTexture('lcd', { width: 512, height: 256 }, scene, true);
+const lcdMat = new B.StandardMaterial('lcd-mat', scene);
+lcdMat.diffuseTexture = lcdTex;
+lcdMat.emissiveTexture = lcdTex;
+lcdMat.emissiveColor = new B.Color3(0.55, 1.0, 0.78);
+lcdMat.disableLighting = true;
+lcdMat.backFaceCulling = false;
+const lcd = B.MeshBuilder.CreatePlane('lcd', { width: 0.056, height: 0.027 }, scene);
+lcd.material = lcdMat;
+lcd.parent = meterBody; lcd.position.set(0, 0.036, -0.0158);
+function drawLcd(text, sub) {
+  const c = lcdTex.getContext();
+  c.fillStyle = '#07120d'; c.fillRect(0, 0, 512, 256);
+  c.fillStyle = '#86f7c0'; c.textAlign = 'center';
+  c.font = 'bold 118px "Courier New", monospace';
+  c.fillText(text, 256, 132);
+  c.font = 'bold 32px "Courier New", monospace';
+  c.fillStyle = 'rgba(134,247,192,0.8)';
+  c.fillText(sub || '', 256, 205);
+  lcdTex.update();
+}
+drawLcd('- - -', 'en attente');
+for (const dx of [-0.016, 0.016]) {
+  const b = B.MeshBuilder.CreateCylinder('btn', { diameter: 0.010, height: 0.004, tessellation: 28 }, scene);
+  b.material = pbr('btn-m', '#405268', 0.12, 0.45);
+  b.parent = meterBody; b.position.set(dx, -0.006, -0.0134); b.rotation.x = Math.PI / 2;
+}
+const brandMat = new B.StandardMaterial('brand-m', scene);
+brandMat.diffuseTexture = tex('brand-tex', 256, 64, (c, w, h) => {
+  c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(200,214,232,0.9)';
+  c.font = 'bold 32px system-ui, sans-serif'; c.textAlign = 'center';
+  c.fillText('pH-METRE 200', w / 2, 44);
+});
+brandMat.opacityTexture = brandMat.diffuseTexture;
+brandMat.emissiveColor = new B.Color3(0.6, 0.68, 0.78);
+brandMat.disableLighting = true;
+const brand = B.MeshBuilder.CreatePlane('brand', { width: 0.044, height: 0.008 }, scene);
+brand.material = brandMat;
+brand.parent = meterBody; brand.position.set(0, 0.064, -0.0132);
+
+/* --- probe on a sagging cable */
+const probe = group('probe', 0.056, 0.2450, 0.030);
+const collar = lathe('probe-collar', [
+  [0.0008, 0.0000], [0.0056, 0.0000], [0.0060, 0.0020], [0.0060, 0.0280],
+  [0.0048, 0.0310], [0.0030, 0.0340], [0.0030, 0.0380], [0.0008, 0.0380]
+], pbr('collar-m', '#2a3646', 0.1, 0.40));
+collar.parent = probe; collar.position.y = -0.059;
+cast(collar);
+const shaft = B.MeshBuilder.CreateCylinder('probe-shaft', { diameterTop: 0.0084, diameterBottom: 0.0090, height: 0.050, tessellation: 40 }, scene);
+shaft.material = glassMat('probe-glass', '#f4faff', 0.018, 0.28);
+shaft.parent = probe; shaft.position.y = -0.084;
+const wire = B.MeshBuilder.CreateCylinder('probe-wire', { diameter: 0.0016, height: 0.048, tessellation: 12 }, scene);
+wire.material = pbr('wire-m', '#20303f', 0.4, 0.4);
+wire.parent = probe; wire.position.y = -0.084;
+const bulb = B.MeshBuilder.CreateSphere('probe-bulb', { diameter: 0.0108, segments: 28 }, scene);
+bulb.material = pbr('bulb-m', '#f7fbff', 0.02, 0.30, 0.62);
+bulb.material.alphaIndex = 12;
+bulb.parent = probe; bulb.position.y = -0.1095;
+let cable = null;
+function rebuildCable() {
+  if (cable) cable.dispose();
+  const pts = B.Curve3.CreateCubicBezier(
+    new B.Vector3(probe.position.x, probe.position.y + 0.038, probe.position.z),
+    new B.Vector3(probe.position.x + 0.030, probe.position.y - 0.030, probe.position.z + 0.035),
+    new B.Vector3(0.090, 0.030, 0.098),
+    new B.Vector3(0.129, 0.042, 0.092), 40).getPoints();
+  cable = B.MeshBuilder.CreateTube('cable', { path: pts, radius: 0.0015, tessellation: 12, cap: B.Mesh.CAP_ALL }, scene);
+  cable.material = pbr('cable-m', '#2b3542', 0, 0.55);
+  cable.isPickable = false;
+}
+
+/* --- retort stand: base, rod, sliding collar, arm and a clamp that holds the probe.
+   The arm swings and slides so the probe can move over the beaker without floating. */
+const ROD = new B.Vector3(0.055, 0, 0.185);
+const metalMat = pbr('metal', '#c3ccd6', 0.94, 0.26);
+metalMat.environmentIntensity = 1.1;
+const standBase = B.MeshBuilder.CreateCylinder('stand-base', { diameter: 0.078, height: 0.010, tessellation: 72 }, scene);
+standBase.material = metalMat; standBase.position.set(ROD.x, 0.005, ROD.z);
+cast(standBase); contact(ROD.x, ROD.z, 0.092);
+const standRod = B.MeshBuilder.CreateCylinder('stand-rod', { diameter: 0.0098, height: 0.300, tessellation: 36 }, scene);
+standRod.material = metalMat; standRod.position.set(ROD.x, 0.009 + 0.150, ROD.z);
+cast(standRod);
+const collarRing = B.MeshBuilder.CreateCylinder('collar-ring', { diameter: 0.0175, height: 0.016, tessellation: 40 }, scene);
+collarRing.material = metalMat; collarRing.position.set(ROD.x, 0.215, ROD.z);
+cast(collarRing);
+const arm = B.MeshBuilder.CreateCylinder('arm', { diameter: 0.0068, height: 1, tessellation: 24 }, scene);
+arm.material = metalMat; arm.position.set(ROD.x, 0.215, ROD.z);
+cast(arm);
+/* upper boss head and arm that hold the burette */
+const ARM2_Y = 0.2680;
+const arm2 = B.MeshBuilder.CreateCylinder('arm2', { diameter: 0.0068, height: 1, tessellation: 24 }, scene);
+arm2.material = metalMat; cast(arm2);
+const ring2 = B.MeshBuilder.CreateCylinder('ring2', { diameter: 0.0175, height: 0.016, tessellation: 40 }, scene);
+ring2.material = metalMat; ring2.position.set(ROD.x, ARM2_Y, ROD.z); cast(ring2);
+const burClamp = B.MeshBuilder.CreateBox('bur-clamp', { width: 0.019, height: 0.017, depth: 0.015 }, scene);
+burClamp.material = pbr('burclamp-m', '#2a3646', 0.35, 0.38); cast(burClamp);
+{
+  const adx = BUR.x - ROD.x, adz = BUR.z - ROD.z, alen = Math.sqrt(adx * adx + adz * adz);
+  arm2.scaling.y = alen;
+  arm2.position.set(ROD.x + adx / 2, ARM2_Y, ROD.z + adz / 2);
+  arm2.rotationQuaternion = B.Quaternion.RotationAxis(new B.Vector3(adz / alen, 0, -adx / alen), Math.PI / 2);
+  burClamp.position.set(BUR.x, ARM2_Y, BUR.z);
+}
+const clampBlock = B.MeshBuilder.CreateBox('clamp-block', { width: 0.0165, height: 0.0155, depth: 0.0135 }, scene);
+clampBlock.material = pbr('clamp-m', '#3c4a5c', 0.45, 0.32);
+cast(clampBlock);
+const clampKnob = B.MeshBuilder.CreateCylinder('clamp-knob', { diameter: 0.0072, height: 0.010, tessellation: 24 }, scene);
+clampKnob.material = metalMat; clampKnob.rotation.z = Math.PI / 2;
+
+
+const LIQ_LOW = 0.36, LIQ_HIGH = 0.64;
+let stream = null;
+const ripple = B.MeshBuilder.CreateTorus('ripple', { diameter: 0.022, thickness: 0.0016, tessellation: 48 }, scene);
+ripple.material = pbr('ripple-m', '#f6fbff', 0, 0.2, 0.5);
+ripple.material.alphaIndex = 12;
+ripple.isPickable = false;
+const streamMat = pbr('stream-m', '#e8c62f', 0, 0.04, 0.78);
+
+    b.refs = { scene, camera, liquid, liqMat, LIQ_TOP, LIQ_LOW, LIQ_HIGH, BUR, BX, BZ, ROD,
+               burCol, burMen, cockPivot, probe, rebuildCable, arm, collarRing,
+               clampBlock, clampKnob, ripple, streamMat, drawLcd, EASE, seg };
+  },
+
+  apply: function (t, b) {
+    const { B } = b;
+    const { scene, camera, liquid, liqMat, LIQ_TOP, LIQ_LOW, LIQ_HIGH, BUR, BX, BZ, ROD,
+            burCol, burMen, cockPivot, probe, rebuildCable, arm, collarRing,
+            clampBlock, clampKnob, ripple, streamMat, drawLcd, EASE, seg } = b.refs;
+  const k = EASE.out(seg(t, 0.15, 2.0));
+  camera.radius = 0.555 - 0.085 * k;
+  camera.alpha = -1.31 - 0.07 * k;
+  camera.beta = 1.30 - 0.10 * k;
+
+  /* the stopcock: a quarter turn opens it, the same turn shuts it */
+  const open = EASE.smooth(seg(t, 1.70, 2.05)) * (1 - EASE.smooth(seg(t, 4.35, 4.65)));
+  cockPivot.rotation.z = -1.45 * open;
+
+  const fill = EASE.smooth(seg(t, 2.10, 4.40));
+  const level = LIQ_LOW + (LIQ_HIGH - LIQ_LOW) * fill;
+  liquid.scaling.y = level;
+  /* the column inside the burette drops as it empties */
+  const colH = 0.2900 - 0.1400 * fill;
+  burCol.scaling.y = colH;
+  burCol.position.set(0, 0.1195 + colH / 2, 0);
+  burMen.position.set(0, 0.1195 + colH, 0);
+
+  /* the beaker starts with water + universal indicator (green); the acid turns it
+     yellow, then orange red. Two stops, so it never passes through mud. */
+  const m1 = EASE.smooth(seg(t, 2.30, 3.40));
+  const m2 = EASE.smooth(seg(t, 3.20, 4.50));
+  const cGreen = B.Color3.FromHexString('#6fae4f');
+  const cYellow = B.Color3.FromHexString('#dfc23c');
+  const cRed = B.Color3.FromHexString('#e8503a');
+  const col = B.Color3.Lerp(B.Color3.Lerp(cGreen, cYellow, m1), cRed, m2);
+  liqMat.setColor3('tint', col);
+
+  const surf = 0.0086 + LIQ_TOP * liquid.scaling.y;
+  liqMat.setFloat('surfaceY', surf);
+  const flowing = open > 0.55 && fill < 0.985;
+  if (stream) { stream.dispose(); stream = null; }
+  if (flowing) {
+    const pts = B.Curve3.CreateCubicBezier(
+      new B.Vector3(BUR.x, 0.1062, BUR.z),
+      new B.Vector3(BUR.x, 0.1005, BUR.z),
+      new B.Vector3(BX + 0.0004, surf + 0.016, BZ),
+      new B.Vector3(BX, surf, BZ), 16).getPoints();
+    stream = B.MeshBuilder.CreateTube('stream', { path: pts, radius: 0.00105, tessellation: 10, cap: B.Mesh.CAP_ALL }, scene);
+    streamMat.albedoColor = B.Color3.FromHexString('#e8c62f');
+    stream.material = streamMat;
+    stream.isPickable = false;
+    const ph = (t * 6) % 1;
+    ripple.setEnabled(true);
+    ripple.position.set(BX, surf, BZ);
+    ripple.scaling.setAll(0.55 + ph * 1.7);
+    ripple.material.alpha = 0.42 * (1 - ph);
+  } else {
+    ripple.setEnabled(false);
+  }
+
+  const dip = EASE.out(seg(t, 5.15, 5.95));
+  probe.position.set(0.056 - 0.056 * dip, 0.2450 - 0.1130 * dip, 0.030 - 0.002 * dip);
+  rebuildCable();
+  /* the clamp rides with the probe: collar on the rod, arm between them, clamp at the probe */
+  const armY = probe.position.y - 0.030;
+  const adx = probe.position.x - ROD.x, adz = probe.position.z - ROD.z;
+  const alen = Math.sqrt(adx * adx + adz * adz);
+  arm.scaling.y = alen;
+  arm.position.set(ROD.x + adx / 2, armY, ROD.z + adz / 2);
+  arm.rotationQuaternion = B.Quaternion.RotationAxis(new B.Vector3(adz / alen, 0, -adx / alen), Math.PI / 2);
+  collarRing.position.y = armY;
+  clampBlock.position.set(probe.position.x, armY, probe.position.z);
+  clampKnob.position.set(probe.position.x + 0.014, armY + 0.004, probe.position.z);
+
+
+  const inLiquid = dip > 0.965;
+  if (!inLiquid) drawLcd('- - -', 'en attente');
+  else if (t < 6.75) drawLcd((2 + Math.random() * 6).toFixed(1), 'mesure…');
+  else drawLcd('2.4', 'pH · acide');
+  },
+
+  steps: function (t) {
+    if (t < 1.70) return "bécher : 20 mL d'eau distillée + indicateur universel (vert) · burette : jus de citron";
+    if (t < 4.65) return "on ouvre le robinet : le jus de citron coule dans l'indicateur";
+    if (t < 5.15) return "la couleur vient de l'indicateur universel : il vire, le milieu est acide";
+    if (t < 6.75) return "sonde plongée dans la solution · mesure en cours";
+    return "lecture : pH 2,4 — indicateur universel rouge, solution acide";
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Concentration molaire</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,440px)}
+#hud b{color:#8fd3ff}
+#hudval{display:block;margin-top:4px;color:#b9c9e4;font-weight:500}
+</style>
+<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Concentration molaire</b> · <span id="hudstep">on pèse le solide</span><span id="hudval"></span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+
+/* the three solids of the lesson, with the molar mass the lesson gives */
+const SOLUTES = [
+  { name: 'chlorure de sodium', M: 58.5,  hex: '#b9d6e6', tinted: false, absorbK: 26, aMin: 0.42, aMax: 0.68 },
+  { name: 'sulfate de cuivre',  M: 159.6, hex: '#1f8ad2', tinted: true,  absorbK: 36, aMin: 0.34, aMax: 0.90 },
+  { name: 'glucose',            M: 180.0, hex: '#b3d2e2', tinted: false, absorbK: 24, aMin: 0.40, aMax: 0.64 }
+];
+const Q = new URLSearchParams(location.search);
+const SI = Math.min(2, Math.max(0, parseInt(Q.get('solute') || '1', 10)));
+const MASS = Math.min(50, Math.max(1, parseFloat(Q.get('m') || '5')));
+const S = SOLUTES[SI];
+const MOL = MASS / S.M;          /* n = m / M */
+const CONC = MOL / 0.250;        /* C = n / V, V = 250 mL */
+
+const fmt = x => String(Math.round(x * 1000) / 1000).replace('.', ',');
+
+/* the flask: outer wall up, inner wall back down, so the glass is a real shell */
+const OUTER = [
+  [0.0008, 0.0010], [0.0190, 0.0008], [0.0270, 0.0022], [0.0308, 0.0058],
+  [0.0312, 0.0200], [0.0300, 0.0400], [0.0225, 0.0560], [0.0125, 0.0665],
+  [0.0086, 0.0730], [0.0086, 0.1075], [0.0100, 0.1088], [0.0092, 0.1096]
+];
+const INNER = [
+  [0.0008, 0.0030], [0.0200, 0.0050], [0.0292, 0.0080], [0.0300, 0.0200],
+  [0.0288, 0.0400], [0.0215, 0.0555], [0.0115, 0.0650], [0.0074, 0.0720],
+  [0.0072, 0.0995]
+];
+const GAUGE = 0.0950;
+const Z = 0.020;          /* the bench line the glass sits on */
+const SLEN = 0.1000;      /* the stream mesh is built at this length and scaled to fit */
+const POUR_X = 0.050, POUR_Y = 0.138;   /* the clamped beaker's pivot */
+const ROD_X = 0.128;                    /* the right-hand stand that holds it */   /* where the 250 mL line sits on the neck */
+
+function innerR(y) {
+  const p = INNER;
+  if (y <= p[0][1]) return p[0][0];
+  for (let i = 1; i < p.length; i++) {
+    if (y <= p[i][1]) {
+      const a = p[i - 1], b = p[i];
+      const f = (y - a[1]) / (b[1] - a[1]);
+      return a[0] + (b[0] - a[0]) * f;
+    }
+  }
+  return p[p.length - 1][0];
+}
+
+Bench.create({
+  duration: 9.4,
+  build: function (b) {
+    const { B, scene, pbr, glassMat, lathe, group, cast, contact, liquidMat, liquidProfile } = b;
+
+    /* --------------------------------------------------------------- the flask */
+    const flaskProfile = OUTER.concat(INNER.slice().reverse().map(p => [p[0] + 0.0002, p[1]]));
+    const flask = lathe('flask', flaskProfile, glassMat('vf', '#f4faff', 0.018, 0.10), 96);
+    cast(flask);
+    contact(0, 0.001, 0.062);
+
+    /* the gauge line etched round the neck */
+    const lineMat = pbr('gauge', '#e9f4ff', 0, 0.45);
+    lineMat.alpha = 0.85;
+    const line = B.MeshBuilder.CreateTorus('gauge', { diameter: 2 * (innerR(GAUGE) + 0.0009), thickness: 0.0011, tessellation: 72 }, scene);
+    line.material = lineMat; line.position.set(0, GAUGE, Z);
+
+    /* ------------------------------------------------------------ the contents */
+    const liqMat = liquidMat('solution', S.hex);
+    liqMat.setFloat('absorbK', S.absorbK);
+    liqMat.setFloat('aMin', S.aMin);
+    liqMat.setFloat('aMax', S.aMax);
+    const bodyProfile = INNER.map(p => [p[0] - 0.0002, p[1]]).concat([[0.0060, 0.0990], [0.0030, 0.0988], [0.0008, 0.0986]]);
+    const body = lathe('solution-body', bodyProfile, liqMat, 96, true);
+    body.isPickable = false;
+
+    /* the surface: a thin slab whose radius follows the flask at the current level */
+    const surfMat = liquidMat('surface', S.hex);
+    surfMat.setFloat('absorbK', S.absorbK * 0.55);
+    surfMat.setFloat('aMin', S.aMin);
+    surfMat.setFloat('aMax', S.aMax);
+    const surf = lathe('solution-top', liquidProfile(1.0, 0.0018, 0.0), surfMat, 96, true);
+    surf.isPickable = false;
+    /* the meniscus line: a thin ring at the surface, so the level is readable even when
+       the solution itself is colourless */
+    const menMat = liquidMat('meniscus', S.hex);
+    menMat.setFloat('absorbK', 3.0);
+    menMat.setFloat('aMin', 0.62);
+    menMat.setFloat('aMax', 0.80);
+    const men = B.MeshBuilder.CreateTorus('meniscus', { diameter: 0.0200, thickness: 0.0017, tessellation: 72 }, scene);
+    men.material = menMat; men.isPickable = false;
+
+    /* --------------------------------------------------------- the watch glass */
+    const glassP = pbr('watch', '#eef3f7', 0, 0.30);
+    const watchProfile = [
+      [0.0006, 0.0030], [0.0120, 0.0026], [0.0210, 0.0012], [0.0245, 0.0004],
+      [0.0250, 0.0012], [0.0225, 0.0026], [0.0130, 0.0040], [0.0006, 0.0044]
+    ];
+    const watch = group('watch', -0.078, 0.0, Z);
+    const dish = lathe('dish', watchProfile, glassP, 64);
+    dish.parent = watch; cast(dish);
+    /* the heap of solid on it */
+    const heapMat = pbr('heap', SI === 1 ? '#2f7fbe' : '#f2f5f7', 0, 0.92);
+    const heapProfile = [
+      [0.0006, 0.0040], [0.0090, 0.0041], [0.0150, 0.0050], [0.0170, 0.0072],
+      [0.0150, 0.0088], [0.0080, 0.0096], [0.0006, 0.0098]
+    ];
+    const heap = lathe('heap', heapProfile, heapMat, 48, true);
+    heap.parent = watch; cast(heap);
+    contact(-0.078, 0.001, 0.050);
+
+    /* a spatula lying beside it */
+    const steel = pbr('steel2', '#8d97a3', 0.85, 0.30);
+    const spat = B.MeshBuilder.CreateBox('spat', { width: 0.070, height: 0.0016, depth: 0.008 }, scene);
+    spat.material = steel; spat.position.set(-0.090, 0.0012, Z + 0.048); spat.rotation.y = 0.35; cast(spat);
+
+    /* ---------------------------------------------------------- the small funnel */
+    const funnelMat = pbr('funnel-plastic', '#f4f7f9', 0, 0.42);
+    const funnelProfile = [
+      [0.0032, 0.0985], [0.0032, 0.1070], [0.0046, 0.1082], [0.0186, 0.1252],
+      [0.0202, 0.1286], [0.0192, 0.1289], [0.0176, 0.1262], [0.0044, 0.1090],
+      [0.0022, 0.1072], [0.0022, 0.0985]
+    ];
+    const funnel = lathe('funnel', funnelProfile, funnelMat, 64);
+    cast(funnel);
+
+    /* ------------------------------------------------------- the pouring beaker */
+    /* the right-hand stand: the beaker is clamped to it, so nothing floats */
+    const steel2 = pbr('steel3', '#3a434e', 0.8, 0.36);
+    const foot2 = B.MeshBuilder.CreateBox('foot2', { width: 0.090, height: 0.011, depth: 0.070 }, scene);
+    foot2.material = steel2; foot2.position.set(ROD_X, 0.0055, Z); foot2.receiveShadows = true; cast(foot2);
+    const rod2 = B.MeshBuilder.CreateCylinder('rod2', { diameter: 0.0095, height: 0.235, tessellation: 28 }, scene);
+    rod2.material = steel2; rod2.position.set(ROD_X, 0.1175, Z); cast(rod2);
+    const arm2 = B.MeshBuilder.CreateBox('arm2', { width: 1, height: 0.007, depth: 0.009 }, scene);
+    arm2.material = steel2; cast(arm2);
+    const collar = B.MeshBuilder.CreateTorus('collar', { diameter: 0.0570, thickness: 0.0034, tessellation: 48 }, scene);
+    collar.material = steel2; collar.isPickable = false;
+
+    const pour = group('pour', POUR_X, POUR_Y, Z);
+    const beakerProfile = [
+      [0.0006, 0.0010], [0.0224, 0.0008], [0.0258, 0.0016], [0.0268, 0.0042],
+      [0.0268, 0.0490], [0.0274, 0.0512], [0.0268, 0.0524], [0.0258, 0.0518],
+      [0.0258, 0.0048], [0.0248, 0.0024], [0.0006, 0.0026]
+    ];
+    const pb = lathe('pour-glass', beakerProfile, glassMat('pg', '#f4faff', 0.018, 0.15), 96);
+    pb.parent = pour; cast(pb);
+    /* the clamp grips the beaker, so it tilts with it */
+    collar.parent = pour; collar.position.set(0, 0.0360, 0);
+    const waterMat = liquidMat('water', '#cfe8f2');
+    waterMat.setFloat('absorbK', 11.0);
+    waterMat.setFloat('aMin', 0.16);
+    waterMat.setFloat('aMax', 0.34);
+    const water = lathe('pour-water', liquidProfile(0.0258, 0.0400, 0.0026), waterMat, 84, true);
+    water.parent = pour; water.isPickable = false;
+    waterMat.setFloat('surfaceY', POUR_Y + 0.0400);
+
+    /* the falling solid: small grains from the watch glass into the funnel */
+    const grains = [];
+    for (let i = 0; i < 16; i++) {
+      const g = B.MeshBuilder.CreateSphere('grain' + i, { diameter: 0.0026, segments: 8 }, scene);
+      g.material = heapMat; g.isPickable = false; grains.push(g);
+    }
+    /* the water stream from the beaker's lip into the funnel */
+    const streamMat = pbr('wstream', '#cfe8f2', 0, 0.18);
+    streamMat.alpha = 0.8;
+    const stream = B.MeshBuilder.CreateCylinder('wstream', { diameter: 0.0042, height: SLEN, tessellation: 18 }, scene);
+    stream.material = streamMat; stream.isPickable = false;
+
+    b.refs = {
+      watch, heap, funnel, pour, water, waterMat, grains, stream, arm2, collar,
+      body, surf, liqMat, surfMat, line, men, menMat
+    };
+  },
+
+  apply: function (t, b) {
+    const R = b.refs;
+    const ease = b.EASE.out, seg = b.seg;
+
+    /* camera: watch the transfer, then come down to the gauge line */
+    const k = ease(seg(t, 0.0, 9.0));
+    b.camera.radius = 0.490 - 0.150 * k;
+    b.camera.alpha = -1.330 - 0.045 * k;
+    b.camera.beta = 1.302 - 0.032 * k;
+    b.camera.target.set(-0.004 + 0.008 * k, 0.098 + 0.006 * k, 0.020);
+
+    /* 1. the watch glass tips and the solid falls through the funnel */
+    const tip = ease(seg(t, 0.5, 1.1)) * (1 - ease(seg(t, 2.0, 2.5)));
+    R.watch.rotation.z = -0.55 * tip;
+    R.watch.position.x = -0.078 + 0.012 * tip;
+    const heapLeft = 1 - ease(seg(t, 0.6, 1.9));
+    R.heap.scaling.y = Math.max(0.02, heapLeft);
+    R.heap.setEnabled(heapLeft > 0.03);
+    for (let i = 0; i < R.grains.length; i++) {
+      const g = R.grains[i];
+      const ph = ((t - 0.6) / 1.5 + i / R.grains.length) % 1;
+      const on = t > 0.6 && t < 2.15 && ph < 0.92;
+      g.setEnabled(on);
+      if (on) {
+        const x0 = -0.060, y0 = 0.014;
+        const f = ph / 0.92;
+        g.position.set(x0 + (0.0 - x0) * f + 0.004 * Math.sin(f * 9 + i), y0 - (y0 - 0.118) * f * f, 0.020 + 0.006 * Math.cos(f * 7 + i));
+      }
+    }
+
+    /* 2. the funnel lifts away once the solid is in */
+    const lift = ease(seg(t, 2.3, 2.9));
+    R.funnel.position.y = 0.055 * lift;
+    R.funnel.setEnabled(lift < 0.98);
+
+    /* 3. the beaker tilts and pours water in */
+    const tilt = ease(seg(t, 2.9, 3.5)) * (1 - ease(seg(t, 6.2, 6.8)));
+    R.pour.rotation.z = 0.52 * tilt;
+    /* the stream runs from the beaker's lip (which moves as it tilts) into the flask mouth */
+    R.stream.setEnabled(tilt > 0.3);
+    if (tilt > 0.3) {
+      const th = 0.52 * tilt;
+      const lx = POUR_X - 0.0268 * Math.cos(th) - 0.0490 * Math.sin(th);
+      const ly = POUR_Y - 0.0268 * Math.sin(th) + 0.0490 * Math.cos(th);
+      const dx = lx - 0.0, dy = ly - 0.1070, L = Math.sqrt(dx * dx + dy * dy);
+      const ux = dx / L, uy = dy / L;
+      R.stream.scaling.y = L / SLEN;
+      R.stream.rotation.z = -Math.asin(ux);
+      R.stream.position.set(lx - ux * L / 2, ly - uy * L / 2, Z);
+    }
+    R.water.scaling.y = Math.max(0.05, 1 - 0.72 * ease(seg(t, 3.0, 6.4)));
+    /* the clamp arm reaches the collar, which turns with the beaker */
+    const th2 = 0.52 * tilt;
+    const cx = POUR_X - 0.0360 * Math.sin(th2) + 0.0292 * Math.cos(th2);
+    const cy = POUR_Y + 0.0360 * Math.cos(th2) + 0.0292 * Math.sin(th2);
+    const armLen = Math.max(0.004, ROD_X - cx);
+    R.arm2.scaling.x = armLen;
+    R.arm2.position.set(cx + armLen / 2, cy, Z);
+    R.waterMat.setFloat('surfaceY', POUR_Y + 0.0400 * R.water.scaling.y);
+
+    /* 4. the level rises to the gauge line and stops there */
+    const fill = 0.0032 + (GAUGE + 0.0010 - 0.0032) * ease(seg(t, 3.0, 6.5));
+    /* the body is cut a little under the surface and the surface slab sits on top of the
+       cut, wide enough to tuck into the glass, so the open edge is never visible */
+    R.liqMat.setFloat('cutY', fill - 0.0016);
+    const r = innerR(fill) + 0.0005;
+    R.surf.scaling.x = r; R.surf.scaling.z = r; R.surf.scaling.y = 1;
+    R.surf.position.set(0, fill - 0.0016, Z);
+    R.surfMat.setFloat('surfaceY', fill);
+    R.men.scaling.x = r / 0.0100; R.men.scaling.z = r / 0.0100;
+    R.men.position.set(0, fill + 0.0003, Z);
+    R.menMat.setFloat('surfaceY', fill);
+    R.liqMat.setFloat('surfaceY', fill);
+
+    /* 5. the flask is left alone: the solution is homogeneous */
+    R.line.material.alpha = 0.85;
+  },
+
+  steps: function (t) {
+    const who = 'le ' + S.name;
+    if (t < 2.3) return 'on verse ' + MASS + ' g de ' + who + ' dans la fiole jaugée';
+    if (t < 3.0) return 'on rince l’entonnoir : tout le solide est dans la fiole';
+    if (t < 5.0) return 'on ajoute de l’eau distillée et on agite pour dissoudre';
+    if (t < 6.6) return 'on complète jusqu’au trait de jauge : V = 250 mL';
+    return S.tinted
+      ? 'solution bleue et homogène : la couleur vient des ions Cu²⁺'
+      : 'solution incolore et homogène : ' + who + ' ne colore pas l’eau';
+  }
+});
+
+/* the numbers of the lesson, printed under the steps */
+document.getElementById('hudval').textContent =
+  'm = ' + fmt(MASS) + ' g  ·  M = ' + fmt(S.M) + ' g/mol  ·  n = ' + fmt(MOL) + ' mol  ·  C = n/V = ' + fmt(CONC) + ' mol/L';
+</script>
+</body>
+</html>

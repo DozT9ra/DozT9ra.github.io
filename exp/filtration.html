@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Décantation & Filtration</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,420px)}
+#hud b{color:#8fd3ff}
+</style>
+<link rel="stylesheet" href="../fonts/site-fonts.css?v=2"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Décantation &amp; filtration</b> · <span id="hudstep">eau boueuse dans le filtre</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+/* where the beaker's lip is at full tilt, shared by the build and the animation */
+const LIP = { x: 0.0205, y: 0.2622 };
+
+Bench.create({
+  duration: 7.2,
+  build: function (b) {
+    const { B, scene, pbr, glassMat, lathe, group, cast, contact, tex, liquidMat, liquidProfile } = b;
+    const Z = 0.020;
+
+    /* ---------------------------------------------------------------- the stand */
+    const steel = pbr('steel', '#3a434e', 0.8, 0.36);
+    const foot = B.MeshBuilder.CreateBox('foot', { width: 0.105, height: 0.011, depth: 0.080 }, scene);
+    foot.material = steel; foot.position.set(-0.088, 0.0055, Z);
+    foot.receiveShadows = true; cast(foot);
+    const rod = B.MeshBuilder.CreateCylinder('rod', { diameter: 0.0095, height: 0.250, tessellation: 28 }, scene);
+    rod.material = steel; rod.position.set(-0.088, 0.125, Z); cast(rod);
+    const arm = B.MeshBuilder.CreateBox('arm', { width: 0.058, height: 0.007, depth: 0.009 }, scene);
+    arm.material = steel; arm.position.set(-0.059, 0.172, Z); cast(arm);
+    const ring = B.MeshBuilder.CreateTorus('ring', { diameter: 0.062, thickness: 0.0042, tessellation: 44 }, scene);
+    ring.material = steel; ring.position.set(0, 0.1665, Z); cast(ring);
+    const arm2 = B.MeshBuilder.CreateBox('arm2', { width: 0.050, height: 0.007, depth: 0.009 }, scene);
+    arm2.material = steel; arm2.position.set(-0.062, 0.243, Z); cast(arm2);
+    contact(-0.088, 0.020, 0.150);
+    contact(0, 0.020, 0.105);
+
+    /* ----------------------------------------------------------------- the funnel */
+    const funnelProfile = [
+      [0.0048, 0.0900], [0.0048, 0.1160], [0.0056, 0.1172], [0.0130, 0.1282],
+      [0.0220, 0.1462], [0.0262, 0.1640], [0.0268, 0.1662], [0.0254, 0.1664],
+      [0.0248, 0.1630], [0.0206, 0.1450], [0.0116, 0.1265], [0.0042, 0.1160],
+      [0.0042, 0.0902]
+    ];
+    const funnel = lathe('funnel', funnelProfile, glassMat('fg', '#f4faff', 0.018, 0.15), 96);
+    cast(funnel);
+
+    /* the folded filter paper, and the residue that builds up on it */
+    /* the paper follows the funnel's inner wall, 0.8 mm inside it, so it hugs the glass
+       instead of sitting as a loose cup in the middle of the cone */
+    const paperProfile = [
+      [0.0012, 0.1170], [0.0050, 0.1200], [0.0108, 0.1265], [0.0155, 0.1360],
+      [0.0198, 0.1450], [0.0225, 0.1550], [0.0240, 0.1630], [0.0246, 0.1640]
+    ];
+    const paperMat = pbr('paper', '#f0e8d4', 0, 0.94);
+    const paperTex = tex('paper-tex', 512, 64, (c, w, h) => {
+      c.fillStyle = '#f0e8d4'; c.fillRect(0, 0, w, h);
+      /* the lathe maps the texture's V around the cone, so a crease running from the
+         rim to the apex is a horizontal band here, not a vertical one. */
+      for (let i = 0; i < 24; i++) {
+        const y = (i + 0.5) * h / 24;
+        const g = c.createLinearGradient(0, y - 1.6, 0, y + 1.6);
+        g.addColorStop(0, 'rgba(150,136,104,0)');
+        g.addColorStop(0.5, 'rgba(150,136,104,0.24)');
+        g.addColorStop(1, 'rgba(150,136,104,0)');
+        c.fillStyle = g; c.fillRect(0, y - 1.6, w, 3.2);
+      }
+    });
+    paperTex.hasAlpha = false;
+    paperMat.albedoTexture = paperTex;
+    paperMat.backFaceCulling = false;
+    const paper = lathe('paper', paperProfile, paperMat, 72, true);
+    const residueMat = pbr('residue', '#7d5228', 0, 0.96);
+    residueMat.alpha = 0;
+    residueMat.backFaceCulling = false;
+    /* the sediment gathers in the bottom of the cone, not over the whole paper */
+    const residue = lathe('residue', paperProfile.slice(0, 4).map(p => [p[0] * 0.974, p[1] - 0.0006]), residueMat, 72, true);
+
+    /* ------------------------------------------------------------- the two beakers */
+    const beakerProfile = [
+      [0.0006, 0.0010], [0.0244, 0.0006], [0.0288, 0.0014], [0.0300, 0.0042],
+      [0.0300, 0.0680], [0.0306, 0.0702], [0.0300, 0.0714], [0.0290, 0.0708],
+      [0.0290, 0.0048], [0.0278, 0.0024], [0.0006, 0.0026]
+    ];
+    const bGlass = lathe('beaker', beakerProfile, glassMat('bg', '#f4faff', 0.018, 0.15), 96);
+    cast(bGlass);
+    const bLiqMat = liquidMat('filtrate', '#cfe9f2');
+    bLiqMat.setFloat('absorbK', 8.0);
+    bLiqMat.setFloat('aMin', 0.12);
+    bLiqMat.setFloat('aMax', 0.34);
+    const bLiq = lathe('filtrate-mesh', liquidProfile(0.0290, 0.0300, 0.0026), bLiqMat, 84, true);
+    bLiq.isPickable = false;
+
+    /* the source beaker, clamped and tilted over the funnel */
+    const src = group('src', -0.030, 0.205, Z);
+    const sGlass = lathe('src-glass', beakerProfile, glassMat('sg', '#f4faff', 0.018, 0.15), 96);
+    sGlass.parent = src;
+    const sLiqMat = liquidMat('mud', '#8c5a32');
+    sLiqMat.setFloat('absorbK', 42.0);
+    const sLiq = lathe('src-mud', liquidProfile(0.0290, 0.0300, 0.0026), sLiqMat, 84, true);
+    sLiq.parent = src; sLiq.isPickable = false;
+    sLiqMat.setFloat('surfaceY', 0.0300);
+    src.rotation.z = 0.0;
+    sLiq.parent = src;
+
+    /* the stream from the lip into the funnel */
+    const streamMat = pbr('stream', '#8c5a32', 0, 0.22);
+    streamMat.alpha = 0.85;
+    /* the stream hangs from the beaker's lip, so its pivot is its top end: scaling.y
+       then makes it grow downward from the lip instead of shrinking from the middle */
+    const STREAM_LEN = 0.1030;
+    const stream = B.MeshBuilder.CreateCylinder('stream', { diameter: 0.0036, height: STREAM_LEN, tessellation: 20 }, scene);
+    stream.material = streamMat;
+    stream.rotation.z = -0.083;
+    stream.isPickable = false;
+
+    /* three drops falling from the funnel stem into the beaker */
+    const drops = [];
+    for (let i = 0; i < 3; i++) {
+      const d = B.MeshBuilder.CreateSphere('drop' + i, { diameter: 0.0042, segments: 12 }, scene);
+      d.material = pbr('dropmat' + i, '#b6d6e2', 0, 0.12);
+      d.isPickable = false;
+      drops.push(d);
+    }
+
+    b.refs = { residue, residueMat, bLiq, bLiqMat, sLiq, sLiqMat, stream, drops, src };
+  },
+
+  apply: function (t, b) {
+    const Z = 0.020;
+    const R = b.refs;
+    const ease = b.EASE.out, seg = b.seg;
+
+    /* camera: settle, then drift down to the beaker as it fills */
+    const k = ease(seg(t, 0.0, 6.8));
+    b.camera.radius = 0.500 - 0.030 * k;
+    b.camera.alpha = -1.400 - 0.03 * k;
+    b.camera.beta = 1.312 - 0.040 * k;
+    b.camera.target.set(0.014, 0.126 - 0.018 * k, Z);
+
+    /* the source beaker tilts and pours between 0.8 s and 5.4 s */
+    const tilt = ease(seg(t, 0.8, 1.7)) * (1 - ease(seg(t, 4.9, 5.6)));
+    R.src.rotation.z = -0.32 * tilt;
+    R.stream.setEnabled(tilt > 0.25);
+    /* the stream grows from the lip downward: keep its top end on the lip */
+    const st = Math.max(0.05, tilt);
+    R.stream.scaling.y = st;
+    R.stream.position.set(LIP.x + (0.1030 * st / 2) * Math.sin(-0.083),
+                          LIP.y - (0.1030 * st / 2) * Math.cos(-0.083), Z);
+    const keep = Math.max(0.02, 1 - 0.42 * ease(seg(t, 1.0, 5.4)));
+    R.sLiq.scaling.y = keep;
+    /* surfaceY is compared against WORLD y in the shader, and this beaker is clamped
+       at y = 0.205, so the surface has to be lifted by that much */
+    R.sLiqMat.setFloat('surfaceY', 0.205 + 0.0300 * keep);
+
+    /* the residue builds on the paper while the muddy water runs through */
+    R.residueMat.alpha = 0.58 * ease(seg(t, 1.6, 4.2));
+
+    /* the filtrate rises in the beaker */
+    const lvl = 0.0026 + 0.0480 * ease(seg(t, 1.9, 6.2));
+    R.bLiq.scaling.y = (lvl - 0.0026) / (0.0300 - 0.0026);
+    R.bLiqMat.setFloat('surfaceY', lvl);
+
+    /* drops leave the stem every 0.42 s once the funnel is running */
+    const flowing = t > 1.7 && t < 6.4;
+    for (let i = 0; i < R.drops.length; i++) {
+      const d = R.drops[i];
+      const ph = ((t - 1.7) / 0.42 + i / R.drops.length) % 1;
+      const on = flowing && ph > 0 && ph < 0.62;
+      d.setEnabled(on);
+      if (on) {
+        const y = 0.0900 - 0.0620 * (ph / 0.62);
+        d.position.set(0, y, Z);
+        d.scaling.y = 1.0 + 0.7 * (ph / 0.62);
+      }
+    }
+  },
+
+  steps: function (t) {
+    if (t < 1.5) return 'on verse l’eau boueuse dans le filtre';
+    if (t < 3.4) return 'le papier retient les particules solides : c’est le résidu';
+    if (t < 5.6) return 'le liquide clair qui traverse le filtre : le filtrat';
+    return 'résidu sur le papier, filtrat limpide dans le bécher';
+  }
+});
+</script>
+</body>
+</html>
