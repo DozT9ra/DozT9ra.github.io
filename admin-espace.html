@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-mode="admin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace administration | 9raSmart</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Espace administration 9raSmart : comptes, cours, ressources et rapports.">
+<link rel="icon" type="image/png" href="./3-owl192.png">
+<link rel="apple-touch-icon" href="./3-owl192.png">
+<link rel="stylesheet" href="fonts/site-fonts.css?v=2">
+<style>
+:root{
+  --navy:#0b2a6b; --blue:#1a56c4; --gold:#c9a24b; --gold2:#a8832f;
+  --orange:#df7102; --yellow:#fbbf24; --ink:#13294f; --mut:#5b6b88;
+  --bg:#f4f8ff; --line:#e1e9f7; --card:#ffffff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;
+  font-family:'IBM Plex Sans Arabic',Cairo,system-ui,-apple-system,'Segoe UI',sans-serif;
+  background-image:radial-gradient(rgba(26,86,196,.05) 1px,transparent 1px);
+  background-size:18px 18px}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.topin{max-width:1360px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;padding-inline-end:16px;border-inline-end:1px solid var(--line);flex:0 0 auto}
+.brand img{width:38px;height:38px;object-fit:contain;display:block}
+.brand b{display:block;font-size:15.5px;color:var(--navy);line-height:1.25;white-space:nowrap}
+.brand small{display:block;font-size:11px;color:var(--mut);line-height:1.3;white-space:nowrap}
+nav.links{display:flex;align-items:center;gap:18px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+nav.links::-webkit-scrollbar{display:none}
+nav.links{overflow:hidden}
+nav.links a{font-size:13px;font-weight:700;color:#2b3d5f;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+nav.links a:hover{color:var(--navy);border-bottom-color:var(--gold)}
+.search{position:relative;flex:0 1 210px;min-width:110px}
+.search input{width:100%;height:40px;border:1px solid var(--line);background:#f8fbff;border-radius:999px;
+  padding-inline:42px 16px;font:inherit;font-size:13.5px;color:var(--ink);outline:none}
+.search input:focus{border-color:#c9d8f2;background:#fff;box-shadow:0 0 0 3px rgba(26,86,196,.08)}
+.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#8aa0c4}
+.bell{position:relative;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#3d5375;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.bell svg{width:19px;height:19px}
+.bell .dot{position:absolute;top:9px;inset-inline-end:9px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff}
+.user{display:flex;align-items:center;gap:9px;padding-inline-start:14px;border-inline-start:1px solid var(--line);flex:0 0 auto;cursor:pointer;border-radius:10px}
+.user:hover{background:#f6f8fc}
+.user .ex{width:16px;height:16px;color:#7b8aa6;flex:0 0 auto}
+.user .av{width:36px;height:36px;border-radius:50%;background:#eef4ff;display:grid;place-items:center;overflow:hidden;border:1px solid #dde8fa}
+.user .av img{width:30px;height:30px;object-fit:contain}
+.user b{display:block;font-size:13px;color:var(--navy);line-height:1.2;white-space:nowrap}
+.user small{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap}
+.langpill{display:flex;border:1.5px solid #e7dcbd;border-radius:999px;overflow:hidden;height:30px;background:#fff;direction:ltr;flex:0 0 auto}
+.langpill button{border:0;background:transparent;min-width:34px;font:700 12px 'IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--navy);cursor:pointer;padding:0 8px}
+.langpill button.on{background:var(--gold);color:#fff}
+main{max-width:1360px;margin:0 auto;padding:26px 26px 40px}
+.hero{position:relative;overflow:hidden;border-radius:22px;border:1px solid #e6eefb;
+  background:
+    radial-gradient(60% 90% at 88% 0%,rgba(251,191,36,.15) 0,transparent 70%),
+    radial-gradient(55% 85% at 6% 8%,rgba(26,86,196,.11) 0,transparent 72%),
+    linear-gradient(180deg,#ffffff 0%,#f3f8ff 100%);
+  padding:34px 38px;display:flex;align-items:center;gap:30px;box-shadow:0 10px 30px rgba(11,42,107,.06)}
+.hero:before{content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,162,75,.16),transparent 68%)}
+.hero .txt{flex:1 1 auto;position:relative;z-index:2;text-align:start}
+.hero h1{margin:0 0 8px;font-size:34px;line-height:1.25;color:var(--navy);letter-spacing:-.2px}
+.hero p{margin:0;font-size:15px;color:#42557a;max-width:62ch}
+.claims{list-style:none;display:flex;flex-wrap:wrap;gap:0;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #e3ecfa}
+.claims li{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:#33456b;padding-inline:16px}
+.claims li:first-child{padding-inline-start:0}
+.claims li+li{border-inline-start:1px solid #e0e9f7}
+.claims b.n{font-weight:800;color:#1d3a6e}
+.claims b.n:empty{display:none}
+.claims svg{width:15px;height:15px;color:#1f9d63;flex:0 0 auto}
+.hero .art{flex:0 0 230px;position:relative;display:flex;align-items:center;justify-content:center;z-index:2}
+.hero .art .halo{position:absolute;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,#fff 28%,rgba(255,255,255,.15) 62%,transparent 72%);
+  box-shadow:inset 0 0 0 1px rgba(201,162,75,.32)}
+.hero .art img{position:relative;height:180px;width:auto;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(11,42,107,.16))}
+.hero .star{position:absolute;inset-inline-end:-2px;top:-8px;width:42px;height:42px;color:var(--gold);opacity:.45}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:28px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:18px 18px 16px;width:calc((100% - 66px)/4);min-width:0;
+  display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(11,42,107,.05);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,42,107,.11);border-color:#d7e3f7}
+.card .ct{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card .btns{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.card.wide{width:calc((100% - 66px)/4)}
+.card.wide:hover{transform:none;box-shadow:0 4px 14px rgba(11,42,107,.05);border-color:var(--line)}
+.exgroups{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;max-height:134px;overflow:auto;padding-inline-end:4px;scrollbar-width:thin}
+.exg{border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fcfdff;align-self:start}
+.exg .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--navy);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.exg .h .c{font-size:11px;font-weight:800;color:#55688c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.exg a{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;color:#33456b;padding:6px 0;border-bottom:1px dashed #edf2fa;line-height:1.4}
+.exg a:last-child{border-bottom:0}
+.exg a:hover{color:var(--blue)}
+.exg a svg{width:14px;height:14px;flex:0 0 auto;margin-top:2px;color:#8aa0c4}
+.card .btns .btn{flex:1 1 0;text-align:center;padding-inline:10px}
+.card h3{margin:0;font-size:18px;line-height:1.35;color:var(--navy);font-weight:800}
+.card .ico{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--tint);color:var(--c)}
+.card .ico svg{width:21px;height:21px}
+.card p{margin:8px 0 16px;font-size:13px;line-height:1.75;color:var(--mut);flex:1 1 auto}
+.card .btn{display:block;text-align:center;border-radius:9px;padding:9px 10px;font-size:13.5px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,var(--c) 0%,var(--c2) 100%);box-shadow:0 6px 14px rgba(11,42,107,.13)}
+.card .cnt[hidden]{display:none}
+.card .cnt{position:absolute;inset-inline-end:18px;top:-10px;background:#fff;border:1px solid var(--line);border-radius:999px;
+  font-size:11px;font-weight:800;color:#55688c;padding:1px 9px}
+.card.soon{cursor:default;opacity:.92;border-style:dashed}
+.card.soon:hover{transform:none;box-shadow:none}
+.btn.soon{background:#eef1f6;color:#5a6b8c;box-shadow:none}
+.out{border:1px solid var(--line);background:#fff;color:#43567a;font:800 12.5px/1 inherit;border-radius:999px;padding:9px 13px;cursor:pointer}
+.out:hover{background:#f6f8fc;color:var(--navy)}
+.mine{margin-top:34px}
+.mine h2{font-size:20px;color:var(--navy);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.mine h2 .n{font-size:12.5px;font-weight:800;color:#55688c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;box-shadow:0 4px 14px rgba(11,42,107,.05);min-width:0}
+.mcard .h{font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;min-width:0}
+.mcard .h span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcard .h .c{color:var(--mut);font-weight:700;font-size:11.5px}
+.mrow{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid #eef3fb;font-size:13px;color:#2b3d5f;cursor:pointer;min-width:0}
+.mrow:hover{background:#f7faff;color:var(--navy)}
+.mrow svg{width:15px;height:15px;flex:0 0 auto;color:var(--acc2)}
+.mrow span{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mmsg{color:var(--mut);font-size:13.5px;margin:6px 0 0}
+.mmsg a{color:var(--navy);font-weight:800}
+#player{width:100%;max-width:860px;margin:0 0 16px;border-radius:14px;background:#000}
+@media (max-width:1400px){nav.links{gap:13px}nav.links a{font-size:12.5px}.search{flex:0 1 190px}}
+@media (max-width:1200px){nav.links{gap:8px}nav.links a{font-size:11.5px}.search{flex:0 1 140px}}
+@media (max-width:1280px){nav.links{gap:10px}nav.links a{font-size:12px}.search{flex:0 1 160px}.brand small,.user small{display:none}.brand{padding-inline-end:10px}.user{padding-inline-start:10px}}
+@media (max-width:1180px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.exgroups{max-height:250px}}
+.nores{display:none;text-align:center;color:var(--mut);font-size:14px;margin:28px 0 0}
+footer{border-top:1px solid var(--line);background:#fff;padding:16px 26px;text-align:center;font-size:12.5px;color:var(--mut)}
+footer a{color:var(--navy);font-weight:700}
+.pop{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  box-shadow:0 18px 40px rgba(11,42,107,.16);font-size:13px;color:var(--mut);display:none;min-width:230px;text-align:center}
+.pop.show{display:block}
+@media (max-width:1180px){
+  .card{width:calc((100% - 22px)/2)}
+  .search{flex:1 1 200px}
+}
+@media (max-width:860px){
+  .topin{flex-wrap:wrap;padding:9px 12px;gap:8px}
+  .brand{border:0;padding-inline-end:0;flex:1 1 auto}
+  .brand small{display:none}
+  .brand b{font-size:14.5px}
+  .brand img{width:32px;height:32px}
+  .user{border:0;padding-inline-start:0}
+  .user b{display:none}
+  .user .av{width:32px;height:32px}
+  .langpill{height:28px}
+  .bell{width:34px;height:34px}
+  nav.links{order:6}
+  nav.links{flex:1 1 100%;gap:16px;padding-bottom:2px}
+  .search{order:5;flex:1 1 100%}
+  main{padding:16px 14px 30px}
+  .hero{padding:22px 18px;flex-direction:column-reverse;align-items:stretch;gap:12px}
+  .hero .art{flex:0 0 auto;align-self:center}
+  .hero .art img{height:124px}
+  .hero .art .halo{width:142px;height:142px}
+  .hero h1{font-size:24px}
+  .hero p{font-size:14px}
+  .claims{flex-direction:column;gap:8px;align-items:flex-start}
+  .claims li{padding-inline:0}
+  .claims li+li{border:0}
+  .grid{gap:14px;margin-top:18px}
+  .card{width:100%;padding:16px}
+  .card h3{font-size:17px}
+  .user small{display:none}
+}
+
+[hidden]{display:none!important}
+.adm{margin-top:30px}
+.adm h2{font-size:20px;color:var(--navy);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.adm h2 .n{font-size:12.5px;font-weight:800;color:#55688c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.admlogin{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;max-width:520px;box-shadow:0 4px 14px rgba(11,42,107,.05)}
+.admlogin h3{margin:0 0 8px;font-size:15.5px;color:var(--navy)}
+.admlogin .lbl{display:block;font-size:12px;font-weight:700;color:#5b6b88;margin:10px 0 5px}
+.admlogin input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:13px;background:#fbfdff}
+.admlogin .btn{margin-top:12px}
+.admforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.admform{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(11,42,107,.05);min-width:0}
+.admform h3{margin:0 0 10px;font-size:15.5px;color:var(--navy)}
+.admform .lbl{display:block;font-size:12px;font-weight:700;color:#5b6b88;margin:10px 0 5px}
+.admform input,.admform select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:13px;background:#fbfdff;color:var(--ink)}
+.admform .btn{margin-top:12px}
+.admform .mmsg{margin:8px 0 0;font-size:12.5px;color:#55688c}
+.codebox{margin:14px 0;background:#fffbe9;border:1px solid #f0dfae;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#6b4f12}
+.codebox .code{font:800 16px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#0b2a6b;background:#fff;border:1px dashed #c9a24b;border-radius:8px;padding:2px 10px}
+.acctable{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:auto;box-shadow:0 4px 14px rgba(11,42,107,.05)}
+.acctable table{width:100%;border-collapse:collapse;font-size:12.5px}
+.acctable th{text-align:start;font-size:11.5px;color:#5b6b88;font-weight:800;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.acctable td{padding:9px 12px;border-bottom:1px solid #eef3fb;color:#2b3d5f}
+.acctable tr:last-child td{border-bottom:0}
+.acctable .pill{font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px}
+.acctable .pill.on{background:#e8f7ee;color:#1f7a4d}
+.acctable .pill.off{background:#fdecec;color:#b23838}
+.acctable .mini{border:1px solid var(--line);background:#f8fbff;border-radius:8px;padding:4px 9px;font:800 11.5px inherit;color:var(--navy);cursor:pointer}
+.acctable .mini:hover{background:#eef4ff}
+@media (max-width:860px){.admforms{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a class="brand" href="./index.html"><img src="./3-owl192.png" alt="9raSmart"><span><b>Espace administration</b><small>Centre de pilotage</small></span></a>
+  <nav class="links"><a href="./index.html">Accueil</a><a href="#adm">Comptes</a><a href="./4-admin.html">Leçons</a></nav>
+  <div class="search"><input id="q" type="search" placeholder="Rechercher un compte, un cours…" data-ph="Rechercher un compte, un cours…" data-phs="Rechercher…" aria-label="Rechercher un compte, un cours…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg></div>
+  <button class="bell" id="bell" aria-label="Aucune notification pour le moment."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.2a6 6 0 0 1 12 0c0 4.3 1.7 5.4 2.1 6.2.2.4-.1.6-.5.6H4.4c-.4 0-.7-.2-.5-.6C4.3 14.6 6 13.5 6 9.2z"/><path d="M10.2 20.4a2 2 0 0 0 3.6 0"/></svg><span class="dot"></span></button>
+  <div class="user" id="out" role="button" tabindex="0" title="Déconnexion"><span class="av"><img src="./3-owl192.png" alt=""></span><span><b>Bonjour, administrateur</b><small>Administration</small></span><svg class="ex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg></div>
+  <span class="langpill"><button data-l="ar">ع</button><button data-l="fr">FR</button></span>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div class="txt">
+      <h1>Espace administration</h1>
+      <p>Le poste de pilotage : les comptes, les cours, les ressources et les chiffres de la plateforme, au même endroit.</p>
+      <ul class="claims"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><b class="n" data-count="accounts"></b><span>comptes</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><b class="n" data-count="teachers"></b><span>enseignants</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><b class="n" data-count="pupils"></b><span>élèves</span></li></ul>
+    </div>
+    <div class="art"><svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 7.8l5.9-.8z"/></svg><span class="halo"></span><img src="./t9-owl.png" alt=""></div>
+  </section>
+
+  <section class="grid" id="grid"><a class="card" href="#adm" data-card="teachers" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="teachers" data-unit="enseignants" hidden></span><div class="ct"><h3>Comptes enseignants</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span></div><p>Créer un enseignant, lui assigner sa matière et ses niveaux, et générer son code.</p><span class="btn">Gérer les comptes</span></a><a class="card" href="#adm" data-card="pupils" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><span class="cnt" data-count="pupils" data-unit="élèves" hidden></span><div class="ct"><h3>Comptes élèves</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span></div><p>Créer un élève avec sa formule et sa classe, et générer son code.</p><span class="btn">Gérer les comptes</span></a><a class="card" href="./4-admin.html" data-card="lessons" style="--c:#1a56c4;--c2:#2a6be0;--tint:#eaf2ff"><span class="cnt" data-count="lessons" data-unit="leçons" hidden></span><div class="ct"><h3>Cours et vidéos</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M10.5 8.2l4.4 2.6-4.4 2.6z" fill="currentColor" stroke="none"/></svg></span></div><p>Le catalogue des leçons : ajouter, modifier, retirer.</p><span class="btn">Gérer les cours</span></a><a class="card" href="./4-admin.html" data-card="fiches" style="--c:#d9690a;--c2:#ef8a1c;--tint:#fdf0e4"><span class="cnt" data-count="fiches" data-unit="fiches" hidden></span><div class="ct"><h3>Jodadat</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span></div><p>Les fiches publiées, avec leurs niveaux et leurs matières.</p><span class="btn">Voir le catalogue</span></a><div class="card soon" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><div class="ct"><h3>Ajouter une question</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h5"/><path d="M8 16.5l1.8 1.8 3.4-3.6"/></svg></span></div><p>Alimenter la banque de questions des tests interactifs.</p><span class="btn soon">Bientôt</span></div><div class="card soon" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><div class="ct"><h3>LABO</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.2L5.4 17a2.6 2.6 0 0 0 2.3 3.8h8.6A2.6 2.6 0 0 0 18.6 17L14 8.2V3"/><circle cx="10.4" cy="15.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="13.8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg></span></div><p>Le laboratoire virtuel et ses expériences.</p><span class="btn soon">Bientôt</span></div><div class="card soon" style="--c:#1a56c4;--c2:#2a6be0;--tint:#eaf2ff"><div class="ct"><h3>Langues</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 2.6 15.4 0 18"/><path d="M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span></div><p>Les parcours de langues.</p><span class="btn soon">Bientôt</span></div><div class="card soon" style="--c:#d9690a;--c2:#ef8a1c;--tint:#fdf0e4"><div class="ct"><h3>Logiciels et imprimés</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h5.5A3.5 3.5 0 0 1 12 8v13a2.6 2.6 0 0 0-2.6-2.6H3z"/><path d="M21 4.5h-5.5A3.5 3.5 0 0 0 12 8v13a2.6 2.6 0 0 1 2.6-2.6H21z"/></svg></span></div><p>Les ressources à imprimer et les logiciels.</p><span class="btn soon">Bientôt</span></div></section>
+
+  <section class="mine" id="mine" hidden>
+    <h2><span id="mineT"></span><span class="n" id="mineN"></span></h2>
+    <video id="player" controls playsinline hidden></video>
+    <div class="mgrid" id="mineList"></div>
+    <p class="mmsg" id="mineMsg"></p>
+  </section>
+  <section class="mine" id="books" hidden>
+    <h2><span id="booksT"></span><span class="n" id="booksN"></span></h2>
+    <div class="mgrid" id="booksList"></div>
+    <p class="mmsg" id="booksMsg"></p>
+  </section>
+  <p class="nores" id="nores">Aucun résultat pour cette recherche.</p>
+
+  <section class="adm" id="adm">
+    <h2><span id="admT"></span><span class="n" id="admN"></span></h2>
+    <div class="admlogin" id="admLogin">
+      <h3 id="loginH"></h3>
+      <label class="lbl" id="lblMail"></label><input id="admMail" type="email" autocomplete="username">
+      <label class="lbl" id="lblPass"></label><input id="admPass" type="password" autocomplete="current-password">
+      <button class="btn" id="admBtn" type="button"></button>
+      <p class="mmsg" id="admMsg"></p>
+    </div>
+    <div class="admforms" hidden>
+      <div class="admform">
+        <h3 id="tchH"></h3>
+        <label class="lbl" id="lblName1"></label><input id="tchName" autocomplete="off">
+        <label class="lbl" id="lblUser1"></label><input id="tchUser" autocomplete="off">
+        <label class="lbl" id="lblSubj"></label><select id="tchSubj"></select>
+        <label class="lbl" id="lblCls"></label><select id="tchCls" multiple size="7"></select>
+        <button class="btn" id="tchBtn" type="button"></button>
+        <p class="mmsg" id="tchMsg"></p>
+      </div>
+      <div class="admform">
+        <h3 id="pupH"></h3>
+        <label class="lbl" id="lblName2"></label><input id="pupName" autocomplete="off">
+        <label class="lbl" id="lblUser2"></label><input id="pupUser" autocomplete="off">
+        <label class="lbl" id="lblPlan"></label><select id="pupPlan"></select>
+        <label class="lbl" id="lblCls2"></label><select id="pupCls"></select>
+        <label class="lbl" id="lblBr"></label><select id="pupBr"></select>
+        <button class="btn" id="pupBtn" type="button"></button>
+        <p class="mmsg" id="pupMsg"></p>
+      </div>
+    </div>
+    <div class="codebox" id="codeBox" hidden></div>
+    <div class="acctable" id="accTable"></div>
+  </section>
+
+</main>
+
+<div class="pop" id="pop">Aucune notification pour le moment.</div>
+<footer>© 2026 9raSmart · Tous droits réservés</footer>
+
+<script>
+(function(){
+  var lang='fr';
+  var pop=document.getElementById('pop'), bell=document.getElementById('bell');
+  bell.addEventListener('click',function(e){
+    e.stopPropagation();
+    var r=bell.getBoundingClientRect();
+    pop.style.top=(r.bottom+10)+'px';
+    if(document.documentElement.dir==='rtl'){pop.style.left=Math.max(8,window.innerWidth-r.right-40)+'px';pop.style.right='auto';}
+    else{pop.style.right=Math.max(8,window.innerWidth-r.right-40)+'px';pop.style.left='auto';}
+    pop.classList.toggle('show');
+  });
+  document.addEventListener('click',function(){pop.classList.remove('show')});
+  var q=document.getElementById('q'), cards=[].slice.call(document.querySelectorAll('#grid .card')), nores=document.getElementById('nores');
+  q.addEventListener('input',function(){
+    var v=q.value.trim().toLowerCase(), n=0;
+    cards.forEach(function(c){
+      var hit=!v||c.textContent.toLowerCase().indexOf(v)>=0;
+      c.style.display=hit?'':'none'; if(hit)n++;
+    });
+    nores.style.display=(n===0&&v)?'block':'none';
+  });
+  /* ---- counters: computed at render time from the site's own data ---- */
+  var SUPA='https://gcsopaaztaksghkaoqvm.supabase.co';
+  var KEY='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
+  var RULES={
+    fiches:/^jod-(?!index|act-|exp-)[^/]*\.html$/i,
+    exp:/^jod-exp-(?!index)[^/]*\.html$/i,
+    act:/^jod-act-[^/]*\.pdf$/i,
+    manuels:/^livre-[^/]*-ens\.pdf$/i,
+    books:/^livre-[^/]*-eleve\.pdf$/i,
+    exams:/^(m3|s3)-\d{4}-[^/]*\.html$|^cm2-exam-(?!.*index)[^/]*\.html$/i,
+    cm2:/^cm2-exam-(?!.*index)[^/]*\.html$/i
+  };
+  function sess(){try{var s=(window.S9S&&window.S9S.active())||JSON.parse(localStorage.getItem('pay_session')||'null');return (s&&s.token)?s:null}catch(e){return null}}
+  function rpc(fn,body){return fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Profile':'pay','Accept-Profile':'pay'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+  function fmt(n){try{if(lang==='ar')return String(n);return new Intl.NumberFormat('fr-FR').format(n)}catch(e){return String(n)}}
+  function paint(counts){
+    [].slice.call(document.querySelectorAll('[data-count]')).forEach(function(el){
+      var k=el.getAttribute('data-count'), v=counts[k];
+      if(typeof v==='number'&&v>0){
+        var u=el.getAttribute('data-unit')||'';
+        el.innerHTML='<bdi>'+fmt(v)+'</bdi>'+(u?' '+u:'');
+        if(el.hasAttribute('hidden'))el.removeAttribute('hidden');
+      }
+      else { var li=el.closest?el.closest('li'):null; (li||el).remove(); }
+    });
+    [].slice.call(document.querySelectorAll('[data-card]')).forEach(function(a){
+      var k=a.getAttribute('data-card'), v=counts[k];
+      if(!(typeof v==='number'&&v>0)) a.remove();
+    });
+  }
+  var TXT={fr:{mine:'Mes supports',mineP:'Mes leçons',n:'support(s)',np:'leçon(s)',empty:'Aucun support activé sur ce compte. Contactez l’administration.',login:'Connectez-vous avec votre nom d’utilisateur et votre code pour voir vos supports.',videoErr:'Impossible de charger la vidéo.',books:'Mes manuels (édition enseignant)',nb:'manuel(s)',bkEmpty:'Aucun manuel activé sur ce compte.',exEmpty:'Aucun sujet d’examen pour vos niveaux.',exLogin:'Connectez-vous pour voir vos sujets d’examen.'},
+           ar:{mine:'وسائلي',mineP:'دروسي',n:'وسيلة',np:'درسا',empty:'لا توجد وسائل مفعّلة في هذا الحساب. تواصل مع الإدارة.',login:'ادخل باسم المستخدم والرمز لرؤية وسائلك.',videoErr:'تعذر تحميل الفيديو.',books:'كتبي (نسخة الأستاذ)',nb:'كتابا',bkEmpty:'لا توجد كتب مفعّلة في هذا الحساب.',exEmpty:'لا توجد نماذج امتحانات لمستوياتك.',exLogin:'ادخل إلى حسابك لعرض نماذج امتحاناتك.'}};
+  var MODE=document.documentElement.getAttribute('data-mode')||'teacher';
+  var ISADMIN=(MODE==='admin');
+  function el(id){return document.getElementById(id)}
+  function esc(x){return String(x==null?'':x)}
+  async function playLesson(id){
+    var s=sess(); if(!s) return;
+    var r=await fetch(SUPA+'/functions/v1/play',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify({token:s.token,lesson_id:id})});
+    var d=await r.json();
+    if(!d.ok){el('mineMsg').textContent=TXT[lang].videoErr;return}
+    var v=el('player'); v.src=d.url; v.hidden=false; v.scrollIntoView({behavior:'smooth',block:'center'}); v.play().catch(function(){});
+  }
+  function row(p,onclick){
+    var a=document.createElement('div'); a.className='mrow';
+    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span></span>';
+    a.querySelector('span').textContent=String(p.title||p.name||p.id||'').replace(/\s*[|·]\s*9raSmart\s*$/i,'');
+    a.addEventListener('click',onclick); return a;
+  }
+  var SUB={ar:'العربية',fr:'الفرنسية',en:'الإنجليزية',math:'الرياضيات',phys:'الفيزياء والكيمياء',svt:'علوم الحياة والأرض',isl:'التربية الإسلامية',hist:'الاجتماعيات',geo:'الجغرافيا',philo:'الفلسفة',ict:'المعلوميات',sci:'النشاط العلمي',act:'الأنشطة',exp:'التجارب',civ:'التربية على المواطنة'};
+  var SUBF={ar:'Arabe',fr:'Français',en:'Anglais',math:'Mathématiques',phys:'Physique-Chimie',svt:'SVT',isl:'Éducation islamique',hist:'Histoire-Géo',geo:'Géographie',philo:'Philosophie',ict:'Informatique',sci:'Sciences',act:'Activités',exp:'Expériences',civ:'Éducation civique'};
+  function subName(k){k=String(k||'').toLowerCase();return (lang==='ar'?SUB[k]:SUBF[k])||SUB[k]||k}
+  var LVL={'1ac':'1AC','2ac':'2AC','3ac':'3AC','tc':'TC','1bac':'1BAC','2bac':'2BAC',cp:'CP',ce1:'CE1',ce2:'CE2',ce3:'CE3',cm1:'CM1',cm2:'CM2',kitaba:'كتابة',qira:'قراءة',wa3i:'وعي',primaire:'ابتدائي'};
+  function subjOf(p){var s=p.subject;if(s&&SUB[String(s).toLowerCase()])return subName(s);
+    if(s)return String(s);
+    var m=String(p.name||'').match(/^(?:jod|livre)-([a-z]+)-([a-z0-9]+)/i);if(!m)return '—';
+    return subName(m[1])+' · '+(LVL[m[2].toLowerCase()]||m[2]);}
+  function renderMine(pages,lessons){
+    var box=el('mineList'), t=TXT[lang], s=sess();
+    el('mine').hidden=false; el('mineT').textContent=(MODE==='pupil')?t.mineP:t.mine;
+    if(!s){ el('mineMsg').innerHTML=t.login+' <a href="./doroos.html">→</a>'; return }
+    var groups={}, n=0, keys=[];
+    if(MODE==='pupil'){
+      lessons.forEach(function(l){ if(l.active===false) return; if(String(l.subject||'').toLowerCase()==='access'||/^level_|صلاحية/i.test(String(l.id||'')+String(l.title||''))) return; var k=String(l.subject||'—'); if(LVL[String(l.level||'').toLowerCase()])k+=' · '+LVL[String(l.level).toLowerCase()]; (groups[k]=groups[k]||[]).push(l); n++; });
+      el('mineN').textContent=n+' '+t.np;
+    } else {
+      pages.filter(function(p){return /jod/i.test(String(p.name||'')) && !/^jod-(index|act-index|exp-index)/i.test(String(p.name||''))})
+        .forEach(function(p){ var k=subjOf(p); (groups[k]=groups[k]||[]).push(p); n++; });
+      el('mineN').textContent=n+' '+t.n;
+    }
+    keys=Object.keys(groups);
+    if(!keys.length){ el('mineMsg').textContent=t.empty; return }
+    keys.sort();
+    keys.forEach(function(k){
+      var card=document.createElement('div'); card.className='mcard';
+      var h=document.createElement('div'); h.className='h';
+      h.innerHTML='<span></span><span class="c"></span>';
+      h.firstChild.textContent=k; h.lastChild.textContent=groups[k].length;
+      card.appendChild(h);
+      groups[k].forEach(function(p){
+        card.appendChild(MODE==='pupil'
+          ? row(p,function(){playLesson(p.id)})
+          : row(p,function(){location.href='./page.html?p='+encodeURIComponent(p.name)}));
+      });
+      box.appendChild(card);
+    });
+  }
+  (function(){
+    if(ISADMIN){ try{ initAdmin(); }catch(e){} try{ adminBoot(); }catch(e){} }
+    var s=sess(); if(!s){ var em=el('exMsg'); if(em) em.textContent=TXT[lang].exLogin;
+      return }   /* signed out: no numbers, by design */
+    var who=String(s.username||s.email||s.name||'').trim();
+    if(who){ var hb=document.querySelector('.user b'); if(hb) hb.textContent=(lang==='ar'?'أهلا، ':'Bonjour, ')+who; }
+
+    Promise.all([rpc('my_pages',{p_token:s.token}),rpc('my_lessons',{p_token:s.token})]).then(function(res){
+      var pages=(res[0]&&res[0].ok&&res[0].pages)||[], lessons=(res[1]&&res[1].ok&&res[1].lessons)||[];
+      if(!pages.length&&!lessons.length) return;
+      var c={};
+      Object.keys(RULES).forEach(function(k){ c[k]=pages.filter(function(p){return RULES[k].test(String(p.name||''))}).length });
+      c.videos=lessons.filter(function(l){return l.active!==false&&/\.mp4$/i.test(String(l.storage_path||''))}).length;
+      paint(c);
+      try{renderMine(pages,lessons)}catch(e){}
+      if(MODE==='teacher'){try{renderBooks(pages)}catch(e){}
+        try{renderExams(pages)}catch(e){}}
+    }).catch(function(){});
+  })();
+
+  function examKey(p){
+    var n=String(p.name||'');
+    if(/^cm2-exam-/i.test(n)){var m=n.match(/^cm2-exam-([a-z]+)/i);return {lvl:'CM2',subj:subName(m?m[1]:'ar'),order:2}}
+    if(/^m3-/i.test(n))return {lvl:'3AC',subj:subName('math'),order:1};
+    if(/^s3-/i.test(n))return {lvl:'3AC',subj:subName('svt'),order:1};
+    return {lvl:'—',subj:'',order:3};
+  }
+  function renderExams(pages){
+    var box=el('exList'); if(!box) return;
+    var papers=pages.filter(function(p){return /^(m3|s3)-\d{4}-[^/]*\.html$|^cm2-exam-(?!.*index)[^/]*\.html$/i.test(String(p.name||''))});
+    var groups={},order={};
+    papers.forEach(function(p){var k=examKey(p);var key=k.lvl+' · '+k.subj;order[key]=k.order;(groups[key]=groups[key]||[]).push(p)});
+    var keys=Object.keys(groups);
+    if(!keys.length){ el('exMsg').textContent=TXT[lang].exEmpty; return }
+    keys.sort(function(a,b){return (order[a]-order[b])||a.localeCompare(b)});
+    keys.forEach(function(k){
+      var g=document.createElement('div'); g.className='exg';
+      var h=document.createElement('div'); h.className='h';
+      h.innerHTML='<span></span><span class="c"></span>';
+      h.firstChild.textContent=k; h.lastChild.textContent=groups[k].length;
+      g.appendChild(h);
+      groups[k].sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+      groups[k].forEach(function(p){
+        g.appendChild(row(p,function(){location.href='./page.html?p='+encodeURIComponent(p.name)}));
+      });
+      box.appendChild(g);
+    });
+  }
+  function renderBooks(pages){
+    var box=el('booksList'), t=TXT[lang];
+    var books=pages.filter(function(p){return /^livre-.*-ens\.pdf$/i.test(String(p.name||''))});
+    el('books').hidden=false; el('booksT').textContent=t.books;
+    if(!books.length){ el('booksMsg').textContent=t.bkEmpty; return }
+    el('booksN').textContent=books.length+' '+t.nb;
+    books.sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+    books.forEach(function(p){ box.appendChild(row(p,function(){location.href='./page.html?p='+encodeURIComponent(p.name)})) });
+  }
+  var ob=document.getElementById('out');
+  if(ob){ var bye=function(){ if(!sess())return; try{localStorage.removeItem('pay_session')}catch(e){} location.href='./doroos.html'; };
+    ob.addEventListener('click',bye); ob.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();bye();} }); }
+
+  (function(){var q=document.getElementById('q'); if(!q) return;
+    function setPh(){ q.placeholder=(window.innerWidth<1400)?q.getAttribute('data-phs'):q.getAttribute('data-ph'); }
+    setPh(); window.addEventListener('resize',setPh);})();
+
+
+  var ALEVELS,ABR,ASUBJ,APLANS,ALANGS,AJWT=null;
+  function alab(k){var s=(typeof SUBF!=='undefined'&&lang!=='ar')?SUBF:SUB;return s[k]||k}
+  function lvlab(k){var f=ALEVELS.filter(function(x){return x[0]===k})[0];return f?f[1]:k}
+  function allBranchKeys(lvs){var o=[];lvs.forEach(function(k){(ABR[k]||[]).forEach(function(b){o.push(k+'.'+b[0])})});return o}
+  var A;
+  function initAdmin(){
+    A={}; var t=A;
+    try{ AJWT=localStorage.getItem('adm_jwt')||null }catch(e){ AJWT=null }
+    ALEVELS=[['level_cp','CP'],['level_ce1','CE1'],['level_ce2','CE2'],['level_ce3','CE3'],['level_cm1','CM1'],['level_cm2','CM2'],['level_1ac','1AC'],['level_2ac','2AC'],['level_3ac','3AC'],['level_tc','TC'],['level_1bac','1BAC'],['level_2bac','2BAC']];
+    ABR={level_tc:[['tcs','TCS'],['tcsfr','TCS BIOF'],['tclsh','TC Lettres'],['tct','TC Tech']],
+             level_1bac:[['sciexp','Sc.Exp'],['scimath','Sc.Math'],['st','ST'],['eco','Eco'],['lettres','Lettres'],['arts','Arts'],['orig','Orig']],
+             level_2bac:[['sma','SMA'],['smb','SMB'],['spc','PC'],['svt','SVT'],['agro','Agro'],['ste','STE'],['stm','STM'],['eco','Eco'],['gestion','Gestion'],['lettres','Lettres'],['humaines','Humaines'],['arts','Arts'],['orig','Orig']]};
+    ASUBJ=[['ar','ar'],['fr','fr'],['en','en'],['math','math'],['phys','phys'],['svt','svt'],['sci','sci'],['isl','isl'],['hist','hist'],['geo','geo'],['civ','civ'],['philo','philo'],['ict','ict']];
+    APLANS=[['copper',0],['silver',1],['gold',2]];
+    ALANGS=['en','fr','es','de'];
+    t.title=(lang==='ar')?'إدارة الحسابات':'Gestion des comptes';
+    t.tch=(lang==='ar')?'حساب أستاذ جديد':'Nouveau compte enseignant';
+    t.pup=(lang==='ar')?'حساب تلميذ جديد':'Nouveau compte élève';
+    t.name=(lang==='ar')?'الاسم الكامل':'Nom complet';
+    t.user=(lang==='ar')?'اسم المستخدم':'Identifiant';
+    t.subj=(lang==='ar')?'المادة':'Matière';
+    t.cls=(lang==='ar')?'المستويات المُسندة (اختر واحدا أو أكثر)':'Niveaux assignés (un ou plusieurs)';
+    t.plan=(lang==='ar')?'الباقة':'Formule';
+    t.cls2=(lang==='ar')?'القسم':'Classe';
+    t.br=(lang==='ar')?'الشعبة':'Filière';
+    t.create=(lang==='ar')?'إنشاء الحساب':'Créer le compte';
+    t.waiting=(lang==='ar')?'جارٍ الإنشاء…':'Création…';
+    t.needName=(lang==='ar')?'اكتب الاسم.':'Entrez le nom.';
+    t.needSubj=(lang==='ar')?'اختر المادة.':'Choisissez la matière.';
+    t.needCls=(lang==='ar')?'اختر مستوى واحدا على الأقل.':'Choisissez au moins un niveau.';
+    t.done=(lang==='ar')?'أُنشئ الحساب. أنشئ رمز الدخول من الجدول.':'Compte créé. Générez le code depuis le tableau.';
+    t.err=(lang==='ar')?'تعذّر إنشاء الحساب.':'Création impossible.';
+    t.code=(lang==='ar')?'رمز الدخول':'Code de connexion';
+    t.codeOnce=(lang==='ar')?'يُعرض مرة واحدة فقط، انسخه الآن.':'Affiché une seule fois, copiez-le maintenant.';
+    t.accounts=(lang==='ar')?'الحسابات':'Comptes';
+    t.colName=(lang==='ar')?'الاسم':'Nom';
+    t.colUser=(lang==='ar')?'المستخدم':'Identifiant';
+    t.colRole=(lang==='ar')?'النوع':'Rôle';
+    t.colWhat=(lang==='ar')?'الباقة / المادة':'Formule / matière';
+    t.colStatus=(lang==='ar')?'الحالة':'État';
+    t.colAct=(lang==='ar')?'رمز الدخول':'Code';
+    t.teacher=(lang==='ar')?'أستاذ':'Enseignant';
+    t.pupil=(lang==='ar')?'تلميذ':'Élève';
+    t.active=(lang==='ar')?'مُفعّل':'Actif';
+    t.inactive=(lang==='ar')?'موقوف':'Suspendu';
+    t.gen=(lang==='ar')?'رمز جديد':'Nouveau code';
+    t.empty=(lang==='ar')?'لا حساب بعد.':'Aucun compte pour le moment.';
+    t.admT=(lang==='ar')?'إدارة الحسابات':'Gestion des comptes';
+    t.noPlan=(lang==='ar')?'بلا باقة':'Sans formule';
+    t.noSubj=(lang==='ar')?'بلا مادة':'Sans matière';
+    t.loginH=(lang==='ar')?'دخول الإدارة':'Connexion administration';
+    t.mail=(lang==='ar')?'البريد الإلكتروني':'Adresse e-mail';
+    t.pass=(lang==='ar')?'كلمة السر':'Mot de passe';
+    t.loginBtn=(lang==='ar')?'دخول':'Se connecter';
+    t.badLogin=(lang==='ar')?'البريد أو كلمة السر غير صحيحة.':'E-mail ou mot de passe incorrect.';
+    t.notAdmin=(lang==='ar')?'هذا الحساب ليس حساب إدارة.':'Ce compte n’est pas un compte administrateur.';
+    t.gateMsg=(lang==='ar')?'ادخل بحساب الإدارة.':'Connectez-vous avec un compte administrateur.';
+    t.reserved=(lang==='ar')?'هذا الفضاء مخصص لحساب الإدارة.':'Cet espace est réservé à un compte administrateur.';
+    el('admT').textContent=t.title;
+    el('tchH').textContent=t.tch; el('pupH').textContent=t.pup;
+    el('lblName1').textContent=t.name; el('lblUser1').textContent=t.user;
+    el('lblName2').textContent=t.name; el('lblUser2').textContent=t.user;
+    el('lblSubj').textContent=t.subj; el('lblCls').textContent=t.cls;
+    el('lblPlan').textContent=t.plan; el('lblCls2').textContent=t.cls2; el('lblBr').textContent=t.br;
+    el('tchBtn').textContent=t.create; el('pupBtn').textContent=t.create;
+    el('tchSubj').innerHTML=ASUBJ.map(function(s){return '<option value="'+s[0]+'">'+alab(s[1])+'</option>'}).join('');
+    el('tchCls').innerHTML=ALEVELS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>'}).join('');
+    el('pupPlan').innerHTML=APLANS.map(function(p){return '<option value="'+p[0]+'">'+planLab(p[0])+'</option>'}).join('');
+    el('pupCls').innerHTML=ALEVELS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>'}).join('');
+    fillBranches();
+    el('pupCls').addEventListener('change',fillBranches);
+    el('loginH').textContent=t.loginH; el('lblMail').textContent=t.mail; el('lblPass').textContent=t.pass;
+    el('admBtn').textContent=t.loginBtn; el('admBtn').addEventListener('click',adminLogin);
+    el('tchBtn').addEventListener('click',createTeacher);
+    el('pupBtn').addEventListener('click',createPupil);
+  }
+  function planLab(k){
+    var ar=(lang==='ar');
+    if(k==='copper')return ar?'النحاسية · 600 درهم':'Cuivre · 600 DH';
+    if(k==='silver')return ar?'الفضية · 750 درهم':'Argent · 750 DH';
+    return ar?'الذهبية · 900 درهم':'Or · 900 DH';
+  }
+  function fillBranches(){
+    var lv=el('pupCls').value, list=ABR[lv]||[], s=el('pupBr');
+    s.innerHTML='<option value="">—</option>'+list.map(function(b){return '<option value="'+lv+'.'+b[0]+'">'+b[1]+'</option>'}).join('');
+    s.disabled=!list.length;
+  }
+  function accs(){return (window.__accs||[])}
+  async function loadAccounts(){
+    try{
+      var r=await arpc('admin_list_accounts',{});
+      window.__accs=(r&&r.accounts)||[];
+    }catch(e){ window.__accs=[] }
+    renderAccounts();
+  }
+  function renderAccounts(){
+    var t=A, list=accs(), box=el('accTable');
+    el('admN').textContent=list.length+' '+t.accounts;
+    if(!list.length){ box.innerHTML='<p class="mmsg">'+t.empty+'</p>'; return }
+    var rows=list.map(function(a){
+      var role=(a.role==='teacher')?t.teacher:t.pupil;
+      var cls=String(a.level||a.class||a.levels||a.classe||'').trim();
+      var what=(a.role==='teacher')?(a.subject?alab(String(a.subject).split(',')[0]):t.noSubj):(a.plan?planLab(a.plan):t.noPlan);
+      if(cls) what=what+' · '+esc(cls.split(',').map(function(x){return lvlab(x.trim())}).join(', '));
+      var st=(a.status&&a.status!=='active')?t.inactive:t.active;
+      return '<tr><td>'+esc(a.label||a.email||'')+'</td><td>'+esc(a.username||'')+'</td><td>'+role+'</td><td>'+esc(what)+'</td><td><span class="pill '+(st===t.active?'on':'off')+'">'+st+'</span></td>'
+        +'<td><button class="mini" data-code="'+esc(a.id)+'">'+t.gen+'</button></td></tr>';
+    }).join('');
+    box.innerHTML='<table><thead><tr><th>'+t.colName+'</th><th>'+t.colUser+'</th><th>'+t.colRole+'</th><th>'+t.colWhat+'</th><th>'+t.colStatus+'</th><th>'+t.colAct+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    [].forEach.call(box.querySelectorAll('[data-code]'),function(b){ b.addEventListener('click',function(){ issueCode(b.getAttribute('data-code')) }) });
+  }
+  async function arpc(fn,args){
+    try{
+      var res=await fetch(SUPA+'/rest/v1/rpc/'+fn,{method:'POST',
+        headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+(AJWT||KEY),'Content-Profile':'pay','Accept-Profile':'pay'},
+        body:JSON.stringify(args||{})});
+      return await res.json();
+    }catch(e){ return null }
+  }
+  async function authLogin(mail,pass){
+    try{
+      var res=await fetch(SUPA+'/auth/v1/token?grant_type=password',{method:'POST',
+        headers:{'Content-Type':'application/json','apikey':KEY},
+        body:JSON.stringify({email:mail,password:pass})});
+      var d=await res.json();
+      if(!res.ok||!d.access_token) return null;
+      AJWT=d.access_token;
+      try{localStorage.setItem('adm_jwt',AJWT)}catch(e){}
+      return d;
+    }catch(e){ return null }
+  }
+  async function adminLogin(){
+    var t=A, m=el('admMail').value.trim(), p=el('admPass').value, msg=el('admMsg');
+    msg.textContent='';
+    if(!SB||!m||!p){ msg.textContent=t.badLogin; return }
+    var res=await SB.auth.signInWithPassword({email:m,password:p});
+    if(res&&res.error){ msg.textContent=t.badLogin; return }
+    var d=await aarpc('admin_list_accounts');
+    if(!d||d.ok===false){ msg.textContent=t.notAdmin; try{await SB.auth.signOut()}catch(e){} return }
+    showAdmin(m);
+  }
+  async function adminBoot(){
+    var t=A;
+    if(!SB){ adminGate(t.gateMsg); return }
+    var s=null; try{ var g=await SB.auth.getSession(); s=(g&&g.data&&g.data.session)||null }catch(e){}
+    if(!s){ showLogin(); return }
+    var d=await aarpc('admin_list_accounts');
+    if(!d||d.ok===false){ showLogin(t.notAdmin); return }
+    showAdmin((s.user&&s.user.email)||'');
+  }
+  function showLogin(err){
+    el('adm').hidden=false;
+    el('admN').textContent='';
+    el('admLogin').hidden=false;
+    el('admT').textContent=(lang==='ar')?'إدارة الحسابات':'Gestion des comptes';
+    var f=el('adm').querySelector('.admforms'); if(f) f.hidden=true;
+    var c=el('adm').querySelector('.codebox'); if(c) c.hidden=true;
+    el('accTable').innerHTML='';
+    if(err) el('admMsg').textContent=err;
+  }
+  function showAdmin(email){
+    el('adm').hidden=false;
+    el('admT').textContent=A.title;
+    el('admLogin').hidden=true;
+    var f=el('adm').querySelector('.admforms'); if(f) f.hidden=false;
+    if(email){ var hb=document.querySelector('.user b'); if(hb) hb.textContent=(lang==='ar'?'أهلا، ':'Bonjour, ')+String(email).split('@')[0]; }
+    try{loadAccounts()}catch(e){} try{loadAdminCounts()}catch(e){}
+  }
+  function adminGate(msg){
+    var sec=el('adm'); if(!sec) return;
+    sec.hidden=false;
+    el('admLogin').hidden=true;
+    var f=sec.querySelector('.admforms'); if(f) f.hidden=true;
+    var c=sec.querySelector('.codebox'); if(c) c.hidden=true;
+    el('admN').textContent='';
+    el('accTable').innerHTML='<p class="mmsg">'+msg+'</p>';
+  }
+  function showCode(code){
+    if(!code) return;
+    var t=A, box=el('codeBox');
+    box.hidden=false;
+    box.innerHTML='<b>'+t.code+': </b><span class="code">'+esc(code)+'</span> <small>'+t.codeOnce+'</small>';
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  async function issueCode(id){
+    var t=A, r=await arpc('admin_reset_account',{p_account:id});
+    showCode((r&&(r.code||r.p_code))||'');
+  }
+  async function loadAdminCounts(){
+    try{
+      var a=await arpc('admin_list_accounts',{}), p=await arpc('admin_list_pages',{}), l=await arpc('admin_list_lessons',{});
+      var accs=(a&&a.accounts)||[], pages=(p&&p.pages)||[], lessons=(l&&l.lessons)||[];
+      paint({accounts:accs.length,
+             teachers:accs.filter(function(x){return x.role==='teacher'}).length,
+             pupils:accs.filter(function(x){return x.role==='pupil'}).length,
+             fiches:pages.filter(function(x){return /^jod-(?!index|act-|exp-)[^/]*\.html$/i.test(String(x.name||''))}).length,
+             lessons:lessons.filter(function(x){return x.active!==false}).length});
+    }catch(e){}
+  }
+  async function createTeacher(){
+    var t=A, name=el('tchName').value.trim(), un=el('tchUser').value.trim(), sj=el('tchSubj').value;
+    var lvs=[].map.call(el('tchCls').selectedOptions,function(o){return o.value});
+    var msg=el('tchMsg');
+    if(!name){ msg.textContent=t.needName; return }
+    if(!sj){ msg.textContent=t.needSubj; return }
+    if(!lvs.length){ msg.textContent=t.needCls; return }
+    msg.textContent=t.waiting;
+    var email='t.'+Date.now()+'@9rasmart.local';
+    var r=await arpc('admin_create_account',{p_email:email,p_role:'teacher',p_label:name,p_username:un||null,p_subject:sj,p_plan:null});
+    if(!r||r.ok===false){ msg.textContent=t.err; return }
+    showCode(r.code);
+    await loadAccounts();
+    var acc=accs().filter(function(a){return a.username===un||a.label===name})[0];
+    if(acc){ await arpc('admin_set_entitlements',{p_account:acc.id,p_lessons:lvs.concat(allBranchKeys(lvs)).concat(['jodadat'])});
+             await arpc('admin_set_subject',{p_account:acc.id,p_subject:sj}); }
+    msg.textContent=t.done; el('tchName').value=''; el('tchUser').value='';
+    await loadAccounts();
+  }
+  async function createPupil(){
+    var t=A, name=el('pupName').value.trim(), un=el('pupUser').value.trim();
+    var pl=el('pupPlan').value, lv=el('pupCls').value, br=el('pupBr').value;
+    var msg=el('pupMsg');
+    if(!name){ msg.textContent=t.needName; return }
+    msg.textContent=t.waiting;
+    var email='p.'+Date.now()+'@9rasmart.local';
+    var r=await arpc('admin_create_account',{p_email:email,p_role:'pupil',p_label:name,p_username:un||null,p_subject:null,p_plan:pl});
+    if(!r||r.ok===false){ msg.textContent=t.err; return }
+    showCode(r.code);
+    await loadAccounts();
+    var acc=accs().filter(function(a){return a.username===un||a.label===name})[0];
+    if(acc){
+      var need=(APLANS.filter(function(p){return p[0]===pl})[0]||[0,0])[1];
+      var keys=[lv].concat(br?[br]:[]).concat(ALANGS.slice(0,need));
+      await arpc('admin_set_entitlements',{p_account:acc.id,p_lessons:keys});
+    }
+    msg.textContent=t.done; el('pupName').value=''; el('pupUser').value='';
+    await loadAccounts();
+  }
+
+  document.querySelectorAll('.langpill button').forEach(function(b){
+    if(b.dataset.l===lang)b.classList.add('on');
+    b.addEventListener('click',function(){
+      try{localStorage.setItem('9s_lang',b.dataset.l)}catch(e){}
+      location.href=(b.dataset.l==='ar')?'./admin-espace-ar.html':'./admin-espace.html';
+    });
+  });
+})();
+</script>
+</body></html>
