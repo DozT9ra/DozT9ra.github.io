@@ -136,7 +136,7 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
   <div class="chips"><span class="chip gold">10 questions</span><span class="chip">2 pages</span><span class="chip">Correction immédiate</span></div>
 </div></header></header>
 <div class="wrap">
-  <div class="tabsbar"><button type="button" class="tab on" data-p="1">Page 1 · 5 questions</button><button type="button" class="tab" data-p="2">Page 2 · 6 questions</button></div>
+  <div class="tabsbar"><button type="button" class="tab on" data-p="1">Page 1 · 5 questions</button><button type="button" class="tab" data-p="2">Page 2 · 5 questions</button></div>
   <div class="scorebar" id="sb1fr"><span id="sc1">0 / 5</span><span class="hint">Réponds à toutes les questions de la page.</span></div>
   <div class="scorebar" id="sb2fr" style="display:none"><span id="sc2">0 / 6</span><span class="hint">Réponds à toutes les questions de la page.</span></div>
   <div id="p1fr"></div>
@@ -156,7 +156,7 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
   <div class="chips"><span class="chip gold">10 أسئلة</span><span class="chip">صفحتان</span><span class="chip">تصحيح فوري</span></div>
 </div></header></header>
 <div class="wrap">
-  <div class="tabsbar"><button type="button" class="tab on" data-p="1">الصفحة <span dir="ltr">1 · 5</span> أسئلة</button><button type="button" class="tab" data-p="2">الصفحة <span dir="ltr">2 · 6</span> أسئلة</button></div>
+  <div class="tabsbar"><button type="button" class="tab on" data-p="1">الصفحة <span dir="ltr">1 · 5</span> أسئلة</button><button type="button" class="tab" data-p="2">الصفحة <span dir="ltr">2 · 5</span> أسئلة</button></div>
   <div class="scorebar" id="sb1ar"><span id="sc1ar">0 / 5</span><span class="hint">أجب عن جميع أسئلة الصفحة.</span></div>
   <div class="scorebar" id="sb2ar" style="display:none"><span id="sc2ar">0 / 6</span><span class="hint">أجب عن جميع أسئلة الصفحة.</span></div>
   <div id="p1ar"></div>
@@ -171,26 +171,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Dans un récit, le portrait sert à :", "éclairer l'action", "arrêter l'histoire", "donner la morale", "compter les personnages", 0, "Il prépare la suite.", 0],
-["Le portrait se fait :", "à l'imparfait", "au passé simple", "au futur", "à l'impératif", 0, "L'imparfait décrit.", 0],
-["L'action qui encadre le portrait est :", "au passé simple", "à l'imparfait", "au présent", "au conditionnel", 0, "Le passé simple fait avancer.", 0],
-["Combien de détails garde-t-on ?", "deux ou trois", "dix", "aucun", "vingt", 0, "Peu de détails, mais justes.", 0],
-["« Apercevoir » est un verbe :", "de perception", "de mouvement", "d'état", "de parole", 0, "Il introduit ce que le personnage voit.", 0]];
-const B2F=[["Quel procédé insère ce portrait : « Il s'avança en boitant » ?", "par une action", "par le regard", "par une parole", "par une morale", 0, "Le personnage agit en se montrant.", 1],
-["Quel détail annonce la pauvreté ?", "un manteau déchiré", "un regard bleu", "une voix douce", "une grande taille", 0, "Le vêtement dit la condition.", 1],
-["Quelle phrase est une fiche d'identité à éviter ?", "Il s'appelait Ali, avait 40 ans, mesurait 1 m 80 et habitait la rue des Roses.", "Il avait un manteau déchiré.", "Il boitait bas.", "Ses yeux fuyaient.", 0, "Nom, âge, taille, adresse : rien ne sert au récit.", 1],
-["« Il semblait fatigué » est :", "un verbe de perception", "un verbe d'action", "un adjectif", "un connecteur", 0, "Sembler introduit une impression.", 2],
-["Un portrait bien inséré :", "s'arrête dès que l'action reprend", "dure deux pages", "remplace le récit", "donne la morale", 0, "Il ne casse pas le rythme.", 2]];
-const B1A=[["في الحكاية، البورتريه يخدم:", "إضاءة الحدث", "إيقاف الحكاية", "تقديم العبرة", "عدّ الشخصيات", 0, "يُهيّئ ما سيأتي.", 0],
-["يُكتب البورتريه:", "بالماضي الناقص", "بالماضي البسيط", "بالمستقبل", "بصيغة الأمر", 0, "الماضي الناقص للوصف.", 0],
-["الحدث المحيط بالبورتريه:", "بالماضي البسيط", "بالماضي الناقص", "بالمضارع", "بالشرط", 0, "الماضي البسيط يُدفع الحدث.", 0],
-["كم تفصيلًا نحتفظ به؟", "اثنان أو ثلاثة", "عشرة", "لا شيء", "عشرون", 0, "تفاصيل قليلة لكن دقيقة.", 0],
-["«apercevoir» فعل:", "إدراك", "حركة", "حال", "كلام", 0, "يُقدّم ما يراه الشخص.", 0]];
-const B2A=[["أي طريقة تُدرج هذا البورتريه: «Il s'avança en boitant»؟", "بفعل", "بنظرة", "بكلام", "بعبرة", 0, "الشخص يتصرّف فيُرى.", 1],
-["أي تفصيل يُنبئ بالفقر؟", "معطف ممزّق", "نظرة زرقاء", "صوت رقيق", "قامة طويلة", 0, "اللباس يقول الحال.", 1],
-["أي جملة بطاقة تعريف يجب تجنّبها؟", "Il s'appelait Ali, avait 40 ans, mesurait 1 m 80 et habitait la rue des Roses.", "Il avait un manteau déchiré.", "Il boitait bas.", "Ses yeux fuyaient.", 0, "الاسم والسن والقامة والعنوان: لا يخدم الحكاية.", 1],
-["«Il semblait fatigué» هي:", "فعل إدراك", "فعل حركة", "صفة", "مؤشّر ربط", 0, "sembler يُقدّم انطباعًا.", 2],
-["البورتريه المُدرج جيدًا:", "يتوقف بمجرد عودة الحدث", "يمتد صفحتين", "يعوّض السرد", "يقدّم العبرة", 0, "لا يكسر الإيقاع.", 2]];
+const B1F=[["Dans un récit, le portrait sert à :","éclairer l'action","arrêter l'histoire","donner la morale","compter les personnages",0,"Il prépare la suite.",0],
+["Le portrait se fait :","au futur","à l'imparfait","au passé simple","à l'impératif",1,"L'imparfait décrit.",0],
+["L'action qui encadre le portrait est :","au conditionnel","au passé simple","au présent","à l'imparfait",1,"Le passé simple fait avancer.",0],
+["Combien de détails garde-t-on ?","deux ou trois","aucun","vingt","dix",0,"Peu de détails, mais justes.",0],
+["« Apercevoir » est un verbe :","de parole","de mouvement","d'état","de perception",3,"Il introduit ce que le personnage voit.",0]];
+const B2F=[["Quel procédé insère ce portrait : « Il s'avança en boitant » ?","par une morale","par une parole","par le regard","par une action",3,"Le personnage agit en se montrant.",1],
+["Quel détail annonce la pauvreté ?","un regard bleu","une voix douce","un manteau déchiré","une grande taille",2,"Le vêtement dit la condition.",1],
+["Quelle phrase est une fiche d'identité à éviter ?","Il boitait bas.","Il avait un manteau déchiré.","Ses yeux fuyaient.","Il s'appelait Ali, avait 40 ans, mesurait 1 m 80 et habitait la rue des Roses.",3,"Nom, âge, taille, adresse : rien ne sert au récit.",1],
+["« Il semblait fatigué » est :","un verbe d'action","un connecteur","un adjectif","un verbe de perception",3,"Sembler introduit une impression.",2],
+["Un portrait bien inséré :","s'arrête dès que l'action reprend","remplace le récit","dure deux pages","donne la morale",0,"Il ne casse pas le rythme.",2]];
+const B1A=[["في الحكاية، البورتريه يخدم:","إيقاف الحكاية","إضاءة الحدث","تقديم العبرة","عدّ الشخصيات",1,"يُهيّئ ما سيأتي.",0],
+["يُكتب البورتريه:","بصيغة الأمر","بالماضي البسيط","بالمستقبل","بالماضي الناقص",3,"الماضي الناقص للوصف.",0],
+["الحدث المحيط بالبورتريه:","بالماضي الناقص","بالشرط","بالمضارع","بالماضي البسيط",3,"الماضي البسيط يُدفع الحدث.",0],
+["كم تفصيلًا نحتفظ به؟","اثنان أو ثلاثة","عشرة","لا شيء","عشرون",0,"تفاصيل قليلة لكن دقيقة.",0],
+["«apercevoir» فعل:","كلام","حال","إدراك","حركة",2,"يُقدّم ما يراه الشخص.",0]];
+const B2A=[["أي طريقة تُدرج هذا البورتريه: «Il s'avança en boitant»؟","بفعل","بكلام","بنظرة","بعبرة",0,"الشخص يتصرّف فيُرى.",1],
+["أي تفصيل يُنبئ بالفقر؟","قامة طويلة","معطف ممزّق","نظرة زرقاء","صوت رقيق",1,"اللباس يقول الحال.",1],
+["أي جملة بطاقة تعريف يجب تجنّبها؟","Ses yeux fuyaient.","Il s'appelait Ali, avait 40 ans, mesurait 1 m 80 et habitait la rue des Roses.","Il boitait bas.","Il avait un manteau déchiré.",1,"الاسم والسن والقامة والعنوان: لا يخدم الحكاية.",1],
+["«Il semblait fatigué» هي:","فعل حركة","فعل إدراك","صفة","مؤشّر ربط",1,"sembler يُقدّم انطباعًا.",2],
+["البورتريه المُدرج جيدًا:","يقدّم العبرة","يتوقف بمجرد عودة الحدث","يعوّض السرد","يمتد صفحتين",1,"لا يكسر الإيقاع.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

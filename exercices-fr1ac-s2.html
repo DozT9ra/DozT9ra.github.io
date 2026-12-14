@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Le début d'un conte commence souvent par :", "Il était une fois", "En conclusion", "Selon les statistiques", "Chers lecteurs", 0, "C'est la formule d'introduction du conte.", 0],
-["« Un jour » est :", "un indicateur de temps", "un adjectif", "un verbe", "une morale", 0, "Il situe l'événement dans le temps du récit.", 0],
-["Quel temps décrit le décor du début ?", "l'imparfait", "le passé simple", "le futur", "l'impératif", 0, "L'imparfait installe le décor et les habitudes.", 0],
-["Quel temps raconte le premier événement ?", "le passé simple", "l'imparfait", "le présent", "le conditionnel", 0, "Le passé simple marque l'action.", 0],
-["Les trois informations du début sont :", "qui, où, quand", "pourquoi, comment, combien", "qui, avec qui, pour qui", "où, combien, pourquoi", 0, "Le début situe le récit.", 1]];
-const B2F=[["« Il était une fois un roi qui vivait dans un château. » Le verbe « vivait » est :", "à l'imparfait", "au passé simple", "au présent", "au futur", 0, "Vivait : imparfait, décor.", 1],
-["« Un matin, il décida de partir. » Le verbe « décida » est :", "au passé simple", "à l'imparfait", "au présent", "au conditionnel", 0, "Décida : passé simple, événement.", 1],
-["Quelle phrase peut ouvrir un conte ?", "Il y a bien longtemps, un pêcheur vivait seul.", "Le mois dernier, j'ai acheté un vélo.", "Selon le ministère, la production augmente.", "Nous vous informons de notre nouvelle adresse.", 0, "Formule + situation, dans un monde imaginaire.", 1],
-["Le début d'un conte doit éviter :", "d'annoncer la fin de l'histoire", "de nommer le héros", "de situer le lieu", "d'employer une formule", 0, "On garde la fin pour la situation finale.", 2],
-["À l'oral, un conteur :", "regarde son public et varie sa voix", "lit sans regarder", "parle très vite", "chuchote tout le temps", 0, "Le conte est un spectacle.", 2],
-["Quel enchaînement est correct ?", "formule d'ouverture, présentation du héros, premier événement", "premier événement, formule, morale", "morale, formule, héros", "héros, morale, formule", 0, "On ouvre, on situe, puis le trouble arrive.", 2]];
-const B1A=[["تبدأ الحكاية العجيبة غالبًا بـ:", "Il était une fois", "En conclusion", "Selon les statistiques", "Chers lecteurs", 0, "هي صيغة الافتتاح.", 0],
-["«Un jour» هي:", "مؤشّر زمن", "صفة", "فعل", "عبرة", 0, "تحدّد الحدث في زمن الحكي.", 0],
-["أي زمن يصف الديكور في البداية؟", "الماضي الناقص", "الماضي البسيط", "المستقبل", "الأمر", 0, "الماضي الناقص يُثبّت الإطار.", 0],
-["أي زمن يحكي الحدث الأول؟", "الماضي البسيط", "الماضي الناقص", "المضارع", "الشرطي", 0, "الماضي البسيط يعلّم على الحدث.", 0],
-["المعلومات الثلاث للبداية هي:", "من، أين، متى", "لماذا، كيف، كم", "من، مع من، لمن", "أين، كم، لماذا", 0, "البداية تُحدّد موقع الحكي.", 1]];
-const B2A=[["«Il était une fois un roi qui vivait dans un château.» الفعل vivait في:", "الماضي الناقص", "الماضي البسيط", "المضارع", "المستقبل", 0, "vivait: ماضٍ ناقص للوصف.", 1],
-["«Un matin, il décida de partir.» الفعل décida في:", "الماضي البسيط", "الماضي الناقص", "المضارع", "الشرطي", 0, "décida: ماضٍ بسيط للحدث.", 1],
-["أي جملة تصلح لافتتاح حكاية؟", "Il y a bien longtemps, un pêcheur vivait seul.", "Le mois dernier, j'ai acheté un vélo.", "Selon le ministère, la production augmente.", "Nous vous informons de notre nouvelle adresse.", 0, "صيغة + وضعية في عالم خيالي.", 1],
-["على البداية أن تتجنّب:", "إعلان نهاية الحكاية", "تسمية البطل", "تحديد المكان", "استعمال صيغة", 0, "نحفظ النهاية للوضعية النهائية.", 2],
-["الحاكي شفويًا:", "ينظر إلى جمهوره ويغيّر صوته", "يقرأ دون نظر", "يتكلم بسرعة", "يُخافت دائمًا", 0, "الحكي عرض.", 2],
-["أي ترتيب صحيح؟", "صيغة الافتتاح، تقديم البطل، الحدث الأول", "الحدث، الصيغة، العبرة", "العبرة، الصيغة، البطل", "البطل، العبرة، الصيغة", 0, "نفتتح، نحدّد، ثم يأتي الاضطراب.", 2]];
+const B1F=[["Le début d'un conte commence souvent par :","Selon les statistiques","En conclusion","Chers lecteurs","Il était une fois",3,"C'est la formule d'introduction du conte.",0],
+["« Un jour » est :","une morale","un indicateur de temps","un verbe","un adjectif",1,"Il situe l'événement dans le temps du récit.",0],
+["Quel temps décrit le décor du début ?","l'imparfait","le futur","l'impératif","le passé simple",0,"L'imparfait installe le décor et les habitudes.",0],
+["Quel temps raconte le premier événement ?","le passé simple","l'imparfait","le présent","le conditionnel",0,"Le passé simple marque l'action.",0],
+["Les trois informations du début sont :","où, combien, pourquoi","qui, avec qui, pour qui","pourquoi, comment, combien","qui, où, quand",3,"Le début situe le récit.",1]];
+const B2F=[["« Il était une fois un roi qui vivait dans un château. » Le verbe « vivait » est :","à l'imparfait","au futur","au présent","au passé simple",0,"Vivait : imparfait, décor.",1],
+["« Un matin, il décida de partir. » Le verbe « décida » est :","au passé simple","à l'imparfait","au présent","au conditionnel",0,"Décida : passé simple, événement.",1],
+["Quelle phrase peut ouvrir un conte ?","Il y a bien longtemps, un pêcheur vivait seul.","Nous vous informons de notre nouvelle adresse.","Le mois dernier, j'ai acheté un vélo.","Selon le ministère, la production augmente.",0,"Formule + situation, dans un monde imaginaire.",1],
+["Le début d'un conte doit éviter :","d'annoncer la fin de l'histoire","de nommer le héros","de situer le lieu","d'employer une formule",0,"On garde la fin pour la situation finale.",2],
+["À l'oral, un conteur :","parle très vite","lit sans regarder","regarde son public et varie sa voix","chuchote tout le temps",2,"Le conte est un spectacle.",2],
+["Quel enchaînement est correct ?","héros, morale, formule","premier événement, formule, morale","morale, formule, héros","formule d'ouverture, présentation du héros, premier événement",3,"On ouvre, on situe, puis le trouble arrive.",2]];
+const B1A=[["تبدأ الحكاية العجيبة غالبًا بـ:","Il était une fois","Selon les statistiques","En conclusion","Chers lecteurs",0,"هي صيغة الافتتاح.",0],
+["«Un jour» هي:","صفة","فعل","عبرة","مؤشّر زمن",3,"تحدّد الحدث في زمن الحكي.",0],
+["أي زمن يصف الديكور في البداية؟","الماضي البسيط","المستقبل","الماضي الناقص","الأمر",2,"الماضي الناقص يُثبّت الإطار.",0],
+["أي زمن يحكي الحدث الأول؟","الماضي البسيط","الماضي الناقص","المضارع","الشرطي",0,"الماضي البسيط يعلّم على الحدث.",0],
+["المعلومات الثلاث للبداية هي:","أين، كم، لماذا","من، أين، متى","من، مع من، لمن","لماذا، كيف، كم",1,"البداية تُحدّد موقع الحكي.",1]];
+const B2A=[["«Il était une fois un roi qui vivait dans un château.» الفعل vivait في:","المستقبل","الماضي الناقص","المضارع","الماضي البسيط",1,"vivait: ماضٍ ناقص للوصف.",1],
+["«Un matin, il décida de partir.» الفعل décida في:","الشرطي","الماضي الناقص","المضارع","الماضي البسيط",3,"décida: ماضٍ بسيط للحدث.",1],
+["أي جملة تصلح لافتتاح حكاية؟","Nous vous informons de notre nouvelle adresse.","Le mois dernier, j'ai acheté un vélo.","Il y a bien longtemps, un pêcheur vivait seul.","Selon le ministère, la production augmente.",2,"صيغة + وضعية في عالم خيالي.",1],
+["على البداية أن تتجنّب:","تحديد المكان","إعلان نهاية الحكاية","تسمية البطل","استعمال صيغة",1,"نحفظ النهاية للوضعية النهائية.",2],
+["الحاكي شفويًا:","يقرأ دون نظر","ينظر إلى جمهوره ويغيّر صوته","يُخافت دائمًا","يتكلم بسرعة",1,"الحكي عرض.",2],
+["أي ترتيب صحيح؟","صيغة الافتتاح، تقديم البطل، الحدث الأول","العبرة، الصيغة، البطل","البطل، العبرة، الصيغة","الحدث، الصيغة، العبرة",0,"نفتتح، نحدّد، ثم يأتي الاضطراب.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Quel temps emploie-t-on pour les actions successives ?", "le passé simple", "l'imparfait", "le futur", "le conditionnel", 0, "Le passé simple fait avancer le récit.", 0],
-["Quel connecteur ferme une série d'actions ?", "enfin", "d'abord", "puis", "soudain", 0, "Enfin marque la dernière action.", 0],
-["Le passé simple de « il se lever » est :", "il se leva", "il se levait", "il se lèvera", "il s'est levé", 0, "Passé simple : il se leva.", 0],
-["Un dialogue s'ouvre par :", "deux-points et un guillemet", "une virgule et un point", "un point-virgule", "des parenthèses", 0, "Il dit : « … »", 0],
-["« demanda-t-il » est :", "un verbe introducteur de dialogue", "un verbe de mouvement", "un adjectif", "un connecteur de temps", 0, "Il annonce que quelqu'un parle.", 0]];
-const B2F=[["Quelle suite respecte l'ordre du récit ?", "Il se leva, puis il sortit, enfin il courut.", "Il courut, d'abord il se leva, enfin il sortit.", "Enfin il se leva, puis il courut, d'abord il sortit.", "Il sortit, enfin il se leva, d'abord il courut.", 0, "D'abord, puis, enfin suivent la chronologie.", 1],
-["Le passé simple de « il courir » est :", "il courut", "il courait", "il courra", "il a couru", 0, "Courir : il courut.", 1],
-["Chaque réplique d'un dialogue commence par :", "un tiret", "une étoile", "un chiffre", "un point", 0, "Le tiret signale le changement de personne qui parle.", 1],
-["Quel verbe introducteur exprime la colère ?", "s'écria-t-il", "murmura-t-il", "demanda-t-il", "répondit-il", 0, "S'écrier : parler fort, sous l'émotion.", 1],
-["Le verbe introducteur se place :", "avant, après ou au milieu de la réplique", "seulement avant", "seulement après", "jamais dans la réplique", 0, "« Viens », murmura-t-elle. / Elle murmura : « Viens. »", 2],
-["Quelle phrase insère correctement un dialogue ?", "Il s'arrêta et demanda : « Où vas-tu ? »", "Il s'arrêta et demanda, où vas-tu.", "Il s'arrêta et demanda « où vas-tu » ?", "Il s'arrêta demanda : où vas-tu ?", 0, "Deux-points, guillemets, ponctuation à l'intérieur.", 2]];
-const B1A=[["أي زمن نستعمل للأحداث المتتالية؟", "الماضي البسيط", "الماضي الناقص", "المستقبل", "الشرط", 0, "الماضي البسيط يدفع الحكاية إلى الأمام.", 0],
-["أي مؤشّر يُغلق سلسلة الأحداث؟", "enfin", "d'abord", "puis", "soudain", 0, "enfin يدل على الحدث الأخير.", 0],
-["الماضي البسيط للفعل «se lever» هو:", "il se leva", "il se levait", "il se lèvera", "il s'est levé", 0, "il se leva.", 0],
-["يُفتتح الحوار بـ:", "نقطتين وعلامة تنصيص", "فاصل ونقطة", "فاصلة منقوطة", "قوسين", 0, "Il dit : « … »", 0],
-["«demanda-t-il» هي:", "فعل تقديم الكلام في الحوار", "فعل حركة", "صفة", "مؤشّر زمن", 0, "يُعلن أن أحدهم يتكلّم.", 0]];
-const B2A=[["أي سلسلة تحترم ترتيب الحكاية؟", "Il se leva, puis il sortit, enfin il courut.", "Il courut, d'abord il se leva, enfin il sortit.", "Enfin il se leva, puis il courut, d'abord il sortit.", "Il sortit, enfin il se leva, d'abord il courut.", 0, "d'abord ثم puis ثم enfin حسب التسلسل الزمني.", 1],
-["الماضي البسيط للفعل «courir» هو:", "il courut", "il courait", "il courra", "il a couru", 0, "courir: il courut.", 1],
-["كل جملة حوارية تبدأ بـ:", "شرطة", "نجمة", "رقم", "نقطة", 0, "الشرطة تدل على تغيير المتكلّم.", 1],
-["أي فعل تقديم يدل على الغضب؟", "s'écria-t-il", "murmura-t-il", "demanda-t-il", "répondit-il", 0, "s'écrier: الكلام بصوت عالٍ تحت الانفعال.", 1],
-["فعل التقديم يأتي:", "قبل الجملة أو بعدها أو في وسطها", "قبلها فقط", "بعدها فقط", "لا يأتي في الحوار", 0, "«Viens», murmura-t-elle.", 2],
-["أي جملة تُدرج حوارًا إدراجًا صحيحًا؟", "Il s'arrêta et demanda : « Où vas-tu ? »", "Il s'arrêta et demanda, où vas-tu.", "Il s'arrêta et demanda « où vas-tu » ?", "Il s'arrêta demanda : où vas-tu ?", 0, "نقطتان وعلامتا تنصيص وترقيم داخلي.", 2]];
+const B1F=[["Quel temps emploie-t-on pour les actions successives ?","l'imparfait","le conditionnel","le passé simple","le futur",2,"Le passé simple fait avancer le récit.",0],
+["Quel connecteur ferme une série d'actions ?","puis","d'abord","enfin","soudain",2,"Enfin marque la dernière action.",0],
+["Le passé simple de « il se lever » est :","il se lèvera","il s'est levé","il se leva","il se levait",2,"Passé simple : il se leva.",0],
+["Un dialogue s'ouvre par :","deux-points et un guillemet","des parenthèses","une virgule et un point","un point-virgule",0,"Il dit : « … »",0],
+["« demanda-t-il » est :","un verbe introducteur de dialogue","un adjectif","un connecteur de temps","un verbe de mouvement",0,"Il annonce que quelqu'un parle.",0]];
+const B2F=[["Quelle suite respecte l'ordre du récit ?","Il se leva, puis il sortit, enfin il courut.","Il courut, d'abord il se leva, enfin il sortit.","Enfin il se leva, puis il courut, d'abord il sortit.","Il sortit, enfin il se leva, d'abord il courut.",0,"D'abord, puis, enfin suivent la chronologie.",1],
+["Le passé simple de « il courir » est :","il a couru","il courra","il courait","il courut",3,"Courir : il courut.",1],
+["Chaque réplique d'un dialogue commence par :","une étoile","un tiret","un point","un chiffre",1,"Le tiret signale le changement de personne qui parle.",1],
+["Quel verbe introducteur exprime la colère ?","murmura-t-il","s'écria-t-il","demanda-t-il","répondit-il",1,"S'écrier : parler fort, sous l'émotion.",1],
+["Le verbe introducteur se place :","jamais dans la réplique","seulement avant","seulement après","avant, après ou au milieu de la réplique",3,"« Viens », murmura-t-elle. / Elle murmura : « Viens. »",2],
+["Quelle phrase insère correctement un dialogue ?","Il s'arrêta et demanda « où vas-tu » ?","Il s'arrêta et demanda : « Où vas-tu ? »","Il s'arrêta demanda : où vas-tu ?","Il s'arrêta et demanda, où vas-tu.",1,"Deux-points, guillemets, ponctuation à l'intérieur.",2]];
+const B1A=[["أي زمن نستعمل للأحداث المتتالية؟","الشرط","المستقبل","الماضي البسيط","الماضي الناقص",2,"الماضي البسيط يدفع الحكاية إلى الأمام.",0],
+["أي مؤشّر يُغلق سلسلة الأحداث؟","puis","d'abord","soudain","enfin",3,"enfin يدل على الحدث الأخير.",0],
+["الماضي البسيط للفعل «se lever» هو:","il se lèvera","il se levait","il se leva","il s'est levé",2,"il se leva.",0],
+["يُفتتح الحوار بـ:","فاصلة منقوطة","نقطتين وعلامة تنصيص","فاصل ونقطة","قوسين",1,"Il dit : « … »",0],
+["«demanda-t-il» هي:","فعل حركة","فعل تقديم الكلام في الحوار","صفة","مؤشّر زمن",1,"يُعلن أن أحدهم يتكلّم.",0]];
+const B2A=[["أي سلسلة تحترم ترتيب الحكاية؟","Il sortit, enfin il se leva, d'abord il courut.","Enfin il se leva, puis il courut, d'abord il sortit.","Il courut, d'abord il se leva, enfin il sortit.","Il se leva, puis il sortit, enfin il courut.",3,"d'abord ثم puis ثم enfin حسب التسلسل الزمني.",1],
+["الماضي البسيط للفعل «courir» هو:","il a couru","il courait","il courut","il courra",2,"courir: il courut.",1],
+["كل جملة حوارية تبدأ بـ:","نجمة","نقطة","رقم","شرطة",3,"الشرطة تدل على تغيير المتكلّم.",1],
+["أي فعل تقديم يدل على الغضب؟","s'écria-t-il","murmura-t-il","demanda-t-il","répondit-il",0,"s'écrier: الكلام بصوت عالٍ تحت الانفعال.",1],
+["فعل التقديم يأتي:","قبل الجملة أو بعدها أو في وسطها","قبلها فقط","بعدها فقط","لا يأتي في الحوار",0,"«Viens», murmura-t-elle.",2],
+["أي جملة تُدرج حوارًا إدراجًا صحيحًا؟","Il s'arrêta et demanda « où vas-tu » ?","Il s'arrêta demanda : où vas-tu ?","Il s'arrêta et demanda, où vas-tu.","Il s'arrêta et demanda : « Où vas-tu ? »",3,"نقطتان وعلامتا تنصيص وترقيم داخلي.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

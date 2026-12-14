@@ -136,7 +136,7 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
   <div class="chips"><span class="chip gold">10 questions</span><span class="chip">2 pages</span><span class="chip">Correction immédiate</span></div>
 </div></header></header>
 <div class="wrap">
-  <div class="tabsbar"><button type="button" class="tab on" data-p="1">Page 1 · 5 questions</button><button type="button" class="tab" data-p="2">Page 2 · 6 questions</button></div>
+  <div class="tabsbar"><button type="button" class="tab on" data-p="1">Page 1 · 5 questions</button><button type="button" class="tab" data-p="2">Page 2 · 5 questions</button></div>
   <div class="scorebar" id="sb1fr"><span id="sc1">0 / 5</span><span class="hint">Réponds à toutes les questions de la page.</span></div>
   <div class="scorebar" id="sb2fr" style="display:none"><span id="sc2">0 / 6</span><span class="hint">Réponds à toutes les questions de la page.</span></div>
   <div id="p1fr"></div>
@@ -156,7 +156,7 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
   <div class="chips"><span class="chip gold">10 أسئلة</span><span class="chip">صفحتان</span><span class="chip">تصحيح فوري</span></div>
 </div></header></header>
 <div class="wrap">
-  <div class="tabsbar"><button type="button" class="tab on" data-p="1">الصفحة <span dir="ltr">1 · 5</span> أسئلة</button><button type="button" class="tab" data-p="2">الصفحة <span dir="ltr">2 · 6</span> أسئلة</button></div>
+  <div class="tabsbar"><button type="button" class="tab on" data-p="1">الصفحة <span dir="ltr">1 · 5</span> أسئلة</button><button type="button" class="tab" data-p="2">الصفحة <span dir="ltr">2 · 5</span> أسئلة</button></div>
   <div class="scorebar" id="sb1ar"><span id="sc1ar">0 / 5</span><span class="hint">أجب عن جميع أسئلة الصفحة.</span></div>
   <div class="scorebar" id="sb2ar" style="display:none"><span id="sc2ar">0 / 6</span><span class="hint">أجب عن جميع أسئلة الصفحة.</span></div>
   <div id="p1ar"></div>
@@ -171,26 +171,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Le canevas s'écrit :", "avant la rédaction", "après la rédaction", "pendant la morale", "dans le titre", 0, "C'est un plan.", 0],
-["Le canevas indique pour chaque tâche :", "un responsable et une date", "un adjectif", "un dialogue", "une morale", 0, "Sans date, la tâche ne se fait pas.", 0],
-["Dans un canevas, on écrit plutôt :", "à l'infinitif", "au passé simple", "au conditionnel", "en vers", 0, "Choisir, répartir, relire.", 0],
-["Le plan du récit dans le canevas contient :", "les cinq étapes", "la morale seule", "le portrait du héros", "les exercices", 0, "Une ligne par étape.", 0],
-["Un canevas tient :", "sur une page", "sur vingt pages", "dans un dialogue", "dans une lettre", 0, "Il doit être lisible d'un coup d'œil.", 0]];
-const B2F=[["Quelle rubrique manque dans ce canevas : « titre, thème, personnages, plan » ?", "les tâches et le calendrier", "la morale", "le dialogue", "les rimes", 0, "Sans tâches ni dates, le projet ne se fait pas.", 1],
-["« Répartir les rôles » est écrit :", "à l'infinitif", "au passé simple", "à l'impératif passé", "au futur antérieur", 0, "Infinitif : forme du canevas.", 1],
-["Le canevas d'un conte est :", "un plan en cinq étapes", "le conte rédigé", "la morale", "un dialogue", 0, "C'est le squelette du récit.", 1],
-["Dans le canevas, « le héros : un jeune berger curieux » est :", "une phrase nominale", "une phrase au passé simple", "un dialogue", "une morale", 0, "Pas de verbe conjugué : c'est permis.", 2],
-["Quelle tâche est mal formulée pour un canevas ?", "Il faudrait peut-être que quelqu'un écrive quelque chose un jour.", "Écrire le conte — groupe 1 — semaine 1.", "Illustrer — groupe 2 — semaine 2.", "Relire — groupe 3 — avant le 20.", 0, "Une tâche sans responsable ni date ne sert à rien.", 2]];
-const B1A=[["يُكتب المخطط:", "قبل الكتابة", "بعد الكتابة", "خلال العبرة", "في العنوان", 0, "إنه خطة.", 0],
-["المخطط يحدّد لكل مهمة:", "مسؤولًا وتاريخًا", "صفة", "حوارًا", "عبرة", 0, "بلا تاريخ لا تُنجز المهمة.", 0],
-["في المخطط نكتب غالبًا:", "بالمصدر", "بالماضي البسيط", "بالشرط", "بالشعر", 0, "Choisir, répartir, relire.", 0],
-["خطة الحكاية في المخطط تحتوي:", "المراحل الخمس", "العبرة وحدها", "بورتريه البطل", "التمارين", 0, "سطر لكل مرحلة.", 0],
-["المخطط يتّسع لـ:", "صفحة واحدة", "عشرين صفحة", "حوار", "رسالة", 0, "يجب أن يُقرأ بنظرة واحدة.", 0]];
-const B2A=[["أي محور ينقص في هذا المخطط: «العنوان، الموضوع، الشخصيات، الخطة»؟", "المهام والجدول الزمني", "العبرة", "الحوار", "القوافي", 0, "بلا مهام ولا تواريخ لا يُنجز المشروع.", 1],
-["«Répartir les rôles» مكتوبة:", "بالمصدر", "بالماضي البسيط", "بأمر ماضٍ", "بالمستقبل التام", 0, "المصدر هو صيغة المخطط.", 1],
-["مخطط الحكاية هو:", "خطة في خمس مراحل", "الحكاية مكتوبة", "العبرة", "حوار", 0, "إنه هيكل الحكاية.", 1],
-["«Le héros : un jeune berger curieux» هي:", "جملة اسمية", "جملة بالماضي البسيط", "حوار", "عبرة", 0, "بلا فعل مصرّف: هذا مسموح.", 2],
-["أي مهمة صياغتها غير صالحة للمخطط؟", "Il faudrait peut-être que quelqu'un écrive quelque chose un jour.", "Écrire le conte — groupe 1 — semaine 1.", "Illustrer — groupe 2 — semaine 2.", "Relire — groupe 3 — avant le 20.", 0, "مهمة بلا مسؤول ولا تاريخ لا تنفع.", 2]];
+const B1F=[["Le canevas s'écrit :","dans le titre","pendant la morale","avant la rédaction","après la rédaction",2,"C'est un plan.",0],
+["Le canevas indique pour chaque tâche :","une morale","un responsable et une date","un adjectif","un dialogue",1,"Sans date, la tâche ne se fait pas.",0],
+["Dans un canevas, on écrit plutôt :","au conditionnel","au passé simple","en vers","à l'infinitif",3,"Choisir, répartir, relire.",0],
+["Le plan du récit dans le canevas contient :","le portrait du héros","les exercices","les cinq étapes","la morale seule",2,"Une ligne par étape.",0],
+["Un canevas tient :","dans une lettre","sur une page","dans un dialogue","sur vingt pages",1,"Il doit être lisible d'un coup d'œil.",0]];
+const B2F=[["Quelle rubrique manque dans ce canevas : « titre, thème, personnages, plan » ?","les rimes","les tâches et le calendrier","la morale","le dialogue",1,"Sans tâches ni dates, le projet ne se fait pas.",1],
+["« Répartir les rôles » est écrit :","à l'infinitif","au passé simple","au futur antérieur","à l'impératif passé",0,"Infinitif : forme du canevas.",1],
+["Le canevas d'un conte est :","un plan en cinq étapes","le conte rédigé","un dialogue","la morale",0,"C'est le squelette du récit.",1],
+["Dans le canevas, « le héros : un jeune berger curieux » est :","un dialogue","une morale","une phrase nominale","une phrase au passé simple",2,"Pas de verbe conjugué : c'est permis.",2],
+["Quelle tâche est mal formulée pour un canevas ?","Écrire le conte — groupe 1 — semaine 1.","Il faudrait peut-être que quelqu'un écrive quelque chose un jour.","Relire — groupe 3 — avant le 20.","Illustrer — groupe 2 — semaine 2.",1,"Une tâche sans responsable ni date ne sert à rien.",2]];
+const B1A=[["يُكتب المخطط:","في العنوان","خلال العبرة","قبل الكتابة","بعد الكتابة",2,"إنه خطة.",0],
+["المخطط يحدّد لكل مهمة:","عبرة","مسؤولًا وتاريخًا","حوارًا","صفة",1,"بلا تاريخ لا تُنجز المهمة.",0],
+["في المخطط نكتب غالبًا:","بالمصدر","بالماضي البسيط","بالشرط","بالشعر",0,"Choisir, répartir, relire.",0],
+["خطة الحكاية في المخطط تحتوي:","التمارين","العبرة وحدها","المراحل الخمس","بورتريه البطل",2,"سطر لكل مرحلة.",0],
+["المخطط يتّسع لـ:","رسالة","حوار","صفحة واحدة","عشرين صفحة",2,"يجب أن يُقرأ بنظرة واحدة.",0]];
+const B2A=[["أي محور ينقص في هذا المخطط: «العنوان، الموضوع، الشخصيات، الخطة»؟","الحوار","العبرة","المهام والجدول الزمني","القوافي",2,"بلا مهام ولا تواريخ لا يُنجز المشروع.",1],
+["«Répartir les rôles» مكتوبة:","بالمستقبل التام","بأمر ماضٍ","بالمصدر","بالماضي البسيط",2,"المصدر هو صيغة المخطط.",1],
+["مخطط الحكاية هو:","الحكاية مكتوبة","العبرة","حوار","خطة في خمس مراحل",3,"إنه هيكل الحكاية.",1],
+["«Le héros : un jeune berger curieux» هي:","عبرة","جملة اسمية","جملة بالماضي البسيط","حوار",1,"بلا فعل مصرّف: هذا مسموح.",2],
+["أي مهمة صياغتها غير صالحة للمخطط؟","Relire — groupe 3 — avant le 20.","Illustrer — groupe 2 — semaine 2.","Écrire le conte — groupe 1 — semaine 1.","Il faudrait peut-être que quelqu'un écrive quelque chose un jour.",3,"مهمة بلا مسؤول ولا تاريخ لا تنفع.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

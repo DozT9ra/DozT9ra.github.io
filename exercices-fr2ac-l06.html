@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercices · L'accord du participe passé · 9raSmart</title>
+<link rel="icon" type="image/png" href="https://9rasmart.com/3-owl192.png">
+<link rel="stylesheet" href="https://9rasmart.com/fonts/site-fonts.css?v=2">
+<style>
+:root{--blue:#1a56e0;--navy:#0b2a6b;--yel:#ffc021;--gold:#b07d05;--ink:#13294f;--mut:#5b6b88;--bg:#eef3fc;--card:#fff;--bd:#e3e9f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Cairo,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.9;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{color:var(--blue)}
+.topbar{background:#fff;border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--navy);font-weight:800;font-size:17px}
+.brand img{height:34px;width:34px;border-radius:10px;background:#fff;padding:2px;border:1px solid var(--bd)}
+.sp{flex:1}
+.langs{display:flex;gap:6px}
+.langs button{border:1.5px solid var(--bd);background:#fff;color:var(--navy);padding:5px 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.langs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.back{display:none}
+.hero{background:linear-gradient(135deg,var(--navy),#123f9c 55%,var(--blue));color:#fff;padding:22px 14px 26px;border-radius:0 0 24px 24px}
+.hero .in{max-width:860px;margin:0 auto}
+.crumb{font-size:12.5px;opacity:.85;margin:0 0 8px}
+.hero h1{margin:0;font-size:25px;line-height:1.45;font-weight:800}
+.hero .sub{margin:6px 0 0;font-size:14px;opacity:.92}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:12.5px}
+.chip.gold{background:var(--yel);border-color:var(--yel);color:#3a2a00;font-weight:800}
+.wrap{max-width:860px;margin:0 auto;padding:14px 12px 40px}
+.vidcard{background:#0b0f19;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(11,42,107,.18);margin-top:-14px;position:relative}
+.vidcard video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vidcap{background:#fff;border:1px solid var(--bd);border-top:0;border-radius:0 0 18px 18px;padding:9px 14px;font-size:12.5px;color:var(--mut);margin:0 0 4px}
+.blk{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px 20px;margin-top:14px;box-shadow:0 4px 14px rgba(11,42,107,.05)}
+.blk h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:19px;color:var(--navy);line-height:1.4}
+.blk h2 .num{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(160deg,var(--yel),#f5a300);color:#3a2a00;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(245,163,0,.35)}
+.blk p{margin:0 0 10px;font-size:15.5px}
+.blk p:last-child{margin-bottom:0}
+.goals,.props,.errs{margin:0;padding:0;list-style:none}
+.goals li,.props li,.errs li{position:relative;padding-inline-start:22px;margin:0 0 9px;font-size:15.5px}
+.goals li:before{content:"";position:absolute;inset-inline-start:2px;top:11px;width:8px;height:8px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+.props li:before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:4px;height:18px;border-radius:4px;background:linear-gradient(180deg,var(--yel),var(--gold))}
+.errs li{padding-inline-start:24px}
+.errs li:before{content:"!";position:absolute;inset-inline-start:0;top:3px;width:17px;height:17px;border-radius:50%;background:#fde8e8;color:#b02a2a;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.tblwrap{overflow-x:auto;margin:12px 0 4px;-webkit-overflow-scrolling:touch}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+table.tbl th{background:var(--navy);color:#fff;font-weight:700;text-align:start;padding:9px 10px;font-size:13px}
+table.tbl td{border-bottom:1px solid var(--bd);padding:9px 10px;text-align:start}
+table.tbl tr:nth-child(even) td{background:#f7faff}
+.def{background:#fff8e6;border:1px solid #f2dfae;border-inline-start:5px solid var(--yel);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:12px}
+.steps{margin:0;padding-inline-start:20px}
+.steps li{margin:0 0 10px;font-size:15.5px}
+.flow{margin-top:12px;padding:12px;background:#f4f8ff;border:1px dashed #c9d8f5;border-radius:14px;text-align:center;font-weight:700;color:var(--navy)}
+.flow .fl{line-height:2.2}
+.flow .st{display:inline-block;background:#fff;border:1.5px solid #c9d8f5;border-radius:10px;padding:2px 12px;margin:3px 4px;font-weight:800;color:var(--navy);font-size:14px}
+.flow .ar{display:inline-block;color:var(--gold);font-weight:700;font-size:13px;margin:0 2px}
+.flow .fl.small{font-size:13px;font-weight:600;color:#3c5488;margin-top:4px}
+.retenir{background:linear-gradient(180deg,#fffdf5,#fff8e6);border-color:#f2dfae}
+.retenir h2 .num{background:linear-gradient(160deg,var(--navy),#123f9c);color:#fff}
+.retenir ul{margin:0;padding:0;list-style:none}
+.retenir li{position:relative;padding-inline-start:20px;margin:0 0 10px;font-size:15.5px}
+.retenir li:before{content:"";position:absolute;inset-inline-start:2px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.qtext{background:#f4f8ff;border:1px solid #d9e4f8;border-radius:14px;padding:12px 14px;font-size:15px}
+.exo{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-top:10px;background:#fbfdff}
+.exo p{margin:0 0 8px;font-size:15.5px}
+.exo details{background:#f1f5fc;border-radius:11px;padding:8px 12px;font-size:14.5px}
+.exo summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:13.5px}
+.exo details p{margin:6px 0 0}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 4px 4px}
+.qhead h2{margin:0;font-size:19px;color:var(--navy)}
+.qhead .cnt{font-size:12.5px;color:var(--mut)}
+.q{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px;box-shadow:0 3px 10px rgba(11,42,107,.04)}
+.qh{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:var(--mut)}
+.lv{padding:1px 10px;border-radius:999px;font-weight:700}
+.l0{background:#e3f6e8;color:#1c7a3d}.l1{background:#fff1d9;color:#a45a00}.l2{background:#fde8e8;color:#b02a2a}
+.qt{font-weight:700;margin-bottom:10px;font-size:15.5px}
+.opt{display:flex;gap:8px;width:100%;text-align:start;padding:10px 12px;margin-top:7px;border:1px solid var(--bd);background:#f8fafd;border-radius:12px;font:inherit;font-size:15px;cursor:pointer;color:inherit}
+.opt:active{background:#e8f0ff}
+.opt.ok{background:#e3f6e8;border-color:#1c9a4a;font-weight:700}
+.opt .mk{margin-inline-start:auto;font-weight:800;font-size:16px;line-height:1}
+.opt.no{background:#fde8e8;border-color:#d23b3b}
+.ex{display:none;margin-top:10px;padding:10px;background:#f1f5fc;border-radius:12px;font-size:14px;border-inline-start:4px solid var(--yel)}
+.ex.show{display:block}
+.foot{max-width:860px;margin:22px auto 0;padding:0 14px;font-size:12px;color:var(--mut);text-align:center}
+.tabsbar{display:flex;gap:8px;margin:16px 0 6px}
+.tabsbar .tab{flex:1;padding:11px 8px;border:1.5px solid var(--bd);background:#fff;border-radius:14px;font:inherit;font-size:13.5px;font-weight:700;color:var(--navy);cursor:pointer}
+.tabsbar .tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scorebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 4px 2px;font-weight:800;color:var(--navy);font-size:14px}
+.scorebar .hint{font-weight:400;color:var(--mut);font-size:12px}
+#sc1ar,#sc2ar{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.actsrow{display:flex;gap:10px;margin:16px 0 4px}
+.s9btn{flex:1;min-height:50px;border-radius:999px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy);padding:0 8px}
+.s9btn.primary{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(11,42,107,.22)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.orn{display:flex;justify-content:center;margin:16px 0 0;opacity:.55}
+.orn svg{width:120px;height:22px}
+[dir=rtl] .flow .fl{font-family:'IBM Plex Sans Arabic',Cairo,sans-serif}
+@media (max-width:560px){
+  .hero{padding:16px 12px 22px;border-radius:0 0 18px 18px}
+  .hero h1{font-size:20px}
+  .hero .sub{font-size:12.5px}
+  .wrap{padding:10px 9px 34px}
+  .blk{padding:14px 14px;border-radius:16px}
+  .blk h2{font-size:16.5px}
+  .blk p,.goals li,.props li,.errs li,.steps li,.retenir li{font-size:14.5px}
+  .qt,.opt,.exo p,.qtext,.def{font-size:14px}
+  .tblwrap{overflow:visible}
+  table.tbl{min-width:0;width:100%;font-size:14px}
+  table.tbl thead{display:none}
+  table.tbl tr{display:block;border:1px solid var(--bd);border-radius:14px;margin:0 0 9px;background:#fff;padding:9px 12px}
+  table.tbl tr:nth-child(even) td{background:transparent}
+  table.tbl td{display:flex;justify-content:space-between;gap:10px;border:0;padding:3px 0;text-align:end}
+  table.tbl td:before{content:attr(data-l);color:var(--mut);font-weight:700;text-align:start}
+  table.tbl td:first-child{display:block;font-weight:800;color:var(--navy);text-align:start;border-bottom:1px dashed var(--bd);padding:0 0 5px;margin-bottom:3px}
+  table.tbl td:first-child:before{content:""}
+  .topbar{padding:8px 10px}
+  .brand{font-size:15px}
+  .brand img{height:28px;width:28px}
+}
+</style>
+<script src="./ui.js?v=9s9"></script>
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="https://9rasmart.com/doroos.html"><img src="https://9rasmart.com/3-owl192.png" alt="">9raSmart</a>
+  <span class="sp"></span>
+  <div class="langs"><button type="button" data-l="ar">ع</button><button type="button" data-l="fr" class="on">FR</button></div>
+</div>
+
+<div id="frview">
+<header class="hero"><div class="in">
+  <p class="crumb">Français · 2e année collège · Langue 6</p>
+  <h1>L'accord du participe passé</h1>
+  <p class="sub">Les trois règles : avec être, avec avoir, et avec les verbes pronominaux.</p>
+  <div class="chips"><span class="chip gold">11 questions</span><span class="chip">2 pages</span><span class="chip">Correction immédiate</span></div>
+</div></header></header>
+<div class="wrap">
+  <div class="tabsbar"><button type="button" class="tab on" data-p="1">Page 1 · 5 questions</button><button type="button" class="tab" data-p="2">Page 2 · 6 questions</button></div>
+  <div class="scorebar" id="sb1fr"><span id="sc1">0 / 5</span><span class="hint">Réponds à toutes les questions de la page.</span></div>
+  <div class="scorebar" id="sb2fr" style="display:none"><span id="sc2">0 / 6</span><span class="hint">Réponds à toutes les questions de la page.</span></div>
+  <div id="p1fr"></div>
+  <div id="p2fr" style="display:none"></div>
+  <div class="actsrow"><button type="button" class="s9btn primary" data-act="show" data-l="fr">Voir les réponses</button><button type="button" class="s9btn" data-act="reset" data-l="fr">Recommencer</button></div>
+  <div class="orn"><svg viewBox="0 0 120 22" fill="none"><path d="M6 11h30" stroke="#b07d05" stroke-width="1.4" stroke-linecap="round"/><path d="M84 11h30" stroke="#b07d05" stroke-width="1.4" stroke-linecap="round"/><rect x="52" y="3" width="16" height="16" rx="3" transform="rotate(45 60 11)" stroke="#0b2a6b" stroke-width="1.4"/><circle cx="60" cy="11" r="3" fill="#fbbf24"/></svg></div>
+</div>
+<div style="max-width:860px;margin:14px auto 0;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap"><a href="7-fr2ac.html" style="flex:1 1 auto;text-align:center;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 12px;border-radius:12px;border:1px solid #012D76;color:#012D76;background:#fff">الدرس / La leçon</a><a href="resume-fr2ac-l06.html" style="flex:1 1 auto;text-align:center;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 12px;border-radius:12px;border:1px solid #012D76;color:#012D76;background:#fff">كل الملخصات / Résumés</a></div>
+<div class="foot">9raSmart · Français · 2e année collège · Langue 6 · Exercices</div>
+</div>
+
+<div id="arview" style="display:none">
+<header class="hero"><div class="in">
+  <p class="crumb">اللغة الفرنسية · الثانية إعدادي · اللغة 6</p>
+  <h1>مطابقة اسم المفعول</h1>
+  <p class="sub">القواعد الثلاث: مع être، ومع avoir، ومع الأفعال الضميرية.</p>
+  <div class="chips"><span class="chip gold">11 أسئلة</span><span class="chip">صفحتان</span><span class="chip">تصحيح فوري</span></div>
+</div></header></header>
+<div class="wrap">
+  <div class="tabsbar"><button type="button" class="tab on" data-p="1">الصفحة <span dir="ltr">1 · 5</span> أسئلة</button><button type="button" class="tab" data-p="2">الصفحة <span dir="ltr">2 · 6</span> أسئلة</button></div>
+  <div class="scorebar" id="sb1ar"><span id="sc1ar">0 / 5</span><span class="hint">أجب عن جميع أسئلة الصفحة.</span></div>
+  <div class="scorebar" id="sb2ar" style="display:none"><span id="sc2ar">0 / 6</span><span class="hint">أجب عن جميع أسئلة الصفحة.</span></div>
+  <div id="p1ar"></div>
+  <div id="p2ar" style="display:none"></div>
+  <div class="actsrow"><button type="button" class="s9btn primary" data-act="show" data-l="ar">إظهار الأجوبة</button><button type="button" class="s9btn" data-act="reset" data-l="ar">إعادة المحاولة</button></div>
+  <div class="orn"><svg viewBox="0 0 120 22" fill="none"><path d="M6 11h30" stroke="#b07d05" stroke-width="1.4" stroke-linecap="round"/><path d="M84 11h30" stroke="#b07d05" stroke-width="1.4" stroke-linecap="round"/><rect x="52" y="3" width="16" height="16" rx="3" transform="rotate(45 60 11)" stroke="#0b2a6b" stroke-width="1.4"/><circle cx="60" cy="11" r="3" fill="#fbbf24"/></svg></div>
+</div>
+<div class="foot">9raSmart · اللغة الفرنسية · الثانية إعدادي · اللغة 6 · تمارين</div>
+</div>
+
+<script>
+/* Page 1 = 5 questions de la leçon (banque d'exercices).
+   Page 2 = 6 nouvelles questions. Aucune question répétée :
+   6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
+const B1F=[["Avec être, le participe s'accorde avec :","le sujet","le COD","rien","la préposition",0,"elle est partie.",0],
+["« Les livres que j'ai lus » : pourquoi l'accord ?","le COD est placé avant","le verbe est intransitif","le sujet est féminin","sans raison",0,"Règle de l'accord avec avoir.",0],
+["« Je leur ai parlé » : le participe :","devient féminin","ne s'accorde pas","s'accorde avec le sujet","s'accorde avec l'objet",1,"Le complément est un COI.",0],
+["« Ils sont partis » est correct parce que :","le verbe est intransitif","le sujet est singulier","il n'y a pas d'objet","avec être on accorde avec le sujet",3,"Règle de l'auxiliaire être.",0],
+["Avec avoir, l'accord se fait avec :","le complément circonstanciel","le COI","le COD placé avant","le sujet",2,"À condition qu'il précède.",0]];
+const B2F=[["« Elle a mangé une pomme » : le participe :","devient mangée","s'accorde avec pomme","reste invariable","s'accorde avec elle",2,"Le COD est après.",1],
+["« Les lettres qu'il a écrites » : « écrites » s'accorde avec :","il","aucun","les lettres","a",2,"COD placé avant.",1],
+["« Nous sommes allés » : accord avec :","allés","nous","sommes","aucun",1,"Sujet pluriel.",1],
+["Un verbe pronominal s'accorde quand :","le sujet est féminin","il y a un COI","l'objet renvoie au sujet","jamais",2,"elle s'est lavée.",1],
+["Le participe passé de « prendre » :","prend","pris","prenu","prendu",1,"Irrégulier.",2],
+["« La voiture que j'ai achetée » : accord parce que :","le COD est placé avant","le sujet est féminin","le verbe est transitif","aucune raison",0,"Règle avec avoir.",2]];
+const B1A=[["مع être، اسم المفعول يطابق:","حرف الجر","الفاعل","لا شيء","المفعول المباشر",1,"elle est partie.",0],
+["«Les livres que j'ai lus»: سبب المطابقة:","الفاعل مؤنث","المفعول المباشر متقدم","بلا سبب","الفعل لازم",1,"قاعدة avoir.",0],
+["«Je leur ai parlé»: اسم المفعول:","يصبح مؤنثا","يطابق الفاعل","لا يطابق","يطابق المفعول",2,"المفعول غير مباشر.",0],
+["«Ils sont partis» صحيحة لأن:","الفعل لازم","الفاعل مفرد","مع être نطابق الفاعل","لا مفعول",2,"قاعدة être.",0],
+["مع avoir، المطابقة مع:","الفاعل","الظرف","المفعول غير المباشر","المفعول المباشر المتقدم",3,"بشرط التقدم.",0]];
+const B2A=[["«Elle a mangé une pomme»: اسم المفعول:","يطابق elle","يبقى دون مطابقة","يطابق pomme","يصبح mangée",1,"المفعول متأخر.",1],
+["«Les lettres qu'il a écrites»: «écrites» يطابق:","les lettres","لا شيء","il","a",0,"المفعول متقدم.",1],
+["«Nous sommes allés»: المطابقة مع:","sommes","لا شيء","allés","nous",3,"فاعل جمع.",1],
+["الفعل الضميري يطابق عندما:","أبدا","الفاعل مؤنث","يعود المفعول على الفاعل","يوجد مفعول غير مباشر",2,"elle s'est lavée.",1],
+["اسم المفعول من «prendre»:","prend","prendu","pris","prenu",2,"شاذ.",2],
+["«La voiture que j'ai achetée»: المطابقة لأن:","لا سبب","الفعل متعد","الفاعل مؤنث","المفعول متقدم",3,"قاعدة avoir.",2]];
+const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
+const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
+function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}
+function build(lang,page){
+  const data=(lang==="fr"?(page===1?B1F:B2F):(page===1?B1A:B2A));
+  const box=document.getElementById("p"+page+lang);
+  box.innerHTML="";
+  const lv=(lang==="fr"?LVF:LVA);
+  data.forEach(function(d,i){
+    const el=document.createElement("div");el.className="q";el.dataset.i=i;
+    const h=document.createElement("div");h.className="qh";
+    h.innerHTML='<span>'+(lang==="fr"?"Question ":"السؤال ")+(i+1)+'</span><span class="lv l'+d[7]+'">'+lv[d[7]]+'</span>';
+    el.appendChild(h);
+    const t=document.createElement("div");t.className="qt";t.textContent=iso(d[0]);el.appendChild(t);
+    d.slice(1,5).forEach(function(o,j){
+      const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=iso(o);
+      b.onclick=function(){
+        if(el.dataset.done)return;
+        el.dataset.done="1";state[lang][page][i]=j;
+        const all=el.querySelectorAll(".opt");
+        all[d[5]].classList.add("ok");all[d[5]].insertAdjacentHTML("beforeend",'<span class="mk">\u2713</span>');
+        if(j!==d[5]){b.classList.add("no");b.insertAdjacentHTML("beforeend",'<span class="mk">\u2717</span>')}
+        const e=document.createElement("div");e.className="ex show";
+        e.textContent=(lang==="fr"?"Explication : ":"التعليل: ")+d[6];el.appendChild(e);
+        score(lang,page,data);
+      };
+      el.appendChild(b);
+    });
+    box.appendChild(el);
+  });
+}
+function score(lang,page,data){
+  const st=state[lang][page];let ok=0,n=0;
+  Object.keys(st).forEach(function(k){n++;if(st[k]===data[k][5])ok++;});
+  document.getElementById("sc"+page+(lang==="ar"?"ar":"")).textContent=ok+" / "+data.length;
+}
+function showAll(lang,page){
+  const data=(lang==="fr"?(page===1?B1F:B2F):(page===1?B1A:B2A));
+  const box=document.getElementById("p"+page+lang);
+  [].slice.call(box.children).forEach(function(el,i){
+    const d=data[i];if(!d||el.dataset.done)return;
+    el.dataset.done="1";
+    el.querySelectorAll(".opt")[d[5]].classList.add("ok");
+    const e=document.createElement("div");e.className="ex show";
+    e.textContent=(lang==="fr"?"Explication : ":"التعليل: ")+d[6];el.appendChild(e);
+  });
+}
+function reset(lang,page){
+  state[lang][page]={};build(lang,page);
+  const data=(lang==="fr"?(page===1?B1F:B2F):(page===1?B1A:B2A));
+  document.getElementById("sc"+page+(lang==="ar"?"ar":"")).textContent="0 / "+data.length;
+}
+let cur={fr:1,ar:1};
+document.querySelectorAll(".tab").forEach(function(b){
+  b.onclick=function(){
+    const lang=b.dataset.l||(b.closest("#arview")?"ar":"fr");
+    const p=parseInt(b.dataset.p,10);
+    cur[lang]=p;
+    const scope=b.parentNode;
+    [].slice.call(scope.children).forEach(function(x){x.classList.toggle("on",x===b)});
+    [1,2].forEach(function(k){
+      document.getElementById("p"+k+lang).style.display=(k===p)?"":"none";
+      const sb=document.getElementById("sb"+k+lang);
+      if(sb)sb.style.display=(k===p)?"":"none";
+    });
+  };
+});
+document.querySelectorAll(".s9btn").forEach(function(b){
+  b.onclick=function(){
+    const lang=b.dataset.l,p=cur[lang];
+    if(b.dataset.act==="show")showAll(lang,p);else reset(lang,p);
+  };
+});
+function setLang(l){
+  const fr=l!=="ar";
+  document.getElementById("frview").style.display=fr?"":"none";
+  document.getElementById("arview").style.display=fr?"none":"";
+  document.documentElement.lang=fr?"fr":"ar";
+  document.documentElement.dir=fr?"ltr":"rtl";
+  document.body.dir=fr?"ltr":"rtl";
+  document.querySelectorAll(".langs button").forEach(function(b){b.className=(b.dataset.l===l)?"on":""});
+}
+document.querySelectorAll(".langs button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+build("fr",1);build("fr",2);build("ar",1);build("ar",2);
+const _h=(location.hash||"").replace("#","");
+setLang(/ar/.test(_h)?"ar":"fr");
+if(/p2/.test(_h)){
+  ["fr","ar"].forEach(function(lg){
+    const scope=document.getElementById(lg+"view").querySelector(".tabsbar");
+    const tb=scope.querySelectorAll(".tab");
+    cur[lg]=2;
+    tb[0].classList.remove("on");tb[1].classList.add("on");
+    document.getElementById("p1"+lg).style.display="none";
+    document.getElementById("p2"+lg).style.display="";
+    document.getElementById("sb1"+lg).style.display="none";
+    document.getElementById("sb2"+lg).style.display="";
+  });
+}
+</script>
+</body>
+</html>

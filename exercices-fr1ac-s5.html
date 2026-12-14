@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["La situation finale sert à :", "rétablir l'équilibre", "introduire le trouble", "présenter le héros", "décrire le décor", 0, "Le manque est comblé, l'ordre revient.", 0],
-["La morale est :", "courte et générale", "longue et détaillée", "un dialogue", "un portrait", 0, "Elle s'adresse à tous les lecteurs.", 0],
-["« Il ne faut pas » exprime :", "une interdiction", "une obligation", "une comparaison", "une description", 0, "Ne pas falloir = interdiction.", 0],
-["L'adjuvant est :", "celui qui aide le héros", "celui qui l'attaque", "le narrateur", "l'auteur", 0, "La fée, l'animal, le vieillard.", 0],
-["« Tu dois partir. » exprime :", "une obligation", "une interdiction", "un souhait", "une hypothèse", 0, "Devoir = obligation.", 0]];
-const B2F=[["Quelle phrase est une morale ?", "Il ne faut pas se fier aux apparences.", "Le roi partit le lendemain matin.", "Elle avait de longs cheveux noirs.", "Il ouvrit la porte et entra.", 0, "Présent, générale, sans personnage nommé.", 1],
-["Quelle formule ferme un conte ?", "Ils vécurent heureux.", "Il était une fois.", "Un jour, au temps jadis.", "Soudain, il entendit un cri.", 0, "C'est la clôture, pas l'ouverture.", 1],
-["L'opposant du héros est :", "celui qui l'empêche d'agir", "celui qui l'aide", "le narrateur", "le lecteur", 0, "L'ogre, la marâtre, le rival.", 1],
-["« Il est interdit de sortir. » exprime :", "une interdiction", "une obligation", "une description", "une comparaison", 0, "Interdire = défendre.", 1],
-["La morale se place :", "après la situation finale", "au début du conte", "au milieu des péripéties", "dans le titre", 0, "Elle ferme le conte.", 2],
-["Quelle phrase confond la morale et le résumé ?", "Le héros tue l'ogre et épouse la princesse, donc tout finit bien.", "Il ne faut pas se fier aux apparences.", "La patience vient à bout de tout.", "Aide les autres et tu seras aidé.", 0, "C'est un résumé, pas une leçon.", 2]];
-const B1A=[["الوضعية النهائية تخدم:", "إعادة التوازن", "إدخال الاضطراب", "تقديم البطل", "وصف المكان", 0, "يُكمَل النقص ويعود النظام.", 0],
-["العبرة تكون:", "قصيرة وعامة", "طويلة ومفصّلة", "حوارًا", "بورتريه", 0, "تخاطب كل القرّاء.", 0],
-["«Il ne faut pas» تفيد:", "المنع", "الإلزام", "المقارنة", "الوصف", 0, "ne pas falloir = المنع.", 0],
-["المساعد (l'adjuvant) هو:", "من يساعد البطل", "من يهاجمه", "الحاكي", "المؤلف", 0, "الجنية أو الحيوان أو الشيخ.", 0],
-["«Tu dois partir.» تفيد:", "الإلزام", "المنع", "الرغبة", "الفرضية", 0, "devoir = الإلزام.", 0]];
-const B2A=[["أي جملة هي عبرة؟", "Il ne faut pas se fier aux apparences.", "Le roi partit le lendemain matin.", "Elle avait de longs cheveux noirs.", "Il ouvrit la porte et entra.", 0, "مضارع، عامة، دون تسمية الشخصيات.", 1],
-["أي صيغة تُغلق الحكاية؟", "Ils vécurent heureux.", "Il était une fois.", "Un jour, au temps jadis.", "Soudain, il entendit un cri.", 0, "هذه خاتمة لا افتتاح.", 1],
-["المعارض (l'opposant) هو:", "من يمنع البطل من التصرّف", "من يساعده", "الحاكي", "القارئ", 0, "الغول أو زوجة الأب أو المنافس.", 1],
-["«Il est interdit de sortir.» تفيد:", "المنع", "الإلزام", "الوصف", "المقارنة", 0, "interdire = منع.", 1],
-["العبرة تأتي:", "بعد الوضعية النهائية", "في بداية الحكاية", "في وسط الأحداث", "في العنوان", 0, "تُغلق الحكاية.", 2],
-["أي جملة تخلط بين العبرة والتلخيص؟", "Le héros tue l'ogre et épouse la princesse, donc tout finit bien.", "Il ne faut pas se fier aux apparences.", "La patience vient à bout de tout.", "Aide les autres et tu seras aidé.", 0, "هذا تلخيص لا درس.", 2]];
+const B1F=[["La situation finale sert à :","rétablir l'équilibre","introduire le trouble","décrire le décor","présenter le héros",0,"Le manque est comblé, l'ordre revient.",0],
+["La morale est :","longue et détaillée","un portrait","un dialogue","courte et générale",3,"Elle s'adresse à tous les lecteurs.",0],
+["« Il ne faut pas » exprime :","une description","une interdiction","une comparaison","une obligation",1,"Ne pas falloir = interdiction.",0],
+["L'adjuvant est :","celui qui aide le héros","l'auteur","celui qui l'attaque","le narrateur",0,"La fée, l'animal, le vieillard.",0],
+["« Tu dois partir. » exprime :","une interdiction","une hypothèse","un souhait","une obligation",3,"Devoir = obligation.",0]];
+const B2F=[["Quelle phrase est une morale ?","Il ouvrit la porte et entra.","Le roi partit le lendemain matin.","Il ne faut pas se fier aux apparences.","Elle avait de longs cheveux noirs.",2,"Présent, générale, sans personnage nommé.",1],
+["Quelle formule ferme un conte ?","Ils vécurent heureux.","Un jour, au temps jadis.","Soudain, il entendit un cri.","Il était une fois.",0,"C'est la clôture, pas l'ouverture.",1],
+["L'opposant du héros est :","celui qui l'empêche d'agir","celui qui l'aide","le lecteur","le narrateur",0,"L'ogre, la marâtre, le rival.",1],
+["« Il est interdit de sortir. » exprime :","une interdiction","une obligation","une comparaison","une description",0,"Interdire = défendre.",1],
+["La morale se place :","dans le titre","après la situation finale","au milieu des péripéties","au début du conte",1,"Elle ferme le conte.",2],
+["Quelle phrase confond la morale et le résumé ?","La patience vient à bout de tout.","Le héros tue l'ogre et épouse la princesse, donc tout finit bien.","Aide les autres et tu seras aidé.","Il ne faut pas se fier aux apparences.",1,"C'est un résumé, pas une leçon.",2]];
+const B1A=[["الوضعية النهائية تخدم:","إعادة التوازن","إدخال الاضطراب","وصف المكان","تقديم البطل",0,"يُكمَل النقص ويعود النظام.",0],
+["العبرة تكون:","طويلة ومفصّلة","بورتريه","حوارًا","قصيرة وعامة",3,"تخاطب كل القرّاء.",0],
+["«Il ne faut pas» تفيد:","الإلزام","المقارنة","الوصف","المنع",3,"ne pas falloir = المنع.",0],
+["المساعد (l'adjuvant) هو:","الحاكي","من يهاجمه","من يساعد البطل","المؤلف",2,"الجنية أو الحيوان أو الشيخ.",0],
+["«Tu dois partir.» تفيد:","الفرضية","المنع","الرغبة","الإلزام",3,"devoir = الإلزام.",0]];
+const B2A=[["أي جملة هي عبرة؟","Il ne faut pas se fier aux apparences.","Elle avait de longs cheveux noirs.","Le roi partit le lendemain matin.","Il ouvrit la porte et entra.",0,"مضارع، عامة، دون تسمية الشخصيات.",1],
+["أي صيغة تُغلق الحكاية؟","Un jour, au temps jadis.","Soudain, il entendit un cri.","Il était une fois.","Ils vécurent heureux.",3,"هذه خاتمة لا افتتاح.",1],
+["المعارض (l'opposant) هو:","من يمنع البطل من التصرّف","القارئ","الحاكي","من يساعده",0,"الغول أو زوجة الأب أو المنافس.",1],
+["«Il est interdit de sortir.» تفيد:","الوصف","المقارنة","الإلزام","المنع",3,"interdire = منع.",1],
+["العبرة تأتي:","في بداية الحكاية","في وسط الأحداث","في العنوان","بعد الوضعية النهائية",3,"تُغلق الحكاية.",2],
+["أي جملة تخلط بين العبرة والتلخيص؟","Il ne faut pas se fier aux apparences.","Aide les autres et tu seras aidé.","La patience vient à bout de tout.","Le héros tue l'ogre et épouse la princesse, donc tout finit bien.",3,"هذا تلخيص لا درس.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}
