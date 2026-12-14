@@ -40,7 +40,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none;outline:0}
 
 .read-box{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:10px 12px;text-align:center}
 .read-box small{display:block;font-size:11px;color:#6d28d9;text-transform:uppercase;letter-spacing:.5px}
-#reading{font-size:21px;font-weight:800;color:#4c1d95;margin-top:2px;direction:ltr}
+#reading{font-size:21px;font-weight:800;color:#4c1d95;margin-top:2px;direction:ltr;unicode-bidi:plaintext}
 
 .actions{display:flex;flex-wrap:wrap;gap:6px}
 .actions button{flex:1 1 auto;padding:7px 10px;font-size:12.5px;text-align:center}
@@ -167,6 +167,20 @@ const tr = (fr, ar) => lang === 'fr' ? fr : ar;
 const P = (fr, ar) => [fr, ar];
 const L = x => x[lang === 'fr' ? 0 : 1];
 const fmtV = v => String(v).replace('.', ',');
+/* Keep measurements readable in Arabic mode: isolate digits+unit as one LTR run
+   so an RTL paragraph cannot flip "2 m" into "m 2". */
+const ISO_UNITS = ['g/cm³','g/cm3','cm³','cm3','mol/L','m/s','mL','kg','mol','°C','Ω','V','m','g','s','L','N','A','W','%'];
+/* The optional space belongs to the unit, not to the number: eating it when no
+   unit follows squeezed "4,5 / 6 = 0,750 A" into "4,5/ 6= 0,750 A". */
+const ISO_RE = new RegExp('(-?\\d+(?:[.,]\\d+)?)(?:\\s?(' + ISO_UNITS.join('|') + ')(?![A-Za-z\\u0600-\\u06FF]))?', 'g');
+
+/* French and Arabic count agreement for the readouts ("1 proton" / "6 protons",
+   Arabic singular, dual and plural). */
+const countFr = (n, one, many) => n + ' ' + (n > 1 ? many : one);
+const countAr = (n, one, two, many) => n + ' ' + (n === 1 ? one : n === 2 ? two : many);
+const iso = s => String(s).replace(ISO_RE, (all, num, unit) => unit
+  ? '\u2066' + num + '\u00a0' + unit + '\u2069'
+  : '\u2066' + num + '\u2069');
 
 // Tableau périodique (20 premiers éléments) : [symbole, colonne, période, couches, famille]
 const ELEMS = [
@@ -355,7 +369,7 @@ const experiments = [
       ['Glace (0,92 g/cm³)', 'جليد (0,92 g/cm³)', '0.92', '#d0f0fd'],
       ['Fer (7,87 g/cm³)', 'حديد (7,87 g/cm³)', '7.87', '#525860']
     ],
-    value: i => [0.24, 0.75, 0.92, 7.87][i] + ' g/cm³ · ' + L(i < 3 ? P('Flotte', 'يطفو') : P('Coule', 'يغوص')),
+    value: i => fmtV([0.24, 0.75, 0.92, 7.87][i]) + ' g/cm³ · ' + L(i < 3 ? P('Flotte', 'يطفو') : P('Coule', 'يغوص')),
     obs: i => i < 3
       ? P('ρ(solide) < ρ(eau) : la poussée d’Archimède équilibre le poids.', 'الكتلة الحجمية للجسم أصغر من الماء: دافعة أرخميدس توازن وزنه فيطفو.')
       : P('ρ(fer) > ρ(eau) : le poids l’emporte sur la poussée d’Archimède, le bloc coule.', 'الكتلة الحجمية للحديد أكبر من الماء: يغوص الجسم نحو القاع.'),
@@ -904,8 +918,8 @@ const experiments = [
       const isoFr = nn === defN ? '' : ' · isotope';
       const isoAr = nn === defN ? '' : ' · نظير';
       return L(P(
-        sym + ' ' + a + ' (' + fr + isoFr + ') · Z = ' + z + ' · A = ' + a + ' · ' + z + ' protons · ' + nn + ' neutrons · ' + z + ' électrons · ' + shellsText(z),
-        sym + ' ' + a + ' (' + ar + isoAr + ') · Z = ' + z + ' · A = ' + a + ' · ' + z + ' بروتونات · ' + nn + ' نوترونات · ' + z + ' إلكترونات · ' + shellsText(z)
+        sym + ' ' + a + ' (' + fr + isoFr + ') · Z = ' + z + ' · A = ' + a + ' · ' + countFr(z, 'proton', 'protons') + ' · ' + countFr(nn, 'neutron', 'neutrons') + ' · ' + countFr(z, 'électron', 'électrons') + ' · ' + shellsText(z),
+        sym + ' ' + a + ' (' + ar + isoAr + ') · Z = ' + z + ' · A = ' + a + ' · ' + countAr(z, 'بروتون', 'بروتونان', 'بروتونات') + ' · ' + countAr(nn, 'نيوترون', 'نيوترونان', 'نيوترونات') + ' · ' + countAr(z, 'إلكترون', 'إلكترونان', 'إلكترونات') + ' · ' + shellsText(z)
       ));
     },
     obs: i => [
@@ -976,12 +990,477 @@ const experiments = [
       }
     ],
     action: P('Déclencher le chronomètre', 'شغّل الميقاتية')
+  },
+  {
+    id: 'actions',
+    title: P('Actions mécaniques : contact et distance', 'الأفعال الميكانيكية: التلامس وعن بعد'),
+    subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
+    level: 'tc',
+    goal: P('Distinguer une action de contact d’une action à distance et représenter la force correspondante par une flèche : point d’application, direction, sens et valeur.', 'التمييز بين فعل تلامس وفعل عن بعد، وتمثيل القوة الموافقة بسهم: نقطة التأثير والاتجاه والمنحى والقيمة.'),
+    hasSlider: true,
+    sliderLabel: P('Masse du solide m', 'كتلة الجسم m'),
+    sliderMin: 0.05, sliderMax: 0.50, sliderStep: 0.05, sliderDefault: 0.20, sliderUnit: ' kg',
+    items: [
+      ['Poids : action à distance', 'الوزن: فعل عن بعد'],
+      ['Traction d’un fil : contact', 'شد الخيط: تلامس'],
+      ['Réaction du support : contact', 'رد فعل الحامل: تلامس']
+    ],
+    value: i => {
+      const f = sliderVal * 9.8;
+      const sym = ['P', 'F', 'R'][i] || 'F';
+      const m = fmtV(sliderVal.toFixed(2));
+      return sym + ' = m·g = ' + m + ' kg × 9,8 N/kg = ' + fmtV(f.toFixed(1)) + ' N';
+    },
+    obs: i => i === 0
+      ? P('Le poids est une action à distance exercée par la Terre : verticale, vers le bas, appliquée au centre de gravité du solide. Sa valeur est P = m·g avec g = 9,8 N/kg.', 'الوزن فعل عن بعد تمارسه الأرض: شاقولي، نحو الأسفل، مطبق في مركز ثقل الجسم. قيمته P = m·g حيث g = 9,8 N/kg.')
+      : i === 1
+      ? P('La traction du fil est une action de contact : elle s’exerce au point d’attache, dans la direction du fil, vers le haut. Pour maintenir le solide immobile, elle doit équilibrer le poids : F = P.', 'شد الخيط فعل تلامس: يؤثر في نقطة الربط، في اتجاه الخيط، نحو الأعلى. لإبقاء الجسم ساكناً يجب أن يوازن الوزن: F = P.')
+      : P('La réaction du support est une action de contact répartie sous le solide : verticale, vers le haut. Quand le solide est posé et immobile, elle équilibre le poids : R = P.', 'رد فعل الحامل فعل تلامس موزع تحت الجسم: شاقولي نحو الأعلى. عندما يكون الجسم موضوعاً وساكناً فإنه يوازن الوزن: R = P.'),
+    qs: [
+      {
+        q: P('L’action exercée par un aimant sur une bille d’acier, sans le toucher, est une action :', 'الفعل الذي يمارسه مغناطيس على كرية من الفولاذ دون لمسها هو فعل:'),
+        a: [P('à distance', 'عن بعد'), P('de contact', 'تلامس'), P('nulle', 'منعدم')],
+        correct: 0
+      },
+      {
+        q: P('Le poids d’un solide de masse 0,20 kg vaut (g = 9,8 N/kg) :', 'وزن جسم كتلته 0,20 kg يساوي (g = 9,8 N/kg):'),
+        a: [P('1,96 N', '1,96 N'), P('0,20 N', '0,20 N'), P('19,6 N', '19,6 N')],
+        correct: 0
+      },
+      {
+        q: P('Sur un schéma, la longueur de la flèche représentant une force est proportionnelle à :', 'في الرسم، طول السهم الممثل لقوة يتناسب مع:'),
+        a: [P('sa valeur', 'قيمتها'), P('sa direction', 'اتجاهها'), P('son point d’application', 'نقطة تأثيرها')],
+        correct: 0
+      }
+    ],
+    action: P('Appliquer l’action', 'طبّق الفعل')
+  },
+  {
+    id: 'inertie',
+    title: P('Principe d’inertie', 'مبدأ القصور'),
+    subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
+    level: 'tc',
+    goal: P('Relier la variation du mouvement d’un solide aux actions qu’il subit : quand les forces se compensent, le mouvement rectiligne uniforme se conserve.', 'ربط تغير حركة جسم بالأفعال التي يخضع لها: عندما تتوازن القوى تُحفظ الحركة المستقيمة المنتظمة.'),
+    hasSlider: true,
+    sliderLabel: P('Vitesse initiale v₀', 'السرعة الابتدائية v₀'),
+    sliderMin: 0.5, sliderMax: 2.0, sliderStep: 0.25, sliderDefault: 1.5, sliderUnit: ' m/s',
+    items: [
+      ['Glace : frottement très faible', 'الجليد: احتكاك ضعيف جداً'],
+      ['Bois : frottement moyen', 'الخشب: احتكاك متوسط'],
+      ['Tapis : frottement fort', 'السجاد: احتكاك قوي']
+    ],
+    mus: [0.10, 0.25, 0.55],
+    value: i => {
+      const mu = [0.10, 0.25, 0.55][i] || 0.25;
+      const d = Math.min(2.15, sliderVal * sliderVal / (2 * mu * 9.8));
+      return L(P(
+        'v₀ = ' + fmtV(sliderVal.toFixed(2)) + ' m/s · d = ' + fmtV(d.toFixed(2)) + ' m',
+        'v₀ = ' + fmtV(sliderVal.toFixed(2)) + ' m/s · d = ' + fmtV(d.toFixed(2)) + ' m'
+      ));
+    },
+    obs: i => i === 0
+      ? P('Sur la glace, le frottement est très faible : la bille garde presque la même vitesse et parcourt une grande distance. Les forces qui s’exercent sur elle se compensent presque : son mouvement rectiligne uniforme se conserve.', 'على الجليد الاحتكاك ضعيف جداً: تحافظ الكرية تقريباً على نفس السرعة وتقطع مسافة كبيرة. القوى المؤثرة عليها تكاد تتوازن: تبقى حركتها المستقيمة المنتظمة محفوظة.')
+      : i === 1
+      ? P('Sur le bois, le frottement est plus fort : la bille ralentit et s’arrête plus tôt. C’est le frottement, force de contact, qui modifie son mouvement.', 'على الخشب يكون الاحتكاك أقوى: تتباطأ الكرية وتتوقف أبكر. الاحتكاك، وهو قوة تلامس، هو الذي يغير حركتها.')
+      : P('Sur le tapis, le frottement est fort : la bille s’arrête très vite. Sans cette force, elle continuerait en ligne droite à vitesse constante.', 'على السجاد يكون الاحتكاك قوياً: تتوقف الكرية بسرعة. بدون هذه القوة كانت ستواصل في خط مستقيم بسرعة ثابتة.'),
+    qs: [
+      {
+        q: P('Un solide en mouvement rectiligne uniforme est soumis à des forces qui :', 'جسم في حركة مستقيمة منتظمة يخضع لقوى:'),
+        a: [P('se compensent', 'تتوازن'), P('ne se compensent pas', 'لا تتوازن'), P('sont forcément nulles', 'معدومة بالضرورة')],
+        correct: 0
+      },
+      {
+        q: P('Sur une table à coussin d’air (frottements négligeables), un palet lancé :', 'على طاولة ذات وسادة هوائية (احتكاك مهمل)، قرص مدفوع:'),
+        a: [P('garde une vitesse constante', 'يحافظ على سرعة ثابتة'), P('s’arrête très vite', 'يتوقف بسرعة كبيرة'), P('accélère tout seul', 'يتسارع من تلقاء نفسه')],
+        correct: 0
+      },
+      {
+        q: P('Le principe d’inertie s’applique :', 'ينطبق مبدأ القصور:'),
+        a: [P('dans un référentiel galiléen (terrestre par exemple)', 'في معلم غاليلي (الأرضي مثلاً)'), P('seulement dans l’espace', 'في الفضاء فقط'), P('seulement pour un solide au repos', 'فقط لجسم ساكن')],
+        correct: 0
+      }
+    ],
+    action: P('Lancer la bille', 'أطلق الكرية')
+  },
+  {
+    id: 'eq2',
+    title: P('Équilibre sous deux forces', 'التوازن تحت قوتين'),
+    subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
+    level: 'tc',
+    goal: P('Énoncer la condition d’équilibre d’un solide soumis à deux forces et la vérifier sur un solide suspendu à un ressort : les deux forces ont même valeur, même direction et des sens opposés.', 'صياغة شرط توازن جسم يخضع لقوتين والتحقق منه على جسم معلق بنابض: للقوتين نفس القيمة ونفس الاتجاه ومنحيان متعاكسان.'),
+    hasSlider: true,
+    sliderLabel: P('Masse suspendue m', 'الكتلة المعلقة m'),
+    sliderMin: 0.05, sliderMax: 0.50, sliderStep: 0.05, sliderDefault: 0.20, sliderUnit: ' kg',
+    items: [
+      ['Ressort souple k = 20 N/m', 'نابض مرن k = 20 N/m'],
+      ['Ressort moyen k = 40 N/m', 'نابض متوسط k = 40 N/m'],
+      ['Ressort raide k = 80 N/m', 'نابض صلب k = 80 N/m']
+    ],
+    raideurs: [20, 40, 80],
+    value: i => {
+      const k = [20, 40, 80][i] || 40;
+      const p = sliderVal * 9.8;
+      const x = p / k;
+      return L(P(
+        'P = m·g = ' + fmtV(p.toFixed(2)) + ' N · T = k·x = ' + k + ' × ' + fmtV(x.toFixed(3)) + ' = ' + fmtV((k * x).toFixed(2)) + ' N',
+        'P = m·g = ' + fmtV(p.toFixed(2)) + ' N · T = k·x = ' + k + ' × ' + fmtV(x.toFixed(3)) + ' = ' + fmtV((k * x).toFixed(2)) + ' N'
+      ));
+    },
+    obs: i => {
+      const k = [20, 40, 80][i] || 40;
+      const p = sliderVal * 9.8;
+      return P(
+        'Le solide est en équilibre sous deux forces : son poids P = ' + fmtV(p.toFixed(2)) + ' N, vertical vers le bas, et la force du ressort T = ' + fmtV(p.toFixed(2)) + ' N, verticale vers le haut. Elles ont même valeur, même direction et des sens opposés. L’allongement du ressort vaut x = P / k = ' + fmtV((p / k).toFixed(3)) + ' m.',
+        'الجسم في توازن تحت قوتين: وزنه P = ' + fmtV(p.toFixed(2)) + ' N شاقولي نحو الأسفل، وقوة النابض T = ' + fmtV(p.toFixed(2)) + ' N شاقولية نحو الأعلى. لهما نفس القيمة ونفس الاتجاه ومنحيان متعاكسان. استطالة النابض تساوي x = P / k = ' + fmtV((p / k).toFixed(3)) + ' m.'
+      );
+    },
+    qs: [
+      {
+        q: P('Un solide soumis à deux forces est en équilibre si les deux forces :', 'يكون جسم يخضع لقوتين في توازن إذا كانت القوتان:'),
+        a: [P('ont même valeur, même direction et des sens opposés', 'لهما نفس القيمة ونفس الاتجاه ومنحيان متعاكسان'), P('ont même valeur et le même sens', 'لهما نفس القيمة ونفس المنحى'), P('sont perpendiculaires', 'متعامدتان')],
+        correct: 0
+      },
+      {
+        q: P('Un solide de masse 0,20 kg est suspendu à un fil immobile. La tension du fil vaut (g = 9,8 N/kg) :', 'جسم كتلته 0,20 kg معلق بخيط ساكن. شد الخيط يساوي (g = 9,8 N/kg):'),
+        a: [P('1,96 N', '1,96 N'), P('0,20 N', '0,20 N'), P('19,6 N', '19,6 N')],
+        correct: 0
+      },
+      {
+        q: P('On suspend une masse plus lourde au même ressort. Son allongement :', 'نعلق كتلة أثقل بنفس النابض. استطالته:'),
+        a: [P('augmente', 'تزداد'), P('diminue', 'تنقص'), P('ne change pas', 'لا تتغير')],
+        correct: 0
+      }
+    ],
+    action: P('Suspendre la masse', 'علّق الكتلة')
+  },
+  {
+    id: 'eq3',
+    title: P('Équilibre sous trois forces', 'التوازن تحت ثلاث قوى'),
+    subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
+    level: 'tc',
+    goal: P('Étudier l’équilibre d’une lampe suspendue par deux fils : le poids et les deux tensions, dont la somme vectorielle est nulle.', 'دراسة توازن مصباح معلق بخيطين: الوزن والشدان، ومجموعهما المتجهي منعدم.'),
+    hasSlider: true,
+    sliderLabel: P('Écartement des points d’attache (demi-distance a)', 'تباعد نقطتي الربط (نصف المسافة a)'),
+    sliderMin: 0.10, sliderMax: 0.45, sliderStep: 0.05, sliderDefault: 0.20, sliderUnit: ' m',
+    items: [
+      ['Lampe m = 0,20 kg', 'مصباح m = 0,20 kg'],
+      ['Lampe m = 0,50 kg', 'مصباح m = 0,50 kg'],
+      ['Lampe m = 1,00 kg', 'مصباح m = 1,00 kg']
+    ],
+    masses: [0.20, 0.50, 1.00],
+    value: i => {
+      const m = [0.20, 0.50, 1.00][i] || 0.20;
+      const h = 0.40;
+      const al = Math.atan2(sliderVal, h);
+      const t = m * 9.8 / (2 * Math.cos(al));
+      const deg = al * 180 / Math.PI;
+      return L(P(
+        'α = ' + fmtV(deg.toFixed(1)) + '° · T₁ = T₂ = ' + fmtV(t.toFixed(2)) + ' N',
+        'α = ' + fmtV(deg.toFixed(1)) + '° · T₁ = T₂ = ' + fmtV(t.toFixed(2)) + ' N'
+      ));
+    },
+    obs: i => {
+      const m = [0.20, 0.50, 1.00][i] || 0.20;
+      const h = 0.40;
+      const al = Math.atan2(sliderVal, h);
+      const t = m * 9.8 / (2 * Math.cos(al));
+      return P(
+        'La lampe est en équilibre sous trois forces : son poids P = ' + fmtV((m * 9.8).toFixed(2)) + ' N vers le bas et les deux tensions T₁ = T₂ = ' + fmtV(t.toFixed(2)) + ' N dirigées vers les points d’attache. Leur somme vectorielle est nulle : 2·T·cos α = P. Plus les fils sont écartés, plus la tension augmente.',
+        'المصباح في توازن تحت ثلاث قوى: وزنه P = ' + fmtV((m * 9.8).toFixed(2)) + ' N نحو الأسفل والشدان T₁ = T₂ = ' + fmtV(t.toFixed(2)) + ' N نحو نقطتي الربط. مجموعهما المتجهي منعدم: 2·T·cos α = P. كلما زاد تباعد الخيطين زاد الشد.'
+      );
+    },
+    qs: [
+      {
+        q: P('Un solide soumis à trois forces est en équilibre si :', 'يكون جسم يخضع لثلاث قوى في توازن إذا:'),
+        a: [P('la somme vectorielle des trois forces est nulle', 'كان المجموع المتجهي للقوى الثلاث منعدماً'), P('les trois forces ont la même valeur', 'كان للقوى الثلاث نفس القيمة'), P('deux forces suffisent toujours', 'كانت قوتان تكفيان دائماً')],
+        correct: 0
+      },
+      {
+        q: P('On écarte davantage les points d’attache (α augmente) sans changer la lampe. La tension des fils :', 'نزيد تباعد نقطتي الربط (تزداد α) دون تغيير المصباح. شد الخيطين:'),
+        a: [P('augmente', 'يزداد'), P('diminue', 'ينقص'), P('ne change pas', 'لا يتغير')],
+        correct: 0
+      },
+      {
+        q: P('Une lampe de masse 0,50 kg est suspendue par deux fils verticaux (α = 0°). Chaque fil supporte (g = 9,8 N/kg) :', 'مصباح كتلته 0,50 kg معلق بخيطين شاقوليين (α = 0°). كل خيط يتحمل (g = 9,8 N/kg):'),
+        a: [P('2,45 N', '2,45 N'), P('4,90 N', '4,90 N'), P('0 N', '0 N')],
+        correct: 0
+      }
+    ],
+    action: P('Suspendre la lampe', 'علّق المصباح')
+  },
+  {
+    id: 'courant',
+    title: P('Courant électrique continu', 'التيار الكهربائي المستمر'),
+    subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
+    level: 'tc',
+    goal: P('Mesurer l’intensité d’un courant continu avec un ampèremètre et relier l’éclat d’une lampe à l’intensité qui la traverse.', 'قياس شدة تيار مستمر بأمبيرمتر وربط توهج المصباح بشدة التيار الذي يعبره.'),
+    hasSlider: true,
+    sliderLabel: P('Tension du générateur U', 'توتر المولد U'),
+    sliderMin: 1.5, sliderMax: 6.0, sliderStep: 0.5, sliderDefault: 4.5, sliderUnit: ' V',
+    items: [
+      ['Lampe L₁ : R = 6 Ω', 'مصباح L₁: R = 6 Ω'],
+      ['Lampe L₂ : R = 12 Ω', 'مصباح L₂: R = 12 Ω'],
+      ['Lampe L₃ : R = 24 Ω', 'مصباح L₃: R = 24 Ω']
+    ],
+    resistances: [6, 12, 24],
+    value: i => {
+      const r = [6, 12, 24][i] || 12;
+      const u = Math.max(1.5, Math.min(6, sliderVal));
+      const amp = u / r;
+      return L(P(
+        'U = ' + fmtV(u.toFixed(1)) + ' V · I = U / R = ' + fmtV(u.toFixed(1)) + ' / ' + r + ' = ' + fmtV(amp.toFixed(3)) + ' A',
+        'U = ' + fmtV(u.toFixed(1)) + ' V · I = U / R = ' + fmtV(u.toFixed(1)) + ' / ' + r + ' = ' + fmtV(amp.toFixed(3)) + ' A'
+      ));
+    },
+    obs: i => {
+      const r = [6, 12, 24][i] || 12;
+      const u = Math.max(1.5, Math.min(6, sliderVal));
+      const amp = u / r;
+      return P(
+        'Le circuit est fermé : l’ampèremètre branché en série mesure l’intensité I = ' + fmtV(amp.toFixed(3)) + ' A. La lampe brille d’autant plus que l’intensité est grande. Avec une lampe de résistance plus grande, l’intensité diminue.',
+        'الدائرة مغلقة: الأمبيرمتر الموصول على التوالي يقيس الشدة I = ' + fmtV(amp.toFixed(3)) + ' A. يزداد توهج المصباح كلما زادت الشدة، وبنقصان الشدة يضعف التوهج مع مصباح ذي مقاومة أكبر.'
+      );
+    },
+    qs: [
+      {
+        q: P('Un ampèremètre se branche :', 'الأمبيرمتر يُوصل:'),
+        a: [P('en série dans le circuit', 'على التوالي في الدائرة'), P('en dérivation aux bornes de la lampe', 'على التوازي بين طرفي المصباح'), P('sans respecter de polarité', 'دون احترام القطبية')],
+        correct: 0
+      },
+      {
+        q: P('L’intensité du courant s’exprime en :', 'شدة التيار تُعبَّر عنها بـ:'),
+        a: [P('ampère (A)', 'أمبير (A)'), P('volt (V)', 'فولط (V)'), P('ohm (Ω)', 'أوم (Ω)')],
+        correct: 0
+      },
+      {
+        q: P('Dans un circuit fermé, si la tension du générateur augmente, l’intensité :', 'في دائرة مغلقة، إذا زاد توتر المولد فإن الشدة:'),
+        a: [P('augmente', 'تزداد'), P('diminue', 'تنقص'), P('ne change pas', 'لا تتغير')],
+        correct: 0
+      }
+    ],
+    action: P('Fermer le circuit', 'أغلق الدائرة')
+  },
+  {
+    id: 'tension',
+    title: P('Tension électrique', 'التوتر الكهربائي'),
+    subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
+    level: 'tc',
+    goal: P('Mesurer une tension avec un voltmètre branché en dérivation et vérifier la loi des tensions dans un circuit série.', 'قياس توتر بفولطمتر موصول على التوازي والتحقق من قانون التوترات في دارة على التوالي.'),
+    hasSlider: true,
+    sliderLabel: P('Tension du générateur U', 'توتر المولد U'),
+    sliderMin: 1.5, sliderMax: 6.0, sliderStep: 0.5, sliderDefault: 4.5, sliderUnit: ' V',
+    items: [
+      ['Aux bornes de L₁ (R₁ = 6 Ω)', 'بين طرفي L₁ (R₁ = 6 Ω)'],
+      ['Aux bornes de L₂ (R₂ = 12 Ω)', 'بين طرفي L₂ (R₂ = 12 Ω)'],
+      ['Aux bornes du générateur', 'بين طرفي المولد']
+    ],
+    value: i => {
+      const u = Math.max(1.5, Math.min(6, sliderVal));
+      const u1 = u * 6 / 18, u2 = u * 12 / 18;
+      if (i === 0) return L(P('U₁ = ' + fmtV(u1.toFixed(2)) + ' V · U₁ + U₂ = ' + fmtV((u1 + u2).toFixed(2)) + ' V = U',
+        'U₁ = ' + fmtV(u1.toFixed(2)) + ' V · U₁ + U₂ = ' + fmtV((u1 + u2).toFixed(2)) + ' V = U'));
+      if (i === 1) return L(P('U₂ = ' + fmtV(u2.toFixed(2)) + ' V · U₁ + U₂ = ' + fmtV((u1 + u2).toFixed(2)) + ' V = U',
+        'U₂ = ' + fmtV(u2.toFixed(2)) + ' V · U₁ + U₂ = ' + fmtV((u1 + u2).toFixed(2)) + ' V = U'));
+      return L(P('U = ' + fmtV(u.toFixed(2)) + ' V = U₁ + U₂', 'U = ' + fmtV(u.toFixed(2)) + ' V = U₁ + U₂'));
+    },
+    obs: i => {
+      const u = Math.max(1.5, Math.min(6, sliderVal));
+      const u1 = u * 6 / 18, u2 = u * 12 / 18;
+      return P(
+        'Le voltmètre est branché en dérivation aux bornes du dipôle choisi. On mesure U₁ = ' + fmtV(u1.toFixed(2)) + ' V et U₂ = ' + fmtV(u2.toFixed(2)) + ' V ; leur somme vaut bien la tension du générateur U = ' + fmtV(u.toFixed(2)) + ' V. Les deux lampes sont en série : elles sont traversées par la même intensité, mais la lampe de plus grande résistance reçoit la plus grande tension.',
+        'الفولطمتر موصول على التوازي بين طرفي الثنائي المختار. نقيس U₁ = ' + fmtV(u1.toFixed(2)) + ' V و U₂ = ' + fmtV(u2.toFixed(2)) + ' V، ومجموعهما يساوي توتر المولد U = ' + fmtV(u.toFixed(2)) + ' V. المصباحان على التوالي: تعبرهما نفس الشدة، لكن المصباح ذا المقاومة الأكبر يأخذ التوتر الأكبر.'
+      );
+    },
+    qs: [
+      {
+        q: P('Un voltmètre se branche :', 'الفولطمتر يُوصل:'),
+        a: [P('en dérivation aux bornes du dipôle', 'على التوازي بين طرفي الثنائي'), P('en série dans le circuit', 'على التوالي في الدائرة'), P('à la place du générateur', 'مكان المولد')],
+        correct: 0
+      },
+      {
+        q: P('La tension se mesure en :', 'التوتر يُقاس بـ:'),
+        a: [P('volt (V)', 'فولط (V)'), P('ampère (A)', 'أمبير (A)'), P('watt (W)', 'واط (W)')],
+        correct: 0
+      },
+      {
+        q: P('Dans un circuit série, la tension du générateur est :', 'في دارة على التوالي، توتر المولد:'),
+        a: [P('la somme des tensions des dipôles', 'مجموع توترات الثنائيات'), P('égale à la plus petite tension', 'يساوي أصغر توتر'), P('toujours nulle', 'معدوم دائما')],
+        correct: 0
+      }
+    ],
+    action: P('Brancher le voltmètre', 'وصّل الفولطمتر')
+  },
+  {
+    id: 'ohmique',
+    title: P('Conducteurs ohmiques', 'الموصلات الأومية'),
+    subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
+    level: 'tc',
+    goal: P('Vérifier la loi d’Ohm sur deux conducteurs ohmiques en série : mesurer U et I, puis calculer le rapport U / I.', 'التحقق من قانون أوم على موصلين أوميين على التوالي: قياس U و I ثم حساب النسبة U / I.'),
+    hasSlider: true,
+    sliderLabel: P('Tension du générateur U', 'توتر المولد U'),
+    sliderMin: 1.0, sliderMax: 6.0, sliderStep: 0.5, sliderDefault: 4.5, sliderUnit: ' V',
+    items: [
+      ['Aux bornes de R₁ = 100 Ω', 'بين طرفي R₁ = 100 Ω'],
+      ['Aux bornes de R₂ = 220 Ω', 'بين طرفي R₂ = 220 Ω'],
+      ['Aux bornes de l’ensemble R₁ + R₂ = 320 Ω', 'بين طرفي المجموعة R₁ + R₂ = 320 Ω']
+    ],
+    value: i => {
+      const u = Math.max(1.0, Math.min(6, sliderVal));
+      const amp = u / 320;
+      const u1 = amp * 100, u2 = amp * 220;
+      const ma = fmtV((amp * 1000).toFixed(1));
+      if (i === 0) return L(P('U₁ = ' + fmtV(u1.toFixed(2)) + ' V · I = ' + ma + ' mA · U₁ / I = 100 Ω',
+        'U₁ = ' + fmtV(u1.toFixed(2)) + ' V · I = ' + ma + ' mA · U₁ / I = 100 Ω'));
+      if (i === 1) return L(P('U₂ = ' + fmtV(u2.toFixed(2)) + ' V · I = ' + ma + ' mA · U₂ / I = 220 Ω',
+        'U₂ = ' + fmtV(u2.toFixed(2)) + ' V · I = ' + ma + ' mA · U₂ / I = 220 Ω'));
+      return L(P('U = ' + fmtV(u.toFixed(2)) + ' V · I = ' + ma + ' mA · U / I = 320 Ω',
+        'U = ' + fmtV(u.toFixed(2)) + ' V · I = ' + ma + ' mA · U / I = 320 Ω'));
+    },
+    obs: i => {
+      const u = Math.max(1.0, Math.min(6, sliderVal));
+      const amp = u / 320;
+      return P(
+        'Les deux conducteurs ohmiques sont en série : la même intensité I = ' + fmtV((amp * 1000).toFixed(1)) + ' mA les traverse. Pour chacun, le rapport U / I reste constant et vaut sa résistance : 100 Ω pour R₁, 220 Ω pour R₂. La tension est plus grande aux bornes du conducteur de plus grande résistance, et la somme des deux tensions redonne celle du générateur.',
+        'الموصلان الأوميان على التوالي: تعبرهما نفس الشدة I = ' + fmtV((amp * 1000).toFixed(1)) + ' mA. بالنسبة لكل موصل تبقى النسبة U / I ثابتة وتساوي مقاومته: 100 Ω من أجل R₁ و 220 Ω من أجل R₂. التوتر أكبر بين طرفي الموصل ذي المقاومة الأكبر، ومجموع التوترين يعطي توتر المولد.'
+      );
+    },
+    qs: [
+      {
+        q: P('La loi d’Ohm s’écrit :', 'قانون أوم يُكتب:'),
+        a: [P('U = R × I', 'U = R × I'), P('U = R / I', 'U = R / I'), P('I = R × U', 'I = R × U')],
+        correct: 0
+      },
+      {
+        q: P('La résistance s’exprime en :', 'المقاومة تُعبَّر عنها بـ:'),
+        a: [P('ohm (Ω)', 'أوم (Ω)'), P('volt (V)', 'فولط (V)'), P('ampère (A)', 'أمبير (A)')],
+        correct: 0
+      },
+      {
+        q: P('Deux conducteurs ohmiques en série ont :', 'موصلان أوميان على التوالي لهما:'),
+        a: [P('la même intensité', 'نفس الشدة'), P('la même tension', 'نفس التوتر'), P('toujours la même résistance', 'دائما نفس المقاومة')],
+        correct: 0
+      }
+    ],
+    action: P('Brancher le voltmètre', 'وصّل الفولطمتر')
+  },
+  {
+    id: 'transformation',
+    title: P('Transformations physiques et chimiques', 'التحولات الفيزيائية والكيميائية'),
+    subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
+    level: 'tc',
+    goal: P('Distinguer une transformation physique d’une transformation chimique en observant ce qui reste du corps de départ.', 'التمييز بين تحول فيزيائي وتحول كيميائي بملاحظة ما يبقى من الجسم الأصلي.'),
+    hasSlider: true,
+    sliderLabel: P('Température de chauffe', 'درجة حرارة التسخين'),
+    sliderMin: 40, sliderMax: 200, sliderStep: 10, sliderDefault: 120, sliderUnit: ' °C',
+    items: [
+      ['Chauffer de l’eau distillée', 'تسخين ماء مقطر'],
+      ['Chauffer une bande de papier', 'تسخين شريط من الورق'],
+      ['Chauffer de l’eau salée', 'تسخين ماء مملح']
+    ],
+    value: i => {
+      const t = Math.max(40, Math.min(200, sliderVal));
+      const boil = t >= 100;
+      if (i === 0) return L(P(boil ? 'Ébullition à ' + fmtV(t.toFixed(0)) + ' °C · l’eau passe à l’état de vapeur' : 'À ' + fmtV(t.toFixed(0)) + ' °C l’eau ne bout pas encore (100 °C)',
+        boil ? 'غليان عند ' + fmtV(t.toFixed(0)) + ' °C · يتحول الماء إلى بخار' : 'عند ' + fmtV(t.toFixed(0)) + ' °C لا يغلي الماء بعد (100 °C)'));
+      if (i === 1) return L(P('Le papier noircit et fume dès ' + fmtV(t.toFixed(0)) + ' °C', 'يسود الورق ويتصاعد الدخان عند ' + fmtV(t.toFixed(0)) + ' °C'));
+      return L(P('L’eau salée bout à ' + fmtV(t.toFixed(0)) + ' °C · le sel reste dans le récipient', 'الماء المملح يغلي عند ' + fmtV(t.toFixed(0)) + ' °C · الملح يبقى في الوعاء'));
+    },
+    obs: i => {
+      if (i === 0) return P(
+        'L’eau se transforme en vapeur : on peut la récupérer par condensation. Aucun corps nouveau n’apparaît, l’eau reste de l’eau. C’est une transformation physique (changement d’état).',
+        'يتحول الماء إلى بخار، ويمكن استرجاعه بالتكثيف. لا يظهر جسم جديد، فالماء يبقى ماء. إنه تحول فيزيائي (تغير في الحالة).'
+      );
+      if (i === 1) return P(
+        'Le papier noircit, dégage de la fumée et laisse un résidu noir : on ne peut pas revenir au papier de départ. Des corps nouveaux sont apparus, c’est une transformation chimique (combustion).',
+        'يسود الورق ويتصاعد الدخان ويبقى أثر أسود: لا يمكن الرجوع إلى الورق الأصلي. ظهرت أجسام جديدة، إنه تحول كيميائي (احتراق).'
+      );
+      return P(
+        'L’eau s’évapore et le sel blanc reste au fond du récipient : on peut le récupérer et le redissoudre. C’est une transformation physique (dissolution puis évaporation), le sel reste du sel.',
+        'يتبخر الماء ويبقى الملح الأبيض في قاع الوعاء، ويمكن استرجاعه وإذابته من جديد. إنه تحول فيزيائي (ذوبان ثم تبخر)، فالملح يبقى ملحا.'
+      );
+    },
+    qs: [
+      {
+        q: P('La fusion de la glace est une transformation :', 'انصهار الجليد تحول:'),
+        a: [P('physique', 'فيزيائي'), P('chimique', 'كيميائي'), P('nucléaire', 'نووي')],
+        correct: 0
+      },
+      {
+        q: P('La combustion du papier est une transformation :', 'احتراق الورق تحول:'),
+        a: [P('chimique', 'كيميائي'), P('physique', 'فيزيائي'), P('réversible', 'قابل للعكس')],
+        correct: 0
+      },
+      {
+        q: P('Dans une transformation chimique :', 'في التحول الكيميائي:'),
+        a: [P('des corps nouveaux apparaissent', 'تظهر أجسام جديدة'), P('les corps de départ restent identiques', 'تبقى الأجسام الأصلية كما هي'), P('seule la température change', 'تتغير درجة الحرارة فقط')],
+        correct: 0
+      }
+    ],
+    action: P('Chauffer le récipient', 'سخّن الوعاء')
+  },
+  {
+    id: 'especes',
+    title: P('Identification d’espèces chimiques', 'التعرف على الأنواع الكيميائية'),
+    subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
+    level: 'tc',
+    goal: P('Identifier une espèce chimique par un test caractéristique : observer ce que le réactif produit dans le tube.', 'التعرف على نوع كيميائي بواسطة اختبار مميز: ملاحظة ما ينتجه الكاشف في الأنبوب.'),
+    hasSlider: true,
+    sliderLabel: P('Nombre de gouttes de réactif', 'عدد قطرات الكاشف'),
+    sliderMin: 1, sliderMax: 6, sliderStep: 1, sliderDefault: 3, sliderUnit: ' gouttes',
+    items: [
+      ['Eau de chaux sur un gaz : le dioxyde de carbone', 'ماء الجير على غاز: ثاني أكسيد الكربون'],
+      ['Sulfate de cuivre anhydre sur un liquide : l’eau', 'كبريتات النحاس اللامائية على سائل: الماء'],
+      ['Nitrate d’argent sur une solution : les ions chlorure', 'نترات الفضة على محلول: أيونات الكلوريد']
+    ],
+    value: i => {
+      const n = Math.round(Math.max(1, Math.min(6, sliderVal)));
+      const enough = n >= 2;
+      if (i === 0) return L(P(enough ? 'Avec ' + n + ' gouttes : trouble blanc · CO₂ mis en évidence' : 'Avec ' + n + ' goutte : pas encore de trouble (2 au moins)',
+        enough ? 'مع ' + n + ' قطرات: تعكر أبيض · إثبات CO₂' : 'مع قطرة واحدة: لا تعكر بعد (قطرتان على الأقل)'));
+      if (i === 1) return L(P(enough ? 'Avec ' + n + ' gouttes : la poudre devient bleue · eau mise en évidence' : 'Avec ' + n + ' goutte : la poudre reste blanche',
+        enough ? 'مع ' + n + ' قطرات: يصبح المسحوق أزرق · إثبات الماء' : 'مع قطرة واحدة: يبقى المسحوق أبيض'));
+      return L(P(enough ? 'Avec ' + n + ' gouttes : précipité blanc qui noircit à la lumière · ions chlorure mis en évidence' : 'Avec ' + n + ' goutte : rien de visible',
+        enough ? 'مع ' + n + ' قطرات: راسب أبيض يسود في الضوء · إثبات أيونات الكلوريد' : 'مع قطرة واحدة: لا شيء مرئي'));
+    },
+    obs: i => {
+      const n = Math.round(Math.max(1, Math.min(6, sliderVal)));
+      if (i === 0) return P(
+        'L’eau de chaux se trouble en présence de dioxyde de carbone : il se forme un précipité blanc de carbonate de calcium. Un test caractéristique ne prouve la présence d’une espèce que si l’on ajoute assez de réactif (ici ' + n + ' gouttes).',
+        'يتعكر ماء الجير في وجود ثاني أكسيد الكربون: يتشكل راسب أبيض من كربونات الكالسيوم. الاختبار المميز لا يثبت وجود نوع إلا إذا أضفنا كمية كافية من الكاشف (هنا ' + n + ' قطرات).'
+      );
+      if (i === 1) return P(
+        'Le sulfate de cuivre anhydre est une poudre blanche : au contact de l’eau elle devient bleue, car elle s’hydrate. C’est le test de l’eau.',
+        'كبريتات النحاس اللامائية مسحوق أبيض: عند ملامسة الماء يصبح أزرق لأنه يتميأ. إنه اختبار الماء.'
+      );
+      return P(
+        'Le nitrate d’argent donne avec les ions chlorure un précipité blanc qui noircit à la lumière. C’est le test des ions chlorure.',
+        'تعطي نترات الفضة مع أيونات الكلوريد راسبا أبيض يسود في الضوء. إنه اختبار أيونات الكلوريد.'
+      );
+    },
+    qs: [
+      {
+        q: P('L’eau de chaux permet de mettre en évidence :', 'ماء الجير يكشف عن:'),
+        a: [P('le dioxyde de carbone', 'ثاني أكسيد الكربون'), P('l’eau', 'الماء'), P('les ions chlorure', 'أيونات الكلوريد')],
+        correct: 0
+      },
+      {
+        q: P('Le sulfate de cuivre anhydre devient bleu en présence de :', 'كبريتات النحاس اللامائية تصبح زرقاء في وجود:'),
+        a: [P('eau', 'الماء'), P('dioxyde de carbone', 'ثاني أكسيد الكربون'), P('sel', 'الملح')],
+        correct: 0
+      },
+      {
+        q: P('Un test caractéristique sert à :', 'الاختبار المميز يستعمل من أجل:'),
+        a: [P('identifier une espèce chimique', 'التعرف على نوع كيميائي'), P('mesurer une masse', 'قياس كتلة'), P('chauffer un mélange', 'تسخين مزيج')],
+        correct: 0
+      }
+    ],
+    action: P('Ajouter le réactif', 'أضف الكاشف')
   }
 ];
 
 
 function message(s) {
-  $('status').textContent = s;
+  $('status').textContent = iso(s);
   clearTimeout(message.timer);
   message.timer = setTimeout(() => $('status').textContent = '', 3200);
 }
@@ -1023,12 +1502,12 @@ function refresh() {
   );
 
   $('readLabel').textContent = tr('Mesure / Résultat en direct', 'القياس / النتيجة المباشرة');
-  $('reading').textContent = last === null ? '—' : e.value(last);
+  $('reading').textContent = last === null ? '—' : iso(e.value(last));
 
   $('actions').replaceChildren();
   e.items.forEach((v, i) => {
     const b = document.createElement('button');
-    b.textContent = v[lang === 'fr' ? 0 : 1];
+    b.textContent = iso(v[lang === 'fr' ? 0 : 1]);
     b.className = i === selected ? 'primary' : '';
     b.disabled = busy;
     b.onclick = () => choose(i);
@@ -1042,7 +1521,7 @@ function refresh() {
     $('sliderInput').max = e.sliderMax;
     $('sliderInput').step = e.sliderStep;
     $('sliderInput').value = sliderVal;
-    $('sliderVal').textContent = fmtV(sliderVal) + e.sliderUnit;
+    $('sliderVal').textContent = iso(fmtV(sliderVal) + e.sliderUnit);
   } else {
     $('sliderBox').classList.remove('on');
   }
@@ -1097,7 +1576,7 @@ function refresh() {
   $('log').replaceChildren();
   logs.forEach(item => {
     const li = document.createElement('li');
-    li.textContent = item;
+    li.textContent = iso(item);
     $('log').append(li);
   });
 
@@ -1111,10 +1590,19 @@ function refresh() {
   world?.updateSynthese?.(sliderVal);
   world?.updateAtome?.(sliderVal);
   world?.updateMouvement?.(sliderVal);
+  world?.updateActions?.(sliderVal);
+  world?.updateInertie?.(sliderVal);
+  world?.updateEq2?.(sliderVal);
+  world?.updateEq3?.(sliderVal);
+  world?.updateCourant?.(sliderVal);
+  world?.updateTension?.(sliderVal);
+  world?.updateOhmique?.(sliderVal);
+  world?.updateTransformation?.(sliderVal);
+  world?.updateEspeces?.(sliderVal);
 
   $('fbTitle').textContent = tr('Mode sans 3D', 'وضع بدون ثلاثي الأبعاد');
   $('fbText').textContent = tr('WebGL indisponible sur ce navigateur.', 'متصفحك لا يدعم العرض ثلاثي الأبعاد.');
-  $('fbValue').textContent = last === null ? '' : e.value(last);
+  $('fbValue').textContent = last === null ? '' : iso(e.value(last));
 }
 
 function choose(i) {
@@ -1157,7 +1645,7 @@ async function perform() {
 
 $('sliderInput').oninput = e => {
   sliderVal = parseFloat(e.target.value);
-  $('sliderVal').textContent = fmtV(sliderVal) + experiments[active].sliderUnit;
+  $('sliderVal').textContent = iso(fmtV(sliderVal) + experiments[active].sliderUnit);
   world?.updateVoltage?.(sliderVal);
   world?.updateDistance?.(sliderVal);
   world?.updateMass?.(sliderVal);
@@ -1169,6 +1657,15 @@ $('sliderInput').oninput = e => {
   world?.updateSynthese?.(sliderVal);
   world?.updateAtome?.(sliderVal);
   world?.updateMouvement?.(sliderVal);
+  world?.updateActions?.(sliderVal);
+  world?.updateInertie?.(sliderVal);
+  world?.updateEq2?.(sliderVal);
+  world?.updateEq3?.(sliderVal);
+  world?.updateCourant?.(sliderVal);
+  world?.updateTension?.(sliderVal);
+  world?.updateOhmique?.(sliderVal);
+  world?.updateTransformation?.(sliderVal);
+  world?.updateEspeces?.(sliderVal);
   if (last !== null && ['ohm', 'grav', 'mole', 'concentration', 'levier', 'classification', 'dipole', 'distillation', 'synthese'].includes(experiments[active].id)) {
     refresh();
   }
@@ -1293,9 +1790,11 @@ function buildWorld() {
   const blue = mat('equip-blue', '#0284c7', 0.15, 0.4);
   const red = mat('red', '#dc2626', 0, 0.35);
   const copper = mat('copper', '#b45309', 0.9, 0.25);
+  const charred = mat('charred', '#1f2937', 0, 0.95);
 
   const dynamic = [];
-  let dyn = false, objs = [], labels = [], selectedMesh = null, receiver = null, liquid = null, precipitate = null, filterSand = null, meter = null, voltMeter = null, phMeter = null, limeWater = null, glowLight = null, gravA = null, gravB = null, gravLA = null, gravLB = null, gravDist = null, gravArrowA = null, gravArrowB = null, gravRule = null, molePowder = null, moleScreen = null, moleLbl = null, concLbl = null, concLiq = null, levBeam = null, levM1 = null, levM2 = null, levRead = null, classPoster = null, classCube = null, classSym = null, classTex = null, dipVolt = null, dipEmf = null, dipRint = null, dipAmp = null, dipRlbl = null, dipKnob = null, dipTex = null, distFlaskLiq = null, distBeakerLiq = null, distLbl = null, distT = null, synHeated = false, synLiq = null, synPlate = null, synProd = null, atoNuc = null, atoSpin = null, atoLabel = null, atoDyn = [], atoLabelMats = {}, movCart = null, movMark = null, movChrono = null, movDist = null, movPos = null, movDist0 = null;
+  let dyn = false, objs = [], labels = [], selectedMesh = null, receiver = null, liquid = null, precipitate = null, filterSand = null, meter = null, voltMeter = null, phMeter = null, limeWater = null, glowLight = null, gravA = null, gravB = null, gravLA = null, gravLB = null, gravDist = null, gravArrowA = null, gravArrowB = null, gravRule = null, molePowder = null, moleScreen = null, moleLbl = null, concLbl = null, concLiq = null, levBeam = null, levM1 = null, levM2 = null, levRead = null, classPoster = null, classCube = null, classSym = null, classTex = null, dipVolt = null, dipEmf = null, dipRint = null, dipAmp = null, dipRlbl = null, dipKnob = null, dipTex = null, distFlaskLiq = null, distBeakerLiq = null, distLbl = null, distT = null, synHeated = false, synLiq = null, synPlate = null, synProd = null, atoNuc = null, atoSpin = null, atoLabel = null, atoDyn = [], atoLabelMats = {}, movCart = null, movMark = null, movChrono = null, movDist = null, movPos = null, movDist0 = null, actArrow = null, actFil = null, actLbl = null, actShaft = null, actHead = null, ineBall = null, ineMark = null, ineSurf = null, ineLbl = null, inePos = null, ineV0 = null, eq2Spring = null, eq2Block = null, eq2Lbl = null, eq2Coils = [], eq3Str = [], eq3Lamp = null, eq3Lbl = null, eq3Anch = [], curBulb = null, curAmp = null, curVolt = null, curPwr = null, curSwitch = null, curOn = false, tenLbl = null, tenProbes = [], tenBulbs = [], ohLbl = null, ohVolt = null, ohProbes = [], trLiq = null, trPaper = null, trSalt = [], trSteam = [], trLbl = null, trDone = false, trFlame = [], trCol = null, trThermoLbl = null,
+  espLiq = null, espLayer = null, espPrecip = [], espDrops = [], espLbl = null, espDone = false;
 
   function track(m, material, shadow = true) {
     m.material = material;
@@ -1473,6 +1972,14 @@ function buildWorld() {
     molePowder = moleScreen = moleLbl = concLbl = concLiq = null;
     atoNuc = atoSpin = atoLabel = null; atoDyn = [];
     levBeam = levM1 = levM2 = levRead = null;
+    actArrow = actFil = actLbl = actShaft = actHead = null;
+    ineBall = ineMark = ineSurf = ineLbl = null; inePos = null; ineV0 = null;
+    eq2Spring = eq2Block = eq2Lbl = null; eq2Coils = [];
+    eq3Str = []; eq3Lamp = eq3Lbl = null; eq3Anch = [];
+    curBulb = curAmp = curVolt = curPwr = curSwitch = null; curOn = false;
+    tenLbl = null; tenProbes = []; tenBulbs = []; ohLbl = null; ohVolt = null; ohProbes = [];
+    trLiq = trPaper = trLbl = trCol = trThermoLbl = null; trSalt = []; trSteam = []; trFlame = []; trDone = false;
+    espLiq = espLayer = espLbl = null; espPrecip = []; espDrops = []; espDone = false;
     if (glowLight) { glowLight.dispose(); glowLight = null; }
     selectedMesh = null;
   }
@@ -1847,6 +2354,298 @@ function buildWorld() {
       movPos = null; movDist0 = null;
       updateMouvement(sliderVal);
     }
+    else if (e.id === 'actions') {
+      const rg = group('act-rig', 0, 1.03, 0.06);
+      box('act-sol', 0.40, 0.014, 0.40, 0, 0.007, 0, edge, rg);
+      box('act-riser', 0.34, 0.26, 0.34, 0, 0.13, 0, steel, rg);
+      box('act-bloc', 0.26, 0.20, 0.26, 0, 0.36, 0, wood, rg);
+      cyl('act-stand', 0.022, 0.030, 0.80, -0.36, 0.40, 0, steel, rg);
+      box('act-arm', 0.34, 0.020, 0.020, -0.20, 0.79, 0, steel, rg);
+      actFil = cyl('act-fil', 0.006, 0.006, 0.32, -0.04, 0.62, 0, edge, rg);
+      actArrow = group('act-arrow', 0, 0.36, -0.19);
+      actArrow.parent = rg;
+      actShaft = cyl('act-shaft', 0.028, 0.028, 1, 0, 0.5, 0, red, actArrow);
+      actHead = cyl('act-head', 0.0, 0.090, 0.13, 0, 1.07, 0, red, actArrow);
+      actLbl = textPlane('act-lbl', '', 0.46, 0.10, 0.52, 0.02, -0.18, rg, '#fef2f2', '#b91c1c');
+      updateActions(sliderVal);
+    }
+    else if (e.id === 'inertie') {
+      const rg = group('ine-rig', 0, 1.02, 0.05);
+      box('ine-rail', 2.42, 0.030, 0.18, 0, 0.015, 0, steel, rg);
+      ineSurf = box('ine-surf', 2.34, 0.014, 0.15, 0, 0.036, 0, mat('ine-ice', '#dff4f7', 0.35, 0.1), rg);
+      for (let k = 0; k <= 10; k++) {
+        box('ine-tick' + k, 0.012, 0.006, 0.21, -1.15 + k * 0.23, 0.046, 0, k % 5 === 0 ? black : edge, rg);
+      }
+      box('ine-stop', 0.06, 0.03, 0.18, 1.20, 0.030, 0, edge, rg);
+      ineBall = sphere('ine-ball', 0.13, -1.05, 0.075, 0, steel, rg);
+      ineMark = box('ine-mark', 0.022, 0.16, 0.22, -1.05, 0.09, 0, red, rg);
+      ineLbl = textPlane('ine-lbl', '', 0.50, 0.10, 0.52, 0.02, -0.30, rg, '#fef2f2', '#b91c1c');
+      inePos = null; ineV0 = null;
+      updateInertie(sliderVal);
+    }
+    else if (e.id === 'eq2') {
+      const rg = group('eq2-rig', 0, 1.03, 0.05);
+      cyl('eq2-foot', 0.20, 0.22, 0.03, -0.42, 0.015, 0, edge, rg);
+      cyl('eq2-stand', 0.026, 0.032, 0.92, -0.42, 0.46, 0, steel, rg);
+      box('eq2-arm', 0.56, 0.022, 0.022, -0.16, 0.92, 0, steel, rg);
+      cyl('eq2-hook', 0.008, 0.008, 0.05, 0.10, 0.895, 0, steel, rg);
+      eq2Spring = cyl('eq2-spring', 0.014, 0.014, 0.30, 0.10, 0.72, 0, mat('eq2-core', '#94a3b8', 0.8, 0.25), rg);
+      const coilMat = mat('eq2-coil', '#cbd5e1', 0.85, 0.2);
+      for (let c = 0; c < 8; c++) eq2Coils.push(torus('eq2-coil' + c, 0.062, 0.013, 0.10, 0.76 - c * 0.02, 0, coilMat, rg));
+      eq2Block = box('eq2-block', 0.17, 0.13, 0.13, 0.10, 0.40, 0, wood, rg);
+      eq2Lbl = textPlane('eq2-lbl', '', 0.52, 0.10, 0.44, 0.02, -0.26, rg, '#eef2ff', '#3730a3');
+      updateEq2(sliderVal);
+    }
+    else if (e.id === 'eq3') {
+      const rg = group('eq3-rig', 0, 1.03, 0.05);
+      box('eq3-ceil', 1.30, 0.030, 0.20, 0, 1.06, 0, steel, rg);
+      cyl('eq3-post', 0.028, 0.034, 1.06, -0.62, 0.53, 0, steel, rg);
+      cyl('eq3-foot', 0.22, 0.24, 0.03, -0.62, 0.015, 0, edge, rg);
+      eq3Anch = [
+        cyl('eq3-anch1', 0.026, 0.026, 0.030, -0.20, 1.030, 0, black, rg),
+        cyl('eq3-anch2', 0.026, 0.026, 0.030, 0.20, 1.030, 0, black, rg)
+      ];
+      const strMat = mat('eq3-str', '#334155', 0.1, 0.5);
+      eq3Str = [
+        cyl('eq3-str1', 0.009, 0.009, 1, 0, 0, 0, strMat, rg),
+        cyl('eq3-str2', 0.009, 0.009, 1, 0, 0, 0, strMat, rg)
+      ];
+      eq3Lamp = sphere('eq3-lamp', 0.17, 0, 0.66, 0, mat('eq3-bulb', '#fde68a', 0, 0.35), rg);
+      eq3Lbl = textPlane('eq3-lbl', '', 0.54, 0.10, 0.46, 0.02, -0.26, rg, '#eef2ff', '#3730a3');
+      updateEq3(sliderVal);
+    }
+    else if (e.id === 'courant') {
+      /* Every conductor starts and ends on a real terminal: the generator's two
+         posts, the ammeter's two posts and the lamp's two base contacts. */
+      const rg = group('cur-rig', 0, 1.03, 0.05);
+      const gen = group('cur-gen', -0.72, 0, 0.06);
+      gen.parent = rg;
+      box('cur-genbody', 0.46, 0.30, 0.26, 0, 0.15, 0, blue, gen);
+      box('cur-genface', 0.43, 0.27, 0.015, 0, 0.15, -0.135, black, gen);
+      curVolt = textPlane('cur-volt', '', 0.34, 0.11, 0, 0.20, -0.148, gen, '#064e3b', '#6ee7b7');
+      for (const [x, m] of [[-0.13, red], [0.13, black]]) {
+        const t = cyl('cur-genpost', 0.056, 0.056, 0.10, x, 0.05, -0.17, m, gen);
+        t.rotation.x = Math.PI / 2;
+      }
+
+      const am = group('cur-am', 0.06, 0, 0.06);
+      am.parent = rg;
+      box('cur-ambody', 0.40, 0.26, 0.24, 0, 0.13, 0, edge, am);
+      curAmp = textPlane('cur-amp', '', 0.34, 0.11, 0, 0.16, -0.125, am, '#1e1b4b', '#fde047');
+      for (const [x, m] of [[-0.14, red], [0.14, black]]) {
+        const t = cyl('cur-ampost', 0.05, 0.05, 0.10, x, 0.05, -0.16, m, am);
+        t.rotation.x = Math.PI / 2;
+      }
+
+      const lp = group('cur-lamp', 0.74, 0, 0.06);
+      lp.parent = rg;
+      box('cur-plate', 0.26, 0.03, 0.16, 0, 0.015, 0, edge, lp);
+      cyl('cur-base', 0.14, 0.16, 0.06, 0, 0.05, 0, steel, lp);
+      cyl('cur-neck', 0.07, 0.09, 0.10, 0, 0.12, 0, steel, lp);
+      const bulbMat = mat('cur-bulb', '#fef9c3', 0.1, 0.15, 0.72);
+      curBulb = sphere('cur-bulb-mesh', 0.19, 0, 0.26, 0, bulbMat, lp);
+      for (const x of [-0.08, 0.08]) cyl('cur-contact', 0.044, 0.044, 0.09, x, 0.10, 0, steel, lp);
+
+      /* knife switch, in line on the return conductor */
+      box('cur-swbase', 0.18, 0.02, 0.07, -0.46, 0.01, -0.30, edge, rg);
+      cyl('cur-swpostA', 0.036, 0.036, 0.07, -0.52, 0.05, -0.30, steel, rg);
+      cyl('cur-swpostB', 0.036, 0.036, 0.07, -0.40, 0.05, -0.30, steel, rg);
+      curSwitch = box('cur-lever', 0.14, 0.014, 0.028, -0.45, 0.095, -0.30, copper, rg);
+      curSwitch.setPivotPoint(new B.Vector3(-0.07, 0, 0));
+      curSwitch.rotation.z = 0.55;
+
+      tube('cur-w1a', [[-0.85, 0.05, -0.16], [-0.85, 0.05, -0.30], [-0.52, 0.06, -0.30], [-0.52, 0.085, -0.30]], 0.010, red, rg);
+      tube('cur-w1b', [[-0.40, 0.085, -0.30], [-0.40, 0.05, -0.30], [-0.08, 0.05, -0.30], [-0.08, 0.05, -0.16]], 0.010, red, rg);
+      tube('cur-w2', [[0.20, 0.05, -0.16], [0.20, 0.05, -0.34], [0.66, 0.05, -0.34], [0.66, 0.05, -0.02], [0.66, 0.145, 0.06]], 0.010, black, rg);
+      tube('cur-w3', [[0.82, 0.145, 0.06], [0.82, 0.05, -0.02], [0.82, 0.05, -0.22], [-0.59, 0.05, -0.22], [-0.59, 0.05, -0.16]], 0.010, black, rg);
+      curOn = false;
+      updateCourant(sliderVal);
+    }
+    else if (e.id === 'tension') {
+      /* Two lamps in series, each on its own base plate with two contacts, and a
+         voltmeter whose leads land exactly on the chosen dipole's two contacts. */
+      const rg = group('ten-rig', 0, 1.03, 0.05);
+      const gen = group('ten-gen', -0.80, 0, 0.06);
+      gen.parent = rg;
+      box('ten-genbody', 0.42, 0.28, 0.24, 0, 0.14, 0, blue, gen);
+      box('ten-genface', 0.39, 0.25, 0.015, 0, 0.14, -0.125, black, gen);
+      textPlane('ten-genlbl', '', 0.31, 0.10, 0, 0.19, -0.137, gen, '#064e3b', '#6ee7b7').draw('G');
+      for (const [x, m] of [[-0.10, red], [0.10, black]]) {
+        const t = cyl('ten-genpost', 0.05, 0.05, 0.10, x, 0.05, -0.15, m, gen);
+        t.rotation.x = Math.PI / 2;
+      }
+
+      const lampX = [-0.24, 0.30];
+      for (let k = 0; k < 2; k++) {
+        const lp = group('ten-lamp' + k, lampX[k], 0, 0.06);
+        lp.parent = rg;
+        box('ten-plate' + k, 0.24, 0.03, 0.14, 0, 0.015, 0, edge, lp);
+        cyl('ten-base' + k, 0.13, 0.15, 0.05, 0, 0.05, 0, steel, lp);
+        cyl('ten-neck' + k, 0.06, 0.08, 0.09, 0, 0.115, 0, steel, lp);
+        const bm = mat('ten-bulbm' + k, '#fef9c3', 0.1, 0.15, 0.72);
+        bm.emissiveColor = C('#fde047').scale(0.55);
+        tenBulbs.push(sphere('ten-bulb' + k, 0.17, 0, 0.25, 0, bm, lp));
+        for (const x of [-0.08, 0.08]) cyl('ten-contact' + k, 0.042, 0.042, 0.09, x, 0.10, 0, steel, lp);
+      }
+
+      /* series conductors, each ending on a post or a contact */
+      tube('ten-s1', [[-0.90, 0.05, -0.16], [-0.90, 0.05, -0.30], [-0.32, 0.05, -0.30], [-0.32, 0.05, -0.02], [-0.32, 0.145, 0.06]], 0.010, red, rg);
+      tube('ten-s2', [[-0.16, 0.145, 0.06], [-0.16, 0.05, -0.02], [-0.16, 0.05, -0.32], [0.22, 0.05, -0.32], [0.22, 0.05, -0.02], [0.22, 0.145, 0.06]], 0.010, black, rg);
+      tube('ten-s3', [[0.38, 0.145, 0.06], [0.38, 0.05, -0.02], [0.38, 0.05, -0.24], [-0.70, 0.05, -0.24], [-0.70, 0.05, -0.16]], 0.010, black, rg);
+
+      const vm = group('ten-vm', 0.03, 0.02, -0.44);
+      vm.parent = rg;
+      box('ten-vmbody', 0.34, 0.20, 0.16, 0, 0.10, 0, edge, vm);
+      tenLbl = textPlane('ten-vmlbl', '', 0.29, 0.09, 0, 0.12, -0.085, vm, '#1e1b4b', '#fde047');
+      for (const [x, m] of [[-0.10, red], [0.10, black]]) cyl('ten-vmpost', 0.038, 0.038, 0.07, x, 0.235, -0.02, m, vm);
+
+      /* probe leads: arched above the bench, ending on the two contacts of the
+         dipole chosen in the panel */
+      const lead = (n, a, b, m) => {
+        const mx = (a[0] + b[0]) / 2, my = Math.max(a[1], b[1]) + 0.14, mz = (a[2] + b[2]) / 2;
+        return tube(n, [a,
+          [a[0] + (mx - a[0]) * 0.45, a[1] + (my - a[1]) * 0.55, a[2] + (mz - a[2]) * 0.45],
+          [mx, my, mz],
+          [b[0] + (mx - b[0]) * 0.45, b[1] + (my - b[1]) * 0.55, b[2] + (mz - b[2]) * 0.45], b], 0.009, m, rg);
+      };
+      const vmRed = [-0.07, 0.27, -0.46], vmBlack = [0.13, 0.27, -0.46];
+      const targets = [
+        [[-0.32, 0.145, 0.06], [-0.16, 0.145, 0.06]],
+        [[0.22, 0.145, 0.06], [0.38, 0.145, 0.06]],
+        [[-0.90, 0.05, -0.16], [-0.70, 0.05, -0.16]]
+      ];
+      tenProbes = targets.map((pair, k) => [
+        lead('ten-lead' + k + 'r', vmRed, pair[0], red),
+        lead('ten-lead' + k + 'b', vmBlack, pair[1], black)
+      ]);
+      updateTension(sliderVal);
+    }
+    else if (e.id === 'ohmique') {
+      /* Same terminal rule: posts on the generator, the ammeter and the voltmeter,
+         a post at each end of both resistors, and leads that land on them. */
+      const rg = group('oh-rig', 0, 1.03, 0.05);
+      const gen = group('oh-gen', -0.90, 0, 0.06);
+      gen.parent = rg;
+      box('oh-genbody', 0.34, 0.26, 0.22, 0, 0.13, 0, blue, gen);
+      box('oh-genface', 0.31, 0.23, 0.015, 0, 0.13, -0.115, black, gen);
+      textPlane('oh-genlbl', '', 0.26, 0.09, 0, 0.18, -0.127, gen, '#064e3b', '#6ee7b7').draw('G');
+      for (const [x, m] of [[-0.10, red], [0.10, black]]) {
+        const t = cyl('oh-genpost', 0.05, 0.05, 0.10, x, 0.05, -0.14, m, gen);
+        t.rotation.x = Math.PI / 2;
+      }
+
+      const am = group('oh-am', -0.42, 0, 0.05);
+      am.parent = rg;
+      box('oh-ambody', 0.30, 0.24, 0.22, 0, 0.12, 0, edge, am);
+      box('oh-amface', 0.27, 0.21, 0.015, 0, 0.12, -0.115, black, am);
+      ohLbl = textPlane('oh-amlbl', '', 0.24, 0.08, 0, 0.14, -0.127, am, '#1e1b4b', '#fde047');
+      for (const [x, m] of [[-0.08, red], [0.08, black]]) {
+        const t = cyl('oh-ampost', 0.044, 0.044, 0.10, x, 0.05, -0.14, m, am);
+        t.rotation.x = Math.PI / 2;
+      }
+
+      const res = [[0.02, 'R₁'], [0.44, 'R₂']];
+      for (let k = 0; k < 2; k++) {
+        const rp = group('oh-r' + k, res[k][0], 0, -0.19);
+        rp.parent = rg;
+        /* a post at each end, standing clear of the body, so every conductor lands on a terminal */
+        for (const x of [-0.16, 0.16]) cyl('oh-post' + k, 0.035, 0.035, 0.14, x, 0.07, 0, steel, rp);
+        const body = cyl('oh-body' + k, 0.15, 0.15, 0.30, 0, 0.14, 0, k === 0 ? copper : steel, rp);
+        body.rotation.z = Math.PI / 2;
+      }
+
+      /* the series chain, left to right, one hop per pair of terminals:
+         G+ -> A+ | A- -> R1 left | R1 right -> R2 left | R2 right -> G- */
+      tube('oh-w1', [[-1.00, 0.05, -0.19], [-0.50, 0.05, -0.19]], 0.011, red, rg);
+      tube('oh-w2', [[-0.34, 0.05, -0.19], [-0.24, 0.05, -0.19], [-0.14, 0.09, -0.19], [-0.14, 0.14, -0.19]], 0.011, black, rg);
+      tube('oh-w3', [[0.18, 0.14, -0.19], [0.23, 0.14, -0.19], [0.28, 0.14, -0.19]], 0.011, black, rg);
+      tube('oh-w4', [[0.60, 0.14, -0.19], [0.60, 0.10, -0.19], [0.60, 0.05, -0.42], [-0.80, 0.05, -0.42], [-0.80, 0.05, -0.19]], 0.011, black, rg);
+
+      const vm = group('oh-vm', 0.23, 0.02, -0.62);
+      vm.parent = rg;
+      box('oh-vmbody', 0.30, 0.18, 0.14, 0, 0.09, 0, edge, vm);
+      box('oh-vmface', 0.27, 0.15, 0.012, 0, 0.09, -0.072, black, vm);
+      ohVolt = textPlane('oh-vmlbl', '', 0.24, 0.08, 0, 0.10, -0.081, vm, '#1e1b4b', '#fde047');
+      for (const [x, m] of [[-0.08, red], [0.08, black]]) cyl('oh-vmpost', 0.036, 0.036, 0.07, x, 0.215, -0.02, m, vm);
+
+      const lead = (n, a, b, m) => {
+        const mx = (a[0] + b[0]) / 2, my = Math.max(a[1], b[1]) + 0.14, mz = (a[2] + b[2]) / 2;
+        return tube(n, [a,
+          [a[0] + (mx - a[0]) * 0.45, a[1] + (my - a[1]) * 0.55, a[2] + (mz - a[2]) * 0.45],
+          [mx, my, mz],
+          [b[0] + (mx - b[0]) * 0.45, b[1] + (my - b[1]) * 0.55, b[2] + (mz - b[2]) * 0.45], b], 0.009, m, rg);
+      };
+      const vmRed = [0.15, 0.25, -0.64], vmBlack = [0.31, 0.25, -0.64];
+      const targets = [
+        [[-0.14, 0.14, -0.19], [0.18, 0.14, -0.19]],
+        [[0.28, 0.14, -0.19], [0.60, 0.14, -0.19]],
+        [[-0.14, 0.14, -0.19], [0.60, 0.14, -0.19]]
+      ];
+      ohProbes = targets.map((pair, k) => [
+        lead('oh-lead' + k + 'r', vmRed, pair[0], red),
+        lead('oh-lead' + k + 'b', vmBlack, pair[1], black)
+      ]);
+      updateOhmique(sliderVal);
+    }
+    else if (e.id === 'transformation') {
+      /* Burner under a tripod, beaker on the ring, thermometer in the liquid. */
+      const rg = group('tr-rig', 0, 1.03, 0.05);
+      cyl('tr-burner', 0.20, 0.24, 0.12, 0, 0.06, 0, steel, rg);
+      /* a real flame: two cones standing on the burner mouth, lit while the burner heats */
+      const flameOut = mat('tr-flamem', '#f97316', 0, 0.35, 0.9);
+      flameOut.emissiveColor = C('#fb923c').scale(0.8);
+      const flameIn = mat('tr-flamein', '#fde047', 0, 0.3, 0.95);
+      flameIn.emissiveColor = C('#fde047').scale(0.9);
+      trFlame = [cyl('tr-flame', 0.008, 0.10, 0.24, 0, 0.24, 0, flameOut, rg),
+                 cyl('tr-flame2', 0.005, 0.055, 0.16, 0, 0.20, 0, flameIn, rg)];
+      for (let k = 0; k < 3; k++) {
+        const ang = k * Math.PI * 2 / 3 + 0.5;
+        cyl('tr-leg' + k, 0.024, 0.024, 0.24, Math.cos(ang) * 0.24, 0.24, Math.sin(ang) * 0.24, steel, rg);
+      }
+      torus('tr-ring', 0.48, 0.022, 0, 0.36, 0, steel, rg);
+      lathe('tr-beaker', [[0.001, 0], [0.13, 0], [0.14, 0.02], [0.15, 0.07], [0.16, 0.19], [0.17, 0.22]], 0, 0.37, 0, glass, rg);
+      trLiq = cyl('tr-liq', 0.26, 0.24, 0.13, 0, 0.44, 0, mat('tr-water', '#38bdf8', 0, 0.2, 0.7), rg);
+      trPaper = box('tr-paper', 0.045, 0.18, 0.005, 0, 0.47, -0.08, paper, rg);
+      for (let k = 0; k < 5; k++) {
+        trSalt.push(box('tr-salt' + k, 0.03, 0.03, 0.03, -0.05 + k * 0.025, 0.39, 0.025 * (k % 2 ? 1 : -1), mat('tr-saltm' + k, '#f8fafc', 0, 0.9), rg));
+      }
+      /* thermometer: red bulb in the liquid, glass stem with a scale, a red column that rises
+         with the slider, and the value on a plate beside it */
+      sphere('tr-thermobulb', 0.085, 0.10, 0.40, 0.05, mat('tr-bulbm', '#b91c1c', 0, 0.3), rg);
+      cyl('tr-thermo', 0.05, 0.05, 0.32, 0.10, 0.58, 0.05, mat('tr-thermom', '#f8fafc', 0, 0.2, 0.4), rg);
+      trCol = cyl('tr-col', 0.026, 0.026, 1, 0.10, 0.47, 0.05, mat('tr-colm', '#dc2626', 0, 0.4), rg);
+      for (let k = 0; k < 7; k++) {
+        box('tr-tick' + k, 0.03, 0.006, 0.004, 0.10, 0.45 + k * 0.042, 0.024, black, rg);
+      }
+      trThermoLbl = textPlane('tr-tlbl', '', 0.30, 0.11, 0.40, 0.60, 0.02, rg, '#f8fafc', '#0f172a');
+      for (let k = 0; k < 6; k++) {
+        trSteam.push(sphere('tr-steam' + k, 0.05 + k * 0.014, -0.03 + (k % 2) * 0.06, 0.58 + k * 0.04, 0.02 * (k % 3 - 1), mat('tr-steamm' + k, '#f8fafc', 0, 0.6, 0.35), rg));
+      }
+      trLbl = textPlane('tr-lbl', '', 0.50, 0.12, 0.46, 0.10, -0.36, rg, '#f0fdf4', '#166534');
+      trDone = false;
+      updateTransformation(sliderVal);
+    }
+    else if (e.id === 'especes') {
+      const rg = group('esp-rig', 0, 1.03, 0.05);
+      box('esp-stand', 0.34, 0.04, 0.24, -0.26, 0.02, 0, edge, rg);
+      cyl('esp-rod', 0.028, 0.028, 0.90, -0.26, 0.45, 0, steel, rg);
+      box('esp-clamp', 0.20, 0.03, 0.05, -0.16, 0.62, 0, steel, rg);
+      lathe('esp-tube', [[0.001, 0], [0.055, 0], [0.06, 0.02], [0.065, 0.10], [0.07, 0.34], [0.072, 0.36]], 0, 0.34, 0, glass, rg);
+      espLiq = cyl('esp-liq', 0.11, 0.11, 0.20, 0, 0.46, 0, mat('esp-liqmat', '#7dd3fc', 0, 0.1, 0.8), rg);
+      espLayer = cyl('esp-layer', 0.105, 0.105, 0.05, 0, 0.455, 0, mat('esp-layerm', '#f8fafc', 0, 0.95), rg);
+      for (let k = 0; k < 8; k++) {
+        espPrecip.push(sphere('esp-precip' + k, 0.035, -0.03 + (k % 4) * 0.02, 0.37 + Math.floor(k / 4) * 0.025, 0.02 * ((k % 2) ? 1 : -1), mat('esp-precipm' + k, '#f8fafc', 0, 0.85), rg));
+      }
+      for (let k = 0; k < 6; k++) {
+        espDrops.push(sphere('esp-drop' + k, 0.028, 0.02 * ((k % 3) - 1), 0.74 - k * 0.04, 0, mat('esp-dropm', '#bae6fd', 0, 0.1, 0.8), rg));
+      }
+      cyl('esp-bottle', 0.14, 0.14, 0.16, 0, 0.86, 0, mat('esp-bottlem', '#a78bfa', 0, 0.3, 0.85), rg);
+      cyl('esp-tip', 0.02, 0.05, 0.08, 0, 0.76, 0, glassEdge, rg);
+      rg.scaling = new B.Vector3(0.62, 0.62, 0.62);
+      espLbl = textPlane('esp-lbl', '', 0.52, 0.12, 0.44, 1.05, -0.30, null, '#f8fafc', '#0f172a');
+      espDone = false;
+      updateEspeces(sliderVal);
+    }
 
     dyn = false;
     select(0);
@@ -2138,6 +2937,190 @@ function buildWorld() {
                                  'd = ' + dd.toFixed(1).replace('.', ',') + ' m')));
   }
 
+  function updateActions(d) {
+    if (!actArrow || !actShaft) return;
+    const m = Math.max(0.05, Math.min(0.50, d));
+    const f = m * 9.8;
+    const sym = ['P', 'F', 'R'][selected] || 'F';
+    const len = 0.12 + 0.18 * (m / 0.50);
+    actShaft.scaling.y = len;
+    actShaft.position.y = len / 2;
+    if (actHead) actHead.position.y = len + 0.065;
+    if (selected === 0) {
+      actArrow.position.set(0, 0.36, -0.24);
+      actArrow.rotation.z = Math.PI;
+    } else if (selected === 1) {
+      actArrow.position.set(-0.04, 0.46, -0.24);
+      actArrow.rotation.z = 0;
+    } else {
+      actArrow.position.set(0, 0.26, -0.24);
+      actArrow.rotation.z = 0;
+    }
+    if (actFil) actFil.setEnabled(selected === 1);
+    if (actLbl) {
+      actLbl.draw(sym + ' = ' + fmtV(f.toFixed(1)) + ' N');
+      const tip = selected === 0 ? 0.36 - len : (selected === 1 ? 0.46 : 0.26) + len;
+      actLbl.p.position.y = Math.max(0.10, Math.min(0.72, tip));
+    }
+  }
+
+  function updateInertie(v) {
+    if (!ineBall || !ineMark) return;
+    const mu = [0.10, 0.25, 0.55][selected] || 0.25;
+    const x0 = -1.05;
+    const d = Math.min(2.15, v * v / (2 * mu * 9.8));
+    const x1 = x0 + d;
+    ineMark.position.x = x1;
+    if (ineV0 !== v || inePos === null) { ineV0 = v; inePos = x0; }
+    ineBall.position.x = inePos;
+    if (ineSurf) {
+      const mats = [mat('ine-ice', '#dff4f7', 0.35, 0.1), wood, mat('ine-carpet', '#7c2d12', 0, 0.95)];
+      const mat2 = mats[selected] || wood;
+      ineSurf.material = mat2;
+    }
+    if (ineLbl) ineLbl.draw('d = ' + fmtV(d.toFixed(2)) + ' m');
+  }
+
+  function updateEq2(m) {
+    if (!eq2Spring || !eq2Block) return;
+    const k = [20, 40, 80][selected] || 40;
+    const p = Math.max(0.05, Math.min(0.50, m)) * 9.8;
+    const x = p / k;
+    const h = 0.16 + x;
+    eq2Spring.scaling.y = h / 0.30;
+    eq2Spring.position.y = 0.92 - h / 2;
+    eq2Block.position.y = 0.92 - h - 0.065;
+    eq2Coils.forEach((c, ci) => { if (c) c.position.y = 0.92 - (ci + 0.5) * (h / 8); });
+    if (eq2Lbl) eq2Lbl.draw('T = ' + fmtV(p.toFixed(2)) + ' N · x = ' + fmtV(x.toFixed(3)) + ' m');
+  }
+
+  function updateEq3(a2) {
+    if (!eq3Str.length || !eq3Lamp) return;
+    const h = 0.40;
+    const a = Math.max(0.10, Math.min(0.45, a2));
+    const yTop = 1.03, yLamp = yTop - h;
+    eq3Lamp.position.y = yLamp;
+    [-1, 1].forEach((sgn, idx) => {
+      const ax = sgn * a;
+      const A = { x: ax, y: yTop };
+      const L = { x: 0, y: yLamp };
+      const dx = L.x - A.x, dy = L.y - A.y;
+      const len = Math.hypot(dx, dy);
+      const st = eq3Str[idx];
+      if (!st) return;
+      st.scaling.y = len;
+      st.position.set((A.x + L.x) / 2, (A.y + L.y) / 2, 0);
+      st.rotation.z = Math.atan2(-dx, dy);
+      if (eq3Anch[idx]) eq3Anch[idx].position.x = ax;
+    });
+    const m = [0.20, 0.50, 1.00][selected] || 0.20;
+    const al = Math.atan2(a, h);
+    const t = m * 9.8 / (2 * Math.cos(al));
+    if (eq3Lbl) eq3Lbl.draw('T = ' + fmtV(t.toFixed(2)) + ' N · α = ' + fmtV((al * 180 / Math.PI).toFixed(0)) + '°');
+  }
+
+  function updateCourant(u) {
+    if (!curAmp || !curVolt) return;
+    const uu = Math.max(1.5, Math.min(6, u));
+    const r = [6, 12, 24][selected] || 12;
+    const amp = uu / r;
+    curVolt.draw('U = ' + fmtV(uu.toFixed(1)) + ' V');
+    curAmp.draw('I = ' + fmtV(amp.toFixed(3)) + ' A');
+    if (curBulb && curBulb.material) {
+      const glow = curOn ? Math.max(0.05, Math.min(1, amp / 0.75)) : 0.04;
+      if (curBulb.material.emissiveColor) curBulb.material.emissiveColor = C('#fde047').scale(glow);
+    }
+    if (curSwitch) curSwitch.rotation.z = curOn ? 0 : 0.55;
+  }
+
+  function updateTension(u) {
+    if (!tenLbl) return;
+    const uu = Math.max(1.5, Math.min(6, u));
+    const u1 = uu * 6 / 18, u2 = uu * 12 / 18;
+    const vals = [u1, u2, uu];
+    tenLbl.draw('U = ' + fmtV(vals[selected].toFixed(2)) + ' V');
+    tenProbes.forEach((pair, k) => pair.forEach(t => { if (t) t.setEnabled(k === selected); }));
+    tenBulbs.forEach((b, k) => {
+      if (b && b.material) b.material.emissiveColor = C('#fde047').scale(k === 0 ? 0.35 : 0.7);
+    });
+  }
+
+  function updateOhmique(u) {
+    if (!ohLbl) return;
+    const uu = Math.max(1.0, Math.min(6, u));
+    const amp = uu / 320;
+    const vals = [amp * 100, amp * 220, uu];
+    ohLbl.draw('I = ' + fmtV((amp * 1000).toFixed(1)) + ' mA');
+    ohProbes.forEach((pair, k) => pair.forEach(t => { if (t) t.setEnabled(k === selected); }));
+    if (ohVolt) ohVolt.draw('U = ' + fmtV(vals[selected].toFixed(2)) + ' V');
+  }
+
+  function updateTransformation(t) {
+    if (!trLiq) return;
+    const tt = Math.max(40, Math.min(200, t));
+    const boil = tt >= 100;
+    trLiq.setEnabled(selected === 0 || selected === 2);
+    if (trPaper) trPaper.setEnabled(selected === 1);
+    trSalt.forEach(m => m.setEnabled(selected === 2 && !trDone));
+    trSteam.forEach((m, k) => m.setEnabled(trDone && boil && (selected === 0 || selected === 2) && k < 4));
+    if (trPaper) {
+      trPaper.material = trDone ? charred : paper;
+      trPaper.scaling = trDone ? new B.Vector3(0.6, 0.30, 1) : new B.Vector3(1, 1, 1);
+      trPaper.position.y = trDone ? 0.30 : 0.35;
+    }
+    if (trLbl) trLbl.draw(trDone ? L(P('Après chauffage', 'بعد التسخين')) : L(P('Avant chauffage', 'قبل التسخين')));
+    /* the thermometer shows the slider's temperature, the same number the reading uses */
+    if (trThermoLbl) trThermoLbl.draw(fmtV(tt.toFixed(0)) + ' °C');
+    if (trCol) {
+      const ch = 0.05 + (tt - 40) / 160 * 0.22;
+      trCol.scaling = new B.Vector3(1, ch, 1);
+      trCol.position.y = 0.45 + ch / 2;
+    }
+    trFlame.forEach((m, k) => {
+      const s = 0.7 + (tt - 40) / 160 * 0.6;
+      const base = k === 0 ? 0.24 : 0.16;
+      m.setEnabled(true);
+      m.scaling = new B.Vector3(1, s, 1);
+      m.position.y = 0.12 + base * s / 2;
+    });
+  }
+
+  function updateEspeces(n) {
+    if (!espLiq) return;
+    const nn = Math.round(Math.max(1, Math.min(6, n)));
+    const enough = nn >= 2;
+    if (espLayer) {
+      const cloudy = espDone && enough && selected !== 1;
+      espLayer.setEnabled(cloudy);
+      /* the liquid turns cloudy white: the cloud fills the tube, so it is the liquid */
+      if (cloudy) {
+        espLayer.scaling = new B.Vector3(1, 3.6, 1);
+        espLiq.setEnabled(false);
+      } else {
+        espLayer.scaling = B.Vector3.One();
+      }
+    }
+    if (selected === 1) {
+      /* the copper sulphate test uses a white powder, not a liquid */
+      espLiq.setEnabled(false);
+      espPrecip.forEach((m, k) => {
+        m.setEnabled(k < 4);
+        m.material = espDone && enough ? mat('esp-bluepowder', '#1d4ed8', 0, 0.55) : mat('esp-whitepowder', '#f8fafc', 0, 0.85);
+        m.scaling = k < 4 ? new B.Vector3(2.6, 1.8, 2.6) : B.Vector3.One();
+      });
+    } else {
+      if (!(espDone && enough)) espLiq.setEnabled(true);
+      espLiq.material = mat('esp-liqmat2', '#7dd3fc', 0, 0.1, 0.5);
+      espPrecip.forEach((m, k) => {
+        m.setEnabled(espDone && enough);
+        m.material = mat('esp-precipm2', '#f1f5f9', 0, 0.9);
+        m.scaling = new B.Vector3(2.0, 1.5, 2.0);
+      });
+    }
+    espDrops.forEach((m, k) => m.setEnabled(espDone && k < nn));
+    if (espLbl) espLbl.draw(espDone ? L(P('Après ajout du réactif', 'بعد إضافة الكاشف')) : L(P('Avant ajout', 'قبل الإضافة')));
+  }
+
   function select(i) {
     if (selectedMesh) selectedMesh.getChildMeshes().forEach(m => m.renderOutline = false);
     selectedMesh = objs[i];
@@ -2268,6 +3251,129 @@ function buildWorld() {
           requestAnimationFrame(step);
         });
       }
+      return;
+    }
+    if (e.id === 'actions') {
+      if (actArrow && actShaft) {
+        updateActions(sliderVal);
+        const target = actShaft.scaling.y;
+        actShaft.scaling.y = 0.02;
+        const t0 = performance.now();
+        await new Promise(res => {
+          function step(t) {
+            const u = Math.min(1, (t - t0) / 700);
+            const k = 1 - (1 - u) * (1 - u);
+            actShaft.scaling.y = 0.02 + (target - 0.02) * k;
+            actShaft.position.y = actShaft.scaling.y / 2;
+            if (actHead) actHead.position.y = actShaft.scaling.y + 0.065;
+            if (u < 1) requestAnimationFrame(step); else res();
+          }
+          requestAnimationFrame(step);
+        });
+      }
+      return;
+    }
+    if (e.id === 'inertie') {
+      if (ineBall && ineMark) {
+        const mu = [0.10, 0.25, 0.55][selected] || 0.25;
+        const x0 = -1.05;
+        const v0 = sliderVal;
+        const d = Math.min(2.15, v0 * v0 / (2 * mu * 9.8));
+        const tStop = v0 / (mu * 9.8);
+        const dur = Math.max(500, Math.min(2600, tStop * 1000));
+        inePos = x0;
+        ineBall.position.x = x0;
+        const t0 = performance.now();
+        await new Promise(res => {
+          function step(t) {
+            const u = Math.min(1, (t - t0) / dur);
+            inePos = x0 + d * (2 * u - u * u);
+            ineBall.position.x = inePos;
+            if (u < 1) requestAnimationFrame(step); else res();
+          }
+          requestAnimationFrame(step);
+        });
+      }
+      return;
+    }
+    if (e.id === 'eq2') {
+      if (eq2Spring && eq2Block) {
+        const kk = [20, 40, 80][selected] || 40;
+        const restH = 0.16;
+        const targetH = restH + Math.max(0.05, Math.min(0.50, sliderVal)) * 9.8 / kk;
+        const t0 = performance.now();
+        await new Promise(res => {
+          function step(t) {
+            const u = Math.min(1, (t - t0) / 900);
+            const k2 = 1 - (1 - u) * (1 - u);
+            const h = restH + (targetH - restH) * k2;
+            eq2Spring.scaling.y = h / 0.30;
+            eq2Spring.position.y = 0.92 - h / 2;
+            eq2Block.position.y = 0.92 - h - 0.065;
+            eq2Coils.forEach((c, ci) => { if (c) c.position.y = 0.92 - (ci + 0.5) * (h / 8); });
+            if (u < 1) requestAnimationFrame(step); else res();
+          }
+          requestAnimationFrame(step);
+        });
+        updateEq2(sliderVal);
+      }
+      return;
+    }
+    if (e.id === 'eq3') {
+      if (eq3Str.length && eq3Lamp) {
+        const startY = eq3Lamp.position.y;
+        const h = 0.40;
+        const a = Math.max(0.10, Math.min(0.45, sliderVal));
+        const yTop = 1.03, yTarget = yTop - h;
+        const t0 = performance.now();
+        await new Promise(res => {
+          function step(t) {
+            const u = Math.min(1, (t - t0) / 700);
+            const k2 = 1 - (1 - u) * (1 - u);
+            const y = startY + (yTarget - startY) * k2;
+            const aNow = a * k2 + 0.02 * (1 - k2);
+            [-1, 1].forEach((sgn, idx) => {
+              const A = { x: sgn * aNow, y: yTop };
+              const L = { x: 0, y };
+              const dx = L.x - A.x, dy = L.y - A.y;
+              const len = Math.hypot(dx, dy);
+              const st = eq3Str[idx];
+              if (!st) return;
+              st.scaling.y = len;
+              st.position.set((A.x + L.x) / 2, (A.y + L.y) / 2, 0);
+              st.rotation.z = Math.atan2(-dx, dy);
+              if (eq3Anch[idx]) eq3Anch[idx].position.x = A.x;
+            });
+            eq3Lamp.position.y = y;
+            if (u < 1) requestAnimationFrame(step); else res();
+          }
+          requestAnimationFrame(step);
+        });
+        updateEq3(sliderVal);
+      }
+      return;
+    }
+    if (e.id === 'tension') {
+      updateTension(sliderVal);
+      return;
+    }
+    if (e.id === 'ohmique') {
+      updateOhmique(sliderVal);
+      return;
+    }
+    if (e.id === 'transformation') {
+      trDone = true;
+      updateTransformation(sliderVal);
+      return;
+    }
+    if (e.id === 'especes') {
+      espDone = true;
+      updateEspeces(sliderVal);
+      return;
+    }
+    if (e.id === 'courant') {
+      curOn = true;
+      updateCourant(sliderVal);
       return;
     }
     if (e.id === 'atome') {
@@ -2515,7 +3621,7 @@ function buildWorld() {
   window.addEventListener('resize', fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(canvas);
 
-  return { setup, select, labels: updateLabels, perform: manipulate, nav, updateVoltage, updateDistance, updateMass, updateConc, updateLevier, updateClassification, updateDipole, updateDistillation, updateSynthese, updateAtome, updateMouvement };
+  return { setup, select, labels: updateLabels, perform: manipulate, nav, updateVoltage, updateDistance, updateMass, updateConc, updateLevier, updateClassification, updateDipole, updateDistillation, updateSynthese, updateAtome, updateMouvement, updateActions, updateInertie, updateEq2, updateEq3, updateCourant, updateTension, updateOhmique, updateTransformation, updateEspeces };
 }
 
 (function boot() {
