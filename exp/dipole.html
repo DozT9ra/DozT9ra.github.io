@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Caractéristique d’un dipôle actif</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="مميزة ثنائي القطب النشيط">Caractéristique d’un dipôle actif</b> · <span id="hudstep">la pile, l’ampèremètre et le rhéostat en série</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* The cell of the lesson and the five rheostat settings the bench will try. Every reading on
+   the page (collar position, both needles, plotted points, readout line) is computed from the
+   current R and these two constants: nothing is printed from a second, separate number. */
+const EMF = 4.5, RINT = 0.5;
+const SWEEP = [30, 15, 8, 4, 2];
+const IMAX = 2.0, UMIN = 3.0, UMAX = 5.0;
+const FR = function (v, d) { return v.toFixed(d).replace('.', ','); };
+const cur = function (R) { return EMF / (R + RINT); };
+const vol = function (R) { return EMF - RINT * cur(R); };
+
+Bench.create({
+  duration: 8.2,
+  build: function (b) {
+    const { B, scene, pbr, cast, contact, labelFont, T } = b;
+
+    const bodyMat = pbr('d-body', '#2b3440', 0.40, 0.38);
+    const brassMat = pbr('d-brass', '#c8a24a', 0.85, 0.30);
+    const ceramMat = pbr('d-ceram', '#e6e1d6', 0.02, 0.55);
+    const batMat = pbr('d-bat', '#1f4d3d', 0.35, 0.40);
+    const legMat = pbr('d-leg', '#4b5563', 0.50, 0.45);
+    const wireR = pbr('d-wire-r', '#8e1b1b', 0.10, 0.55);
+    const wireK = pbr('d-wire-k', '#1a1a1e', 0.10, 0.60);
+
+    const wire = function (name, pts, m) {
+      const path = pts.map(function (p) { return new B.Vector3(p[0], p[1], p[2]); });
+      const t = B.MeshBuilder.CreateTube(name, { path: path, radius: 0.0012, tessellation: 10, cap: B.Mesh.CAP_ALL }, scene);
+      t.material = m; cast(t); return t;
+    };
+    const post = function (name, x, y, z, parent) {
+      const c = B.MeshBuilder.CreateCylinder(name, { diameter: 0.0034, height: 0.006, tessellation: 12 }, scene);
+      c.material = brassMat; c.position.set(x, y, z); c.parent = parent; cast(c); return c;
+    };
+
+    /* ------------------------------------------------------------------ the meters */
+    /* One dial per meter, redrawn every frame from the measured value. The needle and the
+       printed number come from the same reading as the plotted point. */
+    const makeDial = function (name, letter, vmax, unit, dp) {
+      const dt = new B.DynamicTexture(name, { width: 256, height: 210 }, scene, true);
+      /* the face plane is turned to the camera, so the texture is pre-mirrored once here */
+      dt.uScale = -1; dt.uOffset = 1;
+      const mat = new B.StandardMaterial(name + 'm', scene);
+      mat.diffuseTexture = dt; mat.emissiveTexture = dt;
+      mat.disableLighting = true; mat.backFaceCulling = false;
+      const draw = function (v) {
+        const c = dt.getContext();
+        c.fillStyle = '#f4f1e8'; c.fillRect(0, 0, 256, 210);
+        c.strokeStyle = '#c9c2b2'; c.lineWidth = 4; c.strokeRect(2, 2, 252, 206);
+        const cx = 128, cy = 128, rad = 84;
+        c.strokeStyle = '#20262e'; c.lineWidth = 3;
+        c.beginPath(); c.arc(cx, cy, rad, -Math.PI / 2 - 1.05, -Math.PI / 2 + 1.05); c.stroke();
+        for (let k = 0; k <= 10; k++) {
+          const a = -1.05 + 2.10 * k / 10;
+          const r0 = rad - (k % 5 === 0 ? 16 : 9);
+          c.lineWidth = k % 5 === 0 ? 3 : 1.6;
+          c.beginPath();
+          c.moveTo(cx + Math.cos(-Math.PI / 2 + a) * r0, cy + Math.sin(-Math.PI / 2 + a) * r0);
+          c.lineTo(cx + Math.cos(-Math.PI / 2 + a) * rad, cy + Math.sin(-Math.PI / 2 + a) * rad);
+          c.stroke();
+        }
+        const frac = Math.max(0, Math.min(1, v / vmax));
+        const a = -1.05 + 2.10 * frac;
+        c.strokeStyle = '#b3261e'; c.lineWidth = 4; c.beginPath();
+        c.moveTo(cx, cy);
+        c.lineTo(cx + Math.cos(-Math.PI / 2 + a) * (rad - 12), cy + Math.sin(-Math.PI / 2 + a) * (rad - 12));
+        c.stroke();
+        c.fillStyle = '#20262e'; c.beginPath(); c.arc(cx, cy, 7, 0, 6.3); c.fill();
+        c.fillStyle = '#20262e'; c.textAlign = 'center';
+        c.font = 'bold 40px system-ui, sans-serif';
+        c.fillText(letter, 128, 58);
+        c.font = 'bold 26px "Courier New", monospace';
+        c.fillText(FR(v, dp) + ' ' + unit, 128, 194);
+        dt.update();
+      };
+      return { dt: dt, mat: mat, draw: draw };
+    };
+
+    const meter = function (name, x, z, letter, vmax, unit, dp) {
+      const g = b.group(name, x, 0, z);
+      const body = B.MeshBuilder.CreateBox(name + '-b', { width: 0.040, height: 0.034, depth: 0.024 }, scene);
+      body.material = bodyMat; body.position.set(0, 0.017, 0); body.parent = g; cast(body);
+      const dial = makeDial(name, letter, vmax, unit, dp);
+      /* drawn once here: a DynamicTexture that was never updated is not ready, and the scene
+         waits on every texture before it reports ready, so the page would never start */
+      dial.draw(0);
+      const face = B.MeshBuilder.CreatePlane(name + '-f', { width: 0.035, height: 0.029 }, scene);
+      face.material = dial.mat; face.position.set(0, 0.018, -0.0122); face.rotation.y = Math.PI; face.parent = g;
+      post(name + '-p0', -0.012, 0.037, 0.004, g);
+      post(name + '-p1', 0.012, 0.037, 0.004, g);
+      contact(x, z, 0.070);
+      return { g: g, dial: dial };
+    };
+
+    /* --------------------------------------------------------------- the cell */
+    const bat = b.group('d-bat', 0.058, 0, 0.050);
+    const batBody = B.MeshBuilder.CreateBox('d-batb', { width: 0.046, height: 0.026, depth: 0.020 }, scene);
+    batBody.material = batMat; batBody.position.set(0, 0.013, 0); batBody.parent = bat; cast(batBody);
+    const batLbl = b.tex('d-batlbl', 256, 112, function (c, w, h) {
+      c.fillStyle = '#1f4d3d'; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#f2f7f4'; c.textAlign = 'center';
+      c.font = 'bold 44px "Courier New", monospace';
+      c.fillText('E = 4,5 V', w / 2, 50);
+      c.font = 'bold 36px "Courier New", monospace';
+      c.fillStyle = '#bfe8d5';
+      c.fillText('r = 0,5 Ω', w / 2, 96);
+    });
+    batLbl.uScale = -1; batLbl.uOffset = 1;
+    const batMatLbl = new B.StandardMaterial('d-batlm', scene);
+    batMatLbl.diffuseTexture = batLbl; batMatLbl.emissiveTexture = batLbl;
+    batMatLbl.disableLighting = true; batMatLbl.backFaceCulling = false;
+    const batFace = B.MeshBuilder.CreatePlane('d-batf', { width: 0.040, height: 0.018 }, scene);
+    batFace.material = batMatLbl; batFace.position.set(0, 0.014, -0.0102); batFace.rotation.y = Math.PI; batFace.parent = bat;
+    /* the two tabs on top: minus on the left, plus on the right */
+    for (const sx of [-1, 1]) {
+      const tab = B.MeshBuilder.CreateBox('d-tab' + sx, { width: 0.006, height: 0.005, depth: 0.010 }, scene);
+      tab.material = brassMat; tab.position.set(sx * 0.014, 0.0285, 0); tab.parent = bat; cast(tab);
+    }
+    contact(0.058, 0.050, 0.070);
+
+    /* ------------------------------------------------------------ the rheostat */
+    const rh = b.group('d-rh', -0.005, 0, 0.048);
+    const rhBase = B.MeshBuilder.CreateBox('d-rhb', { width: 0.058, height: 0.006, depth: 0.030 }, scene);
+    rhBase.material = bodyMat; rhBase.position.set(0, 0.003, 0); rhBase.parent = rh; cast(rhBase);
+    const rhTube = B.MeshBuilder.CreateCylinder('d-rht', { diameter: 0.015, height: 0.044, tessellation: 40 }, scene);
+    rhTube.material = ceramMat; rhTube.rotation.z = Math.PI / 2; rhTube.position.set(0, 0.020, 0); rhTube.parent = rh; cast(rhTube);
+    /* the winding: fine turns along the ceramic, drawn as a texture so the tube stays a tube */
+    const windTex = b.tex('d-wind', 512, 64, function (c, w, h) {
+      c.fillStyle = '#d9d3c6'; c.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 6) { c.fillStyle = '#8a6f3c'; c.fillRect(x, 0, 3, h); }
+    });
+    const windMat = new B.StandardMaterial('d-windm', scene);
+    windMat.diffuseTexture = windTex; windMat.emissiveColor = new B.Color3(0.10, 0.09, 0.07);
+    windMat.specularColor = new B.Color3(0.1, 0.1, 0.1);
+    const rhWind = B.MeshBuilder.CreateCylinder('d-rhw', { diameter: 0.0158, height: 0.042, tessellation: 40 }, scene);
+    rhWind.material = windMat; rhWind.rotation.z = Math.PI / 2; rhWind.position.set(0, 0.020, 0); rhWind.parent = rh;
+    const collar = B.MeshBuilder.CreateCylinder('d-collar', { diameter: 0.021, height: 0.010, tessellation: 32 }, scene);
+    collar.material = brassMat; collar.rotation.z = Math.PI / 2; collar.position.set(0, 0.020, 0); collar.parent = rh; cast(collar);
+    const knob = B.MeshBuilder.CreateBox('d-knob', { width: 0.008, height: 0.014, depth: 0.008 }, scene);
+    knob.material = bodyMat; knob.position.set(0, 0.036, 0); knob.parent = rh; cast(knob);
+    post('d-rp0', -0.024, 0.010, 0.008, rh);
+    post('d-rp1', 0.024, 0.010, 0.008, rh);
+    contact(-0.005, 0.048, 0.090);
+
+    /* --------------------------------------------------------------- the meters */
+    const am = meter('d-am', -0.052, -0.008, 'A', IMAX, 'A', 2);
+    const vm = meter('d-vm', 0.058, -0.008, 'V', UMAX, 'V', 2);
+
+    /* ------------------------------------------------------------------- wiring */
+    /* series loop: cell + → ammeter → rheostat → cell −, laid round the outside of the
+       bench so no lead crosses the glass of a meter; the voltmeter sits across the cell */
+    wire('d-w1', [[0.072, 0.030, 0.050], [0.080, 0.014, 0.070], [-0.060, 0.011, 0.082], [-0.078, 0.011, 0.018], [-0.070, 0.030, -0.004]], wireR);
+    wire('d-w2', [[-0.040, 0.036, -0.004], [-0.046, 0.028, 0.018], [-0.034, 0.016, 0.044], [-0.029, 0.013, 0.056]], wireK);
+    wire('d-w3', [[0.044, 0.030, 0.050], [0.032, 0.020, 0.052], [0.019, 0.014, 0.056]], wireK);
+    wire('d-w4', [[0.044, 0.028, 0.044], [0.045, 0.038, 0.016], [0.046, 0.038, -0.004]], wireK);
+    wire('d-w5', [[0.072, 0.028, 0.044], [0.072, 0.040, 0.016], [0.070, 0.038, -0.004]], wireR);
+
+    /* ------------------------------------------------------- the plot card behind */
+    const cardDt = new B.DynamicTexture('d-card', { width: 700, height: 366 }, scene, true);
+    { const c0 = cardDt.getContext(); c0.fillStyle = '#0d1522'; c0.fillRect(0, 0, 700, 366); cardDt.update(); }
+    cardDt.uScale = -1; cardDt.uOffset = 1;
+    const cardMat = new B.StandardMaterial('d-cardm', scene);
+    cardMat.diffuseTexture = cardDt; cardMat.emissiveTexture = cardDt;
+    cardMat.opacityTexture = cardDt; cardMat.disableLighting = true; cardMat.backFaceCulling = false;
+    for (const sx of [-1, 1]) {
+      const p = B.MeshBuilder.CreateCylinder('d-cpost' + sx, { diameter: 0.0030, height: 0.030, tessellation: 12 }, scene);
+      p.material = legMat; p.position.set(-0.005 + sx * 0.044, 0.015, 0.105); cast(p);
+    }
+    const card = B.MeshBuilder.CreatePlane('d-cardp', { width: 0.130, height: 0.0680 }, scene);
+    card.material = cardMat;
+    card.position.set(-0.005, 0.0640, 0.105);
+    card.rotation.y = Math.PI;
+    card.rotation.x = -0.16;
+
+    b.refs = { collar: collar, knob: knob, am: am, vm: vm, cardDt: cardDt, labelFont: labelFont, T: T };
+  },
+
+  apply: function (t, b) {
+    const B = b.B, R = b.refs, ease = b.EASE.out, seg = b.seg;
+
+    /* ---------------------------------------------------- the one number: R */
+    let Rv = SWEEP[0], shown = 0;
+    for (let k = 0; k < SWEEP.length; k++) {
+      const a = 1.30 + 0.80 * k, e = a + 0.60;
+      if (t < a) break;
+      if (t < e) {
+        const from = k === 0 ? SWEEP[0] : SWEEP[k - 1];
+        Rv = from + (SWEEP[k] - from) * ease(seg(t, a, e));
+        shown = k;
+        break;
+      }
+      Rv = SWEEP[k]; shown = k + 1;
+    }
+    const I = cur(Rv), U = vol(Rv);
+
+    /* the collar follows R; the needles follow I and U */
+    const cx = 0.019 - (Rv - 1) / 29 * 0.038;
+    R.collar.position.x = cx;
+    R.knob.position.x = cx;
+    R.am.dial.draw(I);
+    R.vm.dial.draw(U);
+
+    /* ----------------------------------------------------------------- the card */
+    const c = R.cardDt.getContext();
+    const ar = b.lang === 'ar';
+    c.fillStyle = '#0d1522'; c.fillRect(0, 0, 700, 366);
+    c.textAlign = ar ? 'right' : 'left';
+    c.fillStyle = '#8fd3ff';
+    c.font = 'bold 30px "Courier New", monospace';
+    c.fillText('U = E − r·I', ar ? 674 : 26, 40);
+    c.textAlign = ar ? 'left' : 'right';
+    c.fillStyle = '#e8eefc';
+    c.font = 'bold 23px "Courier New", monospace';
+    c.fillText('E = 4,5 V · r = 0,5 Ω', ar ? 26 : 674, 40);
+
+    /* axes: I across, U up. The frame is fixed, so a reading can only land on the grid */
+    const x0 = 104, x1 = 664, y0 = 268, y1 = 80;
+    const px = function (i) { return x0 + (i / IMAX) * (x1 - x0); };
+    const py = function (u) { return y0 - ((u - UMIN) / (UMAX - UMIN)) * (y0 - y1); };
+    c.strokeStyle = '#2c3a4e'; c.lineWidth = 2;
+    for (let u = 3.5; u < UMAX; u += 0.5) { c.beginPath(); c.moveTo(x0, py(u)); c.lineTo(x1, py(u)); c.stroke(); }
+    for (let i = 0.5; i < IMAX; i += 0.5) { c.beginPath(); c.moveTo(px(i), y0); c.lineTo(px(i), y1); c.stroke(); }
+    c.strokeStyle = '#93a4bb'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(x0, y1 - 4); c.lineTo(x0, y0); c.lineTo(x1, y0); c.stroke();
+    c.fillStyle = '#93a4bb';
+    c.font = 'bold 22px "Courier New", monospace';
+    c.textAlign = 'right';
+    for (const u of [3, 4, 5]) c.fillText(String(u), x0 - 12, py(u) + 8);
+    c.textAlign = 'center';
+    for (const i of [0, 1, 2]) c.fillText(String(i), px(i), y0 + 26);
+    c.font = R.labelFont(22, 600);
+    c.save(); c.translate(40, (y0 + y1) / 2); c.rotate(-Math.PI / 2);
+    c.fillText('U (V)', 0, 0); c.restore();
+    c.fillText('I (A)', (x0 + x1) / 2, y0 + 52);
+
+    /* the line through the readings, drawn once the points are in place */
+    const lk = ease(seg(t, 5.60, 6.70));
+    if (lk > 0) {
+      c.strokeStyle = '#ffd166'; c.lineWidth = 4;
+      c.beginPath(); c.moveTo(px(0), py(EMF));
+      c.lineTo(px(IMAX * lk), py(EMF - RINT * IMAX * lk)); c.stroke();
+    }
+    /* the measured points, one per rheostat setting */
+    for (let k = 0; k < shown; k++) {
+      const i2 = cur(SWEEP[k]), u2 = vol(SWEEP[k]);
+      c.fillStyle = '#8fd3ff';
+      c.beginPath(); c.arc(px(i2), py(u2), 7, 0, 6.3); c.fill();
+      c.strokeStyle = '#0d1522'; c.lineWidth = 2; c.stroke();
+    }
+    /* the reading of the moment: same numbers as the two needles */
+    c.textAlign = 'center';
+    c.fillStyle = '#e8eefc';
+    c.font = 'bold 30px "Courier New", monospace';
+    c.fillText('R = ' + FR(Rv, 0) + ' Ω · I = ' + FR(I, 2) + ' A · U = ' + FR(U, 2) + ' V', 350, 348);
+    R.cardDt.update();
+
+    /* camera: the whole bench in view, a slow settle on the reading */
+    const aspect = b.engine.getRenderWidth() / Math.max(1, b.engine.getRenderHeight());
+    const fitF = aspect < 1.5 ? Math.min(2.0, 1.5 / Math.max(0.35, aspect)) : 1;
+    const k = ease(seg(t, 0.20, 6.40));
+    b.camera.radius = (0.470 - 0.020 * k) / fitF;
+    b.camera.alpha = -1.556 + 0.012 * k;
+    b.camera.beta = 0.790 - 0.040 * k;
+    b.camera.target.set(0, 0.0430 + 0.006 * k, 0.0260);
+  },
+
+  steps: function (t, b) {
+    const Tt = b.T;
+    if (t < 1.20) return Tt('la pile, l’ampèremètre et le rhéostat forment un circuit en série', 'البطارية والأمبيرمتر والريوستات تشكل دارة على التسلسل');
+    if (t < 2.00) return Tt('le voltmètre mesure la tension aux bornes de la pile', 'الفولطمتر يقيس التوتر بين مربطي البطارية');
+    if (t < 5.40) return Tt('on tourne le rhéostat : le courant et la tension changent', 'ندير الريوستات: يتغير التيار ويتغير التوتر');
+    if (t < 6.70) return Tt('les points mesurés s’alignent', 'النقط المقيسة تصطف على استقامة واحدة');
+    if (b.lang === 'ar') return Tt('', 'الميل يعطي المقاومة الداخلية والمقطع يعطي القوة المحركة');
+    return Tt('la pente donne r = 0,5 Ω, l’ordonnée à l’origine donne E', '');
+  }
+});
+</script>
+</body>
+</html>
