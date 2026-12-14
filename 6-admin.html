@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لوحة الإدارة | 9raSmart</title>
-<script src="./6-admin-i18n.js?v=8"></script>
+<script src="./6-admin-i18n.js?v=11"></script>
 <link rel="icon" type="image/png" href="./3-owl192.png">
 <link rel="manifest" href="./admin.webmanifest">
 <meta name="theme-color" content="#2563eb">
@@ -23,7 +23,7 @@ body{margin:0;background:radial-gradient(1200px 400px at 50% -120px,#dbe7ff 0,tr
 .top .in{max-width:1040px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
 .top img{width:42px;height:42px;background:#fff;border-radius:50%;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .top h1{font-size:18px;margin:0;flex:1;color:#fff;font-weight:700;letter-spacing:.2px}
-.top h1 small{display:block;font-size:11.5px;font-weight:400;opacity:.8}
+.top h1 small{display:none;font-size:11.5px;font-weight:400;opacity:.8}
 .top button.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);min-width:40px}
 .top button.ghost:hover{background:rgba(255,255,255,.28)}
 .bn{position:absolute;top:-6px;left:-6px;background:var(--or);color:#fff;border-radius:999px;font-size:11px;min-width:18px;padding:0 5px;line-height:18px;box-shadow:0 0 0 2px #1e3a8a}
@@ -115,6 +115,155 @@ details summary::-webkit-details-marker{display:none}
 #allList .acc{padding:12px}
 #allList .ttl{display:flex;gap:10px;align-items:flex-start}
 #allList .ttl b{font-size:14px}
+
+/* ===== reference layout layer (فضاء الأستاذ look) ===== */
+:root{--navy:#12386b;--teal:#0e7c86;--line2:#dfe7f1;--bg2:#eef3f8}
+html,body{background:var(--bg2)}
+.top{background:#fff;border-bottom:1px solid var(--line2);box-shadow:0 2px 10px rgba(11,42,107,.05);position:sticky;top:0;z-index:40}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:60px;flex-wrap:nowrap}
+.top img{width:40px;height:40px;border-radius:10px;object-fit:contain}
+.top h1{font-size:16px;margin:0;color:var(--navy);line-height:1.25;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top h1 small{display:block;font-size:11px;font-weight:600;color:#6b7c96;margin-top:2px}
+.top .sp{flex:1}
+.who{font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap}
+.anav{background:#fff;border-bottom:1px solid var(--line2);overflow:auto}
+.anav .inn{max-width:1180px;margin:0 auto;display:flex;gap:22px;padding:0 16px;white-space:nowrap}
+.anav a{display:inline-block;padding:12px 2px;font-size:13px;font-weight:700;color:#41567a;text-decoration:none;border-bottom:2px solid transparent}
+.anav a:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.hero{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:24px 26px;box-shadow:0 8px 26px rgba(11,42,107,.06);margin-bottom:18px}
+.heroT:before{display:none!important}
+.heroT{font-size:26px;font-weight:800;color:var(--navy);margin:0;line-height:1.2}
+.heroS{font-size:13.5px;color:#5b6b88;margin:8px 0 0;max-width:640px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.stat{background:#f6f9fd;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--navy);line-height:1.1}
+.stat span{font-size:12px;color:#6b7c96;font-weight:700}
+.card{background:#fff;border:1px solid var(--line2);border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(11,42,107,.05);margin-bottom:16px}
+.card h2{font-size:16px;color:var(--navy);margin:0 0 6px}
+.card .sub{font-size:12.5px;color:#6b7c96;margin:0 0 10px;line-height:1.6}
+.l{font-size:12px;font-weight:700;color:#5b6b88;display:block;margin:10px 0 5px}
+input,select{width:100%;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;background:#fbfdff;color:#12203a}
+input:focus,select:focus{outline:2px solid rgba(14,124,134,.25);border-color:var(--teal)}
+button{font:inherit;cursor:pointer}
+.full{width:100%;background:linear-gradient(180deg,#1c4f8f,#12386b);color:#fff;border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:800}
+.full:hover{filter:brightness(1.06)}
+.sm{background:#fff;border:1px solid var(--line2);color:var(--navy);border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:700}
+.sm:hover{border-color:var(--teal);color:var(--teal)}
+.ghost{background:#f4f7fb}
+.seg{display:inline-flex;background:#eef3f8;border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 18px;font-size:13px;font-weight:800;color:#5b6b88}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(11,42,107,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#fbfdff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:#41567a;cursor:pointer}
+.chip input{display:none}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.stg{width:100%;font-size:11.5px;font-weight:800;color:#8a99b0;margin:8px 0 2px}
+.msg{font-size:12.5px;font-weight:700;color:#b23b3b;margin:8px 0 0;min-height:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.acc{border:1px solid var(--line2);border-radius:12px;padding:12px;margin-bottom:10px;background:#fbfdff}
+.badge{border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800}
+.badge.g{background:#e6f6ee;color:#137a4b}.badge.r{background:#fdeaea;color:#a52323}
+.codebox{background:#fffbe9;border:1px dashed #c9a24b;border-radius:12px;padding:12px;margin-top:12px}
+.codebox b{font:800 18px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#0b2a6b}
+@media(max-width:760px){
+  .top h1{display:none}
+  .top .sp{display:none}
+  .top .in{gap:8px;justify-content:space-between}
+  .wrap{padding:12px 10px 34px}
+  .hero{padding:18px 16px;border-radius:16px}
+  .heroT{font-size:20px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat b{font-size:22px}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .card{padding:14px}
+  .anav .inn{gap:16px}
+  .top h1{font-size:14px}
+}
+
+
+.top .in>button{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px}
+.top .in>button svg{width:18px;height:18px;flex:0 0 auto;display:block}
+#outBtn{font-size:11.5px;padding:7px 10px;white-space:nowrap}
+.who{max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top img{flex:0 0 auto}
+#bell .bn{position:absolute;top:-5px;right:-5px;background:#f08a24;color:#fff;border-radius:999px;font-size:10px;font-weight:800;padding:1px 5px;line-height:1.4}
+
+/* ===== header legibility + 390px fit ===== */
+#infoBtn,#bell,#outBtn{background:#f4f7fb;border:1px solid var(--line2);color:var(--navy);box-shadow:none}
+#infoBtn:hover,#bell:hover,#outBtn:hover{background:#e8eff8;border-color:#c8d6e6;color:var(--navy);transform:none}
+#bell .bn{top:-6px;left:auto;right:auto;inset-inline-end:-6px;box-shadow:0 0 0 2px #fff}
+#outBtn .olbl{white-space:nowrap}
+.chip.off{opacity:.5;cursor:not-allowed}
+/* keep every field clear of the floating language button */
+.wrap{padding-bottom:112px}
+@media(max-width:520px){
+  .top .in{padding:8px 10px;gap:6px;min-height:54px;flex-wrap:nowrap}
+  .top img{width:30px;height:30px;border-radius:8px;padding:0}
+  .who{flex:1 1 auto;min-width:0;max-width:none;font-size:11.5px;text-align:start}
+  .top .in>button{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;border-radius:9px}
+  #outBtn{font-size:0;gap:0;padding:0}
+  #outBtn .olbl{display:none}
+  .anav .inn{gap:6px;padding:0 10px}
+  .anav a{font-size:11.5px;padding:10px 1px}
+}
+
+/* ===== 4657 launcher shell ===== */
+.top{background:#fff;border-bottom:1px solid var(--line2);box-shadow:0 2px 10px rgba(11,42,107,.05)}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:9px 16px;min-height:62px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--navy);flex:0 0 auto}
+.brand img{width:32px;height:32px;border-radius:9px;padding:0;background:transparent;flex:0 0 auto}
+.brand .bt{display:flex;flex-direction:column;line-height:1.15}
+.brand .bt b{font-size:15px;font-weight:800;color:var(--navy)}
+.brand .bt small{font-size:11px;color:#6b7c96;font-weight:600}
+.mainnav{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.mainnav a{font-size:13px;font-weight:700;color:#41567a;text-decoration:none;padding:9px 2px;border-bottom:2px solid transparent;white-space:nowrap}
+.mainnav a:hover,.mainnav a.on{color:var(--teal);border-bottom-color:var(--teal)}
+.srch{flex:1 1 170px;min-width:170px;display:flex}
+.srch input{width:100%;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-size:12.5px;background:#f7fafd;color:var(--tx)}
+.who{display:flex;align-items:center;gap:8px;flex:0 0 auto;max-width:none;overflow:visible}
+.who .av{width:30px;height:30px;border-radius:50%;background:#e8eff8;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:0 0 auto}
+.who .un{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.who .un b{font-size:12.5px;color:var(--navy);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who .un small{font-size:10.5px;color:#6b7c96;font-weight:600}
+.hero .kick{display:inline-block;font-size:11.5px;font-weight:800;color:#8a99b0;margin-bottom:4px;letter-spacing:.3px}
+.launch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.lcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:#fff;border:1px solid var(--line2);border-radius:16px;padding:18px 14px 14px;text-decoration:none;color:var(--navy);box-shadow:0 6px 20px rgba(11,42,107,.05);transition:.15s}
+.lcard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(11,42,107,.11);border-color:#cfdcea}
+.lcard .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#eef4fb;color:var(--teal)}
+.lcard .ic svg{width:24px;height:24px}
+.lcard b{font-size:14.5px;line-height:1.3}
+.lcard .ld{font-size:11.5px;color:#6b7c96;line-height:1.5;min-height:2.4em}
+.lchip{display:inline-flex;align-items:center;gap:5px;background:#eef4fb;color:#12386b;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:800}
+.lchip b{font-size:12px}
+.lbtn{margin-top:auto;width:100%;background:linear-gradient(180deg,#1c4f8f,#12386b);color:#fff;border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:800;text-align:center}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.view{display:none}
+#v-home{display:block}
+.vhead{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.vhead b{font-size:15px;color:var(--navy)}
+.vhead + .card > h2:first-child{display:none}
+.back{background:#f4f7fb;border:1px solid var(--line2);color:var(--navy);border-radius:10px;padding:7px 13px;font-size:12.5px;font-weight:800;cursor:pointer}
+.back:hover{border-color:var(--teal);color:var(--teal)}
+.foot{text-align:center;color:#8a99b0;font-size:11.5px;padding:6px 0 22px}
+@media(max-width:1200px){#outBtn .olbl{display:none}#outBtn{font-size:0;gap:0;padding:0;width:34px;min-width:34px;height:34px;min-height:34px}}
+@media(max-width:900px){.launch{grid-template-columns:repeat(2,minmax(0,1fr))}.srch{display:none}}
+@media(max-width:760px){
+  .top .in{flex-wrap:wrap;gap:8px;padding:8px 10px;min-height:0}
+  .brand img{width:30px;height:30px}
+  .brand .bt small{display:none}
+  .mainnav{order:10;width:100%;gap:8px;overflow:auto;border-top:1px solid var(--line2);margin-top:2px;padding-top:2px}
+  .mainnav a{font-size:11.5px;padding:7px 1px}
+  .who{flex:1 1 auto;min-width:0;max-width:150px;justify-content:flex-end}
+  .who .un small{display:none}
+  .who .un b{max-width:72px}
+  .launch{gap:10px}
+  .lcard{padding:14px 10px 12px}
+  .lcard .ld{min-height:0}
+  .chips{gap:6px}
+  .chip{padding:6px 10px;font-size:12px}
+}
+@media(max-width:360px){.launch{grid-template-columns:minmax(0,1fr)}}
 </style>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="./6-admin-icon-180.png">
@@ -127,8 +276,8 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
 <link rel="stylesheet" href="fonts/site-fonts.css?v=2">
 </head>
 <body>
-<div class="top"><div class="in"><img src="./3-owl192.png" alt=""><h1>لوحة إدارة 9raSmart<small id="hsub"></small></h1><button class="ghost sm" id="infoBtn" onclick="toggleInfo()" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="ghost sm" id="bell" onclick="toggleEvents()" style="display:none;position:relative">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="bellN" class="bn" style="display:none"></span></button><button class="ghost sm" id="outBtn" onclick="signOut()" style="display:none">تسجيل الخروج</button></div></div>
+<header class="top"><div class="in"><a class="brand" href="#" onclick="showView('home');return false"><img src="./3-owl192.png" alt=""><span class="bt"><b>9raSmart</b><small id="hsub"></small></span></a><nav class="mainnav" id="anavBar" style="display:none"><a href="#" data-v="home" class="on" onclick="return go('home')">الرئيسية</a><a href="#" data-v="accounts" onclick="return go('accounts')">الحسابات</a><a href="#" data-v="teachers" onclick="return go('teachers')">الأساتذة</a><a href="#" data-v="content" onclick="return go('content')">المحتوى</a><a href="#" data-v="events" onclick="return go('events')">الإشعارات</a></nav><div class="srch"><input id="topSearch" type="search" placeholder="ابحث عن حساب..." oninput="topSearchChanged(this.value)"></div><div class="who" id="whoName" style="display:none"></div><button class="ghost sm" id="infoBtn" onclick="toggleInfo()" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="ghost sm" id="bell" onclick="toggleEvents()" style="display:none;position:relative">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="bellN" class="bn" style="display:none"></span></button><button class="ghost sm" id="outBtn" onclick="signOut()" style="display:none" title="تسجيل الخروج" aria-label="تسجيل الخروج"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="olbl">تسجيل الخروج</span></button></div></header>
 <div class="wrap">
 
   <div class="card" id="loginCard">
@@ -143,30 +292,63 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
   </div>
 
   <div id="panel" style="display:none">
-    <div class="stats" id="stats"><div class="stat"><b id="stA">0</b><span id="sl1"></span></div><div class="stat"><b id="stB">0</b><span id="sl2"></span></div><div class="stat"><b id="stC">0</b><span id="sl3"></span></div><div class="stat"><b id="stD">0</b><span id="sl4"></span></div></div>
-    <div class="card" id="infoCard" style="display:none">
-      <h2>المعلومات</h2>
-      <p class="sub">يمكنك هنا تعديل معلومات حسابك كمسؤول: الاسم والبريد الإلكتروني وكلمة المرور.</p>
-      <label class="l">الاسم</label>
-      <input id="myname" type="text">
-      <div class="msg" id="mynameMsg"></div>
-      <button class="sm" onclick="saveMyName()">حفظ الاسم</button>
-      <label class="l" style="margin-top:16px">البريد الإلكتروني</label>
-      <input id="myemail" type="email" dir="ltr" autocomplete="username">
-      <div class="msg" id="myemailMsg"></div>
-      <button class="sm" onclick="saveMyEmail()">حفظ البريد الإلكتروني</button>
-      <div class="sec" style="margin-top:16px">كلمة المرور</div>
-      <input id="mypass" type="password" dir="ltr" autocomplete="new-password" placeholder="كلمة المرور الجديدة">
-      <input id="mypass2" type="password" dir="ltr" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور الجديدة" style="margin-top:8px">
-      <div class="msg" id="mypassMsg"></div>
-      <button class="sm" onclick="changeMyPass()" style="margin-top:6px">تغيير كلمة المرور</button>
-    </div>
-    <div class="card" id="evCard" style="display:none">
-      <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">الإشعارات</h2><button class="sm ghost" onclick="markSeen()">تحديد الكل كمقروء</button></div>
-      <div id="evList" style="margin-top:8px"></div>
-    </div>
-    <div class="grid2">
-    <div class="card">
+    <section class="view" id="v-home">
+    <div class="hero"><span class="kick">الإدارة</span><h2 class="heroT" id="heroT">فضاء الإدارة</h2><p class="heroS" id="heroS">لوحة التحكم المركزي وإدارة الموارد والحسابات.</p></div>
+      <div class="launch">
+        <a class="lcard" href="#" onclick="return goTeachers()">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+          <b>حسابات الأساتذة</b>
+          <span class="ld">إدارة ملفات وصلاحيات المدرسين</span>
+          <span class="lchip"><b id="chipTeachN">0</b><span id="chipTeachL">أستاذ</span></span>
+          <span class="lbtn">إدارة الحسابات</span>
+        </a>
+        <a class="lcard" href="#" onclick="return goPupils()">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <b>حسابات التلميذ</b>
+          <span class="ld">إدارة ملفات وتوزيع الطلاب</span>
+          <span class="lchip"><b id="chipPupilN">0</b><span id="chipPupilL">تلميذ</span></span>
+          <span class="lbtn">إدارة الحسابات</span>
+        </a>
+        <a class="lcard" href="#" onclick="return goContent()">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+          <b>الدروس</b>
+          <span class="ld">المقررات والمحتوى الدراسي</span>
+          
+          <span class="lbtn">إدارة الدروس</span>
+        </a>
+        <a class="lcard" href="#" onclick="return goVideos()">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></span>
+          <b>الفيديوهات</b>
+          <span class="ld">الدروس المرئية والمقاطع التعليمية</span>
+          
+          <span class="lbtn">إدارة الفيديوهات</span>
+        </a>
+        <a class="lcard" href="#" onclick="return goLanguages()">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <b>اللغات</b>
+          <span class="ld">مناهج وموارد اللغات الأجنبية</span>
+          
+          <span class="lbtn">إدارة اللغات</span>
+        </a>
+        <a class="lcard" href="#" onclick="return goPages()">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="13" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+          <b>المطبوعات</b>
+          <span class="ld">الوثائق والمطبوعات والمراجع</span>
+          
+          <span class="lbtn">إدارة المطبوعات</span>
+        </a>
+      </div>
+      <div class="quick">
+        <button class="sm ghost" onclick="showView('new')">حساب جديد</button>
+        <button class="sm ghost" onclick="showView('admins')">المسؤولون</button>
+        <button class="sm ghost" onclick="showView('all')">كل المحتوى</button>
+        <button class="sm ghost" onclick="showView('accounts')">كل الحسابات</button>
+        <button class="sm ghost" onclick="showView('info')">المعلومات</button>
+      </div>
+    </section>
+    <section class="view" id="v-new" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>حساب جديد</b></div>
+          <div class="card">
       <h2>حساب جديد</h2>
       <p class="sub">يُسند للتلميذ مستوى واحد فقط، ويمكن إسناد عدة مستويات للأستاذ.</p>
       <label class="l">النوع</label>
@@ -178,6 +360,20 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
       <p class="small">اسم المستخدم هو ما يدخل به التلميذ مع الرمز. العربية واللاتينية مقبولة، بدون فراغات، 3 أحرف على الأقل.</p>
       <label class="l">ملاحظة (اختيارية)</label>
       <input id="nlabel">
+      <div id="nSubjWrap" style="display:none">
+        <div class="sec" style="margin-top:14px">المادة (مادة واحدة — تُختار قبل المستويات)</div>
+        <div class="chips" id="nSubjects"></div>
+        <p class="small">الأستاذ يرى فقط مواد مادته ومستوياته.</p>
+      </div>
+      <div id="nPlanWrap" style="display:none">
+        <div class="sec" style="margin-top:14px">الباقة (تُختار قبل القسم)</div>
+        <div class="chips" id="nPlans"></div>
+        <div id="nLangWrap" style="display:none">
+          <div class="sec">اللغات المشمولة في الباقة</div>
+          <div class="chips" id="nLangs"></div>
+          <p class="small" id="nLangHint"></p>
+        </div>
+      </div>
       <div class="sec" style="margin-top:14px" id="lvTitle">المستوى (مستوى واحد فقط)</div>
       <div class="chips" id="nLevels"></div>
       <div id="nTrack"></div>
@@ -191,22 +387,19 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
         <button class="sm ghost" onclick="copyCode()">نسخ الرمز</button>
       </div>
     </div>
-
-    <div class="card">
-      <h2>المسؤولون</h2>
-      <p class="sub">أضف مسؤولا آخر يمكنه الدخول إلى هذه اللوحة، أو احذف أحد المسؤولين. تصل المسؤول الجديد رسالة تأكيد على بريده الإلكتروني ويجب أن يؤكدها قبل أول دخول.</p>
-      <div id="admList"></div>
-      <div class="sec" style="margin-top:14px">إضافة مسؤول</div>
-      <div class="row">
-        <div><label class="l">البريد الإلكتروني</label><input id="adem" type="email" dir="ltr" autocomplete="off"></div>
-        <div><label class="l">كلمة المرور</label><input id="adpass" type="password" dir="ltr" autocomplete="new-password"></div>
-      </div>
-      <div class="msg" id="admMsg"></div>
-      <button onclick="addAdmin()" style="margin-top:6px">إضافة مسؤول</button>
+    </section>
+    <section class="view" id="v-accounts" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>الحسابات</b></div>
+          <div class="card">
+      <h2>الحسابات</h2><div class="seg rol" style="margin:8px 0 10px"><button id="rfAll" class="on" onclick="setRole('')">الكل</button><button id="rfPupil" onclick="setRole('pupil')">التلاميذ</button><button id="rfTeach" onclick="setRole('teacher')">الأساتذة</button></div>
+      <input id="search" type="search" placeholder="ابحث بالبريد الإلكتروني أو الاسم أو المستوى أو النوع..." oninput="renderAccounts()" style="margin-bottom:6px"><p class="sub" id="accCount"></p>
+      <div id="accList"></div>
+      <div class="msg" id="accMsg"></div>
     </div>
-    </div>
-
-    <div class="card" id="teachersCard">
+    </section>
+    <section class="view" id="v-teachers" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>الأساتذة</b></div>
+          <div class="card" id="teachersCard">
       <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;vertical-align:-3px;color:#db2777"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg> الأساتذة</h2>
       <p class="sub">إدارة وصول الأساتذة إلى «محتوى الأساتذة» (أوراق العمل، صفحة الأنشطة، ونسخ الأستاذ من الكتب المدرسية). يُمنح هذا الوصول تلقائيا عند إنشاء حساب أستاذ جديد.</p>
       <div id="tchList"></div>
@@ -214,15 +407,10 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
       <div class="sec" style="margin-top:14px">محتوى الأساتذة الحالي</div>
       <div id="tchContent"></div>
     </div>
-
-    <div class="card">
-      <h2>الحسابات</h2>
-      <input id="search" type="search" placeholder="ابحث بالبريد الإلكتروني أو الاسم أو المستوى أو النوع..." oninput="renderAccounts()" style="margin-bottom:6px"><p class="sub" id="accCount"></p>
-      <div id="accList"></div>
-      <div class="msg" id="accMsg"></div>
-    </div>
-
-    <div class="card" id="contentCard">
+    </section>
+    <section class="view" id="v-content" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>المحتوى</b></div>
+          <div class="card" id="contentCard">
       <h2>المحتوى</h2>
       <p class="sub">اختر مستوى لتصفّح كل ما هو منشور فيه، وتعديله أو حذفه.</p>
       <div class="lvgrid" id="lvGrid"></div>
@@ -232,26 +420,10 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
       <div class="msg" id="contentMsg"></div>
       <p class="small" dir="ltr" style="opacity:.5;margin-top:8px">build 9</p>
     </div>
-
-    <div class="card" id="allCard">
-      <div class="sec" style="margin-top:0">كل المحتوى</div>
-      <p class="sub" id="allIntro">كل نوع على حدة: اضغط على أيقونته لترى كل عناصره، وحالة كل عنصر (مفعّل أو مخفي).</p>
-      <div class="lvgrid" id="allTypes"></div>
-      <div id="allDetail" style="display:none">
-        <div class="lvh" id="allHead"></div>
-        <div class="lvgrid" id="allSubs"></div>
-        <div class="row" style="margin-top:10px">
-          <div><label class="l">البحث</label><input id="allSearch" type="search" placeholder="ابحث بالعنوان أو اسم الملف..." oninput="renderAll(true)"></div>
-          <div><label class="l">الحالة</label><select id="allState" onchange="renderAll(true)"><option value="">الكل</option><option value="1">مفعّل</option><option value="0">مخفي</option></select></div>
-        </div>
-        <p class="sub" id="allCount"></p>
-        <div id="allList"></div>
-        <button class="sm ghost" id="allMore" style="display:none" onclick="allMoreRows()">عرض المزيد</button>
-        <div class="msg" id="allStatus" style="display:none"></div>
-      </div>
-    </div>
-
-    <div class="card">
+    </section>
+    <section class="view" id="v-videos" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>الفيديوهات</b></div>
+          <div class="card">
       <details>
         <summary>الفيديوهات</summary>
         <p class="sub" style="margin-top:8px">يُرفع الفيديو في Supabase (Storage &gt; videos) وليس من هنا. بعد ذلك سجّل الدرس هنا بنفس اسم الملف.</p>
@@ -273,8 +445,10 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
         <button onclick="saveLesson()">حفظ الدرس</button>
       </details>
     </div>
-
-    <div class="card">
+    </section>
+    <section class="view" id="v-pages" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>المطبوعات</b></div>
+          <div class="card">
       <details>
         <summary>الصفحات المكتوبة (الدروس، التمارين والأوراق الجهوية)</summary>
         <p class="sub" style="margin-top:8px">جميع المحتويات المكتوبة للموقع، بغض النظر عن الصلاحيات. اضغط على «عرض» لفتح الصفحة.</p>
@@ -283,7 +457,72 @@ body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-righ
         <div style="overflow-x:auto"><table id="pageTable"></table></div>
       </details>
     </div>
+    </section>
+    <section class="view" id="v-all" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>كل المحتوى</b></div>
+          <div class="card" id="allCard">
+      <div class="sec" style="margin-top:0">كل المحتوى</div>
+      <p class="sub" id="allIntro">كل نوع على حدة: اضغط على أيقونته لترى كل عناصره، وحالة كل عنصر (مفعّل أو مخفي).</p>
+      <div class="lvgrid" id="allTypes"></div>
+      <div id="allDetail" style="display:none">
+        <div class="lvh" id="allHead"></div>
+        <div class="lvgrid" id="allSubs"></div>
+        <div class="row" style="margin-top:10px">
+          <div><label class="l">البحث</label><input id="allSearch" type="search" placeholder="ابحث بالعنوان أو اسم الملف..." oninput="renderAll(true)"></div>
+          <div><label class="l">الحالة</label><select id="allState" onchange="renderAll(true)"><option value="">الكل</option><option value="1">مفعّل</option><option value="0">مخفي</option></select></div>
+        </div>
+        <p class="sub" id="allCount"></p>
+        <div id="allList"></div>
+        <button class="sm ghost" id="allMore" style="display:none" onclick="allMoreRows()">عرض المزيد</button>
+        <div class="msg" id="allStatus" style="display:none"></div>
+      </div>
+    </div>
+    </section>
+    <section class="view" id="v-admins" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>المسؤولون</b></div>
+          <div class="card">
+      <h2>المسؤولون</h2>
+      <p class="sub">أضف مسؤولا آخر يمكنه الدخول إلى هذه اللوحة، أو احذف أحد المسؤولين. تصل المسؤول الجديد رسالة تأكيد على بريده الإلكتروني ويجب أن يؤكدها قبل أول دخول.</p>
+      <div id="admList"></div>
+      <div class="sec" style="margin-top:14px">إضافة مسؤول</div>
+      <div class="row">
+        <div><label class="l">البريد الإلكتروني</label><input id="adem" type="email" dir="ltr" autocomplete="off"></div>
+        <div><label class="l">كلمة المرور</label><input id="adpass" type="password" dir="ltr" autocomplete="new-password"></div>
+      </div>
+      <div class="msg" id="admMsg"></div>
+      <button onclick="addAdmin()" style="margin-top:6px">إضافة مسؤول</button>
+    </div>
+    </section>
+    <section class="view" id="v-info" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>المعلومات</b></div>
+          <div class="card" id="infoCard">
+      <h2>المعلومات</h2>
+      <p class="sub">يمكنك هنا تعديل معلومات حسابك كمسؤول: الاسم والبريد الإلكتروني وكلمة المرور.</p>
+      <label class="l">الاسم</label>
+      <input id="myname" type="text">
+      <div class="msg" id="mynameMsg"></div>
+      <button class="sm" onclick="saveMyName()">حفظ الاسم</button>
+      <label class="l" style="margin-top:16px">البريد الإلكتروني</label>
+      <input id="myemail" type="email" dir="ltr" autocomplete="username">
+      <div class="msg" id="myemailMsg"></div>
+      <button class="sm" onclick="saveMyEmail()">حفظ البريد الإلكتروني</button>
+      <div class="sec" style="margin-top:16px">كلمة المرور</div>
+      <input id="mypass" type="password" dir="ltr" autocomplete="new-password" placeholder="كلمة المرور الجديدة">
+      <input id="mypass2" type="password" dir="ltr" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور الجديدة" style="margin-top:8px">
+      <div class="msg" id="mypassMsg"></div>
+      <button class="sm" onclick="changeMyPass()" style="margin-top:6px">تغيير كلمة المرور</button>
+    </div>
+    </section>
+    <section class="view" id="v-events" style="display:none">
+      <div class="vhead"><button class="back" onclick="showView('home')">رجوع</button><b>الإشعارات</b></div>
+          <div class="card" id="evCard">
+      <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">الإشعارات</h2><button class="sm ghost" onclick="markSeen()">تحديد الكل كمقروء</button></div>
+      <div id="evList" style="margin-top:8px"></div>
+    </div>
+    </section>
   </div>
+  </div>
+  <footer class="foot">جميع الحقوق محفوظة © 9raSmart — لوحة الإدارة</footer>
 </div>
 
 <script>
@@ -297,6 +536,12 @@ const BRANCHES={level_tc:[['tcs','جذع مشترك علمي'],['tcsfr','جذع 
 const BRKEYS=[].concat(...Object.keys(BRANCHES).map(p=>BRANCHES[p].map(b=>p+'.'+b[0])));
 const BRLABEL=Object.fromEntries([].concat(...Object.keys(BRANCHES).map(p=>BRANCHES[p].map(b=>[p+'.'+b[0],b[1]]))));
 const GENERAL='عام (غير محدد)';
+const PLANS=[['copper','النحاسية · 600 درهم','0'],['silver','الفضية · 750 درهم','1'],['gold','الذهبية · 900 درهم','2']];
+const LANGS=[['en','الإنجليزية'],['fr','الفرنسية'],['es','الإسبانية'],['de','الألمانية']];
+const PLANLAB=Object.fromEntries(PLANS.map(x=>[x[0],x[1]]));
+const PLANNAME=Object.fromEntries(PLANS.map(x=>[x[0],x[1].split(' \u00b7 ')[0]]));
+const LANGLAB=Object.fromEntries(LANGS);
+function langList(a){ if(Array.isArray(a&&a.languages)) return a.languages; var v=a&&a.languages; return v?String(v).replace(/[{}]/g,'').split(',').filter(Boolean):[] }
 const EXTRAS = [['languages','اللغات'],['regional_3ac','الجهوي 3AC'],['regional_1bac','الجهوي 1BAC']];
 const SUBJECTS=[['ar','العربية'],['fr','الفرنسية'],['en','الإنجليزية'],['math','الرياضيات'],['phys','الفيزياء والكيمياء'],['svt','علوم الحياة والأرض'],['isl','التربية الإسلامية'],['hist','الاجتماعيات'],['geo','الجغرافيا'],['civ','التربية على المواطنة'],['philo','الفلسفة'],['ict','المعلوميات']];
 const SUBJLAB=Object.fromEntries(SUBJECTS);
@@ -316,15 +561,40 @@ const SVG={
 };
 const LVICON={level_cp:['pencil','#f97316'],level_ce1:['pencil','#2563eb'],level_ce2:['pencil','#059669'],level_ce3:['pencil','#7c3aed'],level_cm1:['pencil','#0891b2'],level_cm2:['pencil','#d97706'],level_1ac:['book','#2563eb'],level_2ac:['book','#059669'],level_3ac:['book','#7c3aed'],level_tc:['compass','#0891b2'],level_1bac:['cap','#db2777'],level_2bac:['award','#d97706'],languages:['globe','#0d9488'],regional_3ac:['file','#7c3aed'],regional_1bac:['file','#db2777']};
 function lvIcon(k){const i=LVICON[k]||LVICON[String(k).split('.')[0]];if(!i)return '';return '<i class="lic" style="--c:'+i[1]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+SVG[i[0]]+'</svg></i>'}
-const FRL=(function(){try{const v=localStorage.getItem('9s_lang');return !(v==='ar'||v==='da')}catch(e){return true}})();
+const FRL=(function(){try{const v=localStorage.getItem('9s_lang');return v==='fr'}catch(e){return false}})();
 const LVKEYS = LEVELS.map(x => x[0]);
 const LABEL = Object.assign(Object.fromEntries(LEVELS.concat(EXTRAS)),BRLABEL);
 const ALLKEYS = Object.keys(LVICON).concat(BRKEYS);
-let accounts = [], lessons = [], pages = [], lastCode = '', ntype = 'pupil', myUid = '', admins = [];
+let accounts = [], lessons = [], pages = [], lastCode = '', ntype = 'pupil', myUid = '', admins = [], roleFilter = '';
 
 function $(id){ return document.getElementById(id) }
 document.addEventListener('DOMContentLoaded',()=>{try{renderStats()}catch(e){}});
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) }
+
+function showView(v){
+  const panel=$('panel'); if(!panel) return;
+  panel.querySelectorAll('.view').forEach(x=>{ x.style.display = (x.id==='v-'+v) ? 'block' : 'none' });
+  document.querySelectorAll('#anavBar a').forEach(a=>a.classList.toggle('on', a.getAttribute('data-v')===v));
+  if(v==='videos'){ const d=document.querySelector('#v-videos details'); if(d) d.open=true }
+  if(v==='pages'){ const d=document.querySelector('#v-pages details'); if(d) d.open=true }
+  if(v==='events'){ try{renderEvents()}catch(e){} }
+  window.scrollTo(0,0);
+}
+function go(v){ showView(v); return false }
+function goTeachers(){ showView('teachers'); return false }
+function goPupils(){ setRole('pupil'); showView('accounts'); return false }
+function goContent(){ showView('content'); return false }
+function goVideos(){ showView('videos'); return false }
+function goLanguages(){ showView('content'); try{openLv('languages')}catch(e){} return false }
+function goPages(){ showView('pages'); return false }
+function setRole(r){
+  roleFilter=r||'';
+  ['rfAll','rfPupil','rfTeach'].forEach(id=>{ const b=$(id); if(b) b.classList.remove('on') });
+  const on = roleFilter==='pupil' ? $('rfPupil') : roleFilter==='teacher' ? $('rfTeach') : $('rfAll');
+  if(on) on.classList.add('on');
+  renderAccounts();
+}
+function topSearchChanged(v){ const f=$('search'); if(f) f.value=v; showView('accounts'); renderAccounts() }
 
 function trackHTML(id,lv,cur){
   if(!BRANCHES[lv]) return '';
@@ -364,6 +634,12 @@ function setType(t){
   $('lvTitle').textContent = t === 'pupil' ? 'المستوى (مستوى واحد فقط)' : 'المستويات (يمكن اختيار عدة مستويات)';
   $('nLevels').innerHTML = levelsHTML('nlv', t === 'pupil' ? 'radio' : 'checkbox', []);
   $('nTrack').innerHTML = '';
+  const sw = $('nSubjWrap'); if(sw) sw.style.display = (t === 'teacher') ? 'block' : 'none';
+  const sb = $('nSubjects'); if(sb) sb.innerHTML = SUBJECTS.map(x => chipHTML('nsub', x[0], x[1], 'radio', false)).join('');
+  const pw = $('nPlanWrap'); if(pw) pw.style.display = (t === 'pupil') ? 'block' : 'none';
+  const pb = $('nPlans'); if(pb) pb.innerHTML = PLANS.map(x => chipHTML('nplan', x[0], x[1], 'radio', false)).join('');
+  const lw = $('nLangWrap'); if(lw) lw.style.display = 'none';
+  const lb2 = $('nLangs'); if(lb2) lb2.innerHTML = LANGS.map(x => chipHTML('nlang', x[0], x[1], 'checkbox', false)).join('');
 }
 
 async function login(){
@@ -377,11 +653,13 @@ async function login(){
   if(!data || !data.ok){ msg.textContent = 'هذا الحساب ليس حساب مسؤول.'; await sb.auth.signOut(); return }
   showPanel();
 }
+
+async function setWho(){ try{ const {data}=await sb.auth.getSession(); const u=data&&data.session&&data.session.user; const el=$('whoName'); if(!el) return; if(!u){ el.style.display='none'; return } const nm=(u.user_metadata&&u.user_metadata.name)||String(u.email||'').split('@')[0]; el.innerHTML='<span class="av">'+esc(String(nm).slice(0,1))+'</span><span class="un"><b>'+esc(nm)+'</b><small>المدير العام</small></span>'; el.style.display='flex'; }catch(e){} }
 function showPanel(){
-  $('loginCard').style.display = 'none';
-  $('panel').style.display = 'block';
-  $('outBtn').style.display = 'block'; $('bell').style.display = 'block'; $('infoBtn').style.display = 'block';
-  loadEvents(); setInterval(loadEvents, 30000);
+  var _nb=$('anavBar'); if(_nb) _nb.style.display='flex'; $('loginCard').style.display = 'none';
+  $('panel').style.display = 'block'; showView('home');
+  $('outBtn').style.display = ''; $('bell').style.display = ''; $('infoBtn').style.display = '';
+  loadEvents(); try{setWho()}catch(e){} setInterval(loadEvents, 30000);
   $('nExtras').innerHTML = extrasHTML('nex', []);
   setType('pupil');
   sb.auth.getUser().then(({ data }) => {
@@ -486,12 +764,20 @@ async function createAccount(){
   if(ntype === 'teacher' && lv.length < 1){ msg.textContent = 'اختر مستوى واحدا على الأقل.'; return }
   const trk = ($('ntr')||{}).value || '';
   if(ntype === 'pupil' && BRANCHES[lv[0]] && !trk){ msg.textContent = 'اختر شعبة التلميذ.'; return }
-  const { data } = await pay.rpc('admin_create_account', { p_email: email, p_role: ntype, p_label: label, p_username: uname || null });
-  if(!data || !data.ok){ const e = data && data.error; msg.textContent = e === 'email_exists' ? 'هذا البريد الإلكتروني مسجل من قبل.' : e === 'username_taken' ? 'اسم المستخدم هذا مستعمل. اختر اسما آخر.' : e === 'bad_username' ? 'اسم المستخدم غير صالح: 3 أحرف على الأقل، بدون فراغات، عربية أو لاتينية.' : 'حدث خطأ.'; return }
+  const sj = ntype === 'teacher' ? (picked($('nSubjects'), 'nsub')[0] || '') : '';
+  if(ntype === 'teacher' && !sj){ msg.textContent = 'اختر مادة الأستاذ أولا، ثم مستوياته.'; return }
+  const pl = ntype === 'pupil' ? (picked($('nPlans'), 'nplan')[0] || '') : '';
+  const langs = ntype === 'pupil' ? picked($('nLangs'), 'nlang') : [];
+  if(ntype === 'pupil' && !pl){ msg.textContent = 'اختر باقة التلميذ أولا، ثم قسمه.'; return }
+  const need = pl ? (PLANS.find(x => x[0] === pl) || [])[2] : '0';
+  if(ntype === 'pupil' && langs.length > parseInt(need, 10)){ msg.textContent = 'هذه الباقة تشمل ' + need + ' لغة كحد أقصى.'; return }
+  const { data } = await pay.rpc('admin_create_account', { p_email: email, p_role: ntype, p_label: label, p_username: uname || null, p_subject: sj || null, p_plan: pl || null, p_languages: (ntype === 'pupil' && langs.length) ? langs : null });
+  if(!data || !data.ok){ const e = data && data.error; msg.textContent = e === 'email_exists' ? 'هذا البريد الإلكتروني مسجل من قبل.' : e === 'username_taken' ? 'اسم المستخدم هذا مستعمل. اختر اسما آخر.' : e === 'bad_username' ? 'اسم المستخدم غير صالح: 3 أحرف على الأقل، بدون فراغات، عربية أو لاتينية.' : e === 'plan_allows_no_language' ? 'هذه الباقة لا تشمل أي لغة.' : e === 'plan_allows_one_language' ? 'هذه الباقة تشمل لغة واحدة فقط.' : e === 'bad_language' ? 'إحدى اللغات المختارة غير معروفة. أعد المحاولة.' : 'حدث خطأ.'; return }
   const acc = (await pay.rpc('admin_list_accounts')).data.accounts.find(a => a.email.toLowerCase() === email.toLowerCase());
   if(acc){
     const r = await pay.rpc('admin_set_entitlements', { p_account: acc.id, p_lessons: lv.concat(ex, ntype === 'pupil' ? (trk ? [trk] : []) : allBranchKeys(lv).concat(['jodadat'])) });
     if(!r.data || !r.data.ok){ msg.textContent = 'تم إنشاء الحساب لكن لم تُحفظ المستويات. أعد المحاولة من قائمة الحسابات.' }
+    if(ntype === 'teacher' && sj){ await pay.rpc('admin_set_subject', { p_account: acc.id, p_subject: sj }); }
   }
   showCode(data.username || email, data.code);
   $('nemail').value = ''; $('nlabel').value = ''; if($('nuser')) $('nuser').value = '';
@@ -515,16 +801,8 @@ function renderEvents(){
   const s = seenId();
   $('evList').innerHTML = events.length ? events.map(e => '<div class="ev' + (e.id > s ? ' new' : '') + '"><div><span dir="ltr">' + esc(e.email) + '</span> · ' + esc(EVT[e.kind] || e.kind) + '</div><small>' + new Date(e.ts).toLocaleString('ar', { dateStyle:'short', timeStyle:'short' }) + '</small></div>').join('') : '<p class="small">لا توجد إشعارات.</p>';
 }
-function toggleInfo(){
-  const c = $('infoCard'); const open = c.style.display !== 'block';
-  c.style.display = open ? 'block' : 'none';
-  if(open) window.scrollTo(0, 0);
-}
-function toggleEvents(){
-  const c = $('evCard'); const open = c.style.display !== 'block';
-  c.style.display = open ? 'block' : 'none';
-  if(open){ renderEvents(); window.scrollTo(0, 0) }
-}
+function toggleInfo(){ showView('info') }
+function toggleEvents(){ showView('events') }
 function markSeen(){
   if(events.length) localStorage.setItem('adm_seen', String(events[0].id));
   loadEvents(); renderEvents();
@@ -532,10 +810,17 @@ function markSeen(){
 function copyCode(){ navigator.clipboard && navigator.clipboard.writeText(lastCode) }
 
 function renderStats(){
-  const T=FRL?['Gestion des comptes et du contenu','Comptes','Actifs','Élèves','Enseignants']:['إدارة الحسابات والمحتوى','الحسابات','الحسابات النشطة','التلاميذ','الأساتذة'];
-  $('hsub').textContent=T[0];['sl1','sl2','sl3','sl4'].forEach((id,i)=>$(id).textContent=T[i+1]);
+  const HT=$('heroT'), HS=$('heroS');
+  if(HT) HT.textContent = FRL ? "Espace d'administration" : 'فضاء الإدارة';
+  if(HS) HS.textContent = FRL ? 'Tableau de bord central : ressources, comptes et contenu.' : 'لوحة التحكم المركزي وإدارة الموارد والحسابات.';
+  if($('hsub')) $('hsub').textContent = FRL ? 'Gestion des comptes et du contenu' : 'إدارة الحسابات والمحتوى';
   const a=accounts||[];
-  $("stA").textContent=a.length;$("stB").textContent=a.filter(x=>x.status==="active").length;$("stC").textContent=a.filter(x=>x.role!=="teacher").length;$("stD").textContent=a.filter(x=>x.role==="teacher").length;
+  const set=(id,v)=>{ const e=$(id); if(e) e.textContent=v };
+  set('chipTeachN', a.filter(x=>x.role==='teacher').length);
+  set('chipPupilN', a.filter(x=>x.role!=='teacher').length);
+  const TL=$('chipTeachL'), PL=$('chipPupilL');
+  if(TL) TL.textContent = FRL ? 'Enseignants' : 'أستاذ';
+  if(PL) PL.textContent = FRL ? 'Élèves' : 'تلميذ';
 }
 function renderTeachers(){
   const box=$('tchList');if(!box)return;
@@ -576,8 +861,8 @@ function renderAccounts(){
   const q = ($('search').value || '').trim().toLowerCase();
   const hay = a => [a.username || '', a.email, a.label || '', a.role === 'teacher' ? 'أستاذ teacher' : 'تلميذ pupil', a.status === 'active' ? 'نشط active' : 'موقوف disabled']
     .concat(a.lessons.map(k => (LABEL[k] || '') + ' ' + k)).join(' ').toLowerCase();
-  const shown = accounts.map((a, i) => [a, i]).filter(x => !q || hay(x[0]).includes(q));
-  $('accCount').textContent = accounts.length ? (q ? shown.length + ' / ' : '') + accounts.length + (FRL ? ' compte(s)' : ' حساب') : '';
+  const shown = accounts.map((a, i) => [a, i]).filter(x => (!roleFilter || (roleFilter === 'teacher' ? x[0].role === 'teacher' : x[0].role !== 'teacher')) && (!q || hay(x[0]).includes(q)));
+  $('accCount').textContent = accounts.length ? (shown.length !== accounts.length ? shown.length + ' / ' : '') + accounts.length + (FRL ? ' compte(s)' : ' حساب') : '';
   if(!accounts.length){ box.innerHTML = '<p class="small">لا توجد حسابات.</p>'; return }
   if(!shown.length){ box.innerHTML = '<p class="small">لا توجد نتائج.</p>'; return }
   box.innerHTML = shown.map(([a, i]) => {
@@ -594,9 +879,11 @@ function renderAccounts(){
       + lvs.map(k => '<span class="badge lvb">' + lvIcon(k) + esc(LABEL[k]) + '</span>').join('')
       + exs.map(k => '<span class="badge lvb">' + lvIcon(k) + esc(LABEL[k]) + '</span>').join('')
       + (trkK ? '<span class="badge lvb">' + esc(BRLABEL[trkK]) + '</span>' : '')
+      + (t ? '' : (a.plan ? '<span class="badge y">' + esc(PLANNAME[a.plan] || a.plan) + '</span>' + langList(a).map(k => '<span class="badge">' + esc(LANGLAB[k] || k) + '</span>').join('') : '<span class="badge r">بدون باقة</span>'))
       + (!lvs.length ? '<span class="badge r">بدون مستوى</span>' : '')
       + (t ? (a.subject ? subjBadges(a.subject) : '<span class="badge r">بدون مادة</span>') : '') + '</div>'
       + '<div class="acts"><button class="sm ghost" onclick="togglePerm(' + i + ')">الصلاحيات</button>'
+      + (t ? '' : '<button class="sm ghost" onclick="togglePlan(' + i + ')">تغيير الباقة</button>')
       + '<button class="sm" onclick="resetAcc(' + i + ')">رمز جديد</button>'
       + '<button class="sm ghost" onclick="setUsername(' + i + ')">اسم المستخدم</button>'
       + (a.status === 'active' ? '<button class="sm ghost" onclick="setStatus(' + i + ',\'disabled\')">إيقاف</button>' : '<button class="sm ghost" onclick="setStatus(' + i + ',\'active\')">إعادة تفعيل</button>')
@@ -610,7 +897,14 @@ function renderAccounts(){
       + (lessons.length ? '<div class="sec">فيديوهات</div><div class="chips" id="pv' + i + '">'
           + lessons.map(l => chipHTML('pv' + i, l.id, l.title, 'checkbox', vids.includes(l.id))).join('') + '</div>' : '')
       + '<div class="msg" id="pmsg' + i + '"></div>'
-      + '<button class="sm" onclick="savePerm(' + i + ')">حفظ</button></div></div>';
+      + '<button class="sm" onclick="savePerm(' + i + ')">حفظ</button></div>'
+      + (t ? '' : '<div class="perm planpanel" id="pln' + i + '"><div class="sec">الباقة</div><div class="chips" id="pp' + i + '">'
+          + PLANS.map(x => chipHTML('pp' + i, x[0], x[1], 'radio', a.plan === x[0])).join('') + '</div>'
+          + '<div class="sec">اللغات المشمولة في الباقة</div><div class="chips" id="pq' + i + '">'
+          + LANGS.map(x => chipHTML('pq' + i, x[0], x[1], 'checkbox', langList(a).indexOf(x[0]) > -1)).join('') + '</div>'
+          + '<div class="msg" id="pmsg2' + i + '"></div>'
+          + '<button class="sm" onclick="savePlan(' + i + ')">حفظ الباقة</button></div>')
+      + '</div>';
   }).join('');
 }
 
@@ -640,6 +934,45 @@ async function savePerm(i){
   refresh();
 }
 
+function togglePlan(i){
+  const d = $('pln' + i); if(!d) return;
+  const open = d.style.display !== 'block';
+  d.style.display = open ? 'block' : 'none';
+  if(open) planLimit(i);
+}
+function planLimit(i){
+  const pl = (picked($('pp' + i), 'pp' + i)[0] || '');
+  const need = pl ? parseInt((PLANS.find(x => x[0] === pl) || [])[2] || '0', 10) : 0;
+  const box = $('pq' + i); if(!box) return;
+  const boxes = [...box.querySelectorAll('.chip')];
+  if(need === 0){
+    boxes.forEach(c => { const inp = c.querySelector('input'); inp.checked = false; inp.disabled = true; c.classList.remove('on'); c.classList.add('off'); });
+    return;
+  }
+  const cur = picked(box, 'pq' + i);
+  if(cur.length > need){ for(let k = need; k < cur.length; k++){ const inp = box.querySelector('input[value="' + cur[k] + '"]'); if(inp) inp.checked = false; } }
+  const n = picked(box, 'pq' + i).length;
+  boxes.forEach(c => {
+    const inp = c.querySelector('input');
+    inp.disabled = false; c.classList.remove('off');
+    c.classList.toggle('on', inp.checked);
+    if(!inp.checked && n >= need){ inp.disabled = true; c.classList.add('off'); }
+  });
+}
+async function savePlan(i){
+  const a = accounts[i];
+  const msg = $('pmsg2' + i); if(msg) msg.textContent = '';
+  const pl = (picked($('pp' + i), 'pp' + i)[0] || '');
+  const langs = picked($('pq' + i), 'pq' + i);
+  if(!pl){ if(msg) msg.textContent = 'اختر الباقة أولا.'; return }
+  const r = await pay.rpc('admin_set_plan', { p_account: a.id, p_plan: pl, p_languages: langs.length ? langs : null });
+  if(!r.data || !r.data.ok){
+    const e = r.data && r.data.error;
+    if(msg) msg.textContent = e === 'plan_allows_no_language' ? 'هذه الباقة لا تشمل أي لغة.' : e === 'plan_allows_one_language' ? 'هذه الباقة تشمل لغة واحدة فقط.' : e === 'bad_language' ? 'إحدى اللغات المختارة غير معروفة. أعد المحاولة.' : 'لم يتم حفظ الباقة. أعد المحاولة.';
+    return;
+  }
+  refresh();
+}
 async function resetAcc(i){
   const a = accounts[i];
   if(!(await uiConfirm('إنشاء رمز جديد لـ ' + (a.username || a.email) + '؟ سيتم حظر الجهاز القديم.'))) return;
@@ -1009,6 +1342,10 @@ function upd(){b.style.display=navigator.onLine?"none":"block"}
 window.addEventListener("online",upd);window.addEventListener("offline",upd);upd();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(function(){});}
 })();
+
+function planChanged(){ var pl=(picked($('nPlans'),'nplan')[0]||''); var f=PLANS.find(function(x){return x[0]===pl})||['','','0']; var need=f[2]; var w=$('nLangWrap'), h=$('nLangHint'); if(!w) return; if(need==='0'){ w.style.display='none'; } else { w.style.display='block'; if(h) h.textContent='هذه الباقة تشمل '+need+' لغة كحد أقصى.'; } }
+document.addEventListener('change',function(e){ if(e.target&&e.target.name==='nplan'){ try{planChanged()}catch(err){} } });
+document.addEventListener('change',function(e){ var t=e.target; if(!t||!t.name) return; var m=String(t.name).match(/^pp(\d+)$/); if(m){ try{planLimit(parseInt(m[1],10))}catch(err){} } });
 </script>
 </body>
 </html>
