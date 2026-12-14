@@ -212,10 +212,13 @@ Bench.create({
 
     /* ---- test 1: bubbles rise and the limewater goes milky */
     const milky = ease(seg(t, 0.5, 2.6));
-    R.lmA.setColor3('tint', C3.Lerp(C3.FromHexString('#c2dbea'), C3.FromHexString('#e2ecea'), milky));
-    R.lmA.setFloat('absorbK', 10.0 + 14.0 * milky);
-    R.lmA.setFloat('aMin', 0.42 + 0.10 * milky);
-    R.lmA.setFloat('aMax', 0.64 + 0.14 * milky);
+    /* milky but still translucent: "l'eau de chaux se trouble" should read as milk in
+       water, with the glass and the tube's edges still visible through the column, not
+       as a solid white plug */
+    R.lmA.setColor3('tint', C3.Lerp(C3.FromHexString('#c2dbea'), C3.FromHexString('#e6efed'), milky));
+    R.lmA.setFloat('absorbK', 10.0 + 4.0 * milky);
+    R.lmA.setFloat('aMin', 0.42 - 0.12 * milky);
+    R.lmA.setFloat('aMax', 0.64 - 0.12 * milky);
     for (let i = 0; i < R.bubbles.length; i++) {
       const s = R.bubbles[i];
       const on = t > 0.35 && t < 3.0;

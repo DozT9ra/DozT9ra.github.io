@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Masse volumique et flottabilité</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Masse volumique et flottabilité</b> · <span id="hudstep">quatre solides de même volume</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+const Z = 0.020;
+
+/* the four solids of the lesson, same volume, different mass */
+const SOLIDS = [
+  { id: 'cork',  rho: 0.24, hex: '#c99b63', fr: 'liège',  ar: 'فلين' },
+  { id: 'oak',   rho: 0.75, hex: '#8b5a2b', fr: 'chêne',  ar: 'خشب البلوط' },
+  { id: 'ice',   rho: 0.92, hex: '#d3eefb', fr: 'glace',  ar: 'جليد' },
+  { id: 'iron',  rho: 7.87, hex: '#525860', fr: 'fer',    ar: 'حديد' }
+];
+const MAT = Math.min(3, Math.max(0, parseInt(Q.get('mat') || '0', 10) || 0));
+const S = SOLIDS[MAT];
+
+/* the model, in metres and cubic metres */
+const SIDE = 0.020;                       /* the cube's edge: 2 cm */
+const VCUBE = SIDE * SIDE * SIDE;         /* 8 cm3 */
+const R_IN = 0.0135;                      /* the cylinder's bore radius (27 mm, so a 20 mm
+                                             cube drops in with clearance) */
+const AREA = Math.PI * R_IN * R_IN;       /* water surface, m2 */
+const V0 = 25e-6;                         /* 25 mL of water to start */
+const H0 = V0 / AREA;                     /* its height in the cylinder */
+const RHO_W = 1.0;
+const FLOATS = S.rho < RHO_W;
+/* a floating body displaces exactly its own mass of water; a sinking one its whole volume */
+const V_DISP = FLOATS ? (S.rho * VCUBE) / RHO_W : VCUBE;
+const H1 = H0 + V_DISP / AREA;            /* the level once the cube is in */
+const PEN = FLOATS ? S.rho * SIDE : SIDE; /* how deep the cube sits under the surface */
+const TIP = 0.152;                        /* where the gripper holds the cube */
+
+const fmt = (v, d) => v.toFixed(d === undefined ? 1 : d).replace('.', ',');
+/* the drawn level and the printed volume are the same number: apply() writes it,
+   steps() reads it, so they cannot drift apart */
+const LIVE = { level: H0 };
+
+Bench.create({
+  duration: 7.0,
+  build: function (b) {
+    const { B, scene, pbr, lathe, group, cast, contact, tex, glassMat, liquidMat, liquidProfile } = b;
+
+    const steel = pbr('steel', '#3a434e', 0.8, 0.36);
+    const chrome = pbr('chrome', '#c9d2da', 0.9, 0.22);
+
+    /* ------------------------------------------------------- the graduated cylinder */
+    const CY_H = 0.118;
+    const cyl = lathe('cyl', [
+      [0.0006, 0.0012], [R_IN + 0.0014, 0.0012], [R_IN + 0.0016, 0.0040],
+      [R_IN + 0.0012, CY_H - 0.006], [R_IN + 0.0010, CY_H - 0.0016],
+      [R_IN + 0.0014, CY_H], [R_IN, CY_H - 0.0012],
+      [R_IN - 0.0002, 0.0040], [R_IN - 0.0004, 0.0020], [0.0006, 0.0016]
+    ], glassMat('cyl-g', '#f4faff', 0.018, 0.15), 96);
+    cyl.position.set(0, 0, Z); cast(cyl);
+    contact(0, Z, 0.062);
+
+    /* the printed scale on the front of the cylinder: a tick every 5 mL, longer every 10 */
+    const gradTex = tex('grad-b', 128, 512, (c, w, h) => {
+      c.clearRect(0, 0, w, h);
+      c.strokeStyle = '#2b3a4a'; c.lineCap = 'butt';
+      for (let i = 0; i <= 50; i++) {
+        const y = h - (i / 50) * h;
+        const long = i % 10 === 0;
+        c.lineWidth = long ? 3 : 1.6;
+        c.beginPath(); c.moveTo(long ? 10 : 34, y); c.lineTo(w - 8, y); c.stroke();
+      }
+    });
+    const gradMat = new B.StandardMaterial('grad-bm', scene);
+    gradMat.diffuseTexture = gradTex;
+    gradMat.opacityTexture = gradTex;
+    gradMat.diffuseTexture.hasAlpha = true;
+    gradMat.useAlphaFromDiffuseTexture = true;
+    gradMat.disableLighting = true;
+    gradMat.emissiveColor = new B.Color3(0.18, 0.24, 0.30);
+    const grad = B.MeshBuilder.CreatePlane('grad-b', { width: 0.0085, height: CY_H - 0.008 }, scene);
+    grad.material = gradMat;
+    grad.position.set(0, (CY_H - 0.008) / 2 + 0.005, Z + R_IN + 0.0013);
+    grad.isPickable = false;
+
+    /* ------------------------------------------------------------------ the water */
+    /* the water has to read at phone size: a faint tint with a low absorption was
+       invisible on this bench, so the level (the whole point of the experiment) could
+       not be seen at all */
+    const wMat = liquidMat('water-b', '#a9d6ea');
+    wMat.setFloat('absorbK', 12.0);
+    wMat.setFloat('aMin', 0.46);
+    wMat.setFloat('aMax', 0.72);
+    const water = lathe('water-b', liquidProfile(R_IN - 0.0006, H0, 0.0022), wMat, 80, true);
+    water.position.set(0, 0, Z);
+    water.isPickable = false;
+    wMat.setFloat('surfaceY', H0);
+
+    /* -------------------------------------------------- the four solids on the bench */
+    const row = [];
+    for (let i = 0; i < SOLIDS.length; i++) {
+      const m = pbr('sol' + i, SOLIDS[i].hex, SOLIDS[i].id === 'iron' ? 0.55 : 0.02, SOLIDS[i].id === 'ice' ? 0.16 : 0.72);
+      const box = B.MeshBuilder.CreateBox('sol' + i, { size: SIDE }, scene);
+      box.material = m;
+      box.position.set(-0.150 + i * 0.033, SIDE / 2 + 0.0005, Z - 0.010);
+      box.rotation.y = 0.22 * i;
+      cast(box);
+      contact(box.position.x, box.position.z, 0.040);
+      row.push(box);
+    }
+
+    /* ------------------------------------------------------- the clamp and its gripper */
+    const ROD_X = 0.132;
+    const foot = B.MeshBuilder.CreateBox('foot', { width: 0.105, height: 0.012, depth: 0.082 }, scene);
+    foot.material = steel; foot.position.set(ROD_X, 0.006, Z); foot.receiveShadows = true; cast(foot);
+    const rod = B.MeshBuilder.CreateCylinder('rod', { diameter: 0.0105, height: 0.400, tessellation: 28 }, scene);
+    rod.material = steel; rod.position.set(ROD_X, 0.200, Z); cast(rod);
+
+    const arm = B.MeshBuilder.CreateBox('arm', { width: ROD_X + 0.014, height: 0.008, depth: 0.010 }, scene);
+    arm.material = steel; cast(arm);
+    const boss = B.MeshBuilder.CreateCylinder('boss', { diameter: 0.019, height: 0.020, tessellation: 20 }, scene);
+    boss.material = steel; boss.position.set(ROD_X, 0, Z); cast(boss);
+
+    /* the gripper: a block that holds the cube, so nothing hangs in mid-air */
+    const grip = group('grip', 0, TIP + SIDE / 2, Z);
+    const gripBody = B.MeshBuilder.CreateBox('grip-body', { width: 0.030, height: 0.010, depth: 0.024 }, scene);
+    gripBody.material = steel; gripBody.parent = grip; gripBody.position.y = SIDE / 2 + 0.005; cast(gripBody);
+    const jawL = B.MeshBuilder.CreateBox('jawL', { width: 0.004, height: 0.012, depth: 0.024 }, scene);
+    jawL.material = chrome; jawL.parent = grip; jawL.position.set(-0.014, SIDE / 2 - 0.001, 0); cast(jawL);
+    const jawR = B.MeshBuilder.CreateBox('jawR', { width: 0.004, height: 0.012, depth: 0.024 }, scene);
+    jawR.material = chrome; jawR.parent = grip; jawR.position.set(0.014, SIDE / 2 - 0.001, 0); cast(jawR);
+
+    /* the cube under test: it is NOT parented to the gripper, so when the jaws open and
+       the clamp lifts away the cube stays where it was let go */
+    const testMat = pbr('test-m', S.hex, S.id === 'iron' ? 0.55 : 0.02, S.id === 'ice' ? 0.16 : 0.72);
+    const test = B.MeshBuilder.CreateBox('test', { size: SIDE }, scene);
+    test.material = testMat;
+    test.position.set(0, TIP + SIDE / 2, Z);
+    cast(test);
+
+    b.refs = { grip, arm, boss, test, jawL, jawR, water, wMat, CY_H, ROD_X };
+  },
+
+  apply: function (t, b) {
+    const R = b.refs;
+    const ease = b.EASE.out, seg = b.seg;
+
+    /* the gripper carries the cube down: approach, then entry, then release */
+    const down = ease(seg(t, 1.0, 2.6));
+    const settle = ease(seg(t, 2.6, 3.6));
+    const retract = ease(seg(t, 3.9, 5.0));
+
+    /* the surface, then where the cube comes to rest: a floating body sits PEN deep,
+       a sinking one goes all the way down */
+    const surf = H0 + (H1 - H0) * settle;
+    const rest = FLOATS ? surf - PEN : 0.0034;
+    const bottom = TIP + (rest - TIP) * down;   /* the cube's underside */
+
+    /* the gripper's origin is the cube's centre; on release the jaws open and the clamp
+       lifts away, leaving the cube behind */
+    R.test.position.set(0, bottom + SIDE / 2, Z);
+    /* after the release the clamp goes back up to its parked height, clear of the glass,
+       instead of hovering inside the mouth of the cylinder */
+    const parked = TIP + SIDE / 2 + 0.030;
+    const gripY = (bottom + SIDE / 2) * (1 - retract) + parked * retract;
+    R.grip.position.set(0, gripY, Z);
+    R.jawL.position.x = -0.014 - 0.0015 * retract;
+    R.jawR.position.x = 0.014 + 0.0015 * retract;
+    const armY = gripY + SIDE / 2 + 0.010;
+    R.arm.position.set((R.ROD_X + 0.014) / 2, armY, Z);
+    R.boss.position.y = armY;
+
+    /* the level follows the volume actually under the surface, so the reading and the
+       liquid can never disagree: submerged depth -> displaced volume -> new level */
+    const pen = Math.max(0, Math.min(SIDE, surf - bottom));
+    const level = H0 + (SIDE * SIDE * pen) / AREA;
+    LIVE.level = level;                       /* the reading below is this number, not a copy */
+    R.water.scaling.y = Math.max(0.0001, (level - 0.0022) / (H0 - 0.0022));
+    R.wMat.setFloat('surfaceY', Math.max(0.0030, level));
+
+    /* camera: wide on the four solids, then down to the cylinder */
+    const k = ease(seg(t, 0.4, 6.6));
+    b.camera.radius = 0.640 - 0.150 * k;
+    b.camera.alpha = -1.412 - 0.030 * k;
+    b.camera.beta = 1.330 - 0.030 * k;
+    b.camera.target.set(-0.070 + 0.070 * k, 0.075 + 0.010 * k, Z);
+  },
+
+  steps: function (t) {
+    const rho = fmt(S.rho, 2);
+    const vNow = fmt(LIVE.level * AREA * 1e6, 1);
+    const v1 = fmt(H1 * AREA * 1e6, 1);
+    const vd = fmt(V_DISP * 1e6, 1);
+    if (t < 1.0) return 'quatre solides de même volume (8 cm³), masses différentes · on teste le ' + S.fr + ' (ρ = ' + rho + ' g/cm³)';
+    if (t < 2.6) return 'on descend le ' + S.fr + ' dans l’eau · ρ(eau) = 1,0 g/cm³';
+    if (t < 3.6) return 'il déplace ' + vd + ' cm³ d’eau : le niveau monte de 25,0 à ' + vNow + ' mL';
+    if (t < 5.0) return 'on lâche le solide · le niveau se fixe à ' + v1 + ' mL';
+    return FLOATS
+      ? 'ρ(' + S.fr + ') < ρ(eau) : la poussée d’Archimède équilibre le poids, le solide flotte · ' + v1 + ' mL'
+      : 'ρ(fer) > ρ(eau) : le poids l’emporte sur la poussée d’Archimède, le solide coule · ' + v1 + ' mL';
+  }
+});
+</script>
+</body>
+</html>

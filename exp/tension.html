@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Tension électrique</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Tension électrique</b> · <span id="hudstep">générateur, deux lampes en série, trois voltmètres en dérivation</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* the model: one set of numbers feeds every readout on the page */
+const U = Math.min(6, Math.max(1.5, parseFloat(Q.get('u') || '4.5') || 4.5));   /* generator, volts */
+const R = 12;                       /* each lamp's resistance, ohms */
+const I = U / (2 * R);              /* the two lamps in series, amperes */
+const U1 = I * R;                   /* the tension across each lamp, volts: U1 + U2 = U */
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+
+Bench.create({
+  duration: 6.6,
+  build: function (b) {
+    const { B, scene, pbr, group, cast, contact, tex } = b;
+
+    const steel = pbr('steel', '#3a434e', 0.8, 0.36);
+    const bodyMat = pbr('case', '#2c3a4b', 0.35, 0.42);
+    const caseMat = pbr('case2', '#33455a', 0.30, 0.46);
+    const copper = pbr('copper', '#b4653a', 0.85, 0.34);
+    const bakelite = pbr('bakelite', '#1d2229', 0.2, 0.5);
+
+    /* --------------------------------------------------------------- a meter body */
+    function meter(name, x, z, w, h, d, label) {
+      const g = group(name, x, h / 2, z);
+      const box = B.MeshBuilder.CreateBox(name + '-box', { width: w, height: h, depth: d }, scene);
+      box.material = caseMat; box.parent = g; cast(box);
+      contact(x, z, w * 1.5);
+      const dt = new B.DynamicTexture(name + '-lcd', { width: 512, height: 256 }, scene, true);
+      /* draw once now: a DynamicTexture that has never been updated keeps the scene
+         from ever reporting ready, so nothing renders at all */
+      {
+        const c0 = dt.getContext();
+        c0.fillStyle = '#07120d'; c0.fillRect(0, 0, 512, 256);
+        c0.fillStyle = '#86f7c0'; c0.textAlign = 'center';
+        c0.font = 'bold 108px "Courier New", monospace';
+        c0.fillText('0,000', 256, 138);
+        dt.update();
+      }
+      const lm = new B.StandardMaterial(name + '-lcdm', scene);
+      lm.diffuseTexture = dt; lm.emissiveTexture = dt;
+      lm.disableLighting = true;
+      const face = B.MeshBuilder.CreatePlane(name + '-face', { width: w * 0.74, height: h * 0.42 }, scene);
+      face.material = lm; face.parent = g; face.position.set(0, h * 0.10, -d / 2 - 0.0004);
+      const bm = new B.StandardMaterial(name + '-brand', scene);
+      bm.diffuseTexture = tex(name + '-brandtex', 256, 64, (c, ww, hh) => {
+        c.clearRect(0, 0, ww, hh);
+        c.fillStyle = 'rgba(196,210,228,0.92)';
+        c.font = 'bold 30px system-ui, sans-serif'; c.textAlign = 'center';
+        c.fillText(label, ww / 2, 44);
+      });
+      bm.opacityTexture = bm.diffuseTexture;
+      bm.emissiveColor = new B.Color3(0.6, 0.68, 0.78);
+      bm.disableLighting = true;
+      const brand = B.MeshBuilder.CreatePlane(name + '-brandp', { width: w * 0.62, height: h * 0.16 }, scene);
+      brand.material = bm; brand.parent = g; brand.position.set(0, h * 0.40, -d / 2 - 0.0003);
+      const terms = [];
+      for (const dx of [-w * 0.28, w * 0.28]) {
+        const t = B.MeshBuilder.CreateCylinder(name + '-term' + dx, { diameter: 0.0060, height: 0.008, tessellation: 20 }, scene);
+        t.material = copper; t.parent = g;
+        t.position.set(dx, h * 0.06, d / 2 + 0.004);
+        t.rotation.x = Math.PI / 2;
+        cast(t);
+        terms.push(t);
+      }
+      return { g, dt, terms, h };
+    }
+
+    /* three voltmeters in the front row, each across one dipole: generator, lamp 1, lamp 2 */
+    const V = meter('v', -0.104, -0.092, 0.072, 0.050, 0.034, 'VOLTMETRE');
+    const V1 = meter('v1', 0.000, -0.092, 0.072, 0.050, 0.034, 'VOLTMETRE');
+    const V2 = meter('v2', 0.104, -0.092, 0.072, 0.050, 0.034, 'VOLTMETRE');
+
+    /* --------------------------------------------------------------- the generator */
+    const GX = -0.150, GZ = 0.014;
+    const gen = group('gen', GX, 0.023, GZ);
+    const genBox = B.MeshBuilder.CreateBox('gen-box', { width: 0.066, height: 0.046, depth: 0.044 }, scene);
+    genBox.material = bodyMat; genBox.parent = gen; cast(genBox);
+    contact(GX, GZ, 0.110);
+    const genTop = B.MeshBuilder.CreateBox('gen-top', { width: 0.068, height: 0.004, depth: 0.046 }, scene);
+    genTop.material = steel; genTop.parent = gen; genTop.position.y = 0.025; cast(genTop);
+    for (const dx of [-0.020, 0.020]) {
+      const t = B.MeshBuilder.CreateCylinder('gen-term' + dx, { diameter: 0.0068, height: 0.012, tessellation: 22 }, scene);
+      t.material = copper; t.parent = gen; t.position.set(dx, 0.031, 0.010); cast(t);
+    }
+    const genLabel = new B.StandardMaterial('gen-lab', scene);
+    genLabel.diffuseTexture = tex('gen-labtex', 512, 128, (c, w, h) => {
+      c.clearRect(0, 0, w, h);
+      c.fillStyle = 'rgba(214,226,240,0.95)'; c.textAlign = 'center';
+      c.font = 'bold 74px system-ui, sans-serif';
+      c.fillText('G', w / 2, 78);
+      c.font = 'bold 40px system-ui, sans-serif';
+      c.fillText(fmt(U, 1) + ' V', w / 2, 122);
+    });
+    genLabel.opacityTexture = genLabel.diffuseTexture;
+    genLabel.emissiveColor = new B.Color3(0.62, 0.70, 0.80);
+    genLabel.disableLighting = true;
+    const genFace = B.MeshBuilder.CreatePlane('gen-face', { width: 0.054, height: 0.0135 }, scene);
+    genFace.material = genLabel; genFace.parent = gen; genFace.position.set(0, 0.002, -0.0222);
+
+    /* the switch on top of the generator, closed by the animation */
+    const sw = B.MeshBuilder.CreateBox('switch', { width: 0.012, height: 0.0035, depth: 0.006 }, scene);
+    sw.material = pbr('sw-m', '#c8b26a', 0.7, 0.3);
+    sw.parent = gen; sw.position.set(0.018, 0.0285, -0.012);
+
+    /* --------------------------------------------------------------- the lamps */
+    const lampRefs = [];
+    function makeLamp(nm, LX, LZ) {
+    const lamp = group(nm, LX, 0, LZ);
+    contact(LX, LZ, 0.085);
+    const base = B.MeshBuilder.CreateBox(nm + '-base', { width: 0.042, height: 0.008, depth: 0.042 }, scene);
+    base.material = bakelite; base.parent = lamp; base.position.y = 0.004; cast(base);
+    const baseLip = B.MeshBuilder.CreateBox(nm + '-lip', { width: 0.044, height: 0.003, depth: 0.044 }, scene);
+    baseLip.material = steel; baseLip.parent = lamp; baseLip.position.y = 0.0085; cast(baseLip);
+    /* two binding posts on the base, one either side, that the wires meet */
+    for (const dx of [-0.017, 0.017]) {
+      const post = B.MeshBuilder.CreateCylinder(nm + '-post' + dx, { diameter: 0.0052, height: 0.011, tessellation: 20 }, scene);
+      post.material = copper; post.parent = lamp; post.position.set(dx, 0.0145, 0); cast(post);
+    }
+    const socket = B.MeshBuilder.CreateCylinder(nm + '-socket', { diameter: 0.017, height: 0.016, tessellation: 32 }, scene);
+    socket.material = pbr('socket-m', '#c9b07a', 0.85, 0.32); socket.parent = lamp; socket.position.y = 0.019; cast(socket);
+    const collar = B.MeshBuilder.CreateCylinder(nm + '-collar', { diameter: 0.019, height: 0.004, tessellation: 32 }, scene);
+    collar.material = steel; collar.parent = lamp; collar.position.y = 0.0275; cast(collar);
+
+    /* the bulb: a translucent shell so the filament reads inside it */
+    const bulbMat = pbr(nm + '-bulbm', '#e9f3ff', 0.05, 0.06);
+    bulbMat.alpha = 0.14;
+    bulbMat.emissiveColor = new B.Color3(0, 0, 0);
+    bulbMat.backFaceCulling = false;
+    /* the glass bulb */
+    const BULB_Y = 0.0415;
+    const bulb = B.MeshBuilder.CreateSphere(nm + '-bulb', { diameter: 0.026, segments: 28 }, scene);
+    bulb.material = bulbMat; bulb.parent = lamp; bulb.position.y = BULB_Y; cast(bulb);
+
+    /* the filament: a small loop between two lead wires, dark until the current flows */
+    const filMat = new B.StandardMaterial(nm + '-fil', scene);
+    filMat.disableLighting = true;
+    filMat.emissiveColor = new B.Color3(0.16, 0.09, 0.03);
+    filMat.diffuseColor = new B.Color3(0.2, 0.12, 0.05);
+    const fil = B.MeshBuilder.CreateTorus(nm + '-filament', { diameter: 0.0055, thickness: 0.0009, tessellation: 24 }, scene);
+    fil.material = filMat; fil.parent = lamp; fil.position.y = BULB_Y; fil.rotation.x = Math.PI / 2;
+    for (const dx of [-0.0016, 0.0016]) {
+      const lead = B.MeshBuilder.CreateCylinder(nm + '-lead' + dx, { diameter: 0.0007, height: 0.021, tessellation: 8 }, scene);
+      lead.material = pbr('lead-m', '#8d7a63', 0.9, 0.4); lead.parent = lamp;
+      lead.position.set(dx, BULB_Y - 0.0095, 0);
+    }
+    /* the glow: an additive shell that grows with the current */
+    const glowMat = new B.StandardMaterial(nm + '-glow', scene);
+    glowMat.disableLighting = true;
+    glowMat.emissiveColor = new B.Color3(1.0, 0.82, 0.52);
+    glowMat.diffuseColor = new B.Color3(0, 0, 0);
+    glowMat.alphaMode = B.Engine.ALPHA_ADD;
+    glowMat.alpha = 0.0;
+    const glow = B.MeshBuilder.CreateSphere(nm + '-glow', { diameter: 0.048, segments: 20 }, scene);
+    glow.material = glowMat; glow.parent = lamp; glow.position.y = BULB_Y;
+    const glowMat2 = glowMat.clone(nm + '-glow2');
+    const halo = B.MeshBuilder.CreateSphere(nm + '-halo', { diameter: 0.085, segments: 18 }, scene);
+    halo.material = glowMat2; halo.parent = lamp; halo.position.y = BULB_Y;
+
+    /* the light the lamp throws on the bench */
+    const bulbLight = new B.PointLight(nm + '-light', new B.Vector3(LX, BULB_Y, LZ), scene);
+    bulbLight.diffuse = new B.Color3(1.0, 0.86, 0.62);
+    bulbLight.range = 0.55;
+    bulbLight.intensity = 0;
+    lampRefs.push({ filMat, glowMat, glowMat2, bulbMat, bulbLight });
+    }
+
+    makeLamp('l1', -0.035, 0.035);
+    makeLamp('l2', 0.075, 0.035);
+
+    /* ------------------------------------------------------------------- the wires */
+    const wireMat = pbr('wire', '#1d2836', 0.1, 0.55);
+    function wire(name, a, b2, sag, rad) {
+      const mid = a.add(b2).scale(0.5);
+      mid.y -= sag;
+      const pts = B.Curve3.CreateQuadraticBezier(a, mid, b2, 22).getPoints();
+      const t = B.MeshBuilder.CreateTube(name, { path: pts, radius: rad || 0.0016, tessellation: 10, cap: B.Mesh.CAP_ALL }, scene);
+      t.material = wireMat; cast(t);
+      return t;
+    }
+    /* the series loop: generator + -> lamp 1 -> lamp 2 -> generator -, then one pair of
+       probes from each voltmeter to the two ends of the dipole it measures */
+    const GT = 0.056, L1X = -0.035, L2X = 0.075, LZ = 0.035;
+    wire('w1', new B.Vector3(GX + 0.020, GT, GZ + 0.012), new B.Vector3(L1X - 0.017, 0.020, LZ), 0.026);
+    wire('w2', new B.Vector3(L1X + 0.017, 0.020, LZ), new B.Vector3(L2X - 0.017, 0.020, LZ), 0.006);
+    wire('w3a', new B.Vector3(L2X + 0.017, 0.020, LZ), new B.Vector3(0.118, 0.026, -0.026), 0.004);
+    wire('w3b', new B.Vector3(0.118, 0.026, -0.026), new B.Vector3(GX - 0.020, GT, GZ + 0.012), 0.018);
+
+    const redMat = pbr('probe-red', '#a8302a', 0.1, 0.5);
+    const blkMat = pbr('probe-blk', '#20262e', 0.1, 0.5);
+    function probe(name, a, b2, sag, mat) {
+      const mid = a.add(b2).scale(0.5);
+      mid.y -= sag;
+      const pts = B.Curve3.CreateQuadraticBezier(a, mid, b2, 18).getPoints();
+      const t = B.MeshBuilder.CreateTube(name, { path: pts, radius: 0.0009, tessellation: 8, cap: B.Mesh.CAP_ALL }, scene);
+      t.material = mat; cast(t);
+      return t;
+    }
+    const TY = 0.028;                    /* the meters' terminals sit at this height */
+    const pz = (z) => z + 0.021;         /* and this depth, behind the case */
+    /* V across the generator */
+    probe('p1a', new B.Vector3(-0.104 - 0.0202, TY, pz(-0.092)), new B.Vector3(GX + 0.020, GT, GZ + 0.012), 0.020, redMat);
+    probe('p1b', new B.Vector3(-0.104 + 0.0202, TY, pz(-0.092)), new B.Vector3(GX - 0.020, GT, GZ + 0.012), 0.016, blkMat);
+    /* V1 across lamp 1 */
+    probe('p2a', new B.Vector3(0.000 - 0.0202, TY, pz(-0.092)), new B.Vector3(L1X - 0.017, 0.020, LZ), 0.014, redMat);
+    probe('p2b', new B.Vector3(0.000 + 0.0202, TY, pz(-0.092)), new B.Vector3(L1X + 0.017, 0.020, LZ), 0.010, blkMat);
+    /* V2 across lamp 2 */
+    probe('p3a', new B.Vector3(0.104 - 0.0202, TY, pz(-0.092)), new B.Vector3(L2X - 0.017, 0.020, LZ), 0.014, redMat);
+    probe('p3b', new B.Vector3(0.104 + 0.0202, TY, pz(-0.092)), new B.Vector3(L2X + 0.017, 0.020, LZ), 0.010, blkMat);
+
+    b.refs = { V, V1, V2, sw, lampRefs };
+  },
+
+  apply: function (t, b) {
+    const B = b.B;
+    const R2 = b.refs;
+    const ease = b.EASE.out, seg = b.seg;
+
+    /* the switch closes at 0,5 s: the two lamps light over the next second */
+    const on = ease(seg(t, 0.5, 0.9));
+    R2.sw.rotation.z = -0.55 * on;
+    const k = ease(seg(t, 0.5, 1.6));
+
+    /* the three readings, all from the same model: U across the generator, U1 = U2 across
+       each lamp, and U1 + U2 = U */
+    draw(R2.V.dt, fmt(U * k, 2) + ' V');
+    draw(R2.V1.dt, fmt(U1 * k, 2) + ' V');
+    draw(R2.V2.dt, fmt(U1 * k, 2) + ' V');
+
+    /* both lamps are identical, so both glow by the same amount */
+    for (const L of R2.lampRefs) {
+      L.filMat.emissiveColor = new B.Color3(0.16 + 0.84 * k, 0.09 + 0.66 * k, 0.03 + 0.28 * k);
+      L.glowMat.alpha = 0.62 * k;
+      L.glowMat2.alpha = 0.22 * k;
+      L.bulbMat.emissiveColor = new B.Color3(0.34 * k, 0.25 * k, 0.11 * k);
+      L.bulbLight.intensity = 1.6 * k;
+    }
+
+    /* camera: settle on the bench, then come in on the two lamps and the three meters */
+    const c = ease(seg(t, 0.2, 6.4));
+    b.camera.radius = 0.820 - 0.250 * c;
+    b.camera.alpha = -1.930 + 0.045 * c;
+    b.camera.beta = 1.215 - 0.022 * c;
+    b.camera.target.set(0.000 + 0.014 * c, 0.048 + 0.002 * c, -0.014 + 0.008 * c);
+
+    function draw(dt, text) {
+      const ctx = dt.getContext();
+      ctx.fillStyle = '#07120d'; ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#86f7c0'; ctx.textAlign = 'center';
+      ctx.font = 'bold 100px "Courier New", monospace';
+      ctx.fillText(text, 256, 148);
+      dt.update();
+    }
+  },
+
+  steps: function (t) {
+    const u = fmt(U, 1), u1 = fmt(U1, 2);
+    if (t < 0.5) return 'générateur U = ' + u + ' V · circuit ouvert, les deux lampes sont éteintes';
+    if (t < 1.6) return 'on ferme le circuit · les deux lampes s’allument';
+    return 'les trois voltmètres sont branchés en dérivation · U = U1 + U2 → ' + u + ' V = ' + u1 + ' V + ' + u1 + ' V';
+  }
+});
+</script>
+</body>
+</html>
