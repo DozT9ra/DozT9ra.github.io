@@ -15,7 +15,7 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Tension électrique</b> · <span id="hudstep">générateur, deux lampes en série, trois voltmètres en dérivation</span></div>
+<div id="hud"><b data-ar="التوتر الكهربائي">Tension électrique</b> · <span id="hudstep">générateur, deux lampes en série, trois voltmètres en dérivation</span></div>
 <!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
      parser-blocking cross-site script injected that way when the connection is slow or the
      file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
@@ -283,11 +283,17 @@ Bench.create({
     }
   },
 
-  steps: function (t) {
+  steps: function (t, b) {
+    const T = b.T;
     const u = fmt(U, 1), u1 = fmt(U1, 2);
-    if (t < 0.5) return 'générateur U = ' + u + ' V · circuit ouvert, les deux lampes sont éteintes';
-    if (t < 1.6) return 'on ferme le circuit · les deux lampes s’allument';
-    return 'les trois voltmètres sont branchés en dérivation · U = U1 + U2 → ' + u + ' V = ' + u1 + ' V + ' + u1 + ' V';
+    /* the sum written with equals signs and an arrow reorders in Arabic: the sentence says
+       the same thing in words, with the same numbers */
+    if (t < 0.5) return T('générateur U = ' + u + ' V · circuit ouvert, les deux lampes sont éteintes',
+                          'المولّد ' + u + ' فولت · الدارة مفتوحة، والمصباحان منطفئان');
+    if (t < 1.6) return T('on ferme le circuit · les deux lampes s’allument',
+                          'نغلق الدارة · يضيء المصباحان');
+    return T('les trois voltmètres sont branchés en dérivation · U = U1 + U2 → ' + u + ' V = ' + u1 + ' V + ' + u1 + ' V',
+             'الفولطمترات الثلاثة موصولة على التوازي · التوتر الكلي ' + u + ' فولت يساوي ' + u1 + ' فولت زائد ' + u1 + ' فولت');
   }
 });
 </script>

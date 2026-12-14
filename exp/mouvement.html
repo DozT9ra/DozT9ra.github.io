@@ -15,7 +15,7 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Mouvement et vitesse moyenne</b> · <span id="hudstep">trois mobiles, même distance, même durée</span></div>
+<div id="hud"><b data-ar="الحركة والسرعة المتوسطة">Mouvement et vitesse moyenne</b> · <span id="hudstep">trois mobiles, même distance, même durée</span></div>
 <!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
      parser-blocking cross-site script injected that way when the connection is slow or the
      file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
@@ -40,6 +40,7 @@ const S = 0.112;                        /* model units per metre */
 const X0 = -0.28;                       /* where the metre 0 sits on the rail */
 const LANES = [-0.040, 0.040, 0.120];   /* z of the three rails, front to back */
 const NAMES = ['uniforme', 'accéléré', 'ralenti'];
+const NAMES_AR = ['منتظم', 'متسارع', 'متباطئ'];
 const LAWS = [
   tau => tau,                              /* uniform: equal distances in equal times */
   tau => tau * tau,                        /* accelerated from rest */
@@ -54,7 +55,7 @@ const tauOf = t => Math.min(1, Math.max(0, (t - 0.9) / T));
 Bench.create({
   duration: 7.4,
   build: function (b) {
-    const { B, scene, pbr, group, cast, tex } = b;
+    const { B, scene, pbr, group, cast, tex, T, labelFont, lang } = b;
 
     const alu = pbr('alu', '#3e4753', 0.50, 0.58);
     const aluDark = pbr('alu2', '#2c333d', 0.55, 0.54);
@@ -119,8 +120,11 @@ Bench.create({
         const px = m => ((X0 + m * S) + 0.32) / 0.64 * w;
         c.strokeStyle = 'rgba(58,70,84,0.40)'; c.lineWidth = 2;
         c.beginPath(); c.moveTo(px(0) - 26, 56); c.lineTo(px(5), 56); c.stroke();
-        c.fillStyle = '#2b3542'; c.font = 'bold 26px system-ui, sans-serif'; c.textAlign = 'left';
-        c.fillText(NAMES[i], 20, 25);
+        /* the rail's card carries its name in the language of the page, at the end of the
+           card it belongs to */
+        c.fillStyle = '#2b3542'; c.font = labelFont(28);
+        c.textAlign = lang === 'ar' ? 'right' : 'left';
+        c.fillText(T(NAMES[i], NAMES_AR[i]), lang === 'ar' ? w - 20 : 20, 26);
       });
       const cm = new B.StandardMaterial('cardmat' + i, scene);
       cm.diffuseTexture = dt; cm.emissiveTexture = dt;
@@ -187,10 +191,16 @@ Bench.create({
     b.refs = { carts, swDT };
   },
 
-  steps: function (t) {
-    if (t < 0.9) return 'trois mobiles identiques, même distance d = ' + fmt(D, 1) + ' m, même durée t = ' + fmt(T, 1) + ' s';
-    if (t < 2.9) return 'chronomètre déclenché · les trois partent ensemble, à la même date';
-    return 'même vitesse moyenne v = d / t pour les trois · seule la répartition des points change';
+  steps: function (t, b) {
+    const TR = b.T;   /* T is the duration in this page */
+    /* the formula and the units written as symbols reorder in Arabic: the sentence names
+       the quantities and spells the units */
+    if (t < 0.9) return TR('trois mobiles identiques, même distance d = ' + fmt(D, 1) + ' m, même durée t = ' + fmt(T, 1) + ' s',
+                           'ثلاثة أجسام متحركة متماثلة، نفس المسافة ' + fmt(D, 1) + ' متر ونفس المدة ' + fmt(T, 1) + ' ثانية');
+    if (t < 2.9) return TR('chronomètre déclenché · les trois partent ensemble, à la même date',
+                           'نشغّل الميقاتية · تنطلق الأجسام الثلاثة معاً، في اللحظة نفسها');
+    return TR('même vitesse moyenne v = d / t pour les trois · seule la répartition des points change',
+              'السرعة المتوسطة نفسها للأجسام الثلاثة: المسافة مقسومة على المدة · ما يتغيّر هو توزيع النقاط فقط');
   },
 
   apply: function (t, b) {

@@ -15,7 +15,7 @@ canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><b>Conducteurs ohmiques</b> · <span id="hudstep">deux conducteurs ohmiques en série, ampèremètre et voltmètres</span></div>
+<div id="hud"><b data-ar="الموصّلات الأومية">Conducteurs ohmiques</b> · <span id="hudstep">deux conducteurs ohmiques en série, ampèremètre et voltmètres</span></div>
 <!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
      parser-blocking cross-site script injected that way when the connection is slow or the
      file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
@@ -229,11 +229,17 @@ Bench.create({
     }
   },
 
-  steps: function (t) {
+  steps: function (t, b) {
+    const T = b.T;
     const u = fmt(U, 1), i = fmt(I, 3);
-    if (t < 0.5) return 'générateur U = ' + u + ' V · circuit ouvert';
-    if (t < 1.6) return 'on ferme le circuit · le courant s’établit dans les deux conducteurs';
-    return 'I = ' + i + ' A dans les deux · U1 / I = ' + fmt(U1, 2) + ' / ' + i + ' = ' + R1 + ' Ω et U2 / I = ' + fmt(U2, 2) + ' / ' + i + ' = ' + R2 + ' Ω · U = U1 + U2 = ' + u + ' V';
+    /* the divisions, the equals signs and the ohm symbol all reorder in Arabic: the Arabic
+       states the two resistances and the sum in words, with the same numbers */
+    if (t < 0.5) return T('générateur U = ' + u + ' V · circuit ouvert',
+                          'المولّد ' + u + ' فولت · الدارة مفتوحة');
+    if (t < 1.6) return T('on ferme le circuit · le courant s’établit dans les deux conducteurs',
+                          'نغلق الدارة · يمر التيار في الموصّلين');
+    return T('I = ' + i + ' A dans les deux · U1 / I = ' + fmt(U1, 2) + ' / ' + i + ' = ' + R1 + ' Ω et U2 / I = ' + fmt(U2, 2) + ' / ' + i + ' = ' + R2 + ' Ω · U = U1 + U2 = ' + u + ' V',
+             'شدة التيار ' + i + ' أمبير في الموصّلين · المقاومة الأولى ' + R1 + ' أوم والثانية ' + R2 + ' أوم · التوتر الكلي ' + u + ' فولت يساوي مجموع التوترين');
   }
 });
 </script>
