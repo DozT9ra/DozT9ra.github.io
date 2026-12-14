@@ -120,7 +120,10 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 }
 </style>
 <script src="./ui.js?v=9s9"></script>
-</head>
+<style>/* LTR fix: the template aligns mobile table cells to the end, which is right for Arabic and wrong for French */
+html[dir=ltr] .tbl td{justify-content:flex-start;text-align:start}
+html[dir=ltr] .tbl td:before{margin-inline-end:8px}
+</style></head>
 <body>
 <div class="topbar">
   <a class="brand" href="https://9rasmart.com/doroos.html"><img src="https://9rasmart.com/3-owl192.png" alt="">9raSmart</a>
