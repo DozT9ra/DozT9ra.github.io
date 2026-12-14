@@ -477,3 +477,62 @@ grant execute on function pay.admin_delete_question(uuid) to authenticated, serv
 grant execute on function pay.my_questions(text,text,integer) to anon, authenticated, service_role;
 
 notify pgrst, 'reload schema';
+
+-- ============================================================================
+-- 2026-12-14 20:27 UTC - pay.my_check_answer: a pupil answers one question
+--    my_check_answer(p_token text, p_question uuid, p_choice integer) returns boolean.
+--    The caller is resolved with pay.session_account(token), never auth.uid(), the same
+--    way my_questions does. A bad or expired token raises SQLSTATE 28000 with message
+--    'not_signed_in' - the same refusal my_questions reports as {"ok":false,"error":"not_signed_in"}.
+--    (A boolean cannot carry my_questions' json error shape, so the refusal is an exception.)
+--    p_choice is the 1-based position of the choice in the question's choices array:
+--    choice 1 is the first option. Anything outside 1..n returns false.
+--    A question that is missing, inactive, or outside the pupil's own level returns an
+--    ordinary false, so nothing can be probed: existence and level are not distinguishable.
+--    It returns only true/false - never the answer, never the explanation.
+--    Proof the same day (throwaway pupil level_2ac, one question at 2ac with answer at
+--    position 2, one question at 3ac): choice 2 -> true, choice 1 -> false, the 3ac
+--    question -> false, a random uuid -> false, a bad token -> 28000 not_signed_in,
+--    choice 0 -> false. Afterwards pay.questions was back to 0 rows and the pupil deleted.
+
+CREATE OR REPLACE FUNCTION pay.my_check_answer(p_token text, p_question uuid, p_choice integer)
+RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'pay' AS $function$
+declare
+  v_acc uuid;
+  v_levels text[];
+  v_answer text;
+  v_keys text[];
+begin
+  v_acc := pay.session_account(p_token);
+  if v_acc is null then
+    raise exception 'not_signed_in' using errcode = '28000';
+  end if;
+
+  select coalesce(array_agg(distinct replace(e.lesson_id, 'level_', '')), '{}')
+    into v_levels
+  from pay.entitlements e
+  where e.account_id = v_acc and e.lesson_id like 'level_%';
+
+  select q.answer,
+         array(select t.c->>'k' from jsonb_array_elements(q.choices) with ordinality as t(c, ord) order by t.ord)
+    into v_answer, v_keys
+  from pay.questions q
+  where q.id = p_question
+    and q.active
+    and (cardinality(v_levels) = 0 or q.level = any(v_levels));
+
+  -- question missing, inactive, or outside the pupil's level: an ordinary false, never a
+  -- distinguishable error, so the answer cannot be probed.
+  if v_answer is null then
+    return false;
+  end if;
+  if p_choice is null or p_choice < 1 or p_choice > coalesce(array_length(v_keys, 1), 0) then
+    return false;
+  end if;
+  return lower(btrim(v_keys[p_choice])) = lower(btrim(v_answer));
+end $function$;
+
+revoke all on function pay.my_check_answer(text, uuid, integer) from public;
+grant execute on function pay.my_check_answer(text, uuid, integer) to anon, authenticated, service_role;
+
+notify pgrst, 'reload schema';
