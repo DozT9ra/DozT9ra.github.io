@@ -80,6 +80,8 @@ input:focus{outline:0;border-color:var(--blue);background:#fff}
 .tinfo .tm{font-weight:700;color:var(--navy)}
 .tinfo .tm a{color:var(--blue);text-decoration:none;direction:ltr;display:inline-block}
 #n9nav{display:none!important}
+/* the shared stylesheet paints a zellige border on body::before; on this page it reads as a leftover nav strip */
+body::before{display:none!important}
 
 @media(min-width:900px){
 .wrap{max-width:1100px;padding:24px 24px 48px}
@@ -487,7 +489,7 @@ document.addEventListener('click',async function(e){
     });
   }
   var oldRedeem=window.redeem;
-  window.redeem=async function(){await oldRedeem();if(sess()&&sess().role==='teacher')showTeacher()};
+  window.redeem=async function(){await oldRedeem();if(sess()&&sess().role==='teacher')showTeacher();try{if(window.__n9paint)window.__n9paint()}catch(e){}};
   window.showList=showTeacher;
   function isT(){try{var s=sess();return !!(s&&s.role==='teacher')}catch(e){return false}}
   function arm(){
@@ -535,11 +537,12 @@ document.addEventListener('click',async function(e){
     if(nv)nv.style.setProperty('display','none','important');
     ['showList','showTeacher'].forEach(function(n){
       var f=window[n];if(typeof f!=='function')return;
-      window[n]=function(){var r=f.apply(this,arguments);showHero();return r};
+      window[n]=function(){var r=f.apply(this,arguments);showHero();try{paint(lang())}catch(e){}return r};
     });
     showHero();
   }
   paint(lang());
+  window.__n9paint=function(){try{paint(lang())}catch(e){}};
   var prev=window.applyLang;
   if(typeof prev==='function'){
     window.applyLang=function(l){var r=prev.apply(this,arguments);try{paint(l==='ar'?'ar':'fr')}catch(e){}return r};
