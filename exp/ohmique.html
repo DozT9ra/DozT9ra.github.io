@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Conducteurs ohmiques</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Conducteurs ohmiques</b> · <span id="hudstep">deux conducteurs ohmiques en série, ampèremètre et voltmètres</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* the model: one set of numbers feeds every readout on the page */
+const U = Math.min(6, Math.max(1, parseFloat(Q.get('u') || '4.5') || 4.5));      /* generator, volts */
+const R1 = [47, 100, 220].indexOf(parseFloat(Q.get('r1'))) >= 0 ? parseFloat(Q.get('r1')) : 100;
+const R2 = [47, 100, 220].indexOf(parseFloat(Q.get('r2'))) >= 0 ? parseFloat(Q.get('r2')) : 220;
+const I = U / (R1 + R2);            /* the two conductors in series, amperes */
+const U1 = I * R1;                  /* the tension across each one: U1 + U2 = U */
+const U2 = I * R2;
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+
+Bench.create({
+  duration: 6.6,
+  build: function (b) {
+    const { B, scene, pbr, group, cast, contact, tex } = b;
+
+    const steel = pbr('steel', '#3a434e', 0.8, 0.36);
+    const bodyMat = pbr('case', '#2c3a4b', 0.35, 0.42);
+    const caseMat = pbr('case2', '#33455a', 0.30, 0.46);
+    const copper = pbr('copper', '#b4653a', 0.85, 0.34);
+    const bakelite = pbr('bakelite', '#1d2229', 0.2, 0.5);
+
+    /* --------------------------------------------------------------- a meter body */
+    function meter(name, x, z, w, h, d, label) {
+      const g = group(name, x, h / 2, z);
+      const box = B.MeshBuilder.CreateBox(name + '-box', { width: w, height: h, depth: d }, scene);
+      box.material = caseMat; box.parent = g; cast(box);
+      contact(x, z, w * 1.5);
+      const dt = new B.DynamicTexture(name + '-lcd', { width: 512, height: 256 }, scene, true);
+      /* draw once now: a DynamicTexture that has never been updated keeps the scene
+         from ever reporting ready, so nothing renders at all */
+      {
+        const c0 = dt.getContext();
+        c0.fillStyle = '#07120d'; c0.fillRect(0, 0, 512, 256);
+        c0.fillStyle = '#86f7c0'; c0.textAlign = 'center';
+        c0.font = 'bold 108px "Courier New", monospace';
+        c0.fillText('0,000', 256, 138);
+        dt.update();
+      }
+      const lm = new B.StandardMaterial(name + '-lcdm', scene);
+      lm.diffuseTexture = dt; lm.emissiveTexture = dt;
+      lm.disableLighting = true;
+      const face = B.MeshBuilder.CreatePlane(name + '-face', { width: w * 0.74, height: h * 0.42 }, scene);
+      face.material = lm; face.parent = g; face.position.set(0, h * 0.10, -d / 2 - 0.0004);
+      const bm = new B.StandardMaterial(name + '-brand', scene);
+      bm.diffuseTexture = tex(name + '-brandtex', 256, 64, (c, ww, hh) => {
+        c.clearRect(0, 0, ww, hh);
+        c.fillStyle = 'rgba(196,210,228,0.92)';
+        c.font = 'bold 30px system-ui, sans-serif'; c.textAlign = 'center';
+        c.fillText(label, ww / 2, 44);
+      });
+      bm.opacityTexture = bm.diffuseTexture;
+      bm.emissiveColor = new B.Color3(0.6, 0.68, 0.78);
+      bm.disableLighting = true;
+      const brand = B.MeshBuilder.CreatePlane(name + '-brandp', { width: w * 0.62, height: h * 0.16 }, scene);
+      brand.material = bm; brand.parent = g; brand.position.set(0, h * 0.40, -d / 2 - 0.0003);
+      const terms = [];
+      for (const dx of [-w * 0.28, w * 0.28]) {
+        const t = B.MeshBuilder.CreateCylinder(name + '-term' + dx, { diameter: 0.0060, height: 0.008, tessellation: 20 }, scene);
+        t.material = copper; t.parent = g;
+        t.position.set(dx, h * 0.06, d / 2 + 0.004);
+        t.rotation.x = Math.PI / 2;
+        cast(t);
+        terms.push(t);
+      }
+      return { g, dt, terms, h };
+    }
+
+    /* three voltmeters in the front row, each across one dipole: generator, lamp 1, lamp 2 */
+    const A = meter('a', 0.150, 0.020, 0.072, 0.050, 0.034, 'AMPEREMETRE');
+    const V1 = meter('v1', -0.075, 0.020, 0.072, 0.050, 0.034, 'VOLTMETRE');
+    const V2 = meter('v2', 0.040, 0.020, 0.072, 0.050, 0.034, 'VOLTMETRE');
+
+    /* --------------------------------------------------------------- the generator */
+    const GX = -0.170, GZ = -0.078;
+    const gen = group('gen', GX, 0.023, GZ);
+    const genBox = B.MeshBuilder.CreateBox('gen-box', { width: 0.066, height: 0.046, depth: 0.044 }, scene);
+    genBox.material = bodyMat; genBox.parent = gen; cast(genBox);
+    contact(GX, GZ, 0.110);
+    const genTop = B.MeshBuilder.CreateBox('gen-top', { width: 0.068, height: 0.004, depth: 0.046 }, scene);
+    genTop.material = steel; genTop.parent = gen; genTop.position.y = 0.025; cast(genTop);
+    for (const dx of [-0.020, 0.020]) {
+      const t = B.MeshBuilder.CreateCylinder('gen-term' + dx, { diameter: 0.0068, height: 0.012, tessellation: 22 }, scene);
+      t.material = copper; t.parent = gen; t.position.set(dx, 0.031, 0.010); cast(t);
+    }
+    const genLabel = new B.StandardMaterial('gen-lab', scene);
+    genLabel.diffuseTexture = tex('gen-labtex', 512, 128, (c, w, h) => {
+      c.clearRect(0, 0, w, h);
+      c.fillStyle = 'rgba(214,226,240,0.95)'; c.textAlign = 'center';
+      c.font = 'bold 74px system-ui, sans-serif';
+      c.fillText('G', w / 2, 78);
+      c.font = 'bold 40px system-ui, sans-serif';
+      c.fillText(fmt(U, 1) + ' V', w / 2, 122);
+    });
+    genLabel.opacityTexture = genLabel.diffuseTexture;
+    genLabel.emissiveColor = new B.Color3(0.62, 0.70, 0.80);
+    genLabel.disableLighting = true;
+    const genFace = B.MeshBuilder.CreatePlane('gen-face', { width: 0.054, height: 0.0135 }, scene);
+    genFace.material = genLabel; genFace.parent = gen; genFace.position.set(0, 0.002, -0.0222);
+
+    /* the switch on top of the generator, closed by the animation */
+    const sw = B.MeshBuilder.CreateBox('switch', { width: 0.012, height: 0.0035, depth: 0.006 }, scene);
+    sw.material = pbr('sw-m', '#c8b26a', 0.7, 0.3);
+    sw.parent = gen; sw.position.set(0.018, 0.0285, -0.012);
+
+    /* --------------------------------------------------------------- the conductors */
+    const RES_BANDS = { 47: ['#e0b13a', '#4a5ad0', '#c0392b'], 100: ['#6b4a2f', '#1d2229', '#6b4a2f'], 220: ['#c0392b', '#c0392b', '#6b4a2f'] };
+    function makeResistor(nm, LX, LZ, rval) {
+    const lamp = group(nm, LX, 0, LZ);
+    contact(LX, LZ, 0.075);
+    const body = B.MeshBuilder.CreateCylinder(nm + '-body', { diameter: 0.0165, height: 0.040, tessellation: 36 }, scene);
+    body.material = pbr(nm + '-ceramic', '#dfe3e6', 0, 0.55);
+    body.rotation.z = Math.PI / 2; body.parent = lamp; body.position.y = 0.0305; cast(body);
+    const hex = RES_BANDS[rval] || RES_BANDS[100];
+    for (let i = 0; i < 3; i++) {
+      const band = B.MeshBuilder.CreateCylinder(nm + '-band' + i, { diameter: 0.0174, height: 0.0036, tessellation: 36 }, scene);
+      band.material = pbr(nm + '-bandm' + i, hex[i], 0.1, 0.55);
+      band.rotation.z = Math.PI / 2; band.parent = lamp;
+      band.position.set(-0.0095 + i * 0.0095, 0.0305, 0); cast(band);
+    }
+    for (const dx of [-0.022, 0.022]) {
+      const leg = B.MeshBuilder.CreateCylinder(nm + '-leg' + dx, { diameter: 0.0026, height: 0.030, tessellation: 14 }, scene);
+      leg.material = pbr('leg-m', '#b4653a', 0.85, 0.34); leg.parent = lamp;
+      leg.position.set(dx, 0.015, 0); cast(leg);
+    }
+    }
+
+    makeResistor('r1', -0.018, -0.080, R1);
+    makeResistor('r2', 0.095, -0.080, R2);
+
+    /* ------------------------------------------------------------------- the wires */
+    const wireMat = pbr('wire', '#1d2836', 0.1, 0.55);
+    function wire(name, a, b2, sag, rad) {
+      const mid = a.add(b2).scale(0.5);
+      mid.y -= sag;
+      const pts = B.Curve3.CreateQuadraticBezier(a, mid, b2, 22).getPoints();
+      const t = B.MeshBuilder.CreateTube(name, { path: pts, radius: rad || 0.0016, tessellation: 10, cap: B.Mesh.CAP_ALL }, scene);
+      t.material = wireMat; cast(t);
+      return t;
+    }
+    /* the series loop: generator + -> conductor 1 -> conductor 2 -> ammeter -> generator -,
+       then one pair of probes from each voltmeter to the two legs of its conductor */
+    const GT = 0.056, R1X = -0.018, R2X = 0.095, RZ = -0.080;
+    wire('w1', new B.Vector3(GX + 0.020, GT, GZ + 0.012), new B.Vector3(R1X - 0.022, 0.004, RZ), 0.030);
+    wire('w2', new B.Vector3(R1X + 0.022, 0.004, RZ), new B.Vector3(R2X - 0.022, 0.004, RZ), 0.006);
+    wire('w3', new B.Vector3(R2X + 0.022, 0.004, RZ), new B.Vector3(0.130, 0.026, 0.041), 0.008);
+    wire('w4', new B.Vector3(0.170, 0.026, 0.041), new B.Vector3(GX - 0.020, GT, GZ + 0.012), 0.026);
+
+    const redMat = pbr('probe-red', '#a8302a', 0.1, 0.5);
+    const blkMat = pbr('probe-blk', '#20262e', 0.1, 0.5);
+    function probe(name, a, b2, sag, mat) {
+      const mid = a.add(b2).scale(0.5);
+      mid.y -= sag;
+      const pts = B.Curve3.CreateQuadraticBezier(a, mid, b2, 18).getPoints();
+      const t = B.MeshBuilder.CreateTube(name, { path: pts, radius: 0.0009, tessellation: 8, cap: B.Mesh.CAP_ALL }, scene);
+      t.material = mat; cast(t);
+      return t;
+    }
+    const TY = 0.028;
+    const pz = (z) => z + 0.021;
+    probe('p1a', new B.Vector3(-0.075 - 0.0202, TY, pz(0.020)), new B.Vector3(R1X - 0.022, 0.004, RZ), 0.016, redMat);
+    probe('p1b', new B.Vector3(-0.075 + 0.0202, TY, pz(0.020)), new B.Vector3(R1X + 0.022, 0.004, RZ), 0.012, blkMat);
+    probe('p2a', new B.Vector3(0.040 - 0.0202, TY, pz(0.020)), new B.Vector3(R2X - 0.022, 0.004, RZ), 0.016, redMat);
+    probe('p2b', new B.Vector3(0.040 + 0.0202, TY, pz(0.020)), new B.Vector3(R2X + 0.022, 0.004, RZ), 0.012, blkMat);
+
+    b.refs = { A, V1, V2, sw };
+  },
+
+  apply: function (t, b) {
+    const B = b.B;
+    const R2 = b.refs;
+    const ease = b.EASE.out, seg = b.seg;
+
+    const on = ease(seg(t, 0.5, 0.9));
+    R2.sw.rotation.z = -0.55 * on;
+    const k = ease(seg(t, 0.5, 1.6));
+
+    /* one model, three readings: I through both conductors, U1 across the first, U2 across
+       the second, and U1 + U2 = U */
+    draw(R2.A.dt, fmt(I * 1000 * k, 1) + ' mA');
+    draw(R2.V1.dt, fmt(U1 * k, 2) + ' V');
+    draw(R2.V2.dt, fmt(U2 * k, 2) + ' V');
+
+    const c = ease(seg(t, 0.2, 6.4));
+    b.camera.radius = 0.860 - 0.250 * c;
+    b.camera.alpha = -1.925 + 0.040 * c;
+    b.camera.beta = 1.235 - 0.025 * c;
+    b.camera.target.set(-0.012 + 0.014 * c, 0.046 + 0.002 * c, -0.026 + 0.014 * c);
+
+    function draw(dt, text) {
+      const ctx = dt.getContext();
+      ctx.fillStyle = '#07120d'; ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#86f7c0'; ctx.textAlign = 'center';
+      ctx.font = 'bold 96px "Courier New", monospace';
+      ctx.fillText(text, 256, 150);
+      dt.update();
+    }
+  },
+
+  steps: function (t) {
+    const u = fmt(U, 1), i = fmt(I, 3);
+    if (t < 0.5) return 'générateur U = ' + u + ' V · circuit ouvert';
+    if (t < 1.6) return 'on ferme le circuit · le courant s’établit dans les deux conducteurs';
+    return 'I = ' + i + ' A dans les deux · U1 / I = ' + fmt(U1, 2) + ' / ' + i + ' = ' + R1 + ' Ω et U2 / I = ' + fmt(U2, 2) + ' / ' + i + ' = ' + R2 + ' Ω · U = U1 + U2 = ' + u + ' V';
+  }
+});
+</script>
+</body>
+</html>

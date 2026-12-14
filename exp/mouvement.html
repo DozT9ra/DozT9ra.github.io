@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Mouvement et vitesse moyenne</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b>Mouvement et vitesse moyenne</b> · <span id="hudstep">trois mobiles, même distance, même durée</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* the model: one set of numbers feeds the geometry, the cards, the stopwatch and the HUD */
+const D = Math.min(5, Math.max(0.5, parseFloat(Q.get('d') || '4') || 4));   /* distance, metres */
+const T = 2.0;                          /* duration of the run, seconds */
+const V = D / T;                        /* average speed, m/s */
+const S = 0.112;                        /* model units per metre */
+const X0 = -0.28;                       /* where the metre 0 sits on the rail */
+const LANES = [-0.040, 0.040, 0.120];   /* z of the three rails, front to back */
+const NAMES = ['uniforme', 'accéléré', 'ralenti'];
+const LAWS = [
+  tau => tau,                              /* uniform: equal distances in equal times */
+  tau => tau * tau,                        /* accelerated from rest */
+  tau => 1 - (1 - tau) * (1 - tau)         /* decelerated to rest */
+];
+const STEP = 0.5;                       /* the flash interval of the chronophotography, s */
+const NDOT = Math.round(T / STEP);      /* five positions, four intervals */
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+const xOf = (i, m) => X0 + m * S;       /* metres along the rail to world x */
+const tauOf = t => Math.min(1, Math.max(0, (t - 0.9) / T));
+
+Bench.create({
+  duration: 7.4,
+  build: function (b) {
+    const { B, scene, pbr, group, cast, tex } = b;
+
+    const alu = pbr('alu', '#3e4753', 0.50, 0.58);
+    const aluDark = pbr('alu2', '#2c333d', 0.55, 0.54);
+    const plastic = pbr('plast', '#2b394a', 0.12, 0.46);
+    const rubber = pbr('rub', '#161b22', 0, 0.80);
+    const red = pbr('red', '#b6362c', 0.10, 0.44);
+    const ink = pbr('ink', '#1b2430', 0, 0.74);
+    const card = pbr('cardm', '#f3efe6', 0, 0.86);
+
+    /* ------------------------------------------------------------ one lane */
+    /* Each rail carries its own printed scale on its front face, at the same z as the cart,
+       so the index reads a distance instead of a parallax. */
+    function lane(i) {
+      const z = LANES[i];
+      const rail = B.MeshBuilder.CreateBox('rail' + i, { width: 0.640, height: 0.020, depth: 0.022 }, scene);
+      rail.material = alu; rail.position.set(0, 0.023, z); cast(rail);
+      for (const dx of [-0.295, 0.295]) {
+        const foot = B.MeshBuilder.CreateBox('foot' + i + dx, { width: 0.026, height: 0.013, depth: 0.036 }, scene);
+        foot.material = aluDark; foot.position.set(dx, 0.0065, z); cast(foot);
+      }
+      const scaleTex = tex('scale' + i, 1408, 44, (c, w, h) => {
+        c.fillStyle = '#dde5ec'; c.fillRect(0, 0, w, h);
+        const px = m => ((X0 + m * S) + 0.32) / 0.64 * w;
+        c.strokeStyle = '#1e2733'; c.fillStyle = '#1e2733';
+        for (let k = 0; k <= 20; k++) {
+          const major = (k % 4 === 0);
+          c.lineWidth = major ? 1.8 : 1.1;
+          c.beginPath(); c.moveTo(px(k * 0.25), 0); c.lineTo(px(k * 0.25), major ? 13 : 8); c.stroke();
+        }
+        c.font = 'bold 19px system-ui, sans-serif'; c.textAlign = 'center';
+        for (let m = 0; m <= 5; m++) c.fillText(String(m), px(m), 38);
+        c.textAlign = 'left'; c.font = 'bold 15px system-ui, sans-serif';
+        c.fillText('m', px(5) + 6, 38);
+      });
+      const scaleMat = new B.StandardMaterial('scalem' + i, scene);
+      scaleMat.diffuseTexture = scaleTex; scaleMat.emissiveTexture = scaleTex;
+      scaleMat.emissiveColor = new B.Color3(0.12, 0.12, 0.12);
+      scaleMat.disableLighting = true;
+      const scale = B.MeshBuilder.CreatePlane('scale' + i, { width: 0.640, height: 0.020 }, scene);
+      scale.material = scaleMat; scale.position.set(0, 0.023, z - 0.0116);
+
+      /* the cart */
+      const g = group('cart' + i, X0, 0, z);
+      const body = B.MeshBuilder.CreateBox('cbody' + i, { width: 0.040, height: 0.011, depth: 0.020 }, scene);
+      body.material = plastic; body.parent = g; body.position.y = 0.0465; cast(body);
+      const nose = B.MeshBuilder.CreateBox('cnose' + i, { width: 0.004, height: 0.009, depth: 0.018 }, scene);
+      nose.material = red; nose.parent = g; nose.position.set(0.0215, 0.0465, 0); cast(nose);
+      for (const dx of [-0.013, 0.013]) for (const dz of [-0.008, 0.008]) {
+        const wh = B.MeshBuilder.CreateCylinder('cw' + i + dx + dz, { diameter: 0.008, height: 0.003, tessellation: 18 }, scene);
+        wh.material = rubber; wh.parent = g; wh.rotation.x = Math.PI / 2;
+        wh.position.set(dx, 0.037, dz); cast(wh);
+      }
+      /* the index that reads the distance off the rail's scale */
+      const ptr = B.MeshBuilder.CreateCylinder('ptr' + i, { diameter: 0.0014, height: 0.030, tessellation: 10 }, scene);
+      ptr.material = red; ptr.parent = g; ptr.position.set(0, 0.0265, -0.0119); cast(ptr);
+
+      /* the chronophotography card: one dot per 0,5 s, drawn from the same law as the cart */
+      const dt = tex('cardtex' + i, 1360, 72, (c, w, h) => {
+        c.fillStyle = '#f4f0e7'; c.fillRect(0, 0, w, h);
+        c.fillStyle = 'rgba(120,110,96,0.10)';
+        for (let k = 0; k < 260; k++) c.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4);
+        const px = m => ((X0 + m * S) + 0.32) / 0.64 * w;
+        c.strokeStyle = 'rgba(58,70,84,0.40)'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(px(0) - 26, 56); c.lineTo(px(5), 56); c.stroke();
+        c.fillStyle = '#2b3542'; c.font = 'bold 26px system-ui, sans-serif'; c.textAlign = 'left';
+        c.fillText(NAMES[i], 20, 25);
+      });
+      const cm = new B.StandardMaterial('cardmat' + i, scene);
+      cm.diffuseTexture = dt; cm.emissiveTexture = dt;
+      cm.emissiveColor = new B.Color3(0.12, 0.12, 0.12);
+      cm.disableLighting = true;
+      const face = B.MeshBuilder.CreatePlane('card' + i, { width: 0.640, height: 0.036 }, scene);
+      face.material = cm; face.position.set(0, 0.026, z + 0.038);
+      /* the card stands in two feet: it is held, not floating */
+      for (const dx of [-0.302, 0.302]) {
+        const foot = B.MeshBuilder.CreateBox('cfoot' + i + dx, { width: 0.012, height: 0.008, depth: 0.018 }, scene);
+        foot.material = plastic; foot.position.set(dx, 0.004, z + 0.038); cast(foot);
+      }
+      /* one mark per 0,5 s, revealed as the cart reaches it */
+      const dots = [];
+      for (let k = 0; k <= NDOT; k++) {
+        const d0 = B.MeshBuilder.CreateCylinder('dot' + i + '_' + k, { diameter: 0.0064, height: 0.0009, tessellation: 16 }, scene);
+        d0.material = ink; d0.rotation.x = Math.PI / 2;
+        d0.position.set(xOf(i, D * LAWS[i](k / NDOT)), 0.016, z + 0.0374);
+        d0.isPickable = false; d0.setEnabled(false);
+        dots.push(d0);
+      }
+      return { g, ptr, body, dots };
+    }
+
+    const carts = [lane(0), lane(1), lane(2)];
+
+    const matMat = pbr('mat', '#39424e', 0.05, 0.86);
+    const mat = B.MeshBuilder.CreatePlane('mat', { width: 0.720, height: 0.440 }, scene);
+    mat.material = matMat; mat.rotation.x = Math.PI / 2;
+    mat.position.set(0, 0.0012, -0.025);
+    mat.receiveShadows = true;
+
+    /* ------------------------------------------------------------ stopwatch */
+    const swCase = B.MeshBuilder.CreateBox('sw', { width: 0.072, height: 0.013, depth: 0.036 }, scene);
+    swCase.material = plastic; swCase.position.set(-0.262, 0.0065, -0.118); cast(swCase);
+    const swDT = new B.DynamicTexture('swlcd', { width: 512, height: 200 }, scene, true);
+    {  /* drawn once now: an un-updated DynamicTexture keeps the scene from ever getting ready */
+      const c0 = swDT.getContext();
+      c0.fillStyle = '#07120d'; c0.fillRect(0, 0, 512, 200);
+      c0.fillStyle = '#86f7c0'; c0.textAlign = 'center';
+      c0.font = 'bold 96px "Courier New", monospace';
+      c0.fillText('0,00 s', 256, 132);
+      swDT.update();
+    }
+    const swMat = new B.StandardMaterial('swm', scene);
+    swMat.diffuseTexture = swDT; swMat.emissiveTexture = swDT;
+    swMat.disableLighting = true;
+    const swFace = B.MeshBuilder.CreatePlane('swface', { width: 0.058, height: 0.023 }, scene);
+    swFace.material = swMat; swFace.rotation.x = Math.PI / 2;
+    swFace.position.set(-0.262, 0.0132, -0.118);
+    const swBrand = new B.StandardMaterial('swb', scene);
+    swBrand.diffuseTexture = tex('swbtex', 512, 96, (c, w, h) => {
+      c.clearRect(0, 0, w, h);
+      c.fillStyle = 'rgba(196,210,228,0.92)'; c.textAlign = 'center';
+      c.font = 'bold 44px system-ui, sans-serif';
+      c.fillText('CHRONOMETRE', w / 2, 62);
+    });
+    swBrand.opacityTexture = swBrand.diffuseTexture;
+    swBrand.emissiveColor = new B.Color3(0.6, 0.68, 0.78);
+    swBrand.disableLighting = true;
+    const swLabel = B.MeshBuilder.CreatePlane('swlab', { width: 0.050, height: 0.0072 }, scene);
+    swLabel.material = swBrand; swLabel.position.set(-0.262, 0.0075, -0.1358);
+
+    b.refs = { carts, swDT };
+  },
+
+  steps: function (t) {
+    if (t < 0.9) return 'trois mobiles identiques, même distance d = ' + fmt(D, 1) + ' m, même durée t = ' + fmt(T, 1) + ' s';
+    if (t < 2.9) return 'chronomètre déclenché · les trois partent ensemble, à la même date';
+    return 'même vitesse moyenne v = d / t pour les trois · seule la répartition des points change';
+  },
+
+  apply: function (t, b) {
+    const R = b.refs;
+    const ease = b.EASE.out, seg = b.seg;
+
+    /* one number: tau drives the carts, the stopwatch and the HUD */
+    const tau = tauOf(t);
+    for (let i = 0; i < 3; i++) {
+      R.carts[i].g.position.x = xOf(i, D * LAWS[i](tau));
+      for (let k = 0; k <= NDOT; k++) R.carts[i].dots[k].setEnabled(tau >= k / NDOT - 0.0015);
+    }
+
+    const ctx = R.swDT.getContext();
+    ctx.fillStyle = '#07120d'; ctx.fillRect(0, 0, 512, 200);
+    ctx.fillStyle = '#86f7c0'; ctx.textAlign = 'center';
+    ctx.font = 'bold 96px "Courier New", monospace';
+    ctx.fillText(fmt(T * tau, 2) + ' s', 256, 132);
+    R.swDT.update();
+
+    const hud = document.getElementById('hudstep');
+    if (hud && t > 3.0) {
+      hud.textContent = 'd = ' + fmt(D, 1) + ' m · t = ' + fmt(T, 1) + ' s · v = d / t = ' + fmt(V, 2) + ' m/s'
+        + ' · uniforme : points régulièrement espacés · accéléré : ils s’espacent · ralenti : ils se resserrent';
+    }
+
+    const c = ease(seg(t, 0.2, 7.0));
+    b.camera.radius = 0.800 - 0.045 * c;
+    b.camera.alpha = -1.600 + 0.010 * c;
+    b.camera.beta = 0.720 - 0.030 * c;
+    b.camera.target.set(0.000, 0.022 + 0.004 * c, -0.048 + 0.008 * c);
+  }
+});
+</script>
+</body>
+</html>
