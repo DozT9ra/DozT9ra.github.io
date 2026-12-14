@@ -237,3 +237,60 @@ end $function$;
 --      set_plan(id,'copper',NULL) -> ok, row back to plan=copper, languages=null, no key.
 --   After both passes: admin_create_account has one overload (7 arguments),
 --   admin_set_plan one (3 arguments), admin_list_accounts returns languages.
+
+-- ============================================================================
+-- 2026-12-14 18:03 UTC - pay.admin_upsert_page: the write path pay.pages never had
+--    Before this, nothing in the database could write pay.pages: the only functions
+--    touching it were readers (my_pages, admin_list_pages, my_override), RLS is enabled
+--    with no policies, and the only grants are postgres and service_role. admin_upsert_lesson
+--    writes pay.lessons, which my_pages does not read. So a lesson could be registered and
+--    still never reach a pupil. 2,179 page rows existed, all inserted by hand or by script.
+--    This function is the missing write path; it runs SECURITY DEFINER under the admin check,
+--    so the admin page needs no service key to publish a lesson.
+-- pay.admin_upsert_page : the missing write path for pay.pages
+CREATE OR REPLACE FUNCTION pay.admin_upsert_page(
+  p_name text, p_perm_key text, p_title text, p_storage_path text,
+  p_active boolean DEFAULT true, p_subject text DEFAULT NULL,
+  p_level text DEFAULT NULL, p_duration_minutes integer DEFAULT NULL)
+RETURNS json LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'pay' AS $function$
+declare v_name text; v_key text;
+begin
+  if not pay.is_admin() then return json_build_object('ok', false, 'error', 'not_admin'); end if;
+  v_name := nullif(btrim(coalesce(p_name, '')), '');
+  if v_name is null then return json_build_object('ok', false, 'error', 'bad_name'); end if;
+  if nullif(btrim(coalesce(p_storage_path, '')), '') is null then
+    return json_build_object('ok', false, 'error', 'bad_storage_path');
+  end if;
+  v_key := nullif(btrim(coalesce(p_perm_key, '')), '');
+  if v_key is null then return json_build_object('ok', false, 'error', 'bad_perm_key'); end if;
+  if not exists (select 1 from pay.lessons k where k.id = v_key) then
+    return json_build_object('ok', false, 'error', 'bad_perm_key', 'value', v_key);
+  end if;
+  insert into pay.pages (name, perm_key, title, storage_path, active, subject, level, duration_minutes)
+  values (v_name, v_key, coalesce(btrim(p_title), ''), btrim(p_storage_path), coalesce(p_active, true),
+          nullif(btrim(coalesce(p_subject, '')), ''), nullif(btrim(coalesce(p_level, '')), ''), p_duration_minutes)
+  on conflict (name) do update set
+    perm_key = excluded.perm_key, title = excluded.title, storage_path = excluded.storage_path,
+    active = excluded.active, subject = excluded.subject, level = excluded.level,
+    duration_minutes = excluded.duration_minutes;
+  return json_build_object('ok', true, 'page', (select json_build_object(
+    'name', p.name, 'perm_key', p.perm_key, 'title', p.title, 'storage_path', p.storage_path,
+    'active', p.active, 'subject', p.subject, 'level', p.level, 'duration_minutes', p.duration_minutes)
+    from pay.pages p where p.name = v_name));
+end $function$;
+
+-- Proof, 2026-12-14 18:03 UTC (throwaway pupil eleve.tmp.page@9rasmart.com, gold, level_2ac):
+--   0. pay.pages rows before: 2179
+--   1. pupil created through admin_create_account, level_2ac granted through admin_set_entitlements
+--   2. pupil's own list through my_pages before: 18 pages, tmp-proof-page absent
+--   3. admin_upsert_page('tmp-proof-page','level_2ac','Page de preuve','tmp/proof.html',true,'svt','2ac',50)
+--      -> ok, row returned with every field as sent
+--   4. pay.pages rows after: 2180 (+1). Pupil's list: 19 pages, tmp-proof-page present.
+--   5. admin_upsert_page(same page, p_active => false) -> ok, active=false
+--   6. Pupil's list: back to 18 pages, tmp-proof-page absent. Inactive really hides it.
+--   7. Cleanup: row deleted, pay.pages back to 2179, throwaway pupil deleted (still_there=false).
+--
+-- Level filter, measured on live data the same day: 27 pupil accounts, 2 of them with no
+-- level entitlement at all (test-pupil-lang@9rasmart.test, test-pupil-prim@9rasmart.test,
+-- both active). Those two see every level. pay.pages: 434 rows with level null (visible to
+-- any pupil holding the perm_key), 1745 with a level set, 200 of those at level 2ac.
