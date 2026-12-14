@@ -38,6 +38,19 @@
 try{var deco=function(){var ls=document.querySelectorAll('.lesson ul>li');for(var i=0;i<ls.length;i++){if(ls[i].dataset.s9q==='1')continue;ls[i].dataset.s9q='1';ls[i].innerHTML=ls[i].innerHTML.replace(/«[^»]{1,240}»/g,function(m){return '<span class="qbox">'+m+'</span>'})}var h=document.querySelector('.lesson');if(h&&!h.querySelector('.s9-orn')){var o=document.createElement('div');o.className='s9-orn';o.innerHTML="<svg viewBox='0 0 120 22' fill='none'><path d='M6 11h30' stroke='#b07d05' stroke-width='1.4' stroke-linecap='round'/><path d='M84 11h30' stroke='#b07d05' stroke-width='1.4' stroke-linecap='round'/><rect x='52' y='3' width='16' height='16' rx='3' transform='rotate(45 60 11)' stroke='#0b2a6b' stroke-width='1.4'/><circle cx='60' cy='11' r='3' fill='#fbbf24'/></svg>";h.insertBefore(o,h.firstChild)}var bts=[].slice.call(document.querySelectorAll('button')).filter(function(b){return /إظهار الأجوبة|إعادة المحاولة/.test(b.textContent)&&!b.classList.contains('s9-btn')});if(bts.length){var row=document.createElement('div');row.className='s9-btnrow';bts[0].parentNode.insertBefore(row,bts[0]);bts.forEach(function(b,i){b.className='s9-btn'+(i===0?' primary':'');row.appendChild(b)})}};deco();setTimeout(deco,300);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT')setTimeout(deco,80)},true);}catch(e){}
 /* s9-questions: practice questions for this lesson's level, read from pay.questions via my_questions */
 try{ s9Questions() }catch(e){}
+async function s9Check(token,qid,choice){
+  var U='https://gcsopaaztaksghkaoqvm.supabase.co';
+  var K='sb_publishable_yh-wYfzGW120dnYZm9Bj3Q_OxOIYHjU';
+  try{
+    var r=await fetch(U+'/rest/v1/rpc/my_check_answer',{method:'POST',headers:{'Content-Type':'application/json','apikey':K,'Authorization':'Bearer '+K,'Accept-Profile':'pay','Content-Profile':'pay'},body:JSON.stringify({p_token:token,p_question:qid,p_choice:choice})});
+    if(!r.ok) return null;
+    var d=await r.json();
+    if(!d||d.ok!==true) return null;
+    if(d.correct===true) return true;
+    if(d.correct===false) return false;
+    return null;
+  }catch(e){ return null }
+}
 async function s9Questions(){
   var name=new URLSearchParams(location.search).get('p')||'';
   var m=/^(1ac|2ac|3ac|tc|1bac|2bac|cp|ce1|ce2|ce3|cm1|cm2)-/i.exec(name);
@@ -60,10 +73,12 @@ async function s9Questions(){
     show: ar?'أظهر التصحيح':'Voir la correction',
     hide: ar?'أخفِ التصحيح':'Masquer la correction',
     pick: ar?'اختر جوابا واحدا.':'Choisis une seule réponse.',
+    right: ar?'إجابة صحيحة.':'Bonne réponse.',
+    wrong: ar?'إجابة غير صحيحة، أعد المحاولة.':'Réponse incorrecte, réessaie.',
     n: function(k){ return ar?('سؤال '+k):('Question '+k) }
   };
   var st=document.createElement('style');
-  st.textContent='.s9q{margin:18px 0 10px;padding:0}.s9q h2{font-size:1.05rem;color:#0b2a6b;margin:0 0 4px}.s9q .s9qsub{font-size:.9rem;color:#5b6b88;margin:0 0 12px}.s9q .s9qc{background:#fff;border:1px solid #e8eef8;border-radius:16px;box-shadow:0 2px 10px rgba(11,42,107,.05);padding:14px 16px;margin:0 0 12px}.s9q .s9qp{font-weight:700;color:#13203b;line-height:1.9;margin:0 0 10px}.s9q .s9qn{font-size:.78rem;color:#b07d05;font-weight:800;margin:0 0 4px}.s9q .s9qo{display:block;width:100%;text-align:inherit;background:#fff;border:1.5px solid #d6dff0;border-radius:12px;padding:11px 14px;margin:0 0 8px;font:inherit;color:#13203b;cursor:pointer}.s9q .s9qo.on{border-color:#0b2a6b;background:#eef3ff;color:#0b2a6b;font-weight:700}.s9q .s9qb{margin-top:4px;min-height:44px;border-radius:999px;border:1.5px solid #0b2a6b;background:#fff;color:#0b2a6b;font:inherit;font-weight:800;font-size:.9rem;padding:0 16px;cursor:pointer}.s9q .s9qx{display:none;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff8e6;border:1px solid #f2dfae;color:#5a4300;line-height:1.9}';
+  st.textContent='.s9q{margin:18px 0 10px;padding:0}.s9q h2{font-size:1.05rem;color:#0b2a6b;margin:0 0 4px}.s9q .s9qsub{font-size:.9rem;color:#5b6b88;margin:0 0 12px}.s9q .s9qc{background:#fff;border:1px solid #e8eef8;border-radius:16px;box-shadow:0 2px 10px rgba(11,42,107,.05);padding:14px 16px;margin:0 0 12px}.s9q .s9qp{font-weight:700;color:#13203b;line-height:1.9;margin:0 0 10px}.s9q .s9qn{font-size:.78rem;color:#b07d05;font-weight:800;margin:0 0 4px}.s9q .s9qo{display:block;width:100%;text-align:inherit;background:#fff;border:1.5px solid #d6dff0;border-radius:12px;padding:11px 14px;margin:0 0 8px;font:inherit;color:#13203b;cursor:pointer}.s9q .s9qo.on{border-color:#0b2a6b;background:#eef3ff;color:#0b2a6b;font-weight:700}.s9q .s9qb{margin-top:4px;min-height:44px;border-radius:999px;border:1.5px solid #0b2a6b;background:#fff;color:#0b2a6b;font:inherit;font-weight:800;font-size:.9rem;padding:0 16px;cursor:pointer}.s9q .s9qs{display:none;margin:6px 0 0;font-weight:800;font-size:.92rem}.s9q .s9qs.ok{display:block;color:#127a3d}.s9q .s9qs.ko{display:block;color:#b3261e}.s9q .s9qx{display:none;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff8e6;border:1px solid #f2dfae;color:#5a4300;line-height:1.9}';
   document.head.appendChild(st);
   var box=document.createElement('div'); box.className='s9q';
   var h=document.createElement('h2'); h.textContent=T.title; box.appendChild(h);
@@ -73,11 +88,21 @@ async function s9Questions(){
     var n=document.createElement('div'); n.className='s9qn'; n.textContent=T.n(qi+1); c.appendChild(n);
     var p=document.createElement('p'); p.className='s9qp'; p.textContent=q.prompt||''; c.appendChild(p);
     var chosen=null;
-    (q.choices||[]).forEach(function(ch){
+    var st2=document.createElement('div'); st2.className='s9qs';
+    (q.choices||[]).forEach(function(ch,ci){
       var b=document.createElement('button'); b.type='button'; b.className='s9qo'; b.textContent=ch.t;
-      b.onclick=function(){ var all=c.querySelectorAll('.s9qo'); for(var i=0;i<all.length;i++)all[i].classList.remove('on'); b.classList.add('on'); chosen=ch.k };
+      b.onclick=async function(){
+        var all=c.querySelectorAll('.s9qo'); for(var i=0;i<all.length;i++)all[i].classList.remove('on'); b.classList.add('on'); chosen=ch.k;
+        var v=await s9Check(s.token,q.id,ci+1);
+        if(v===null) return;
+        c.querySelectorAll('.s9qo').forEach(function(el){ el.disabled=true });
+        st2.className='s9qs '+(v?'ok':'ko'); st2.textContent=v?T.right:T.wrong;
+        if(v&&x){ x.style.display='block'; if(bb) bb.textContent=T.hide }
+        if(!v){ c.querySelectorAll('.s9qo').forEach(function(el){ el.disabled=false }); }
+      };
       c.appendChild(b);
     });
+    c.appendChild(st2);
     if(q.explanation){
       var bb=document.createElement('button'); bb.type='button'; bb.className='s9qb'; bb.textContent=T.show;
       var x=document.createElement('div'); x.className='s9qx'; x.textContent=q.explanation;
