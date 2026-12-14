@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Quelle information est indispensable dans une invitation ?","le lieu et la date","le nom de l'auteur","le nombre de pages","l'index",0,"Pour venir.",0],
+const B1F=[["Quelle information est indispensable dans une invitation ?","le nom de l'auteur","le lieu et la date","le nombre de pages","l'index",1,"Pour venir.",0],
 ["La réponse à une invitation est :","une acceptation ou un refus","une description","seulement une question","une nouvelle",0,"Une réponse claire.",0],
-["Un refus poli s'accompagne :","d'un silence","d'une raison","d'une menace","d'une ironie",1,"Une justification adoucit.",0],
-["« Je serais heureux d'assister » exprime :","un refus","une plainte","une demande","une acceptation",3,"Accepter l'invitation.",0],
-["Une invitation officielle s'écrit :","de façon ironique","de façon familière","de façon polie et brève","de façon longue",2,"Clarté et respect.",0]];
-const B2F=[["Une invitation doit préciser :","la couleur du papier","le nom de l'imprimeur","le programme de la rencontre","le prix du timbre",2,"Ce qui va se passer.",1],
-["Décliner une invitation, c'est :","l'accepter","la modifier","la refuser","la répéter",2,"Refuser poliment.",1],
-["La formule d'appel d'une invitation officielle est :","Salut,","Madame, Monsieur,","Cher ami,","Coucou,",1,"Registre formel.",1],
-["Une invitation à un débat doit indiquer :","seulement le thème","seulement l'heure","le thème et l'heure","rien",2,"Pour que l'invité sache.",1],
-["Quel ordre est correct ?","objet, formule finale, corps","objet, formule d'appel, corps, formule finale","formule finale, corps, objet","corps, objet, formule finale",1,"La structure officielle.",2],
+["Un refus poli s'accompagne :","d'une raison","d'un silence","d'une menace","d'une ironie",0,"Une justification adoucit.",0],
+["« Je serais heureux d'assister » exprime :","un refus","une plainte","une acceptation","une demande",2,"Accepter l'invitation.",0],
+["Une invitation officielle s'écrit :","de façon ironique","de façon familière","de façon longue","de façon polie et brève",3,"Clarté et respect.",0]];
+const B2F=[["Une invitation doit préciser :","la couleur du papier","le programme de la rencontre","le nom de l'imprimeur","le prix du timbre",1,"Ce qui va se passer.",1],
+["Décliner une invitation, c'est :","l'accepter","la refuser","la modifier","la répéter",1,"Refuser poliment.",1],
+["La formule d'appel d'une invitation officielle est :","Madame, Monsieur,","Salut,","Cher ami,","Coucou,",0,"Registre formel.",1],
+["Une invitation à un débat doit indiquer :","seulement le thème","seulement l'heure","rien","le thème et l'heure",3,"Pour que l'invité sache.",1],
+["Quel ordre est correct ?","objet, formule finale, corps","formule finale, corps, objet","objet, formule d'appel, corps, formule finale","corps, objet, formule finale",2,"La structure officielle.",2],
 ["Un refus sans raison :","paraît impoli","est plus élégant","est obligatoire","est une acceptation",0,"La raison est nécessaire.",2]];
 const B1A=[["أي معلومة ضرورية في الدعوة؟","الفهرس","المكان والزمان","عدد الصفحات","اسم المؤلف",1,"للحضور.",0],
-["الرد على الدعوة:","سؤال فقط","قبول أو رفض","خبر","وصف",1,"جواب واضح.",0],
-["الرفض المؤدب يصحبه:","صمت","تهديد","سبب","سخرية",2,"التعليل يخفف.",0],
+["الرد على الدعوة:","قبول أو رفض","سؤال فقط","خبر","وصف",0,"جواب واضح.",0],
+["الرفض المؤدب يصحبه:","سبب","تهديد","صمت","سخرية",0,"التعليل يخفف.",0],
 ["«يسعدني أن أحضر» تعبير عن:","الرفض","الشكوى","القبول","الطلب",2,"قبول الدعوة.",0],
 ["الدعوة الرسمية تكتب:","بأسلوب طويل","بأسلوب ساخر","بأسلوب عامي","بأسلوب مؤدب ومختصر",3,"وضوح واحترام.",0]];
 const B2A=[["الدعوة تحدد:","ثمن الطابع","برنامج اللقاء","اسم المطبعة","لون الورق",1,"ما سيحدث.",1],
-["الاعتذار عن الدعوة يعني:","رفضها","تعديلها","قبولها","تكرارها",0,"رفض مؤدب.",1],
-["تحية الدعوة الرسمية:","Cher ami,","Coucou,","Salut,","Madame, Monsieur,",3,"سجل رسمي.",1],
-["دعوة إلى ندوة تحدد:","لا شيء","الموضوع فقط","الموضوع والساعة","الساعة فقط",2,"ليعرف المدعو.",1],
+["الاعتذار عن الدعوة يعني:","تعديلها","رفضها","قبولها","تكرارها",1,"رفض مؤدب.",1],
+["تحية الدعوة الرسمية:","Madame, Monsieur,","Coucou,","Salut,","Cher ami,",0,"سجل رسمي.",1],
+["دعوة إلى ندوة تحدد:","لا شيء","الموضوع فقط","الساعة فقط","الموضوع والساعة",3,"ليعرف المدعو.",1],
 ["أي ترتيب صحيح؟","الموضوع، صيغة الختام، النص","النص، الموضوع، صيغة الختام","الموضوع، التحية، النص، صيغة الختام","صيغة الختام، النص، الموضوع",2,"البنية الرسمية.",2],
-["رفض بلا سبب:","قبول","إلزامي","أكثر أناقة","يبدو غير مؤدب",3,"السبب ضروري.",2]];
+["رفض بلا سبب:","يبدو غير مؤدب","إلزامي","أكثر أناقة","قبول",0,"السبب ضروري.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

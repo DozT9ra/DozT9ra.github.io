@@ -172,26 +172,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["La chute est :","brève et inattendue","longue et prévisible","une morale","une description",0,"Elle renverse la lecture.",0],
-["La fin résout :","le nœud","le titre","la description","le dialogue",0,"Le conflit se dénoue.",0],
-["Une nouvelle se termine-t-elle par une morale ?","elle n'a pas de fin","non, contrairement au conte","oui, toujours","oui, parfois seulement",1,"La nouvelle ne moralise pas.",0],
-["Après le dénouement, la situation finale est :","agitée","dialoguée","absente","stable",3,"Le calme revient.",0],
-["Une fin ouverte signifie :","elle répète le début","elle supprime les faits","elle laisse le lecteur imaginer","elle ne finit jamais",2,"Interprétation du lecteur.",0]];
+["La fin résout :","la description","le titre","le nœud","le dialogue",2,"Le conflit se dénoue.",0],
+["Une nouvelle se termine-t-elle par une morale ?","non, contrairement au conte","elle n'a pas de fin","oui, toujours","oui, parfois seulement",0,"La nouvelle ne moralise pas.",0],
+["Après le dénouement, la situation finale est :","agitée","stable","absente","dialoguée",1,"Le calme revient.",0],
+["Une fin ouverte signifie :","elle répète le début","elle supprime les faits","elle ne finit jamais","elle laisse le lecteur imaginer",3,"Interprétation du lecteur.",0]];
 const B2F=[["La chute doit être :","une liste","en vers","courte","de plusieurs pages",2,"Une phrase nette.",1],
-["Une fin qui explique tout :","est meilleure","est une morale","perd l'effet de chute","est obligatoire",2,"La surprise disparaît.",1],
-["La situation finale d'une nouvelle :","est toujours heureuse","peut être la même, mais le personnage a changé","est toujours absente","est toujours comique",1,"Le changement compte.",1],
-["La chute éclaire :","le titre seulement","la couverture","ce qui précède","l'auteur",2,"Elle relit le texte.",1],
+["Une fin qui explique tout :","est meilleure","perd l'effet de chute","est une morale","est obligatoire",1,"La surprise disparaît.",1],
+["La situation finale d'une nouvelle :","peut être la même, mais le personnage a changé","est toujours heureuse","est toujours absente","est toujours comique",0,"Le changement compte.",1],
+["La chute éclaire :","ce qui précède","la couverture","le titre seulement","l'auteur",0,"Elle relit le texte.",1],
 ["Quel ordre est correct ?","situation initiale, chute","dénouement, situation finale","chute, péripéties","situation finale, dénouement",1,"Le dénouement précède.",2],
-["Une chute annoncée dès le début :","n'est plus une chute","est plus forte","est obligatoire","est une morale",0,"La surprise se perd.",2]];
-const B1A=[["المفارقة:","وصف","قصيرة وغير متوقعة","حكمة","طويلة ومتوقعة",1,"تقلب القراءة.",0],
-["النهاية تحل:","الوصف","العقدة","الحوار","العنوان",1,"الصراع ينفرج.",0],
-["هل تنتهي القصة بحكمة؟","لا نهاية لها","نعم دائما","لا، خلافا للحكاية","نعم أحيانا فقط",2,"القصة لا تعظ.",0],
-["بعد الحل، الوضع النهائي:","مضطرب","حواري","مستقر","غائب",2,"يعود الهدوء.",0],
+["Une chute annoncée dès le début :","est une morale","est plus forte","est obligatoire","n'est plus une chute",3,"La surprise se perd.",2]];
+const B1A=[["المفارقة:","قصيرة وغير متوقعة","وصف","حكمة","طويلة ومتوقعة",0,"تقلب القراءة.",0],
+["النهاية تحل:","الوصف","الحوار","العقدة","العنوان",2,"الصراع ينفرج.",0],
+["هل تنتهي القصة بحكمة؟","لا، خلافا للحكاية","نعم دائما","لا نهاية لها","نعم أحيانا فقط",0,"القصة لا تعظ.",0],
+["بعد الحل، الوضع النهائي:","مضطرب","مستقر","حواري","غائب",1,"يعود الهدوء.",0],
 ["النهاية المفتوحة:","لا تنتهي","تكرر البداية","تحذف الأحداث","تترك القارئ يتأول",3,"تأويل القارئ.",0]];
-const B2A=[["المفارقة يجب أن تكون:","من عدة صفحات","قصيرة","شعرية","لائحة",1,"جملة واضحة.",1],
-["نهاية تشرح كل شيء:","تفقد أثر المفارقة","حكمة","أفضل","إلزامية",0,"المفاجأة تختفي.",1],
-["الوضع النهائي في القصة:","غائب دائما","هزلي دائما","سعيد دائما","قد يكون هو نفسه وقد تغير الشخصية",3,"التغير هو المهم.",1],
-["المفارقة تضيء:","المؤلف","العنوان فقط","ما قبلها","الغلاف",2,"تعيد قراءة النص.",1],
-["أي ترتيب صحيح؟","الوضع الأولي، المفارقة","الوضع النهائي، الحل","الحل، الوضع النهائي","المفارقة، الأحداث",2,"الحل يسبق.",2],
+const B2A=[["المفارقة يجب أن تكون:","من عدة صفحات","شعرية","قصيرة","لائحة",2,"جملة واضحة.",1],
+["نهاية تشرح كل شيء:","حكمة","تفقد أثر المفارقة","أفضل","إلزامية",1,"المفاجأة تختفي.",1],
+["الوضع النهائي في القصة:","قد يكون هو نفسه وقد تغير الشخصية","هزلي دائما","سعيد دائما","غائب دائما",0,"التغير هو المهم.",1],
+["المفارقة تضيء:","ما قبلها","العنوان فقط","المؤلف","الغلاف",0,"تعيد قراءة النص.",1],
+["أي ترتيب صحيح؟","الوضع الأولي، المفارقة","الحل، الوضع النهائي","الوضع النهائي، الحل","المفارقة، الأحداث",1,"الحل يسبق.",2],
 ["مفارقة يعلن عنها في البداية:","حكمة","إلزامية","أقوى","لم تبق مفارقة",3,"المفاجأة تضيع.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};

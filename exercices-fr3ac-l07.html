@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["L'imparfait exprime dans un récit :","la description et l'habitude","l'action brève","le futur","un ordre",0,"Le décor.",0],
-["Le passé simple exprime :","une action brève et achevée","une habitude","une description","un conseil",0,"L'événement.",0],
-["« Il lisait quand la porte s'ouvrit » : « s'ouvrit » est :","au futur","au passé simple","à l'imparfait","au présent",1,"Action brève.",0],
-["« Chaque matin, il se levait tôt » : l'imparfait exprime :","une action unique","un ordre","le futur","l'habitude",3,"Répétition dans le passé.",0],
-["Les terminaisons du passé simple de « chanter » (3e pers. pluriel) sont :","-irent","-ont","-èrent","-aient",2,"« ils chantèrent ».",0]];
-const B2F=[["« Il finit » est :","au futur","au présent","au passé simple","à l'imparfait",2,"Terminaison -it.",0],
+const B1F=[["L'imparfait exprime dans un récit :","le futur","l'action brève","la description et l'habitude","un ordre",2,"Le décor.",0],
+["Le passé simple exprime :","une habitude","une action brève et achevée","une description","un conseil",1,"L'événement.",0],
+["« Il lisait quand la porte s'ouvrit » : « s'ouvrit » est :","au passé simple","au futur","à l'imparfait","au présent",0,"Action brève.",0],
+["« Chaque matin, il se levait tôt » : l'imparfait exprime :","l'habitude","un ordre","le futur","une action unique",0,"Répétition dans le passé.",0],
+["Les terminaisons du passé simple de « chanter » (3e pers. pluriel) sont :","-irent","-ont","-aient","-èrent",3,"« ils chantèrent ».",0]];
+const B2F=[["« Il finit » est :","au futur","au présent","à l'imparfait","au passé simple",3,"Terminaison -it.",0],
 ["« Ils vinrent » est le passé simple de :","voir","vendre","venir","vivre",2,"Verbe venir.",1],
 ["L'imparfait se forme sur :","le radical du futur","le radical du présent avec -ais, -ais, -ait...","l'infinitif seul","le participe passé",1,"Formation régulière.",1],
-["Dans un récit, l'imparfait et le passé simple :","s'excluent","sont identiques","se combinent","remplacent le présent",2,"Ils s'articulent.",1],
-["« Soudain, il se retourna » : « se retourna » marque :","une description","une action de premier plan","une habitude","un décor",1,"Premier plan.",2],
+["Dans un récit, l'imparfait et le passé simple :","s'excluent","se combinent","sont identiques","remplacent le présent",1,"Ils s'articulent.",1],
+["« Soudain, il se retourna » : « se retourna » marque :","une action de premier plan","une description","une habitude","un décor",0,"Premier plan.",2],
 ["Le passé simple de « être » à la 3e personne du singulier est :","il fut","il était","il sera","il est",0,"Forme irrégulière.",2]];
-const B1A=[["الماضي الناقص في السرد يعبر عن:","الأمر","الوصف والعادة","المستقبل","الحدث القصير",1,"الخلفية.",0],
+const B1A=[["الماضي الناقص في السرد يعبر عن:","الأمر","المستقبل","الوصف والعادة","الحدث القصير",2,"الخلفية.",0],
 ["الماضي البسيط يعبر عن:","وصف","حدث قصير منته","نصيحة","عادة",1,"الحدث.",0],
-["«Il lisait quand la porte s'ouvrit»: «s'ouvrit»:","في المستقبل","في الماضي الناقص","في الماضي البسيط","في المضارع",2,"حدث قصير.",0],
-["«Chaque matin, il se levait tôt»: الماضي الناقص يفيد:","حدثا واحدا","الأمر","العادة","المستقبل",2,"تكرار في الماضي.",0],
+["«Il lisait quand la porte s'ouvrit»: «s'ouvrit»:","في الماضي البسيط","في الماضي الناقص","في المستقبل","في المضارع",0,"حدث قصير.",0],
+["«Chaque matin, il se levait tôt»: الماضي الناقص يفيد:","العادة","الأمر","حدثا واحدا","المستقبل",0,"تكرار في الماضي.",0],
 ["نهايات الماضي البسيط لـ«chanter» مع الغائب الجمع:","-aient","-irent","-ont","-èrent",3,"«ils chantèrent».",0]];
-const B2A=[["«Il finit»:","في الماضي الناقص","في الماضي البسيط","في المضارع","في المستقبل",1,"النهاية -it.",0],
-["«Ils vinrent» ماضي بسيط للفعل:","venir","vendre","voir","vivre",0,"الفعل venir.",1],
-["يُبنى الماضي الناقص على:","المصدر وحده","اسم المفعول","جذر المستقبل","جذر المضارع مع -ais, -ais, -ait...",3,"بناء قياسي.",1],
-["في السرد، الماضي الناقص والماضي البسيط:","يعوضان المضارع","يتنافران","يتكاملان","متطابقان",2,"يتكاملان.",1],
-["«Soudain, il se retourna»: «se retourna» يدل على:","وصف","خلفية","حدث في المقدمة","عادة",2,"المقدمة.",2],
-["ماضي «être» البسيط مع الغائب المفرد:","il est","il sera","il était","il fut",3,"صيغة شاذة.",2]];
+const B2A=[["«Il finit»:","في الماضي الناقص","في المستقبل","في المضارع","في الماضي البسيط",3,"النهاية -it.",0],
+["«Ils vinrent» ماضي بسيط للفعل:","voir","vendre","venir","vivre",2,"الفعل venir.",1],
+["يُبنى الماضي الناقص على:","المصدر وحده","جذر المضارع مع -ais, -ais, -ait...","جذر المستقبل","اسم المفعول",1,"بناء قياسي.",1],
+["في السرد، الماضي الناقص والماضي البسيط:","يعوضان المضارع","يتكاملان","يتنافران","متطابقان",1,"يتكاملان.",1],
+["«Soudain, il se retourna»: «se retourna» يدل على:","حدث في المقدمة","خلفية","وصف","عادة",0,"المقدمة.",2],
+["ماضي «être» البسيط مع الغائب المفرد:","il fut","il sera","il était","il est",0,"صيغة شاذة.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

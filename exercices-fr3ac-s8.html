@@ -173,26 +173,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Qui a écrit L'Île au Trésor ?","Robert Louis Stevenson","Guy de Maupassant","Théophile Gautier","Victor Hugo",0,"Stevenson, 1883.",0],
 ["Qui raconte l'histoire ?","Jim Hawkins","le capitaine Smollett","Long John Silver","le docteur Livesey",0,"Le jeune narrateur.",0],
-["Qui est le pirate principal du roman ?","Livesey","Long John Silver","Jim","Smollett",1,"L'antagoniste principal.",0],
-["Le genre du roman est :","poésie","essai","théâtre","aventures",3,"Un roman d'aventures.",0],
-["Le roman est écrit à la :","sans personne","deuxième personne","première personne","troisième personne",2,"Jim raconte.",0]];
-const B2F=[["Le roman paraît en :","1838","1983","1883","1783",2,"À la fin du XIXe siècle.",1],
-["L'objet de la quête est :","une lettre","une épée","un trésor","un tableau",2,"Le trésor du pirate.",1],
-["Le thème principal est :","l'amour courtois","la quête et la trahison","la vie paysanne","la politique",1,"Aventure et trahison.",1],
-["Long John Silver est :","le médecin du navire","le narrateur","un pirate à jambe de bois","un enfant",2,"Personnage célèbre.",1],
-["Quel personnage est un enfant ?","Silver","Jim Hawkins","Livesey","Smollett",1,"Le héros jeune.",2],
+["Qui est le pirate principal du roman ?","Livesey","Jim","Long John Silver","Smollett",2,"L'antagoniste principal.",0],
+["Le genre du roman est :","poésie","aventures","théâtre","essai",1,"Un roman d'aventures.",0],
+["Le roman est écrit à la :","sans personne","deuxième personne","troisième personne","première personne",3,"Jim raconte.",0]];
+const B2F=[["Le roman paraît en :","1883","1983","1838","1783",0,"À la fin du XIXe siècle.",1],
+["L'objet de la quête est :","une lettre","un trésor","une épée","un tableau",1,"Le trésor du pirate.",1],
+["Le thème principal est :","l'amour courtois","la politique","la vie paysanne","la quête et la trahison",3,"Aventure et trahison.",1],
+["Long John Silver est :","le médecin du navire","un pirate à jambe de bois","le narrateur","un enfant",1,"Personnage célèbre.",1],
+["Quel personnage est un enfant ?","Silver","Livesey","Jim Hawkins","Smollett",2,"Le héros jeune.",2],
 ["Le roman se déroule surtout :","en mer et sur une île","à Paris","au désert","à la montagne",0,"Le voyage et l'île.",2]];
-const B1A=[["من كتب «جزيرة الكنز»؟","Victor Hugo","Robert Louis Stevenson","Théophile Gautier","Guy de Maupassant",1,"ستيفنسون، 1883.",0],
-["من يروي القصة؟","Long John Silver","Jim Hawkins","le docteur Livesey","le capitaine Smollett",1,"الراوي الشاب.",0],
+const B1A=[["من كتب «جزيرة الكنز»؟","Robert Louis Stevenson","Victor Hugo","Théophile Gautier","Guy de Maupassant",0,"ستيفنسون، 1883.",0],
+["من يروي القصة؟","Jim Hawkins","Long John Silver","le docteur Livesey","le capitaine Smollett",0,"الراوي الشاب.",0],
 ["من القرصان الرئيسي؟","Livesey","Jim","Long John Silver","Smollett",2,"الخصم الأساسي.",0],
-["نوع الرواية:","شعر","مقال","مغامرات","مسرح",2,"رواية مغامرات.",0],
+["نوع الرواية:","شعر","مغامرات","مقال","مسرح",1,"رواية مغامرات.",0],
 ["الرواية مكتوبة بضمير:","الغائب","بدون ضمير","المخاطب","المتكلم",3,"جيم يحكي.",0]];
-const B2A=[["صدرت الرواية سنة:","1783","1883","1983","1838",1,"أواخر القرن التاسع عشر.",1],
-["موضوع البحث:","كنز","سيف","رسالة","لوحة",0,"كنز القرصان.",1],
+const B2A=[["صدرت الرواية سنة:","1883","1783","1983","1838",0,"أواخر القرن التاسع عشر.",1],
+["موضوع البحث:","سيف","كنز","رسالة","لوحة",1,"كنز القرصان.",1],
 ["الموضوع الرئيسي:","الحياة القروية","السياسة","الحب العذري","البحث والخيانة",3,"مغامرة وخيانة.",1],
-["لونغ جون سيلفر:","طفل","طبيب السفينة","قرصان بساق خشبية","الراوي",2,"شخصية شهيرة.",1],
+["لونغ جون سيلفر:","طفل","قرصان بساق خشبية","طبيب السفينة","الراوي",1,"شخصية شهيرة.",1],
 ["أي شخصية طفل؟","Silver","Smollett","Jim Hawkins","Livesey",2,"البطل الصغير.",2],
-["تجري الرواية أساسا:","في الجبل","في الصحراء","في باريس","في البحر وعلى جزيرة",3,"الرحلة والجزيرة.",2]];
+["تجري الرواية أساسا:","في البحر وعلى جزيرة","في الصحراء","في باريس","في الجبل",0,"الرحلة والجزيرة.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

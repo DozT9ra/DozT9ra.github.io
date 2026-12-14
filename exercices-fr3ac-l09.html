@@ -172,27 +172,27 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["« Il est fort comme un lion » est :","une comparaison","une métaphore","une hyperbole","une personnification",0,"Présence de « comme ».",0],
-["« Cet homme est un lion » est :","une métaphore","une énumération","une comparaison","une antiphrase",0,"Pas d'outil de comparaison.",0],
-["« Le vent murmure » est :","un euphémisme","une personnification","une comparaison","une hyperbole",1,"Action humaine donnée à une chose.",0],
-["« Je meurs de faim » est :","une litote","une personnification","une métaphore","une hyperbole",3,"Exagération.",0],
-["« La nature est triste » est :","une litote","une hyperbole","une personnification","une comparaison",2,"Sentiment humain.",0]];
-const B2F=[["Dans une comparaison, l'outil peut être :","seulement « car »","seulement « mais »","comme, tel que, pareil à","seulement « et »",2,"Mots comparatifs.",1],
-["« Va, je ne te hais point » est :","une hyperbole","une énumération","une litote","une métaphore",2,"Atténuer pour suggérer plus.",1],
-["« Cette obscure clarté » est :","une comparaison","un oxymore","une personnification","une litote",1,"Deux mots opposés.",1],
+["« Cet homme est un lion » est :","une antiphrase","une énumération","une comparaison","une métaphore",3,"Pas d'outil de comparaison.",0],
+["« Le vent murmure » est :","un euphémisme","une comparaison","une personnification","une hyperbole",2,"Action humaine donnée à une chose.",0],
+["« Je meurs de faim » est :","une litote","une hyperbole","une métaphore","une personnification",1,"Exagération.",0],
+["« La nature est triste » est :","une personnification","une hyperbole","une litote","une comparaison",0,"Sentiment humain.",0]];
+const B2F=[["Dans une comparaison, l'outil peut être :","comme, tel que, pareil à","seulement « mais »","seulement « car »","seulement « et »",0,"Mots comparatifs.",1],
+["« Va, je ne te hais point » est :","une litote","une énumération","une hyperbole","une métaphore",0,"Atténuer pour suggérer plus.",1],
+["« Cette obscure clarté » est :","une comparaison","une litote","une personnification","un oxymore",3,"Deux mots opposés.",1],
 ["« Il est grand par le cœur et petit par la taille » est :","une comparaison","une hyperbole","une antithèse","une personnification",2,"Deux idées opposées dans la même phrase.",0],
 ["Une énumération accumule :","des questions","des mots de même fonction","des exagérations","des contraires",1,"Accumulation.",2],
-["L'antithèse oppose :","deux idées contraires","deux sons","deux temps","deux personnes",0,"Opposition.",2]];
-const B1A=[["«Il est fort comme un lion»:","تشخيص","تشبيه","مبالغة","استعارة",1,"وجود «comme».",0],
-["«Cet homme est un lion»:","تشبيه","استعارة","تهكم","تعداد",1,"بدون أداة تشبيه.",0],
+["L'antithèse oppose :","deux sons","deux idées contraires","deux temps","deux personnes",1,"Opposition.",2]];
+const B1A=[["«Il est fort comme un lion»:","تشبيه","تشخيص","مبالغة","استعارة",0,"وجود «comme».",0],
+["«Cet homme est un lion»:","تشبيه","تعداد","تهكم","استعارة",3,"بدون أداة تشبيه.",0],
 ["«Le vent murmure»:","تلطيف","تشبيه","تشخيص","مبالغة",2,"فعل بشري لشيء.",0],
-["«Je meurs de faim»:","تلطيف","تشخيص","مبالغة","استعارة",2,"مغالاة.",0],
-["«La nature est triste»:","تشبيه","تلطيف","مبالغة","تشخيص",3,"شعور إنساني.",0]];
-const B2A=[["في التشبيه تكون الأداة:","«et» فقط","comme, tel que, pareil à","«mais» فقط","«car» فقط",1,"كلمات التشبيه.",1],
+["«Je meurs de faim»:","تلطيف","مبالغة","تشخيص","استعارة",1,"مغالاة.",0],
+["«La nature est triste»:","تشخيص","تلطيف","مبالغة","تشبيه",0,"شعور إنساني.",0]];
+const B2A=[["في التشبيه تكون الأداة:","comme, tel que, pareil à","«et» فقط","«mais» فقط","«car» فقط",0,"كلمات التشبيه.",1],
 ["«Va, je ne te hais point»:","تلطيف","تعداد","مبالغة","استعارة",0,"التلطيف لإيحاء أقوى.",1],
 ["«Cette obscure clarté»:","تشخيص","تلطيف","تشبيه","تناقض لفظي",3,"كلمتان متضادتان.",1],
 ["«Il est grand par le cœur et petit par la taille»:","تشخيص","تشبيه","تضاد","مبالغة",2,"فكرتان متعارضتان في جملة واحدة.",0],
-["التعداد يجمع:","أسئلة","أضدادا","كلمات لها نفس الوظيفة","مبالغات",2,"تجميع.",2],
-["التضاد يجمع:","شخصين","زمنين","صوتين","فكرتين متعارضتين",3,"تعارض.",2]];
+["التعداد يجمع:","أسئلة","كلمات لها نفس الوظيفة","أضدادا","مبالغات",1,"تجميع.",2],
+["التضاد يجمع:","شخصين","فكرتين متعارضتين","صوتين","زمنين",1,"تعارض.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

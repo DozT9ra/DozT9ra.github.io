@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Au discours direct, la parole est :","citée entre guillemets","résumée","supprimée","traduite",0,"Les guillemets marquent la citation.",0],
-["Au discours indirect, la parole est :","rapportée dans une subordonnée","mise entre guillemets","citée mot à mot","écrite en vers",0,"Une subordonnée conjonctive.",0],
-["« Il dit : « Je viens » » devient au discours indirect :","Il dit je viens","Il dit qu'il vient","Il dit : je viens","Il dit venir pas",1,"« que » et changement de personne.",0],
-["Dans « Il m'a demandé si j'étais prêt », le verbe introducteur est :","dire","crier","répondre","demander",3,"Un verbe de question.",0],
-["Au discours indirect, la question totale est introduite par :","pourquoi","quand","si","que",2,"« si » pour oui/non.",0]];
-const B2F=[["Le passage du présent au discours indirect donne souvent :","le conditionnel","le passé simple","l'imparfait","le futur",2,"Concordance des temps.",1],
-["« Demain » devient au discours indirect :","hier","ce jour","le lendemain","aujourd'hui",2,"Repère décalé.",1],
-["« Hier » devient :","le lendemain","la veille","ce jour-là","maintenant",1,"Repère décalé.",1],
-["Au discours indirect, l'impératif devient :","un subjonctif seul","un futur","de + infinitif","un gérondif",2,"« de venir ».",1],
-["Les guillemets et les deux-points disparaissent :","dans aucun","au discours indirect","dans les deux","au discours direct",1,"Marques du direct.",2],
+const B1F=[["Au discours direct, la parole est :","traduite","résumée","supprimée","citée entre guillemets",3,"Les guillemets marquent la citation.",0],
+["Au discours indirect, la parole est :","citée mot à mot","mise entre guillemets","rapportée dans une subordonnée","écrite en vers",2,"Une subordonnée conjonctive.",0],
+["« Il dit : « Je viens » » devient au discours indirect :","Il dit qu'il vient","Il dit je viens","Il dit : je viens","Il dit venir pas",0,"« que » et changement de personne.",0],
+["Dans « Il m'a demandé si j'étais prêt », le verbe introducteur est :","dire","demander","répondre","crier",1,"Un verbe de question.",0],
+["Au discours indirect, la question totale est introduite par :","si","quand","pourquoi","que",0,"« si » pour oui/non.",0]];
+const B2F=[["Le passage du présent au discours indirect donne souvent :","l'imparfait","le passé simple","le conditionnel","le futur",0,"Concordance des temps.",1],
+["« Demain » devient au discours indirect :","hier","le lendemain","ce jour","aujourd'hui",1,"Repère décalé.",1],
+["« Hier » devient :","le lendemain","maintenant","ce jour-là","la veille",3,"Repère décalé.",1],
+["Au discours indirect, l'impératif devient :","un subjonctif seul","de + infinitif","un futur","un gérondif",1,"« de venir ».",1],
+["Les guillemets et les deux-points disparaissent :","dans aucun","dans les deux","au discours indirect","au discours direct",2,"Marques du direct.",2],
 ["« Elle a dit : « Je partirai » » devient :","Elle a dit qu'elle partirait","Elle a dit qu'elle part","Elle a dit je partirai","Elle a dit partir",0,"Conditionnel.",2]];
-const B1A=[["في الخطاب المباشر يُنقل الكلام:","بالترجمة","بين مزدوجتين","بالحدف","بالتلخيص",1,"المزدوجتان علامة الاقتباس.",0],
-["في الخطاب غير المباشر يُنقل الكلام:","حرفيا","في تابعة","شعرا","بين مزدوجتين",1,"تابعة عطفية.",0],
-["«Il dit: «Je viens»» يصبح:","Il dit je viens","Il dit: je viens","Il dit qu'il vient","Il dit venir pas",2,"«que» وتغيير الشخص.",0],
-["في «Il m'a demandé si j'étais prêt» الفعل الناقل:","dire","crier","demander","répondre",2,"فعل سؤال.",0],
-["السؤال الكلي في غير المباشر يُقدَّم بـ:","que","pourquoi","quand","si",3,"«si» لسؤال نعم/لا.",0]];
-const B2A=[["تحويل المضارع في غير المباشر يعطي غالبا:","المستقبل","الماضي الناقص","الماضي البسيط","الشرط",1,"توافق الأزمنة.",1],
-["«demain» تصبح:","le lendemain","ce jour","hier","aujourd'hui",0,"تغيير المرجع.",1],
+const B1A=[["في الخطاب المباشر يُنقل الكلام:","بالترجمة","بالتلخيص","بالحدف","بين مزدوجتين",3,"المزدوجتان علامة الاقتباس.",0],
+["في الخطاب غير المباشر يُنقل الكلام:","حرفيا","شعرا","في تابعة","بين مزدوجتين",2,"تابعة عطفية.",0],
+["«Il dit: «Je viens»» يصبح:","Il dit qu'il vient","Il dit: je viens","Il dit je viens","Il dit venir pas",0,"«que» وتغيير الشخص.",0],
+["في «Il m'a demandé si j'étais prêt» الفعل الناقل:","dire","demander","crier","répondre",1,"فعل سؤال.",0],
+["السؤال الكلي في غير المباشر يُقدَّم بـ:","si","pourquoi","quand","que",0,"«si» لسؤال نعم/لا.",0]];
+const B2A=[["تحويل المضارع في غير المباشر يعطي غالبا:","الماضي الناقص","المستقبل","الماضي البسيط","الشرط",0,"توافق الأزمنة.",1],
+["«demain» تصبح:","ce jour","le lendemain","hier","aujourd'hui",1,"تغيير المرجع.",1],
 ["«hier» تصبح:","ce jour-là","maintenant","le lendemain","la veille",3,"تغيير المرجع.",1],
-["في غير المباشر يصبح الأمر:","اسم فاعل","شرطا وحده","de + مصدر","مستقبلا",2,"«de venir».",1],
+["في غير المباشر يصبح الأمر:","اسم فاعل","de + مصدر","شرطا وحده","مستقبلا",1,"«de venir».",1],
 ["المزدوجتان والنقطتان تختفيان:","في لا شيء","في المباشر","في غير المباشر","في الاثنين",2,"علامات المباشر.",2],
-["«Elle a dit: «Je partirai»» يصبح:","Elle a dit partir","Elle a dit je partirai","Elle a dit qu'elle part","Elle a dit qu'elle partirait",3,"صيغة الشرط.",2]];
+["«Elle a dit: «Je partirai»» يصبح:","Elle a dit qu'elle partirait","Elle a dit je partirai","Elle a dit qu'elle part","Elle a dit partir",0,"صيغة الشرط.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

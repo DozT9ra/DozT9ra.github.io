@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Le subjonctif présent de « faire » (que je...) est :","que je fasse","que je fais","que je ferai","que je fis",0,"Forme irrégulière.",0],
-["Après « il faut que », on emploie :","le subjonctif","le conditionnel","l'indicatif","l'impératif",0,"Nécessité.",0],
-["« Je veux que tu viennes » : « viennes » est :","à l'imparfait","au subjonctif présent","à l'indicatif présent","au futur",1,"Volonté.",0],
-["Les terminaisons du subjonctif présent sont :","-ais, -ais, -ait","-rai, -ras, -ra","-ai, -as, -a","-e, -es, -e, -ions, -iez, -ent",3,"Terminaisons régulières.",0],
-["Après « bien que », on emploie :","l'infinitif","le futur","le subjonctif","l'indicatif",2,"Conjonction de concession.",0]];
-const B2F=[["« Je doute qu'il vienne » : « vienne » est :","au passé simple","au futur","au subjonctif","à l'indicatif",2,"Doute.",1],
-["Le subjonctif de « être » (que je...) est :","que je suis","que je fus","que je sois","que je serai",2,"Forme irrégulière.",1],
-["Après « après que », on emploie :","le subjonctif","l'indicatif","l'impératif","le gérondif",1,"« après que » veut l'indicatif.",1],
+const B1F=[["Le subjonctif présent de « faire » (que je...) est :","que je fais","que je fasse","que je ferai","que je fis",1,"Forme irrégulière.",0],
+["Après « il faut que », on emploie :","l'impératif","le conditionnel","l'indicatif","le subjonctif",3,"Nécessité.",0],
+["« Je veux que tu viennes » : « viennes » est :","à l'imparfait","à l'indicatif présent","au subjonctif présent","au futur",2,"Volonté.",0],
+["Les terminaisons du subjonctif présent sont :","-e, -es, -e, -ions, -iez, -ent","-rai, -ras, -ra","-ai, -as, -a","-ais, -ais, -ait",0,"Terminaisons régulières.",0],
+["Après « bien que », on emploie :","le subjonctif","le futur","l'infinitif","l'indicatif",0,"Conjonction de concession.",0]];
+const B2F=[["« Je doute qu'il vienne » : « vienne » est :","au passé simple","au subjonctif","au futur","à l'indicatif",1,"Doute.",1],
+["Le subjonctif de « être » (que je...) est :","que je suis","que je fus","que je serai","que je sois",3,"Forme irrégulière.",1],
+["Après « après que », on emploie :","l'indicatif","le subjonctif","l'impératif","le gérondif",0,"« après que » veut l'indicatif.",1],
 ["« Il faut que nous ___ nos devoirs » :","faisons","ferons","fassions","fîmes",2,"Subjonctif de faire.",1],
-["« Qu'il parte ! » exprime :","un futur","un ordre au subjonctif","une description","une question",1,"Subjonctif d'ordre.",2],
-["Après « pour que », le verbe est :","au subjonctif","à l'indicatif","à l'infinitif","au participe",0,"But.",2]];
+["« Qu'il parte ! » exprime :","un ordre au subjonctif","un futur","une description","une question",0,"Subjonctif d'ordre.",2],
+["Après « pour que », le verbe est :","à l'indicatif","au subjonctif","à l'infinitif","au participe",1,"But.",2]];
 const B1A=[["شرط «faire» الحاضر (que je...):","que je fis","que je fasse","que je ferai","que je fais",1,"صيغة شاذة.",0],
-["بعد «il faut que» نستعمل:","الإخبار","الشرط","الأمر","الشرط المعنوي",1,"الضرورة.",0],
+["بعد «il faut que» نستعمل:","الإخبار","الشرط المعنوي","الأمر","الشرط",3,"الضرورة.",0],
 ["«Je veux que tu viennes»: «viennes»:","في الماضي الناقص","في المضارع الإخباري","في الشرط الحاضر","في المستقبل",2,"الإرادة.",0],
-["نهايات الشرط الحاضر:","-ais, -ais, -ait","-rai, -ras, -ra","-e, -es, -e, -ions, -iez, -ent","-ai, -as, -a",2,"نهايات قياسية.",0],
-["بعد «bien que» نستعمل:","الإخبار","المصدر","المستقبل","الشرط",3,"أداة استدراك.",0]];
+["نهايات الشرط الحاضر:","-e, -es, -e, -ions, -iez, -ent","-rai, -ras, -ra","-ais, -ais, -ait","-ai, -as, -a",0,"نهايات قياسية.",0],
+["بعد «bien que» نستعمل:","الشرط","المصدر","المستقبل","الإخبار",0,"أداة استدراك.",0]];
 const B2A=[["«Je doute qu'il vienne»: «vienne»:","في الإخبار","في الشرط","في المستقبل","في الماضي البسيط",1,"الشك.",1],
-["شرط «être» (que je...):","que je sois","que je fus","que je suis","que je serai",0,"صيغة شاذة.",1],
-["بعد «après que» نستعمل:","الأمر","اسم الفاعل","الشرط","الإخبار",3,"«après que» تريد الإخبار.",1],
+["شرط «être» (que je...):","que je serai","que je fus","que je suis","que je sois",3,"صيغة شاذة.",1],
+["بعد «après que» نستعمل:","الإخبار","اسم الفاعل","الشرط","الأمر",0,"«après que» تريد الإخبار.",1],
 ["«Il faut que nous ___ nos devoirs»:","fîmes","faisons","fassions","ferons",2,"شرط faire.",1],
-["«Qu'il parte!» يعبر عن:","مستقبل","سؤال","أمر بالشرط","وصف",2,"شرط الأمر.",2],
-["بعد «pour que» الفعل:","في اسم الفاعل","في المصدر","في الإخبار","في الشرط",3,"الغاية.",2]];
+["«Qu'il parte!» يعبر عن:","أمر بالشرط","سؤال","مستقبل","وصف",0,"شرط الأمر.",2],
+["بعد «pour que» الفعل:","في اسم الفاعل","في الشرط","في الإخبار","في المصدر",1,"الغاية.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

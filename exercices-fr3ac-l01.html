@@ -172,27 +172,27 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Une phrase complexe contient :","plusieurs verbes conjugués","un seul verbe","aucun verbe","seulement des noms",0,"Plusieurs propositions.",0],
-["« Je sais qu'il a réussi » : « je sais » est :","principale","indépendante","subordonnée","circonstancielle",0,"Elle commande la subordonnée.",0],
-["Une subordonnée :","n'a aucun sens","ne tient pas seule","tient seule","n'a pas de verbe",1,"Elle dépend de la principale.",0],
-["« L'élève a réussi » est une proposition :","subordonnée","circonstancielle","principale seulement","indépendante",3,"Elle se suffit.",0],
-["La subordonnée est introduite par :","rien","un point","que, qui, quand","seulement une virgule",2,"Des mots de liaison.",0]];
-const B2F=[["Une phrase simple contient :","aucun verbe","trois verbes","un seul verbe conjugué","deux verbes",2,"Un verbe conjugué.",1],
-["« Il pleut et je reste » contient :","une subordonnée","un attribut","deux propositions indépendantes","aucun verbe",2,"Deux indépendantes coordonnées.",1],
-["La proposition principale :","ne peut pas exister seule","peut exister sans la subordonnée","est toujours en tête","n'a pas de verbe",1,"Elle tient seule.",1],
-["« Quand il arrive, je pars » : « quand il arrive » est :","indépendante","principale","subordonnée circonstancielle","attribut",2,"Elle indique le temps.",1],
-["Combien de verbes conjugués dans « Je pense que tu viendras » ?","aucun","deux","trois","un",1,"pense et viendras.",2],
+["« Je sais qu'il a réussi » : « je sais » est :","indépendante","principale","subordonnée","circonstancielle",1,"Elle commande la subordonnée.",0],
+["Une subordonnée :","ne tient pas seule","n'a aucun sens","tient seule","n'a pas de verbe",0,"Elle dépend de la principale.",0],
+["« L'élève a réussi » est une proposition :","subordonnée","circonstancielle","indépendante","principale seulement",2,"Elle se suffit.",0],
+["La subordonnée est introduite par :","rien","un point","seulement une virgule","que, qui, quand",3,"Des mots de liaison.",0]];
+const B2F=[["Une phrase simple contient :","aucun verbe","un seul verbe conjugué","trois verbes","deux verbes",1,"Un verbe conjugué.",1],
+["« Il pleut et je reste » contient :","une subordonnée","deux propositions indépendantes","un attribut","aucun verbe",1,"Deux indépendantes coordonnées.",1],
+["La proposition principale :","ne peut pas exister seule","est toujours en tête","peut exister sans la subordonnée","n'a pas de verbe",2,"Elle tient seule.",1],
+["« Quand il arrive, je pars » : « quand il arrive » est :","subordonnée circonstancielle","principale","indépendante","attribut",0,"Elle indique le temps.",1],
+["Combien de verbes conjugués dans « Je pense que tu viendras » ?","aucun","un","trois","deux",3,"pense et viendras.",2],
 ["Une phrase complexe peut contenir :","plusieurs subordonnées","une seule proposition","aucune proposition","seulement des adjectifs",0,"Autant que nécessaire.",2]];
-const B1A=[["الجملة المركبة تحتوي على:","أسماء فقط","أكثر من فعل مصرح","بدون فعل","فعل واحد",1,"عدة جمل.",0],
+const B1A=[["الجملة المركبة تحتوي على:","أكثر من فعل مصرح","أسماء فقط","بدون فعل","فعل واحد",0,"عدة جمل.",0],
 ["«Je sais qu'il a réussi»: «je sais» جملة:","تابعة","رئيسية","ظرفية","مستقلة",1,"تقود التابعة.",0],
-["الجملة التابعة:","بلا معنى","تقف وحدها","لا تقف وحدها","بدون فعل",2,"تتعلق بالرئيسية.",0],
+["الجملة التابعة:","لا تقف وحدها","تقف وحدها","بلا معنى","بدون فعل",0,"تتعلق بالرئيسية.",0],
 ["«L'élève a réussi» جملة:","تابعة","ظرفية","مستقلة","رئيسية فقط",2,"قائمة بذاتها.",0],
 ["الجملة التابعة تقدم بـ:","فاصلة فقط","لا شيء","نقطة","que, qui, quand",3,"أدوات ربط.",0]];
 const B2A=[["الجملة البسيطة تحتوي على:","فعلين","فعل مصرح واحد","ثلاثة أفعال","بدون فعل",1,"فعل واحد.",1],
-["«Il pleut et je reste» تحتوي على:","جملتين مستقلتين","خبر","جملة تابعة","بدون فعل",0,"مستقلتان معطوفتان.",1],
-["الجملة الرئيسية:","تأتي دائما أولا","بلا فعل","لا توجد وحدها","يمكن أن توجد دون التابعة",3,"تقف بذاتها.",1],
-["«Quand il arrive, je pars»: «quand il arrive»:","خبر","مستقلة","تابعة ظرفية","رئيسية",2,"تدل على الزمن.",1],
-["كم فعلا مصرحا في «Je pense que tu viendras»؟","لا شيء","واحد","اثنان","ثلاثة",2,"pense و viendras.",2],
-["الجملة المركبة قد تحتوي على:","صفات فقط","بدون جمل","جملة واحدة","عدة جمل تابعة",3,"حسب الحاجة.",2]];
+["«Il pleut et je reste» تحتوي على:","خبر","جملتين مستقلتين","جملة تابعة","بدون فعل",1,"مستقلتان معطوفتان.",1],
+["الجملة الرئيسية:","تأتي دائما أولا","بلا فعل","يمكن أن توجد دون التابعة","لا توجد وحدها",2,"تقف بذاتها.",1],
+["«Quand il arrive, je pars»: «quand il arrive»:","تابعة ظرفية","مستقلة","خبر","رئيسية",0,"تدل على الزمن.",1],
+["كم فعلا مصرحا في «Je pense que tu viendras»؟","لا شيء","واحد","ثلاثة","اثنان",3,"pense و viendras.",2],
+["الجملة المركبة قد تحتوي على:","عدة جمل تابعة","بدون جمل","جملة واحدة","صفات فقط",0,"حسب الحاجة.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

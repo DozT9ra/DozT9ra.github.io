@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Le temps de la description initiale est :","l'imparfait","le passé simple","le futur","le présent",0,"Le décor se décrit à l'imparfait.",0],
+const B1F=[["Le temps de la description initiale est :","le passé simple","l'imparfait","le futur","le présent",1,"Le décor se décrit à l'imparfait.",0],
 ["Le temps des actions narratives est :","le passé simple","le présent","l'imparfait","le conditionnel",0,"Des actions successives.",0],
-["L'élément perturbateur arrive :","après le dénouement","à la fin du début","avant la description","dans le titre",1,"Il déclenche l'action.",0],
+["L'élément perturbateur arrive :","après le dénouement","avant la description","à la fin du début","dans le titre",2,"Il déclenche l'action.",0],
 ["Un bon début est :","long et détaillé","seulement poétique","sans personnages","resserré et captivant",3,"Accrocher vite le lecteur.",0],
-["« Il habitait un quartier calme » est une phrase :","interrogative","impérative","descriptive","dialoguée",2,"Elle décrit la situation.",0]];
-const B2F=[["Le début d'une nouvelle présente :","la chute","la morale","le personnage et le lieu","la conclusion",2,"Le cadre du récit.",1],
-["Le passé simple s'emploie pour :","les descriptions","les titres","les actions de premier plan","les dialogues",2,"Les événements.",1],
-["Le début doit donner envie de :","fermer le livre","lire la suite","chercher la morale","compter les pages",1,"Il accroche.",1],
+["« Il habitait un quartier calme » est une phrase :","descriptive","impérative","interrogative","dialoguée",0,"Elle décrit la situation.",0]];
+const B2F=[["Le début d'une nouvelle présente :","la chute","la morale","la conclusion","le personnage et le lieu",3,"Le cadre du récit.",1],
+["Le passé simple s'emploie pour :","les descriptions","les actions de premier plan","les titres","les dialogues",1,"Les événements.",1],
+["Le début doit donner envie de :","lire la suite","fermer le livre","chercher la morale","compter les pages",0,"Il accroche.",1],
 ["Dans une nouvelle réaliste, le cadre est :","merveilleux","imaginaire","ordinaire et vraisemblable","mythique",2,"Pas de merveilleux.",1],
-["Quel ordre est correct dans le début ?","personnage, chute, cadre","cadre, personnage, élément perturbateur","chute, cadre, personnage","élément perturbateur, cadre",1,"On installe puis on perturbe.",2],
-["Un début qui raconte toute l'histoire :","n'est plus un début","est meilleur","est obligatoire","est une chute",0,"Le début reste un début.",2]];
+["Quel ordre est correct dans le début ?","cadre, personnage, élément perturbateur","personnage, chute, cadre","chute, cadre, personnage","élément perturbateur, cadre",0,"On installe puis on perturbe.",2],
+["Un début qui raconte toute l'histoire :","est meilleur","n'est plus un début","est obligatoire","est une chute",1,"Le début reste un début.",2]];
 const B1A=[["زمن الوصف الأولي:","المضارع","الماضي الناقص","المستقبل","الماضي البسيط",1,"الخلفية بالماضي الناقص.",0],
-["زمن أحداث السرد:","الماضي الناقص","الماضي البسيط","الشرطي","المضارع",1,"أحداث متتابعة.",0],
+["زمن أحداث السرد:","الماضي البسيط","الماضي الناقص","الشرطي","المضارع",0,"أحداث متتابعة.",0],
 ["الحدث المغير يأتي:","بعد الحل","قبل الوصف","في نهاية البداية","في العنوان",2,"يطلق الأحداث.",0],
-["البداية الجيدة:","طويلة ومفصلة","شعرية فقط","مركزة ومشوقة","بلا شخصيات",2,"تجذب القارئ بسرعة.",0],
-["«كان يسكن في حي هادئ» جملة:","حوارية","استفهامية","أمرية","وصفية",3,"تصف الوضع.",0]];
-const B2A=[["بداية القصة تقدم:","الخلاصة","الشخصية والمكان","الحكمة","المفارقة",1,"إطار النص.",1],
-["الماضي البسيط يستعمل لـ:","أحداث المستوى الأول","العناوين","الأوصاف","الحوارات",0,"الأحداث.",1],
-["البداية يجب أن تثير:","البحث عن الحكمة","عد الصفحات","النوم","الرغبة في المتابعة",3,"تجذب.",1],
+["البداية الجيدة:","طويلة ومفصلة","شعرية فقط","بلا شخصيات","مركزة ومشوقة",3,"تجذب القارئ بسرعة.",0],
+["«كان يسكن في حي هادئ» جملة:","وصفية","استفهامية","أمرية","حوارية",0,"تصف الوضع.",0]];
+const B2A=[["بداية القصة تقدم:","الخلاصة","المفارقة","الحكمة","الشخصية والمكان",3,"إطار النص.",1],
+["الماضي البسيط يستعمل لـ:","العناوين","أحداث المستوى الأول","الأوصاف","الحوارات",1,"الأحداث.",1],
+["البداية يجب أن تثير:","الرغبة في المتابعة","عد الصفحات","النوم","البحث عن الحكمة",0,"تجذب.",1],
 ["في القصة الواقعية، الإطار:","أسطوري","عجائبي","عادي ومعقول","خيالي",2,"بلا عجائبية.",1],
-["أي ترتيب صحيح في البداية؟","الشخصية، المفارقة، الإطار","الحدث المغير، الإطار","الإطار، الشخصية، الحدث المغير","المفارقة، الإطار، الشخصية",2,"نثبت ثم نغير.",2],
-["بداية تحكي القصة كلها:","مفارقة","إلزامية","أفضل","لم تبق بداية",3,"البداية تبقى بداية.",2]];
+["أي ترتيب صحيح في البداية؟","الإطار، الشخصية، الحدث المغير","الحدث المغير، الإطار","الشخصية، المفارقة، الإطار","المفارقة، الإطار، الشخصية",0,"نثبت ثم نغير.",2],
+["بداية تحكي القصة كلها:","مفارقة","لم تبق بداية","أفضل","إلزامية",1,"البداية تبقى بداية.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

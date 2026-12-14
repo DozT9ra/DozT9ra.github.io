@@ -172,27 +172,27 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Quel mot exprime le but ?","pour que","parce que","si bien que","alors que",0,"Un objectif visé.",0],
-["Après « bien que », on emploie :","le subjonctif","l'impératif","le passé simple","le futur",0,"Règle du subjonctif.",0],
-["« même si » exprime :","la conséquence","l'opposition","le but","la cause",1,"Un contraste.",0],
+["Après « bien que », on emploie :","l'impératif","le subjonctif","le passé simple","le futur",1,"Règle du subjonctif.",0],
+["« même si » exprime :","la conséquence","le but","l'opposition","la cause",2,"Un contraste.",0],
 ["« Je travaille pour réussir » : c'est :","une conséquence","un temps","une cause","un but",3,"Un objectif.",0],
-["« alors que » exprime :","la cause","la condition","l'opposition","le but",2,"Un contraste.",0]];
+["« alors que » exprime :","l'opposition","la condition","la cause","le but",0,"Un contraste.",0]];
 const B2F=[["« afin que » exprime :","l'opposition","la conséquence","le but","la cause",2,"Un objectif.",1],
-["« quoique » exprime :","le but","la comparaison","l'opposition","la cause",2,"Équivalent de bien que.",1],
+["« quoique » exprime :","l'opposition","la comparaison","le but","la cause",0,"Équivalent de bien que.",1],
 ["Après « pour que », le verbe est :","à l'indicatif","au subjonctif","à l'infinitif","au participe",1,"Règle du but.",1],
-["« pour » + verbe seul donne :","le subjonctif","le participe","l'infinitif","l'impératif",2,"Quand le sujet est le même.",1],
-["« Il est venu bien qu'il soit malade » : la subordonnée exprime :","la conséquence","l'opposition","la cause","le but",1,"Contraste.",2],
-["« Je parle lentement pour qu'on me comprenne » : la subordonnée exprime :","le but","la cause","l'opposition","le temps",0,"Objectif.",2]];
-const B1A=[["أي أداة تفيد الغاية؟","alors que","pour que","si bien que","parce que",1,"هدف.",0],
+["« pour » + verbe seul donne :","le subjonctif","le participe","l'impératif","l'infinitif",3,"Quand le sujet est le même.",1],
+["« Il est venu bien qu'il soit malade » : la subordonnée exprime :","l'opposition","la conséquence","la cause","le but",0,"Contraste.",2],
+["« Je parle lentement pour qu'on me comprenne » : la subordonnée exprime :","la cause","le but","l'opposition","le temps",1,"Objectif.",2]];
+const B1A=[["أي أداة تفيد الغاية؟","pour que","alors que","si bien que","parce que",0,"هدف.",0],
 ["بعد «bien que» نستعمل:","الماضي البسيط","الشرط","المستقبل","الأمر",1,"قاعدة الشرط.",0],
 ["«même si» تفيد:","النتيجة","الغاية","التناقض","السبب",2,"تعارض.",0],
-["«Je travaille pour réussir»: العلاقة:","نتيجة","زمن","غاية","سبب",2,"هدف.",0],
-["«alors que» تفيد:","الغاية","السبب","الشرط","التناقض",3,"تعارض.",0]];
-const B2A=[["«afin que» تفيد:","السبب","الغاية","النتيجة","التناقض",1,"هدف.",1],
+["«Je travaille pour réussir»: العلاقة:","نتيجة","زمن","سبب","غاية",3,"هدف.",0],
+["«alors que» تفيد:","التناقض","السبب","الشرط","الغاية",0,"تعارض.",0]];
+const B2A=[["«afin que» تفيد:","السبب","النتيجة","الغاية","التناقض",2,"هدف.",1],
 ["«quoique» تفيد:","التناقض","المقارنة","الغاية","السبب",0,"مثل bien que.",1],
-["بعد «pour que» الفعل:","في المصدر","في اسم الفاعل","في الإخبار","في الشرط",3,"قاعدة الغاية.",1],
-["«pour» + فعل وحده يعطي:","الأمر","الشرط","المصدر","اسم الفاعل",2,"عندما يكون الفاعل نفسه.",1],
-["«Il est venu bien qu'il soit malade»: التابعة تفيد:","النتيجة","الغاية","التناقض","السبب",2,"تعارض.",2],
-["«Je parle lentement pour qu'on me comprenne»: التابعة تفيد:","الزمن","التناقض","السبب","الغاية",3,"هدف.",2]];
+["بعد «pour que» الفعل:","في المصدر","في الشرط","في الإخبار","في اسم الفاعل",1,"قاعدة الغاية.",1],
+["«pour» + فعل وحده يعطي:","الأمر","الشرط","اسم الفاعل","المصدر",3,"عندما يكون الفاعل نفسه.",1],
+["«Il est venu bien qu'il soit malade»: التابعة تفيد:","التناقض","الغاية","النتيجة","السبب",0,"تعارض.",2],
+["«Je parle lentement pour qu'on me comprenne»: التابعة تفيد:","الزمن","الغاية","السبب","التناقض",1,"هدف.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

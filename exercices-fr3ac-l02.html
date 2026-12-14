@@ -173,26 +173,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Quel pronom relatif marque le lieu ?","où","qui","que","dont",0,"« où » situe.",0],
 ["« Le livre que j'ai lu » : le relatif est :","que","dont","qui","où",0,"Il est COD.",0],
-["« qui » est dans la subordonnée :","attribut","sujet","COD","circonstanciel",1,"Il fait l'action.",0],
-["« dont » remplace :","un sujet","un attribut","un CC de lieu","un complément en « de »",3,"« parler de » → dont.",0],
-["La relative complète :","un adverbe","une préposition","un nom qui précède","un impératif",2,"L'antécédent.",0]];
-const B2F=[["« L'homme qui parle est mon voisin » : l'antécédent est :","mon","voisin","l'homme","parle",2,"Le nom complété.",1],
-["« La ville où je suis né » : « où » remplace :","un sujet","un attribut","un complément de lieu","un COD",2,"Complément de lieu.",1],
+["« qui » est dans la subordonnée :","attribut","COD","sujet","circonstanciel",2,"Il fait l'action.",0],
+["« dont » remplace :","un sujet","un complément en « de »","un CC de lieu","un attribut",1,"« parler de » → dont.",0],
+["La relative complète :","un adverbe","une préposition","un impératif","un nom qui précède",3,"L'antécédent.",0]];
+const B2F=[["« L'homme qui parle est mon voisin » : l'antécédent est :","mon","l'homme","voisin","parle",1,"Le nom complété.",1],
+["« La ville où je suis né » : « où » remplace :","un complément de lieu","un attribut","un sujet","un COD",0,"Complément de lieu.",1],
 ["Le pronom relatif évite :","le verbe","la répétition du nom","l'accord","la ponctuation",1,"Économie.",1],
-["« que » est :","sujet","COI","COD de la subordonnée","CC",2,"Complément d'objet direct.",1],
-["« Le jour dont je parle » : « dont » reprend :","un temps","« de ce jour »","un lieu","« le jour » sujet",1,"Complément en de.",2],
+["« que » est :","sujet","COI","CC","COD de la subordonnée",3,"Complément d'objet direct.",1],
+["« Le jour dont je parle » : « dont » reprend :","un temps","un lieu","« de ce jour »","« le jour » sujet",2,"Complément en de.",2],
 ["La subordonnée relative est :","une expansion du nom","une proposition indépendante","un attribut","un complément de but",0,"Elle enrichit le nom.",2]];
-const B1A=[["أي ضمير موصول يفيد المكان؟","dont","où","que","qui",1,"«où» تحدد المكان.",0],
-["«Le livre que j'ai lu»: الضمير الموصول:","qui","que","où","dont",1,"مفعول مباشر.",0],
+const B1A=[["أي ضمير موصول يفيد المكان؟","où","dont","que","qui",0,"«où» تحدد المكان.",0],
+["«Le livre que j'ai lu»: الضمير الموصول:","que","qui","où","dont",0,"مفعول مباشر.",0],
 ["«qui» في الجملة التابعة:","خبر","مفعول مباشر","فاعل","ظرف",2,"يقوم بالفعل.",0],
-["«dont» تعوض:","فاعلا","خبرا","مكملا بـ de","ظرف مكان",2,"«parler de» ← dont.",0],
+["«dont» تعوض:","فاعلا","مكملا بـ de","خبرا","ظرف مكان",1,"«parler de» ← dont.",0],
 ["الجملة الموصولة تكمل:","أمرا","ظرفا","حرف جر","اسما قبلها",3,"المعود عليه.",0]];
 const B2A=[["«L'homme qui parle est mon voisin»: المعود عليه:","parle","l'homme","voisin","mon",1,"الاسم المكمل.",1],
 ["«La ville où je suis né»: «où» تعوض:","مكملا للمكان","خبرا","فاعلا","مفعولا مباشرا",0,"مكمل مكان.",1],
-["الضمير الموصول يمنع:","المطابقة","الترقيم","الفعل","تكرار الاسم",3,"اقتصاد.",1],
-["«que» هو:","ظرف","فاعل","مفعول مباشر للجملة التابعة","مفعول غير مباشر",2,"مفعول به مباشر.",1],
+["الضمير الموصول يمنع:","المطابقة","تكرار الاسم","الفعل","الترقيم",1,"اقتصاد.",1],
+["«que» هو:","ظرف","فاعل","مفعول غير مباشر","مفعول مباشر للجملة التابعة",3,"مفعول به مباشر.",1],
 ["«Le jour dont je parle»: «dont» تعيد:","زمانا","«le jour» فاعلا","«de ce jour»","مكانا",2,"مكمل بـ de.",2],
-["الجملة الموصولة:","مكمل غاية","خبر","جملة مستقلة","توسع الاسم",3,"تثري الاسم.",2]];
+["الجملة الموصولة:","توسع الاسم","خبر","جملة مستقلة","مكمل غاية",0,"تثري الاسم.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

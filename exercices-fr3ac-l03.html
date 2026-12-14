@@ -171,27 +171,27 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Quel mot exprime la cause ?","parce que","si bien que","donc","c'est pourquoi",0,"La cause répond à pourquoi.",0],
+const B1F=[["Quel mot exprime la cause ?","si bien que","parce que","donc","c'est pourquoi",1,"La cause répond à pourquoi.",0],
 ["« Il était fatigué si bien qu'il s'est endormi » : c'est :","une conséquence","un but","une cause","une opposition",0,"L'effet produit.",0],
-["« comme » exprime :","le temps","la cause","la conséquence","le but",1,"Une cause en tête de phrase.",0],
-["« tellement... que » exprime :","la cause","l'opposition","la condition","la conséquence",3,"Une intensité qui produit un effet.",0],
-["Quelle phrase exprime la cause ?","Il viendra s'il peut","Il est en retard mais il est venu","Il est en retard parce qu'il pleuvait","Il est en retard si bien que tous sont en retard",2,"« parce que » marque la cause.",0]];
+["« comme » exprime :","la cause","le temps","la conséquence","le but",0,"Une cause en tête de phrase.",0],
+["« tellement... que » exprime :","la cause","l'opposition","la conséquence","la condition",2,"Une intensité qui produit un effet.",0],
+["Quelle phrase exprime la cause ?","Il viendra s'il peut","Il est en retard mais il est venu","Il est en retard si bien que tous sont en retard","Il est en retard parce qu'il pleuvait",3,"« parce que » marque la cause.",0]];
 const B2F=[["« puisque » exprime :","une comparaison","un but","une cause connue","une conséquence",2,"La cause admise.",1],
-["« donc » exprime :","la cause","la condition","la conséquence","le but",2,"La conclusion logique.",1],
-["« étant donné que » exprime :","la conséquence","la cause","le but","l'opposition",1,"Cause introduite par un constat.",1],
-["« au point que » exprime :","la cause","la condition","la conséquence","le temps",2,"Conséquence d'une intensité.",1],
+["« donc » exprime :","la cause","la conséquence","la condition","le but",1,"La conclusion logique.",1],
+["« étant donné que » exprime :","la cause","la conséquence","le but","l'opposition",0,"Cause introduite par un constat.",1],
+["« au point que » exprime :","la conséquence","la condition","la cause","le temps",0,"Conséquence d'une intensité.",1],
 ["« Il a réussi parce qu'il a travaillé » : la subordonnée est :","indépendante","circonstancielle de cause","conjonctive complétive","relative",1,"Elle exprime la cause.",2],
-["« Il pleut, c'est pourquoi je reste » : « c'est pourquoi » exprime :","la conséquence","la cause","le but","la concession",0,"L'effet.",2]];
+["« Il pleut, c'est pourquoi je reste » : « c'est pourquoi » exprime :","la concession","la cause","le but","la conséquence",3,"L'effet.",2]];
 const B1A=[["أي أداة تفيد السبب؟","c'est pourquoi","parce que","donc","si bien que",1,"السبب يجيب عن لماذا.",0],
-["«Il était fatigué si bien qu'il s'est endormi»: العلاقة:","سبب","نتيجة","تناقض","غاية",1,"الأثر.",0],
-["«comme» تفيد:","الزمن","النتيجة","السبب","الغاية",2,"سبب في بداية الجملة.",0],
+["«Il était fatigué si bien qu'il s'est endormi»: العلاقة:","نتيجة","سبب","تناقض","غاية",0,"الأثر.",0],
+["«comme» تفيد:","السبب","النتيجة","الزمن","الغاية",0,"سبب في بداية الجملة.",0],
 ["«tellement... que» تفيد:","السبب","التناقض","النتيجة","الشرط",2,"شدة تؤدي إلى أثر.",0],
 ["أي جملة تعبر عن السبب؟","تأخر حتى تأخر الجميع","سيأتي إن أمكن","تأخر لكنه جاء","تأخر لأنه أمطرت",3,"«parce que» للسبب.",0]];
-const B2A=[["«puisque» تفيد:","نتيجة","سببا معروفا","غاية","مقارنة",1,"سبب مسلّم به.",1],
-["«donc» تفيد:","النتيجة","الشرط","السبب","الغاية",0,"الخلاصة المنطقية.",1],
-["«étant donné que» تفيد:","الغاية","التناقض","النتيجة","السبب",3,"سبب مبني على واقعة.",1],
-["«au point que» تفيد:","الزمن","السبب","النتيجة","الشرط",2,"نتيجة شدة.",1],
-["«Il a réussi parce qu'il a travaillé»: التابعة:","مستقلة","موصولة","ظرفية سبب","مفعولية",2,"تعبر عن السبب.",2],
+const B2A=[["«puisque» تفيد:","نتيجة","غاية","سببا معروفا","مقارنة",2,"سبب مسلّم به.",1],
+["«donc» تفيد:","الشرط","النتيجة","السبب","الغاية",1,"الخلاصة المنطقية.",1],
+["«étant donné que» تفيد:","السبب","التناقض","النتيجة","الغاية",0,"سبب مبني على واقعة.",1],
+["«au point que» تفيد:","النتيجة","السبب","الزمن","الشرط",0,"نتيجة شدة.",1],
+["«Il a réussi parce qu'il a travaillé»: التابعة:","مستقلة","ظرفية سبب","موصولة","مفعولية",1,"تعبر عن السبب.",2],
 ["«Il pleut, c'est pourquoi je reste»: «c'est pourquoi» تفيد:","الاستدراك","الغاية","السبب","النتيجة",3,"الأثر.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};

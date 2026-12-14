@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Une lettre ouverte est publiée :","dans la presse","dans un courrier privé","dans un manuel","nulle part",0,"Pour être lue de tous.",0],
+const B1F=[["Une lettre ouverte est publiée :","dans un courrier privé","dans la presse","dans un manuel","nulle part",1,"Pour être lue de tous.",0],
 ["La lettre ouverte mêle :","la lettre et l'article","poésie et prose","le conte et le théâtre","fait divers et affiche",0,"Forme de lettre, fond d'article.",0],
-["Quelle personne domine dans une lettre ouverte ?","aucune","la première personne","la troisième personne","la deuxième seulement",1,"L'engagement personnel.",0],
-["Le sujet d'une lettre ouverte est :","une histoire imaginaire","une liste de noms","une description de lieu","une cause sociale",3,"Une cause d'intérêt public.",0],
+["Quelle personne domine dans une lettre ouverte ?","aucune","la deuxième seulement","la troisième personne","la première personne",3,"L'engagement personnel.",0],
+["Le sujet d'une lettre ouverte est :","une cause sociale","une liste de noms","une description de lieu","une histoire imaginaire",0,"Une cause d'intérêt public.",0],
 ["« Ne voyez-vous pas que » est :","une simple négation","une exclamation","une question d'insistance","un ordre",2,"Elle interpelle le lecteur.",0]];
-const B2F=[["Une lettre ouverte s'adresse :","à l'auteur lui-même","à personne","à un responsable, mais devant tous","à un seul ami",2,"Destinataire public.",1],
-["Le but d'une lettre ouverte est :","de raconter une anecdote","de présenter un produit","de faire réagir l'opinion","de décrire un paysage",2,"Elle engage le public.",1],
-["Elle contient :","seulement une salutation","des arguments et des exemples","seulement une signature","seulement un titre",1,"Comme un article d'opinion.",1],
-["Le ton d'une lettre ouverte est :","neutre et froid","comique","engage, parfois indigné","administratif",2,"Elle défend une cause.",1],
-["Quel ordre est correct ?","arguments, interpellation, constat","interpellation, constat, arguments, appel","constat, appel, interpellation","appel, arguments, constat",1,"On interpelle puis on argumente.",2],
-["Une lettre ouverte sans arguments :","n'est qu'une plainte","est plus forte","est une lettre privée","est un fait divers",0,"L'argumentation est essentielle.",2]];
+const B2F=[["Une lettre ouverte s'adresse :","à l'auteur lui-même","à un responsable, mais devant tous","à personne","à un seul ami",1,"Destinataire public.",1],
+["Le but d'une lettre ouverte est :","de raconter une anecdote","de faire réagir l'opinion","de présenter un produit","de décrire un paysage",1,"Elle engage le public.",1],
+["Elle contient :","seulement une salutation","seulement un titre","seulement une signature","des arguments et des exemples",3,"Comme un article d'opinion.",1],
+["Le ton d'une lettre ouverte est :","engage, parfois indigné","comique","neutre et froid","administratif",0,"Elle défend une cause.",1],
+["Quel ordre est correct ?","interpellation, constat, arguments, appel","arguments, interpellation, constat","constat, appel, interpellation","appel, arguments, constat",0,"On interpelle puis on argumente.",2],
+["Une lettre ouverte sans arguments :","est une lettre privée","est plus forte","n'est qu'une plainte","est un fait divers",2,"L'argumentation est essentielle.",2]];
 const B1A=[["الرسالة المفتوحة تُنشر:","لا تُنشر","في الجريدة","في كتاب مدرسي","في بريد خاص",1,"ليقرأها الجمهور.",0],
-["تجمع الرسالة المفتوحة:","الحكاية والمسرح","الرسالة والمقال","الخبر والملصق","الشعر والنثر",1,"شكل رسالة ومضمون مقال.",0],
-["أي ضمير يغلب فيها؟","لا ضمير","الغائب","المتكلم","المخاطب فقط",2,"التعبير الشخصي.",0],
-["موضوعها:","حكاية خيالية","قائمة أسماء","قضية اجتماعية","وصف مكان",2,"قضية تهم الجمهور.",0],
-["«ألا ترون أن» أسلوب:","أمر","نفي بسيط","تعجب","استفهام إنكاري",3,"يستدعي القارئ.",0]];
+["تجمع الرسالة المفتوحة:","الرسالة والمقال","الحكاية والمسرح","الخبر والملصق","الشعر والنثر",0,"شكل رسالة ومضمون مقال.",0],
+["أي ضمير يغلب فيها؟","لا ضمير","الغائب","المخاطب فقط","المتكلم",3,"التعبير الشخصي.",0],
+["موضوعها:","قضية اجتماعية","قائمة أسماء","حكاية خيالية","وصف مكان",0,"قضية تهم الجمهور.",0],
+["«ألا ترون أن» أسلوب:","أمر","نفي بسيط","استفهام إنكاري","تعجب",2,"يستدعي القارئ.",0]];
 const B2A=[["توجه الرسالة المفتوحة:","إلى صديق واحد","إلى مسؤول أمام الجميع","إلى لا أحد","إلى الكاتب نفسه",1,"مرسل إليه عمومي.",1],
-["هدفها:","تحريك الرأي العام","تقديم منتج","سرد طرفة","وصف منظر",0,"تشرك الجمهور.",1],
+["هدفها:","تقديم منتج","تحريك الرأي العام","سرد طرفة","وصف منظر",1,"تشرك الجمهور.",1],
 ["تحتوي على:","توقيع فقط","عنوان فقط","تحية فقط","حجج وأمثلة",3,"مثل مقال الرأي.",1],
-["نبرتها:","إدارية","محايدة باردة","ملتزمة وقد تكون غاضبة","هزلية",2,"تدافع عن قضية.",1],
-["أي ترتيب صحيح؟","الحجج، النداء، الوقائع","الدعوة، الحجج، الوقائع","النداء، الوقائع، الحجج، الدعوة","الوقائع، الدعوة، النداء",2,"ننادي ثم نحتج.",2],
-["رسالة مفتوحة بلا حجج:","خبر قصير","رسالة خاصة","أقوى","شكوى فقط",3,"الحجاج ضروري.",2]];
+["نبرتها:","ملتزمة وقد تكون غاضبة","محايدة باردة","إدارية","هزلية",0,"تدافع عن قضية.",1],
+["أي ترتيب صحيح؟","النداء، الوقائع، الحجج، الدعوة","الدعوة، الحجج، الوقائع","الحجج، النداء، الوقائع","الوقائع، الدعوة، النداء",0,"ننادي ثم نحتج.",2],
+["رسالة مفتوحة بلا حجج:","خبر قصير","رسالة خاصة","شكوى فقط","أقوى",2,"الحجاج ضروري.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

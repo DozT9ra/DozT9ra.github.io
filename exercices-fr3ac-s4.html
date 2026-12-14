@@ -172,26 +172,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Combien d'étapes compte un synopsis ?","cinq","trois","six","quatre",0,"La structure de la nouvelle.",0],
-["À quoi sert le synopsis ?","résumer la structure avant d'écrire","corriger l'orthographe","écrire le texte final","imprimer le texte",0,"Un plan de travail.",0],
-["La chute est fixée :","dans le titre","avant la rédaction","après publication","jamais",1,"La fin est prévue.",0],
-["Le synopsis évite :","le dialogue","le titre","la description","les digressions",3,"Rester dans le plan.",0],
+["À quoi sert le synopsis ?","corriger l'orthographe","résumer la structure avant d'écrire","écrire le texte final","imprimer le texte",1,"Un plan de travail.",0],
+["La chute est fixée :","dans le titre","jamais","après publication","avant la rédaction",3,"La fin est prévue.",0],
+["Le synopsis évite :","les digressions","le titre","la description","le dialogue",0,"Rester dans le plan.",0],
 ["Le synopsis précise :","le prix","le nombre de mots","le personnage, le lieu et l'époque","le nom de l'éditeur",2,"Les éléments du récit.",0]];
-const B2F=[["Le synopsis est :","une préface","une critique","un résumé court","le texte complet",2,"Bref et structuré.",1],
-["Dans le synopsis, on note :","les dialogues complets","les rimes","l'élément perturbateur","les descriptions détaillées",2,"Ce qui lance l'action.",1],
-["Le synopsis aide à :","allonger le texte","garder le fil du récit","changer de sujet","éviter la chute",1,"Il organise.",1],
-["Une nouvelle sans synopsis risque :","d'être trop courte","d'être trop réaliste","de perdre sa structure","d'avoir trop de personnages",2,"Le plan manque.",1],
-["Quel ordre est celui du synopsis ?","situation finale, péripéties, situation initiale","situation initiale, élément perturbateur, péripéties, dénouement, situation finale","péripéties, dénouement, situation initiale","dénouement, situation initiale, péripéties",1,"Le schéma narratif.",2],
-["Le synopsis se rédige :","avant le texte","après le texte","pendant la publication","jamais",0,"C'est un plan.",2]];
-const B1A=[["كم مرحلة في التصميم؟","أربع","خمس","ست","ثلاث",1,"بنية القصة.",0],
+const B2F=[["Le synopsis est :","une préface","un résumé court","une critique","le texte complet",1,"Bref et structuré.",1],
+["Dans le synopsis, on note :","les dialogues complets","l'élément perturbateur","les rimes","les descriptions détaillées",1,"Ce qui lance l'action.",1],
+["Le synopsis aide à :","allonger le texte","changer de sujet","garder le fil du récit","éviter la chute",2,"Il organise.",1],
+["Une nouvelle sans synopsis risque :","de perdre sa structure","d'être trop réaliste","d'être trop courte","d'avoir trop de personnages",0,"Le plan manque.",1],
+["Quel ordre est celui du synopsis ?","situation initiale, élément perturbateur, péripéties, dénouement, situation finale","situation finale, péripéties, situation initiale","péripéties, dénouement, situation initiale","dénouement, situation initiale, péripéties",0,"Le schéma narratif.",2],
+["Le synopsis se rédige :","jamais","après le texte","pendant la publication","avant le texte",3,"C'est un plan.",2]];
+const B1A=[["كم مرحلة في التصميم؟","خمس","أربع","ست","ثلاث",0,"بنية القصة.",0],
 ["ما وظيفة التصميم؟","كتابة النص النهائي","تلخيص البنية قبل الكتابة","طباعة النص","تصحيح الإملاء",1,"خطة عمل.",0],
-["المفارقة تحدد:","في العنوان","بعد النشر","قبل الكتابة","أبدا",2,"النهاية مبرمجة.",0],
-["التصميم يمنع:","الحوار","العنوان","الاستطراد","الوصف",2,"الالتزام بالخطة.",0],
-["التصميم يحدد:","اسم الناشر","الثمن","عدد الكلمات","الشخصية والمكان والزمان",3,"عناصر السرد.",0]];
+["المفارقة تحدد:","في العنوان","بعد النشر","أبدا","قبل الكتابة",3,"النهاية مبرمجة.",0],
+["التصميم يمنع:","الاستطراد","العنوان","الحوار","الوصف",0,"الالتزام بالخطة.",0],
+["التصميم يحدد:","اسم الناشر","الثمن","الشخصية والمكان والزمان","عدد الكلمات",2,"عناصر السرد.",0]];
 const B2A=[["التصميم:","النص الكامل","ملخص قصير","نقد","تقديم",1,"موجز ومنظم.",1],
-["في التصميم نذكر:","الحدث المغير","القوافي","الحوارات الكاملة","الأوصاف المفصلة",0,"ما يطلق الأحداث.",1],
-["التصميم يساعد على:","تغيير الموضوع","تجنب المفارقة","إطالة النص","الحفاظ على خيط السرد",3,"ينظم.",1],
-["قصة بلا تصميم تخاطر بـ:","كثرة الشخصيات","أن تكون قصيرة جدا","فقدان بنيتها","أن تكون واقعية جدا",2,"الخطة غائبة.",1],
-["أي ترتيب هو ترتيب التصميم؟","الوضع النهائي، الأحداث، الوضع الأولي","الحل، الوضع الأولي، الأحداث","الوضع الأولي، الحدث المغير، الأحداث، الحل، الوضع النهائي","الأحداث، الحل، الوضع الأولي",2,"البنية السردية.",2],
+["في التصميم نذكر:","القوافي","الحدث المغير","الحوارات الكاملة","الأوصاف المفصلة",1,"ما يطلق الأحداث.",1],
+["التصميم يساعد على:","تغيير الموضوع","تجنب المفارقة","الحفاظ على خيط السرد","إطالة النص",2,"ينظم.",1],
+["قصة بلا تصميم تخاطر بـ:","فقدان بنيتها","أن تكون قصيرة جدا","كثرة الشخصيات","أن تكون واقعية جدا",0,"الخطة غائبة.",1],
+["أي ترتيب هو ترتيب التصميم؟","الوضع الأولي، الحدث المغير، الأحداث، الحل، الوضع النهائي","الحل، الوضع الأولي، الأحداث","الوضع النهائي، الأحداث، الوضع الأولي","الأحداث، الحل، الوضع الأولي",0,"البنية السردية.",2],
 ["التصميم يكتب:","أبدا","أثناء النشر","بعد النص","قبل النص",3,"إنه خطة.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};

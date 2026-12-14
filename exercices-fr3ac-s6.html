@@ -172,27 +172,27 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["Les péripéties viennent :","après l'élément perturbateur","avant la situation initiale","après le dénouement","dans le titre",0,"L'ordre du récit.",0],
-["Quel mot relie les événements ?","puis","parce que","mais","si",0,"La succession.",0],
-["Le dialogue dans les péripéties :","ne sert à rien","rend le récit vivant","arrête le texte","supprime les actions",1,"Vie et émotion.",0],
+["Quel mot relie les événements ?","mais","parce que","puis","si",2,"La succession.",0],
+["Le dialogue dans les péripéties :","rend le récit vivant","ne sert à rien","arrête le texte","supprime les actions",0,"Vie et émotion.",0],
 ["Une brève description crée :","l'ennui","la morale","la fin","le suspense",3,"Elle ralentit le rythme.",0],
-["Les actions se racontent au :","présent","impératif","passé simple","futur",2,"Le temps du récit écrit.",0]];
-const B2F=[["Les péripéties sont :","le titre","le portrait","les épreuves du personnage","la conclusion",2,"Les obstacles.",1],
-["Dans un dialogue, chaque réplique commence par :","un point","une parenthèse","un tiret","une virgule",2,"Le tiret sépare les voix.",1],
-["« Soudain » sert à :","décrire un lieu","marquer une rupture","conclure","donner une morale",1,"Un événement inattendu.",1],
+["Les actions se racontent au :","présent","passé simple","impératif","futur",1,"Le temps du récit écrit.",0]];
+const B2F=[["Les péripéties sont :","le titre","les épreuves du personnage","le portrait","la conclusion",1,"Les obstacles.",1],
+["Dans un dialogue, chaque réplique commence par :","un tiret","une parenthèse","un point","une virgule",0,"Le tiret sépare les voix.",1],
+["« Soudain » sert à :","marquer une rupture","décrire un lieu","conclure","donner une morale",0,"Un événement inattendu.",1],
 ["Alterner récit et dialogue :","ralentit tout","supprime l'action","varie le rythme","nuit au texte",2,"Le récit respire.",1],
-["Quel ordre est correct ?","perturbateur, dénouement, péripéties","perturbateur, péripéties, dénouement","péripéties, perturbateur, dénouement","dénouement, péripéties, perturbateur",1,"L'ordre du schéma narratif.",2],
-["Trop de descriptions dans les péripéties :","cassent le rythme","l'améliorent","créent la chute","sont obligatoires",0,"L'action ralentit.",2]];
-const B1A=[["الأحداث تأتي:","في العنوان","بعد الحدث المغير","بعد الحل","قبل الوضع الأولي",1,"ترتيب السرد.",0],
-["أي أداة تربط الأحداث؟","لكن","ثم","إذا","لأن",1,"التعاقب.",0],
-["الحوار في الأحداث:","لا يفيد","يوقف النص","يحيي السرد","يحذف الأحداث",2,"حركة وانفعال.",0],
-["الوصف القصير يخلق:","الملل","الحكمة","التشويق","النهاية",2,"يبطئ الإيقاع.",0],
-["الأحداث تروى بـ:","المستقبل","المضارع","الأمر","الماضي البسيط",3,"زمن السرد المكتوب.",0]];
+["Quel ordre est correct ?","perturbateur, dénouement, péripéties","dénouement, péripéties, perturbateur","péripéties, perturbateur, dénouement","perturbateur, péripéties, dénouement",3,"L'ordre du schéma narratif.",2],
+["Trop de descriptions dans les péripéties :","l'améliorent","cassent le rythme","créent la chute","sont obligatoires",1,"L'action ralentit.",2]];
+const B1A=[["الأحداث تأتي:","بعد الحدث المغير","في العنوان","بعد الحل","قبل الوضع الأولي",0,"ترتيب السرد.",0],
+["أي أداة تربط الأحداث؟","لكن","إذا","ثم","لأن",2,"التعاقب.",0],
+["الحوار في الأحداث:","يحيي السرد","يوقف النص","لا يفيد","يحذف الأحداث",0,"حركة وانفعال.",0],
+["الوصف القصير يخلق:","الملل","الحكمة","النهاية","التشويق",3,"يبطئ الإيقاع.",0],
+["الأحداث تروى بـ:","المستقبل","الماضي البسيط","الأمر","المضارع",1,"زمن السرد المكتوب.",0]];
 const B2A=[["الأحداث هي:","الخلاصة","اختبارات الشخصية","الوصف","العنوان",1,"العوائق.",1],
 ["في الحوار كل مداخلة تبدأ بـ:","شرطة","قوس","نقطة","فاصلة",0,"الشرطة تفصل الأصوات.",1],
-["«فجأة» تفيد:","الخلاصة","الحكمة","وصف مكان","القطع",3,"حدث غير متوقع.",1],
+["«فجأة» تفيد:","القطع","الحكمة","وصف مكان","الخلاصة",0,"حدث غير متوقع.",1],
 ["التناوب بين السرد والحوار:","يضر بالنص","يبطئ كل شيء","ينوع الإيقاع","يحذف الحدث",2,"النص يتنفس.",1],
-["أي ترتيب صحيح؟","الحدث المغير، الحل، الأحداث","الحل، الأحداث، الحدث المغير","الحدث المغير، الأحداث، الحل","الأحداث، الحدث المغير، الحل",2,"ترتيب البنية السردية.",2],
-["الإكثار من الوصف في الأحداث:","إلزامي","يخلق المفارقة","يحسنه","يكسر الإيقاع",3,"الحدث يتباطأ.",2]];
+["أي ترتيب صحيح؟","الحدث المغير، الحل، الأحداث","الحل، الأحداث، الحدث المغير","الأحداث، الحدث المغير، الحل","الحدث المغير، الأحداث، الحل",3,"ترتيب البنية السردية.",2],
+["الإكثار من الوصف في الأحداث:","إلزامي","يكسر الإيقاع","يحسنه","يخلق المفارقة",1,"الحدث يتباطأ.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

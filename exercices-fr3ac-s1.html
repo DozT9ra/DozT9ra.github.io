@@ -171,28 +171,28 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
 /* Page 1 = 5 questions de la leçon (banque d'exercices).
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
-const B1F=[["Quel élément est essentiel dans une demande d'autorisation ?","l'objet","une opinion personnelle","un dialogue","une image",0,"Il annonce la demande.",0],
-["Le ton de la lettre est :","poli et formel","ironique","familier","poétique",0,"Relation officielle.",0],
-["« J'ai l'honneur de vous demander » est une formule :","de description","de demande polie","de négation","d'exclamation",1,"Formule officielle.",0],
-["La demande se justifie par :","une plaisanterie","des chiffres au hasard","une histoire","un argument clair",3,"Convaincre par l'argument.",0],
-["La formule de politesse vient :","nulle part","dans la salutation","avant la signature","dans l'objet",2,"En fin de lettre.",0]];
+const B1F=[["Quel élément est essentiel dans une demande d'autorisation ?","une opinion personnelle","l'objet","un dialogue","une image",1,"Il annonce la demande.",0],
+["Le ton de la lettre est :","poétique","ironique","familier","poli et formel",3,"Relation officielle.",0],
+["« J'ai l'honneur de vous demander » est une formule :","de description","de négation","de demande polie","d'exclamation",2,"Formule officielle.",0],
+["La demande se justifie par :","un argument clair","des chiffres au hasard","une histoire","une plaisanterie",0,"Convaincre par l'argument.",0],
+["La formule de politesse vient :","avant la signature","dans la salutation","nulle part","dans l'objet",0,"En fin de lettre.",0]];
 const B2F=[["Le destinataire est :","le narrateur","le lecteur du journal","un responsable ou une administration","un ami",2,"Un cadre officiel.",1],
-["L'objet de la lettre s'écrit :","dans le corps","dans la marge","en une ligne, sous l'en-tête","après la signature",2,"Une ligne claire.",1],
-["Une demande d'autorisation sert à :","raconter un souvenir","obtenir l'accord pour une action","décrire un lieu","donner une opinion",1,"On demande une permission.",1],
-["Justifier sa demande, c'est :","répéter la demande","remercier","donner la raison pour laquelle on la fait","signer",2,"La raison convainc.",1],
-["Quel ordre est correct ?","objet, signature, corps","en-tête, objet, corps, formule, signature","corps, en-tête, signature","signature, objet, corps",1,"L'ordre officiel.",2],
-["Une demande sans justification :","convainc moins","convainc plus","est obligatoire","est une invitation",0,"L'argument manque.",2]];
+["L'objet de la lettre s'écrit :","dans le corps","en une ligne, sous l'en-tête","dans la marge","après la signature",1,"Une ligne claire.",1],
+["Une demande d'autorisation sert à :","obtenir l'accord pour une action","raconter un souvenir","décrire un lieu","donner une opinion",0,"On demande une permission.",1],
+["Justifier sa demande, c'est :","répéter la demande","remercier","signer","donner la raison pour laquelle on la fait",3,"La raison convainc.",1],
+["Quel ordre est correct ?","en-tête, objet, corps, formule, signature","objet, signature, corps","corps, en-tête, signature","signature, objet, corps",0,"L'ordre officiel.",2],
+["Une demande sans justification :","convainc plus","convainc moins","est obligatoire","est une invitation",1,"L'argument manque.",2]];
 const B1A=[["أي عنصر أساسي في طلب الإذن؟","صورة","الموضوع","حوار","رأي شخصي",1,"يعلن الطلب.",0],
-["أسلوب الرسالة:","عامي","مؤدب ورسمي","شعري","ساخر",1,"علاقة رسمية.",0],
+["أسلوب الرسالة:","عامي","ساخر","شعري","مؤدب ورسمي",3,"علاقة رسمية.",0],
 ["«أتشرف بأن أطلب منكم» صيغة:","وصف","نفي","طلب مؤدب","تعجب",2,"صيغة رسمية.",0],
-["تعليل الطلب يكون بـ:","مزاح","أرقام عشوائية","حجة واضحة","قصة",2,"الإقناع بالحجة.",0],
-["صيغة الختام تأتي:","في الموضوع","لا توجد","في التحية","قبل التوقيع",3,"نهاية الرسالة.",0]];
-const B2A=[["المرسل إليه:","صديق","مسؤول أو إدارة","قارئ الجريدة","الراوي",1,"إطار رسمي.",1],
-["موضوع الرسالة يكتب:","في سطر تحت الترويسة","في الهامش","في النص","بعد التوقيع",0,"سطر واضح.",1],
-["طلب الإذن يهدف إلى:","وصف مكان","إعطاء رأي","سرد ذكرى","الحصول على الموافقة لعمل ما",3,"نطلب إذنا.",1],
-["تعليل الطلب يعني:","التوقيع","تكرار الطلب","ذكر سبب تقديمه","الشكر",2,"السبب يقنع.",1],
-["أي ترتيب صحيح؟","الموضوع، التوقيع، النص","التوقيع، الموضوع، النص","الترويسة، الموضوع، النص، صيغة الختام، التوقيع","النص، الترويسة، التوقيع",2,"الترتيب الرسمي.",2],
-["طلب بلا تعليل:","دعوة","إلزامي","أكثر إقناعا","أقل إقناعا",3,"تنقصه الحجة.",2]];
+["تعليل الطلب يكون بـ:","حجة واضحة","أرقام عشوائية","مزاح","قصة",0,"الإقناع بالحجة.",0],
+["صيغة الختام تأتي:","قبل التوقيع","لا توجد","في التحية","في الموضوع",0,"نهاية الرسالة.",0]];
+const B2A=[["المرسل إليه:","صديق","قارئ الجريدة","مسؤول أو إدارة","الراوي",2,"إطار رسمي.",1],
+["موضوع الرسالة يكتب:","في الهامش","في سطر تحت الترويسة","في النص","بعد التوقيع",1,"سطر واضح.",1],
+["طلب الإذن يهدف إلى:","الحصول على الموافقة لعمل ما","إعطاء رأي","سرد ذكرى","وصف مكان",0,"نطلب إذنا.",1],
+["تعليل الطلب يعني:","التوقيع","تكرار الطلب","الشكر","ذكر سبب تقديمه",3,"السبب يقنع.",1],
+["أي ترتيب صحيح؟","الترويسة، الموضوع، النص، صيغة الختام، التوقيع","التوقيع، الموضوع، النص","الموضوع، التوقيع، النص","النص، الترويسة، التوقيع",0,"الترتيب الرسمي.",2],
+["طلب بلا تعليل:","دعوة","أقل إقناعا","أكثر إقناعا","إلزامي",1,"تنقصه الحجة.",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
 function iso(x){return String(x).replace(/(-?\d+(?:[.,]\d+)?\s?\u00B0C)/g,"\u2066$1\u2069")}

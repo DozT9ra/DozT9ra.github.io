@@ -172,26 +172,26 @@ table.tbl tr:nth-child(even) td{background:#f7faff}
    Page 2 = 6 nouvelles questions. Aucune question répétée :
    6 dans la leçon + 5 ici + 6 là = 17 questions distinctes. */
 const B1F=[["La voix passive se forme avec :","être + participe passé","avoir + participe passé","aller + infinitif","faire + infinitif",0,"L'auxiliaire être.",0],
-["Dans « Le chat mange la souris », le sujet fait l'action : c'est :","la voix active","la voix pronominale","la voix passive","l'impératif",0,"Le sujet agit.",0],
+["Dans « Le chat mange la souris », le sujet fait l'action : c'est :","l'impératif","la voix pronominale","la voix passive","la voix active",3,"Le sujet agit.",0],
 ["Dans « La souris est mangée par le chat », « par le chat » est :","le COD","le complément d'agent","le sujet","l'attribut",1,"Celui qui fait l'action.",0],
-["Au passif, le COD de l'actif devient :","complément d'agent","complément de lieu","attribut","sujet",3,"Renversement.",0],
+["Au passif, le COD de l'actif devient :","sujet","complément de lieu","attribut","complément d'agent",0,"Renversement.",0],
 ["« On a construit la maison » devient :","La maison a construit","La maison construite","La maison a été construite","La maison est construire",2,"Passif au passé composé.",0]];
-const B2F=[["Le participe passé s'accorde au passif avec :","rien","l'auxiliaire","le sujet","le complément d'agent",2,"Accord du participe.",1],
+const B2F=[["Le participe passé s'accorde au passif avec :","rien","le sujet","l'auxiliaire","le complément d'agent",1,"Accord du participe.",1],
 ["Au passif, le temps est porté par :","le participe","le sujet","l'auxiliaire être","le complément",2,"« a été » porte le temps.",1],
-["Un verbe comme « dormir » :","a un passif","n'a pas de passif","a deux passifs","se met au passif",1,"Pas de COD, donc pas de passif.",1],
-["Le complément d'agent peut être introduit par :","pour","dans","par ou de","chez",2,"« de » avec les verbes d'état affectif.",1],
-["« Le professeur est respecté de ses élèves » : le complément d'agent est :","aucun","de ses élèves","est respecté","le professeur",1,"Introduit par « de ».",2],
-["La voix pronominale de sens passif s'emploie avec :","se","être","avoir","aller",0,"« Ce livre se vend bien ».",2]];
-const B1A=[["يُبنى الفعل للمجهول بـ:","faire + مصدر","être + اسم المفعول","aller + مصدر","avoir + اسم المفعول",1,"الفعل المساعد être.",0],
-["في «Le chat mange la souris» الفاعل يقوم بالفعل:","مبني للمجهول","مبني للمعلوم","أمر","ضميري",1,"الفاعل يفعل.",0],
-["في «La souris est mangée par le chat»: «par le chat» هو:","المفعول المباشر","الفاعل","المتمم الفاعلي","الخبر",2,"الذي يقوم بالفعل.",0],
-["في المجهول يصبح المفعول المباشر:","متمما فاعليا","ظرف مكان","فاعلا","خبرا",2,"انقلاب.",0],
-["«On a construit la maison» يصبح:","La maison est construire","La maison a construit","La maison construite","La maison a été construite",3,"مجهول في الماضي المركب.",0]];
+["Un verbe comme « dormir » :","n'a pas de passif","a un passif","a deux passifs","se met au passif",0,"Pas de COD, donc pas de passif.",1],
+["Le complément d'agent peut être introduit par :","pour","par ou de","dans","chez",1,"« de » avec les verbes d'état affectif.",1],
+["« Le professeur est respecté de ses élèves » : le complément d'agent est :","de ses élèves","aucun","est respecté","le professeur",0,"Introduit par « de ».",2],
+["La voix pronominale de sens passif s'emploie avec :","aller","être","avoir","se",3,"« Ce livre se vend bien ».",2]];
+const B1A=[["يُبنى الفعل للمجهول بـ:","être + اسم المفعول","faire + مصدر","aller + مصدر","avoir + اسم المفعول",0,"الفعل المساعد être.",0],
+["في «Le chat mange la souris» الفاعل يقوم بالفعل:","مبني للمجهول","ضميري","أمر","مبني للمعلوم",3,"الفاعل يفعل.",0],
+["في «La souris est mangée par le chat»: «par le chat» هو:","المفعول المباشر","المتمم الفاعلي","الفاعل","الخبر",1,"الذي يقوم بالفعل.",0],
+["في المجهول يصبح المفعول المباشر:","فاعلا","ظرف مكان","متمما فاعليا","خبرا",0,"انقلاب.",0],
+["«On a construit la maison» يصبح:","La maison est construire","La maison a construit","La maison a été construite","La maison construite",2,"مجهول في الماضي المركب.",0]];
 const B2A=[["اسم المفعول في المجهول يطابق:","المتمم الفاعلي","الفاعل","الفعل المساعد","لا شيء",1,"مطابقة اسم المفعول.",1],
-["في المجهول يحمل الزمن:","الفعل المساعد être","الفاعل","اسم المفعول","المتمم",0,"«a été» تحمل الزمن.",1],
-["فعل مثل «dormir»:","له مجهولان","يُبنى للمجهول","له مجهول","لا مجهول له",3,"لا مفعول مباشر.",1],
-["المتمم الفاعلي يُقدَّم بـ:","chez","pour","par أو de","dans",2,"«de» مع أفعال الحالة العاطفية.",1],
-["«Le professeur est respecté de ses élèves»: المتمم الفاعلي:","لا شيء","le professeur","de ses élèves","est respecté",2,"مقدم بـ«de».",2],
+["في المجهول يحمل الزمن:","اسم المفعول","الفاعل","الفعل المساعد être","المتمم",2,"«a été» تحمل الزمن.",1],
+["فعل مثل «dormir»:","لا مجهول له","يُبنى للمجهول","له مجهول","له مجهولان",0,"لا مفعول مباشر.",1],
+["المتمم الفاعلي يُقدَّم بـ:","chez","par أو de","pour","dans",1,"«de» مع أفعال الحالة العاطفية.",1],
+["«Le professeur est respecté de ses élèves»: المتمم الفاعلي:","de ses élèves","le professeur","لا شيء","est respecté",0,"مقدم بـ«de».",2],
 ["الصيغة الضميرية ذات المعنى المجهول تُستعمل مع:","aller","avoir","être","se",3,"«Ce livre se vend bien».",2]];
 const LVF=["Facile","Moyen","Défi"],LVA=["سهل","متوسط","تحدي"];
 const state={fr:{1:{},2:{}},ar:{1:{},2:{}}};
