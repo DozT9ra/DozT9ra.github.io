@@ -486,6 +486,7 @@ footer a{color:var(--navy);font-weight:700}
     t.err=(lang==='ar')?'تعذّر إنشاء الحساب.':'Création impossible.';
     t.partial=(lang==='ar')?'أُنشئ الحساب ولم تُسجَّل الحقوق. اضغط «إنشاء الحساب» مرة أخرى: سيُعاد استعمال نفس الحساب بلا تكرار.':'Compte enregistré, droits non appliqués. Cliquez de nouveau sur « Créer le compte » : le même compte sera réutilisé, sans doublon.';
     t.taken=(lang==='ar')?'اسم المستخدم مستعمل.':'Cet identifiant est déjà utilisé.';
+    t.loadFail=(lang==='ar')?'تعذّر تحميل قائمة الحسابات. أعد تحميل الصفحة.':'La liste des comptes ne s\'est pas chargée. Rechargez la page.';
     t.code=(lang==='ar')?'رمز الدخول':'Code de connexion';
     t.codeOnce=(lang==='ar')?'يُعرض مرة واحدة فقط، انسخه الآن.':'Affiché une seule fois, copiez-le maintenant.';
     t.accounts=(lang==='ar')?'الحسابات':'Comptes';
@@ -529,7 +530,6 @@ footer a{color:var(--navy);font-weight:700}
     el('admBtn').textContent=t.loginBtn; el('admBtn').addEventListener('click',adminLogin);
     el('tchBtn').addEventListener('click',createTeacher);
     el('pupBtn').addEventListener('click',createPupil);
-    adminBoot();
   }
   function planLab(k){
     var ar=(lang==='ar');
@@ -544,11 +544,14 @@ footer a{color:var(--navy);font-weight:700}
   }
   function accs(){return (window.__accs||[])}
   async function loadAccounts(){
-    try{
-      var r=await arpc('admin_list_accounts',{});
-      window.__accs=(r&&r.accounts)||[];
-    }catch(e){ window.__accs=[] }
-    renderAccounts();
+    var r=null, tries=0;
+    while(tries<2){ tries++; try{ r=await arpc('admin_list_accounts',{}) }catch(e){ r=null }
+      if(aok(r)&&r.accounts) break; r=null; if(tries<2) await new Promise(function(k){setTimeout(k,600)}) }
+    if(r&&r.accounts){ window.__accs=r.accounts; renderAccounts(); return true }
+    var box=el('accTable');
+    if(window.__accs&&window.__accs.length){ renderAccounts() }
+    else { el('admN').textContent=''; box.innerHTML='<p class="mmsg">'+A.loadFail+'</p>' }
+    return false;
   }
   function renderAccounts(){
     var t=A, list=accs(), box=el('accTable');
@@ -569,7 +572,7 @@ footer a{color:var(--navy);font-weight:700}
     box.innerHTML='<table><thead><tr><th>'+t.colName+'</th><th>'+t.colUser+'</th><th>'+t.colRole+'</th><th>'+t.colWhat+'</th><th>'+t.colStatus+'</th><th>'+t.colAct+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
     [].forEach.call(box.querySelectorAll('[data-code]'),function(b){ b.addEventListener('click',function(){ issueCode(b.getAttribute('data-code')) }) });
   }
-  function aok(r){ return !!(r && r.ok!==false && !r.message && !r.code) }
+  function aok(r){ if(!r||r.ok===false||r.message) return false; if(r.code!==undefined&&r.ok===undefined) return false; return true }
   async function findAcc(un,name){
     await loadAccounts();
     var l=accs();
@@ -606,7 +609,7 @@ footer a{color:var(--navy);font-weight:700}
     var r=await arpc('admin_list_accounts',{});
     if(!aok(r)){ AJWT=null; try{localStorage.removeItem('adm_jwt')}catch(e){} msg.textContent=t.notAdmin; return }
     window.__accs=(r.accounts)||[];
-    el('admPass').value='';
+    el('admPass').value=''; msg.textContent='';
     showAdmin(m);
   }
   async function adminBoot(){
@@ -615,7 +618,8 @@ footer a{color:var(--navy);font-weight:700}
     var r=await arpc('admin_list_accounts',{});
     if(!aok(r)){ AJWT=null; try{localStorage.removeItem('adm_jwt')}catch(e){} showLogin(); return }
     window.__accs=(r.accounts)||[];
-    showAdmin('');
+    renderAccounts();
+    showAdmin('',true);
   }
   function showLogin(err){
     el('adm').hidden=false;
@@ -627,13 +631,14 @@ footer a{color:var(--navy);font-weight:700}
     el('accTable').innerHTML='';
     if(err) el('admMsg').textContent=err;
   }
-  function showAdmin(email){
+  function showAdmin(email,skipLoad){
     el('adm').hidden=false;
     el('admT').textContent=A.title;
     el('admLogin').hidden=true;
     var f=el('adm').querySelector('.admforms'); if(f) f.hidden=false;
     if(email){ var hb=document.querySelector('.user b'); if(hb) hb.textContent=(lang==='ar'?'أهلا، ':'Bonjour, ')+String(email).split('@')[0]; }
-    try{loadAccounts()}catch(e){} try{loadAdminCounts()}catch(e){}
+    if(!skipLoad){ try{loadAccounts()}catch(e){} }
+    try{loadAdminCounts()}catch(e){}
   }
   function adminGate(msg){
     var sec=el('adm'); if(!sec) return;
@@ -657,7 +662,8 @@ footer a{color:var(--navy);font-weight:700}
   }
   async function loadAdminCounts(){
     try{
-      var a=await arpc('admin_list_accounts',{}), p=await arpc('admin_list_pages',{}), l=await arpc('admin_list_lessons',{});
+      var a=(window.__accs&&window.__accs.length)?{accounts:window.__accs}:await arpc('admin_list_accounts',{});
+      var p=await arpc('admin_list_pages',{}), l=await arpc('admin_list_lessons',{});
       var accs=(a&&a.accounts)||[], pages=(p&&p.pages)||[], lessons=(l&&l.lessons)||[];
       paint({accounts:accs.length,
              teachers:accs.filter(function(x){return x.role==='teacher'}).length,
