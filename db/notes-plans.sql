@@ -294,3 +294,186 @@ end $function$;
 -- level entitlement at all (test-pupil-lang@9rasmart.test, test-pupil-prim@9rasmart.test,
 -- both active). Those two see every level. pay.pages: 434 rows with level null (visible to
 -- any pupil holding the perm_key), 1745 with a level set, 200 of those at level 2ac.
+
+-- ============================================================================
+-- 2026-12-14 20:18 UTC - question bank: pay.questions and its functions
+--    Table pay.questions holds the QSM questions (level, subject, lesson, prompt,
+--    choices jsonb [{k,t}], answer = the k of the right choice, explanation, active,
+--    sort). RLS on with no policies: the table is reachable only through the
+--    security-definer functions below.
+--    Functions: admin_list_questions, admin_create_question, admin_update_question,
+--    admin_delete_question (all guarded by the existing pay.is_admin(), which already
+--    reads pay.admins.user_id = auth.uid(), so it was left untouched) and
+--    my_questions for the pupil side.
+--    my_questions takes a session token, not auth.uid(): pupils sign in with a code and
+--    a token in pay.sessions, so auth.uid() is null for every real pupil. It resolves the
+--    session with pay.session_account(token) exactly as my_pages does, and is granted to
+--    anon/authenticated/service_role like my_pages.
+--    Errors carry both 'error' (the convention of the other pay.admin_* functions) and
+--    'code' (the same value, for callers written against the original draft).
+--    Levels are stored lowercased short form ('2ac'), the same shape as pay.pages.level.
+--    Proof the same day: created, listed, updated and deleted one question; bad_answer and
+--    bad_prompt refused; a non-admin caller got not_admin for list and create with the
+--    table left at 0 rows; a pupil session token returned the question with 'answer'
+--    stripped; afterwards pay.questions held 0 rows and admin_list_accounts, admin_list_pages
+--    and admin_list_lessons still answered ok.
+
+-- QSM questions bank - adapted to the live pay schema (2026-12-14 20:18 UTC)
+-- Changes made to the file as received:
+--   * pay.is_admin() left alone: the live body is already
+--     select exists(select 1 from pay.admins where user_id = auth.uid()), so redefining it
+--     (and revoking from public) would only risk breaking the functions that already work.
+--   * errors carry both 'error' (the convention of the existing pay.admin_* functions) and
+--     'code' (what the received file used), same value in both, so neither caller breaks.
+--   * choices/answer check normalises case and spaces on both sides, requires distinct choice
+--     keys, and returns bad_prompt instead of failing on the NOT NULL constraint.
+--   * my_questions takes a session token like pay.my_pages does: pupils sign in with a code,
+--     not with Supabase Auth, so auth.uid() is null for them and the received version could
+--     never have answered a pupil.
+
+create table if not exists pay.questions (
+  id          uuid primary key default gen_random_uuid(),
+  level       text not null,
+  subject     text not null default '',
+  lesson      text not null default '',
+  prompt      text not null,
+  choices     jsonb not null default '[]'::jsonb,
+  answer      text not null,
+  explanation text not null default '',
+  active      boolean not null default true,
+  sort        integer not null default 0,
+  created_by  uuid,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  constraint questions_choices_is_array check (jsonb_typeof(choices) = 'array'),
+  constraint questions_answer_not_empty check (length(btrim(answer)) > 0),
+  constraint questions_prompt_not_empty check (length(btrim(prompt)) > 0)
+);
+
+create index if not exists questions_level_idx  on pay.questions (level, subject, lesson);
+create index if not exists questions_active_idx on pay.questions (active, level);
+
+alter table pay.questions enable row level security;
+
+create or replace function pay._q_check(p_choices jsonb, p_answer text)
+returns text language plpgsql immutable as $$
+declare n int; k int;
+begin
+  if p_choices is null or jsonb_typeof(p_choices) <> 'array' then return 'bad_choices'; end if;
+  n := jsonb_array_length(p_choices);
+  if n < 2 or n > 6 then return 'bad_choices'; end if;
+  if exists (
+    select 1 from jsonb_array_elements(p_choices) c
+    where jsonb_typeof(c) <> 'object'
+       or btrim(coalesce(c->>'k','')) = ''
+       or btrim(coalesce(c->>'t','')) = ''
+  ) then return 'bad_choices'; end if;
+  select count(distinct lower(btrim(c->>'k'))) into k from jsonb_array_elements(p_choices) c;
+  if k <> n then return 'bad_choices'; end if;
+  if not exists (
+    select 1 from jsonb_array_elements(p_choices) c
+    where lower(btrim(c->>'k')) = lower(btrim(coalesce(p_answer,'')))
+  ) then return 'bad_answer'; end if;
+  return null;
+end $$;
+
+create or replace function pay.admin_list_questions(
+  p_level text default null, p_subject text default null,
+  p_lesson text default null, p_active boolean default null)
+returns jsonb language plpgsql security definer set search_path = pay, public as $$
+declare rows jsonb;
+begin
+  if not pay.is_admin() then return jsonb_build_object('ok', false, 'error', 'not_admin', 'code', 'not_admin'); end if;
+  select coalesce(jsonb_agg(to_jsonb(q) order by q.level, q.subject, q.sort, q.created_at), '[]'::jsonb) into rows
+  from pay.questions q
+  where (p_level is null or q.level = p_level)
+    and (p_subject is null or q.subject = p_subject)
+    and (p_lesson is null or q.lesson = p_lesson)
+    and (p_active is null or q.active = p_active);
+  return jsonb_build_object('ok', true, 'questions', rows, 'total', jsonb_array_length(rows));
+end $$;
+
+create or replace function pay.admin_create_question(
+  p_level text, p_subject text, p_lesson text, p_prompt text,
+  p_choices jsonb, p_answer text, p_explanation text default '', p_sort integer default 0)
+returns jsonb language plpgsql security definer set search_path = pay, public as $$
+declare bad text; q pay.questions;
+begin
+  if not pay.is_admin() then return jsonb_build_object('ok', false, 'error', 'not_admin', 'code', 'not_admin'); end if;
+  if btrim(coalesce(p_prompt,'')) = '' then return jsonb_build_object('ok', false, 'error', 'bad_prompt', 'code', 'bad_prompt'); end if;
+  if btrim(coalesce(p_level,'')) = '' then return jsonb_build_object('ok', false, 'error', 'bad_level', 'code', 'bad_level'); end if;
+  bad := pay._q_check(p_choices, p_answer);
+  if bad is not null then return jsonb_build_object('ok', false, 'error', bad, 'code', bad); end if;
+  insert into pay.questions (level, subject, lesson, prompt, choices, answer, explanation, sort, created_by)
+  values (lower(btrim(p_level)), coalesce(btrim(p_subject),''), coalesce(btrim(p_lesson),''),
+          btrim(p_prompt), p_choices, btrim(p_answer), coalesce(p_explanation,''), coalesce(p_sort,0), auth.uid())
+  returning * into q;
+  return jsonb_build_object('ok', true, 'question', to_jsonb(q));
+end $$;
+
+create or replace function pay.admin_update_question(
+  p_id uuid, p_level text default null, p_subject text default null, p_lesson text default null,
+  p_prompt text default null, p_choices jsonb default null, p_answer text default null,
+  p_explanation text default null, p_active boolean default null, p_sort integer default null)
+returns jsonb language plpgsql security definer set search_path = pay, public as $$
+declare bad text; q pay.questions; ch jsonb; an text;
+begin
+  if not pay.is_admin() then return jsonb_build_object('ok', false, 'error', 'not_admin', 'code', 'not_admin'); end if;
+  select * into q from pay.questions where id = p_id;
+  if q.id is null then return jsonb_build_object('ok', false, 'error', 'not_found', 'code', 'not_found'); end if;
+  ch := coalesce(p_choices, q.choices);
+  an := coalesce(p_answer, q.answer);
+  bad := pay._q_check(ch, an);
+  if bad is not null then return jsonb_build_object('ok', false, 'error', bad, 'code', bad); end if;
+  update pay.questions set
+    level = coalesce(lower(btrim(p_level)), level),
+    subject = coalesce(p_subject, subject),
+    lesson = coalesce(p_lesson, lesson),
+    prompt = coalesce(nullif(btrim(coalesce(p_prompt,'')), ''), prompt),
+    choices = ch, answer = btrim(an),
+    explanation = coalesce(p_explanation, explanation),
+    active = coalesce(p_active, active),
+    sort = coalesce(p_sort, sort),
+    updated_at = now()
+  where id = p_id returning * into q;
+  return jsonb_build_object('ok', true, 'question', to_jsonb(q));
+end $$;
+
+create or replace function pay.admin_delete_question(p_id uuid)
+returns jsonb language plpgsql security definer set search_path = pay, public as $$
+begin
+  if not pay.is_admin() then return jsonb_build_object('ok', false, 'error', 'not_admin', 'code', 'not_admin'); end if;
+  delete from pay.questions where id = p_id;
+  return jsonb_build_object('ok', true);
+end $$;
+
+create or replace function pay.my_questions(p_token text, p_level text, p_limit integer default 30)
+returns jsonb language plpgsql security definer set search_path = pay, public as $$
+declare v_acc uuid; rows jsonb;
+begin
+  v_acc := pay.session_account(p_token);
+  if v_acc is null then return jsonb_build_object('ok', false, 'error', 'not_signed_in', 'code', 'not_signed_in'); end if;
+  select coalesce(jsonb_agg(t order by s.sort, s.created_at), '[]'::jsonb) into rows
+  from (
+    select to_jsonb(q) - 'answer' - 'created_by' as t, q.sort, q.created_at
+    from pay.questions q
+    where q.active and q.level = lower(btrim(coalesce(p_level,'')))
+    order by q.sort, q.created_at
+    limit greatest(1, least(coalesce(p_limit,30), 200))
+  ) s;
+  return jsonb_build_object('ok', true, 'questions', rows);
+end $$;
+
+revoke all on function pay.admin_list_questions(text,text,text,boolean) from public;
+revoke all on function pay.admin_create_question(text,text,text,text,jsonb,text,text,integer) from public;
+revoke all on function pay.admin_update_question(uuid,text,text,text,text,jsonb,text,text,boolean,integer) from public;
+revoke all on function pay.admin_delete_question(uuid) from public;
+revoke all on function pay.my_questions(text,text,integer) from public;
+
+grant execute on function pay.admin_list_questions(text,text,text,boolean) to authenticated, service_role;
+grant execute on function pay.admin_create_question(text,text,text,text,jsonb,text,text,integer) to authenticated, service_role;
+grant execute on function pay.admin_update_question(uuid,text,text,text,text,jsonb,text,text,boolean,integer) to authenticated, service_role;
+grant execute on function pay.admin_delete_question(uuid) to authenticated, service_role;
+grant execute on function pay.my_questions(text,text,integer) to anon, authenticated, service_role;
+
+notify pgrst, 'reload schema';
