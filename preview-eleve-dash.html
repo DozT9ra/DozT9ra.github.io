@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" dir="ltr">
+<html lang="fr" dir="ltr" data-mode="pupil">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -92,6 +92,22 @@ main{max-width:1360px;margin:0 auto;padding:26px 26px 40px}
 .card .cnt[hidden]{display:none}
 .card .cnt{position:absolute;inset-inline-end:18px;top:-10px;background:#fff;border:1px solid var(--line);border-radius:999px;
   font-size:11px;font-weight:800;color:#55688c;padding:1px 9px}
+.mine{margin-top:34px}
+.mine h2{font-size:20px;color:var(--navy);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.mine h2 .n{font-size:12.5px;font-weight:800;color:#55688c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;box-shadow:0 4px 14px rgba(11,42,107,.05)}
+.mcard .h{font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.mcard .h .c{color:var(--mut);font-weight:700;font-size:11.5px}
+.mrow{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid #eef3fb;font-size:13px;color:#2b3d5f;cursor:pointer}
+.mrow:hover{background:#f7faff;color:var(--navy)}
+.mrow svg{width:15px;height:15px;flex:0 0 auto;color:var(--acc2)}
+.mrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mmsg{color:var(--mut);font-size:13.5px;margin:6px 0 0}
+.mmsg a{color:var(--navy);font-weight:800}
+#player{width:100%;max-width:860px;margin:0 0 16px;border-radius:14px;background:#000}
+@media (max-width:1180px){.mgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.mgrid{grid-template-columns:1fr}}
 .nores{display:none;text-align:center;color:var(--mut);font-size:14px;margin:28px 0 0}
 footer{border-top:1px solid var(--line);background:#fff;padding:16px 26px;text-align:center;font-size:12.5px;color:var(--mut)}
 footer a{color:var(--navy);font-weight:700}
@@ -154,6 +170,13 @@ footer a{color:var(--navy);font-weight:700}
   </section>
 
   <section class="grid" id="grid"><a class="card" href="./level.html" style="--c:#1a56c4;--c2:#2a6be0;--tint:#eaf2ff"><span class="cnt" data-count="videos" data-unit="leçons" hidden></span><div class="ct"><h3>Mes cours</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M10.5 8.2l4.4 2.6-4.4 2.6z" fill="currentColor" stroke="none"/></svg></span></div><p>Chaque leçon : la vidéo, puis l'explication écrite, puis les questions.</p><span class="btn">Commencer</span></a><a class="card" href="./level.html#books" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><span class="cnt" data-count="books" data-unit="livres" hidden></span><div class="ct"><h3>Livres et résumés</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h5.5A3.5 3.5 0 0 1 12 8v13a2.6 2.6 0 0 0-2.6-2.6H3z"/><path d="M21 4.5h-5.5A3.5 3.5 0 0 0 12 8v13a2.6 2.6 0 0 1 2.6-2.6H21z"/></svg></span></div><p>Le résumé de chaque leçon et des exercices corrigés.</p><span class="btn">Parcourir les livres</span></a><a class="card" href="./exams.html" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><span class="cnt" data-count="exams" data-unit="sujets" hidden></span><div class="ct"><h3>Examens régionaux</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h5"/><path d="M8 16.5l1.8 1.8 3.4-3.6"/></svg></span></div><p>Des sujets réels avec leur correction.</p><span class="btn">Voir les examens</span></a><a class="card" href="./test.html" style="--c:#d9690a;--c2:#ef8a1c;--tint:#fdf0e4"><div class="ct"><h3>Test diagnostique</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span></div><p>Un test qui montre les leçons à revoir.</p><span class="btn">Passer le test</span></a><a class="card" href="./lab.html" style="--c:#1a56c4;--c2:#2a6be0;--tint:#eaf2ff"><div class="ct"><h3>Labo virtuel</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.2L5.4 17a2.6 2.6 0 0 0 2.3 3.8h8.6A2.6 2.6 0 0 0 18.6 17L14 8.2V3"/><circle cx="10.4" cy="15.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="13.8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg></span></div><p>Des expériences interactives en physique-chimie et en SVT.</p><span class="btn">Entrer au labo</span></a><a class="card" href="./learn/" style="--c:#b98a2e;--c2:#c9a24b;--tint:#fbf4e4"><div class="ct"><h3>Langues</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 2.6 15.4 0 18"/><path d="M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span></div><p>Anglais, français, espagnol et allemand, expliqués en arabe.</p><span class="btn">Apprendre les langues</span></a><a class="card" href="./prog.html" style="--c:#0b2a6b;--c2:#123a8f;--tint:#eef3ff"><div class="ct"><h3>Programmation</h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 7 4 12 9 17"/><polyline points="15 7 20 12 15 17"/><line x1="13" y1="5" x2="11" y2="19"/></svg></span></div><p>Des leçons de programmation depuis le début, avec la pratique.</p><span class="btn">Commencer</span></a></section>
+
+  <section class="mine" id="mine" hidden>
+    <h2><span id="mineT"></span><span class="n" id="mineN"></span></h2>
+    <video id="player" controls playsinline hidden></video>
+    <div class="mgrid" id="mineList"></div>
+    <p class="mmsg" id="mineMsg"></p>
+  </section>
   <p class="nores" id="nores">Aucun résultat pour cette recherche.</p>
 </main>
 
@@ -209,6 +232,60 @@ footer a{color:var(--navy);font-weight:700}
       else { el.parentNode.removeChild(el); }
     });
   }
+  var TXT={fr:{mine:'Mes supports',mineP:'Mes leçons',n:'support(s)',np:'leçon(s)',empty:'Aucun support activé sur ce compte. Contactez l’administration.',login:'Connectez-vous avec votre nom d’utilisateur et votre code pour voir vos supports.',videoErr:'Impossible de charger la vidéo.'},
+           ar:{mine:'وسائلي',mineP:'دروسي',n:'وسيلة',np:'درسا',empty:'لا توجد وسائل مفعّلة في هذا الحساب. تواصل مع الإدارة.',login:'ادخل باسم المستخدم والرمز لرؤية وسائلك.',videoErr:'تعذر تحميل الفيديو.'}};
+  var MODE=document.documentElement.getAttribute('data-mode')||'teacher';
+  function el(id){return document.getElementById(id)}
+  function esc(x){return String(x==null?'':x)}
+  async function playLesson(id){
+    var s=sess(); if(!s) return;
+    var r=await fetch(SUPA+'/functions/v1/play',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify({token:s.token,lesson_id:id})});
+    var d=await r.json();
+    if(!d.ok){el('mineMsg').textContent=TXT[lang].videoErr;return}
+    var v=el('player'); v.src=d.url; v.hidden=false; v.scrollIntoView({behavior:'smooth',block:'center'}); v.play().catch(function(){});
+  }
+  function row(p,onclick){
+    var a=document.createElement('div'); a.className='mrow';
+    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span></span>';
+    a.querySelector('span').textContent=String(p.title||p.name||p.id||'').replace(/\s*[|·]\s*9raSmart\s*$/i,'');
+    a.addEventListener('click',onclick); return a;
+  }
+  var SUB={ar:'العربية',fr:'الفرنسية',en:'الإنجليزية',math:'الرياضيات',phys:'الفيزياء والكيمياء',svt:'علوم الحياة والأرض',isl:'التربية الإسلامية',hist:'الاجتماعيات',geo:'الجغرافيا',philo:'الفلسفة',ict:'المعلوميات',sci:'النشاط العلمي',act:'الأنشطة',exp:'التجارب',civ:'التربية على المواطنة'};
+  var LVL={'1ac':'1AC','2ac':'2AC','3ac':'3AC','tc':'TC','1bac':'1BAC','2bac':'2BAC',cp:'CP',ce1:'CE1',ce2:'CE2',ce3:'CE3',cm1:'CM1',cm2:'CM2',kitaba:'كتابة',qira:'قراءة',wa3i:'وعي',primaire:'ابتدائي'};
+  function subjOf(p){var s=p.subject;if(s&&SUB[String(s).toLowerCase()])return SUB[String(s).toLowerCase()];
+    if(s)return String(s);
+    var m=String(p.name||'').match(/^jod-([a-z]+)-([a-z0-9]+)/i);if(!m)return '—';
+    return (SUB[m[1].toLowerCase()]||m[1])+' · '+(LVL[m[2].toLowerCase()]||m[2]);}
+  function renderMine(pages,lessons){
+    var box=el('mineList'), t=TXT[lang], s=sess();
+    el('mine').hidden=false; el('mineT').textContent=(MODE==='pupil')?t.mineP:t.mine;
+    if(!s){ el('mineMsg').innerHTML=t.login+' <a href="./doroos.html">→</a>'; return }
+    var groups={}, n=0, keys=[];
+    if(MODE==='pupil'){
+      lessons.forEach(function(l){ if(l.active===false) return; if(String(l.subject||'').toLowerCase()==='access'||/^level_|صلاحية/i.test(String(l.id||'')+String(l.title||''))) return; var k=String(l.subject||'—'); if(LVL[String(l.level||'').toLowerCase()])k+=' · '+LVL[String(l.level).toLowerCase()]; (groups[k]=groups[k]||[]).push(l); n++; });
+      el('mineN').textContent=n+' '+t.np;
+    } else {
+      pages.filter(function(p){return /jod/i.test(String(p.name||'')) && !/^jod-(index|act-index|exp-index)/i.test(String(p.name||''))})
+        .forEach(function(p){ var k=subjOf(p); (groups[k]=groups[k]||[]).push(p); n++; });
+      el('mineN').textContent=n+' '+t.n;
+    }
+    keys=Object.keys(groups);
+    if(!keys.length){ el('mineMsg').textContent=t.empty; return }
+    keys.sort();
+    keys.forEach(function(k){
+      var card=document.createElement('div'); card.className='mcard';
+      var h=document.createElement('div'); h.className='h';
+      h.innerHTML='<span></span><span class="c"></span>';
+      h.firstChild.textContent=k; h.lastChild.textContent=groups[k].length;
+      card.appendChild(h);
+      groups[k].forEach(function(p){
+        card.appendChild(MODE==='pupil'
+          ? row(p,function(){playLesson(p.id)})
+          : row(p,function(){location.href='./page.html?p='+encodeURIComponent(p.name)}));
+      });
+      box.appendChild(card);
+    });
+  }
   (function(){
     var s=sess(); if(!s) return;   /* signed out: no numbers, by design */
     Promise.all([rpc('my_pages',{p_token:s.token}),rpc('my_lessons',{p_token:s.token})]).then(function(res){
@@ -218,6 +295,7 @@ footer a{color:var(--navy);font-weight:700}
       Object.keys(RULES).forEach(function(k){ c[k]=pages.filter(function(p){return RULES[k].test(String(p.name||''))}).length });
       c.videos=lessons.filter(function(l){return l.active!==false&&/\.mp4$/i.test(String(l.storage_path||''))}).length;
       paint(c);
+      try{renderMine(pages,lessons)}catch(e){}
     }).catch(function(){});
   })();
 
