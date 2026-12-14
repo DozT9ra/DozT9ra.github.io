@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Actions mécaniques</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="الأفعال الميكانيكية">Actions mécaniques</b> · <span id="hudstep">un solide suspendu, un solide posé</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* the model: one mass, one value of g, and the three forces follow from them */
+const M = Math.min(0.50, Math.max(0.05, parseFloat(Q.get('m') || '0.20') || 0.20));   /* kg */
+const G = 9.8;                          /* N/kg */
+const P = M * G;                        /* weight, newtons */
+const K = 0.014;                        /* model units per newton: the arrows are proportional */
+const L = P * K;
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+const LBL = 'P = ' + fmt(P, 2) + ' N';
+
+Bench.create({
+  duration: 7.0,
+  build: function (b) {
+    const { B, scene, pbr, group, cast, tex } = b;
+
+    const steel = pbr('steel', '#8a95a3', 0.80, 0.32);
+    const steelD = pbr('steeld', '#5a646f', 0.78, 0.38);
+    const plastic = pbr('plast', '#2b394a', 0.12, 0.46);
+    const wood = pbr('wood', '#b98a5c', 0.02, 0.62);
+    const thread = pbr('thread', '#d8d2c4', 0, 0.72);
+    const redM = pbr('fred', '#c0392b', 0.05, 0.44);
+    const blueM = pbr('fblue', '#2d6cb5', 0.05, 0.44);
+    const greenM = pbr('fgreen', '#2e8b57', 0.05, 0.44);
+
+    /* a force arrow: shaft along +y from the application point, head at the tip. Drawn in
+       rendering group 1 so a force applied inside a solid still reads, the way a force
+       diagram does. */
+    function arrow(name, mat) {
+      const g = group(name, 0, 0, 0);
+      const shaftLen = Math.max(0.004, L - 0.008);
+      const shaft = B.MeshBuilder.CreateCylinder(name + '-s', { diameter: 0.0022, height: shaftLen, tessellation: 12 }, scene);
+      shaft.material = mat; shaft.parent = g; shaft.position.y = shaftLen / 2;
+      shaft.renderingGroupId = 1;
+      const head = B.MeshBuilder.CreateCylinder(name + '-h', { diameterTop: 0, diameterBottom: 0.0058, height: 0.008, tessellation: 14 }, scene);
+      head.material = mat; head.parent = g; head.position.y = shaftLen + 0.004;
+      head.renderingGroupId = 1;
+      return { g, shaft, head, shaftLen };
+    }
+    function setArrow(a, k) {
+      a.g.scaling.y = k;
+      a.head.scaling.y = 1 / Math.max(k, 0.001);
+    }
+    function label(name, text, x, y, z) {
+      const m = new B.StandardMaterial(name + 'm', scene);
+      const t = tex(name + 't', 384, 96, (c, w, h) => {
+        c.fillStyle = '#f6f8fa'; c.fillRect(0, 0, w, h);
+        c.strokeStyle = 'rgba(40,52,68,0.35)'; c.lineWidth = 3;
+        c.strokeRect(1.5, 1.5, w - 3, h - 3);
+        c.fillStyle = '#1b2430'; c.textAlign = 'center';
+        c.font = 'bold 46px system-ui, sans-serif';
+        c.fillText(text, w / 2, 64);
+      });
+      m.diffuseTexture = t; m.emissiveTexture = t;
+      m.emissiveColor = new B.Color3(0.10, 0.10, 0.10);
+      m.disableLighting = true;
+      const pl = B.MeshBuilder.CreatePlane(name, { width: 0.056, height: 0.014 }, scene);
+      pl.material = m; pl.position.set(x, y, z); pl.rotation.y = -0.14;
+      pl.renderingGroupId = 1;
+      pl.setEnabled(false);
+      return pl;
+    }
+
+    /* ---------------------------------------------------------- left: suspended solid */
+    const SX = -0.190, AX = -0.105, Z = 0.020;
+    const base = B.MeshBuilder.CreateBox('base', { width: 0.100, height: 0.009, depth: 0.080 }, scene);
+    base.material = plastic; base.position.set(SX, 0.0045, Z); cast(base);
+    const pillar = B.MeshBuilder.CreateCylinder('pillar', { diameter: 0.011, height: 0.152, tessellation: 24 }, scene);
+    pillar.material = steel; pillar.position.set(SX, 0.085, Z); cast(pillar);
+    const arm = B.MeshBuilder.CreateCylinder('arm', { diameter: 0.008, height: 0.098, tessellation: 20 }, scene);
+    arm.material = steel; arm.rotation.z = Math.PI / 2;
+    arm.position.set(SX + 0.049, 0.152, Z); cast(arm);
+    const boss = B.MeshBuilder.CreateCylinder('boss', { diameter: 0.014, height: 0.010, tessellation: 20 }, scene);
+    boss.material = steelD; boss.position.set(AX, 0.152, Z); cast(boss);
+
+    const CUBE = 0.030;
+    const cy = 0.075;                       /* centre of the hanging cube */
+    const cube = B.MeshBuilder.CreateBox('cubeA', { width: CUBE, height: CUBE, depth: CUBE }, scene);
+    cube.material = wood; cube.position.set(AX, cy, Z); cast(cube);
+    const eye = B.MeshBuilder.CreateTorus('eye', { diameter: 0.009, thickness: 0.0014, tessellation: 20 }, scene);
+    eye.material = steelD; eye.position.set(AX, cy + CUBE / 2 + 0.002, Z);
+    const threadTop = 0.152, threadBot = cy + CUBE / 2 + 0.005;
+    const th = B.MeshBuilder.CreateCylinder('th', { diameter: 0.0009, height: threadTop - threadBot, tessellation: 8 }, scene);
+    th.material = thread; th.position.set(AX, (threadTop + threadBot) / 2, Z); cast(th);
+
+    /* P from the centre of gravity, down; F from the point of attachment, up the thread */
+    const pA = arrow('pA', redM);
+    pA.g.position.set(AX, cy, Z);
+    pA.g.rotation.z = Math.PI;
+    const fA = arrow('fA', blueM);
+    fA.g.position.set(AX, cy + CUBE / 2 + 0.002, Z);
+    const labPA = label('labPA', 'P = ' + fmt(P, 2) + ' N', AX - 0.005, cy - L - 0.016, Z + 0.004);
+    const labFA = label('labFA', 'F = ' + fmt(P, 2) + ' N', AX - 0.005, cy + CUBE / 2 + 0.002 + L + 0.016, Z + 0.004);
+
+    /* ------------------------------------------------------------- right: solid on support */
+    const BX = 0.045;
+    const cubeB = B.MeshBuilder.CreateBox('cubeB', { width: CUBE, height: CUBE, depth: CUBE }, scene);
+    cubeB.material = wood; cubeB.position.set(BX, CUBE / 2, Z); cast(cubeB);
+    const pB = arrow('pB', redM);
+    pB.g.position.set(BX + 0.010, CUBE / 2, Z);
+    pB.g.rotation.z = Math.PI;
+    const rB = arrow('rB', greenM);
+    rB.g.position.set(BX - 0.010, 0, Z);
+    const labPB = label('labPB', 'P = ' + fmt(P, 2) + ' N', BX + 0.052, 0.010, Z + 0.004);
+    const labRB = label('labRB', 'R = ' + fmt(P, 2) + ' N', BX - 0.014, L + 0.016, Z + 0.004);
+
+    /* what each force is, written where it is applied */
+    const tagMat = (txt, w, h) => {
+      const m = new B.StandardMaterial('tag' + txt, scene);
+      const t = tex('tagt' + txt, 512, 128, (c, ww, hh) => {
+        c.clearRect(0, 0, ww, hh);
+        c.fillStyle = 'rgba(24,32,44,0.86)';
+        c.fillRect(0, 0, ww, hh);
+        c.fillStyle = '#e8eefc'; c.textAlign = 'center';
+        c.font = 'bold 40px system-ui, sans-serif';
+        c.fillText(txt, ww / 2, 82);
+      });
+      m.diffuseTexture = t; m.emissiveTexture = t; m.opacityTexture = t;
+      m.emissiveColor = new B.Color3(0.75, 0.80, 0.88);
+      m.disableLighting = true;
+      const pl = B.MeshBuilder.CreatePlane('tag' + txt, { width: w, height: h }, scene);
+      pl.material = m; pl.rotation.y = -0.14;
+      return pl;
+    };
+    /* no floating captions: the HUD names the two kinds of action */
+
+    b.refs = { pA, fA, pB, rB, labPA, labFA, labPB, labRB, setArrow };
+  },
+
+  steps: function (t, b) {
+    const T = b.T;
+    if (t < 1.0) return T('deux solides de même masse : l’un suspendu à un fil, l’autre posé sur le support',
+                          'جسمان بالكتلة نفسها: أحدهما معلّق بخيط والآخر موضوع على الحامل');
+    if (t < 2.1) return T('les forces apparaissent au point d’application, longueur proportionnelle à leur valeur',
+                          'تظهر القوى في نقطة تطبيقها، وطولها متناسب مع شدتها');
+    return T('P = m·g = ' + fmt(M, 2) + ' kg × 9,8 N/kg = ' + fmt(P, 2) + ' N · le poids agit à distance, la traction du fil et la réaction du support sont des actions de contact',
+             'P = m·g = ' + fmt(M, 2) + ' kg × 9,8 N/kg = ' + fmt(P, 2) + ' N · الوزن يؤثر عن بعد، وشد الخيط ورد فعل الحامل فعلان تلامسيان');
+  },
+
+  apply: function (t, b) {
+    const R = b.refs;
+    const ease = b.EASE.out, seg = b.seg;
+
+    const grow = ease(seg(t, 1.0, 1.9));
+    R.setArrow(R.pA, grow); R.setArrow(R.fA, grow);
+    R.setArrow(R.pB, grow); R.setArrow(R.rB, grow);
+    const show = t > 1.9;
+    for (const l of [R.labPA, R.labFA, R.labPB, R.labRB]) l.setEnabled(show);
+
+    const c = ease(seg(t, 0.2, 6.6));
+    b.camera.radius = 0.470 - 0.040 * c;
+    b.camera.alpha = -1.470 + 0.030 * c;
+    b.camera.beta = 1.150 - 0.040 * c;
+    b.camera.target.set(-0.048 + 0.006 * c, 0.082 + 0.004 * c, 0.020 + 0.004 * c);
+  }
+});
+</script>
+</body>
+</html>

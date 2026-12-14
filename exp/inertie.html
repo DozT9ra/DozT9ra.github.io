@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Principe d'inertie</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,500px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="مبدأ القصور الذاتي">Principe d’inertie</b> · <span id="hudstep">trois billes identiques lancées à la même vitesse</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* one model: v0 and three friction coefficients give the three decelerations, the three
+   stopping distances, the three friction arrows and the three readouts */
+const V0 = Math.min(2, Math.max(0.5, parseFloat(Q.get('v') || '1.5') || 1.5));   /* m/s */
+const MU = [0.10, 0.25, 0.55];          /* ice, wood, carpet */
+const NAMES = ['glace', 'bois', 'tapis'];
+const NAMES_AR = ['جليد', 'خشب', 'سجاد'];
+const MASS = 0.200;                     /* kg */
+const GG = 9.8;                         /* N/kg */
+const P = MASS * GG;                    /* weight, newtons */
+const TSTOP = MU.map(mu => V0 / (mu * GG));
+const DIST = MU.map((mu, i) => V0 * TSTOP[i] - 0.5 * mu * GG * TSTOP[i] * TSTOP[i]);
+const FRIC = MU.map(mu => mu * MASS * GG);
+const KF = 0.018;                       /* model units per newton, for every force arrow */
+const S = 0.290;                        /* model units per metre on the tracks */
+const X0 = -0.260;                      /* where metre 0 sits */
+const LANES = [-0.100, 0.000, 0.100];
+const T0 = 0.9;                         /* launch */
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+const xOf = m => X0 + m * S;
+
+Bench.create({
+  duration: 7.2,
+  build: function (b) {
+    const { B, scene, pbr, group, cast, tex, T, labelFont } = b;
+
+    const steel = pbr('steel', '#8a95a3', 0.82, 0.30);
+    const plastic = pbr('plast', '#2b394a', 0.12, 0.46);
+    const redM = pbr('fred', '#c0392b', 0.05, 0.44);
+    const greenM = pbr('fgreen', '#2e8b57', 0.05, 0.44);
+    const amberM = pbr('famber', '#d98324', 0.05, 0.44);
+    const ink = pbr('ink', '#1b2430', 0, 0.74);
+    const ice = pbr('ice', '#cfe2ec', 0.25, 0.16);
+    const wood = pbr('wood', '#8a5a34', 0.02, 0.58);
+    const carpet = pbr('carpet', '#5e2a2e', 0, 0.92);
+    const SURF = [ice, wood, carpet];
+
+    function arrow(name, mat, len) {
+      const g = group(name, 0, 0, 0);
+      const shaftLen = Math.max(0.003, len - 0.007);
+      const shaft = B.MeshBuilder.CreateCylinder(name + '-s', { diameter: 0.0018, height: shaftLen, tessellation: 12 }, scene);
+      shaft.material = mat; shaft.parent = g; shaft.position.y = shaftLen / 2;
+      shaft.renderingGroupId = 1;
+      const head = B.MeshBuilder.CreateCylinder(name + '-h', { diameterTop: 0, diameterBottom: 0.0048, height: 0.007, tessellation: 14 }, scene);
+      head.material = mat; head.parent = g; head.position.y = shaftLen + 0.0035;
+      head.renderingGroupId = 1;
+      return g;
+    }
+
+    function lane(i) {
+      const z = LANES[i];
+      const track = B.MeshBuilder.CreateBox('track' + i, { width: 0.640, height: 0.026, depth: 0.062 }, scene);
+      track.material = SURF[i]; track.position.set(0.000, 0.013, z); cast(track);
+      for (const dx of [-0.300, 0.300]) {
+        const foot = B.MeshBuilder.CreateBox('tfoot' + i + dx, { width: 0.022, height: 0.012, depth: 0.046 }, scene);
+        foot.material = plastic; foot.position.set(dx, 0.006, z); cast(foot);
+      }
+
+      /* the scale, printed on the front face of the track, with the surface named on it */
+      const st = tex('st' + i, 1408, 56, (c, w, h) => {
+        c.fillStyle = '#dde5ec'; c.fillRect(0, 0, w, h);
+        const px = m => (0.060 + m * S) / 0.640 * w;
+        c.strokeStyle = '#1e2733'; c.fillStyle = '#1e2733';
+        for (let k = 0; k <= 8; k++) {
+          const major = (k % 2 === 0);
+          c.lineWidth = major ? 1.8 : 1.1;
+          c.beginPath(); c.moveTo(px(k * 0.25), 0); c.lineTo(px(k * 0.25), major ? 17 : 10); c.stroke();
+        }
+        c.font = 'bold 25px system-ui, sans-serif'; c.textAlign = 'center';
+        for (let m = 0; m <= 2; m++) c.fillText(String(m), px(m), 49);
+        c.textAlign = 'left'; c.font = 'bold 19px system-ui, sans-serif';
+        c.fillText('m', px(2) + 8, 49);
+      });
+      const sm = new B.StandardMaterial('stm' + i, scene);
+      sm.diffuseTexture = st; sm.emissiveTexture = st;
+      sm.emissiveColor = new B.Color3(0.12, 0.12, 0.12);
+      sm.disableLighting = true;
+      const scale = B.MeshBuilder.CreatePlane('sc' + i, { width: 0.640, height: 0.0255 }, scene);
+      scale.material = sm; scale.position.set(0.000, 0.0130, z - 0.0314);
+
+      /* the ball, with its three forces following it */
+      const g = group('ball' + i, xOf(0), 0, z);
+      const ball = B.MeshBuilder.CreateSphere('b' + i, { diameter: 0.016, segments: 20 }, scene);
+      ball.material = steel; ball.parent = g; ball.position.y = 0.028; cast(ball);
+
+      const pA = arrow('pA' + i, redM, P * KF);
+      pA.parent = g; pA.position.set(0.004, 0.032, 0); pA.rotation.z = Math.PI;
+      const rA = arrow('rA' + i, greenM, P * KF);
+      rA.parent = g; rA.position.set(-0.004, 0.030, 0);
+      /* friction points against the motion: shaft built along +y, turned to -x */
+      const fA = arrow('fA' + i, amberM, Math.max(0.012, FRIC[i] * KF));
+      fA.parent = g; fA.position.set(0, 0.030, 0); fA.rotation.z = Math.PI / 2;
+
+      /* one mark on the track every 0,25 s */
+      const marks = [];
+      for (let k = 0; k * 0.25 <= TSTOP[i] + 0.001; k++) {
+        const tt = k * 0.25;
+        const m = V0 * tt - 0.5 * MU[i] * GG * tt * tt;
+        const d0 = B.MeshBuilder.CreateCylinder('mk' + i + '_' + k, { diameter: 0.0050, height: 0.0008, tessellation: 14 }, scene);
+        d0.material = ink; d0.position.set(xOf(m), 0.0204, z);
+        d0.isPickable = false; d0.setEnabled(false);
+        marks.push(d0);
+      }
+      /* the surface, named on a card standing at the left end of its own track */
+      const nm = new B.StandardMaterial('nm' + i, scene);
+      const nt = tex('nmt' + i, 512, 192, (c, w, h) => {
+        c.fillStyle = '#f6f8fa'; c.fillRect(0, 0, w, h);
+        c.strokeStyle = 'rgba(40,52,68,0.35)'; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);
+        c.fillStyle = '#1b2430'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.font = labelFont(92);
+        c.fillText(T(NAMES[i], NAMES_AR[i]), w / 2, h / 2 + 4);
+      });
+      nm.diffuseTexture = nt; nm.emissiveTexture = nt;
+      nm.emissiveColor = new B.Color3(0.10, 0.10, 0.10);
+      nm.disableLighting = true;
+      const nameCard = B.MeshBuilder.CreatePlane('nmc' + i, { width: 0.086, height: 0.030 }, scene);
+      nameCard.material = nm;
+      nameCard.rotation.x = Math.PI / 2;
+      nameCard.position.set(-0.272, 0.0269, z);
+
+      return { g, fA, marks, nameCard };
+    }
+
+    const lanes = [lane(0), lane(1), lane(2)];
+
+    /* the stopping distance of each lane, written where it stops */
+    function tag(i, text) {
+      const m = new B.StandardMaterial('tagm' + i, scene);
+      const t = tex('tagt' + i, 512, 128, (c, w, h) => {
+        c.fillStyle = '#f6f8fa'; c.fillRect(0, 0, w, h);
+        c.strokeStyle = 'rgba(40,52,68,0.35)'; c.lineWidth = 3;
+        c.strokeRect(1.5, 1.5, w - 3, h - 3);
+        c.fillStyle = '#1b2430'; c.textAlign = 'center';
+        c.font = 'bold 42px system-ui, sans-serif';
+        c.fillText(text, w / 2, 82);
+      });
+      m.diffuseTexture = t; m.emissiveTexture = t;
+      m.emissiveColor = new B.Color3(0.10, 0.10, 0.10);
+      m.disableLighting = true;
+      const pl = B.MeshBuilder.CreatePlane('tag' + i, { width: 0.062, height: 0.0155 }, scene);
+      pl.material = m; pl.rotation.x = Math.PI / 2;
+      pl.position.set(xOf(DIST[i]) + 0.034, 0.0269, LANES[i] + 0.018);
+      pl.setEnabled(false);
+      return pl;
+    }
+    const tags = [tag(0, 'd = ' + fmt(DIST[0], 2) + ' m'), tag(1, 'd = ' + fmt(DIST[1], 2) + ' m'), tag(2, 'd = ' + fmt(DIST[2], 2) + ' m')];
+
+    b.refs = { lanes, tags };
+  },
+
+  steps: function (t, b) {
+    const T = b.T;
+    if (t < T0) return T('trois billes identiques, lancées à la même vitesse v₀ = ' + fmt(V0, 2) + ' m/s',
+                         'ثلاث كرات متطابقة تُقذف بالسرعة نفسها v₀ = ' + fmt(V0, 2) + ' m/s');
+    if (t < T0 + Math.max.apply(null, TSTOP) + 0.1) return T('seul le frottement agit : plus il est fort, plus la bille s’arrête tôt',
+                         'الاحتكاك وحده يؤثر: كلما كان أقوى توقفت الكرة أبكر');
+    return T('v₀ = ' + fmt(V0, 2) + ' m/s · f = μ·m·g : ' + fmt(FRIC[0], 2) + ' N sur la glace, ' + fmt(FRIC[1], 2)
+      + ' N sur le bois, ' + fmt(FRIC[2], 2) + ' N sur le tapis · distances d’arrêt '
+      + fmt(DIST[0], 2) + ' m / ' + fmt(DIST[1], 2) + ' m / ' + fmt(DIST[2], 2) + ' m',
+      'v₀ = ' + fmt(V0, 2) + ' m/s · f = μ·m·g : ' + fmt(FRIC[0], 2) + ' N على الجليد، ' + fmt(FRIC[1], 2)
+      + ' N على الخشب، ' + fmt(FRIC[2], 2) + ' N على السجاد · مسافات التوقف '
+      + fmt(DIST[0], 2) + ' m / ' + fmt(DIST[1], 2) + ' m / ' + fmt(DIST[2], 2) + ' m');
+  },
+
+  apply: function (t, b) {
+    const R = b.refs;
+    const ease = b.EASE.out, seg = b.seg;
+
+    for (let i = 0; i < 3; i++) {
+      const tau = Math.max(0, t - T0);
+      const stop = Math.min(tau, TSTOP[i]);
+      const x = V0 * stop - 0.5 * MU[i] * GG * stop * stop;
+      R.lanes[i].g.position.x = xOf(x);
+      /* the friction arrow only exists while the ball is still moving */
+      const moving = tau > 0.02 && tau < TSTOP[i];
+      R.lanes[i].fA.setEnabled(moving);
+      for (let k = 0; k < R.lanes[i].marks.length; k++) {
+        R.lanes[i].marks[k].setEnabled(tau >= k * 0.25 - 0.001);
+      }
+      R.tags[i].setEnabled(tau > TSTOP[i] + 0.05);
+    }
+
+    const c = ease(seg(t, 0.2, 6.8));
+    b.camera.radius = 0.790 - 0.055 * c;
+    b.camera.alpha = -1.556 + 0.018 * c;
+    b.camera.beta = 0.782 - 0.040 * c;
+    b.camera.target.set(-0.040, 0.038 + 0.003 * c, 0.004);
+  }
+});
+</script>
+</body>
+</html>

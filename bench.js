@@ -384,12 +384,34 @@ function liquidProfile(r, top, bottomY) {
     [r * 0.24, top - h * 0.022], [0.0006, top - h * 0.023]
   ];
 }
+    /* ------------------------------------------------------------ language */
+    /* One scene, one language: every label inside the frame and the HUD come from T(),
+       so a page is either fully French or fully Arabic and never mixed. */
+    const LANG = Q.get('lang') === 'ar' ? 'ar' : 'fr';
+    const T = (fr, ar) => (LANG === 'ar' ? ar : fr);
+    if (LANG === 'ar') {
+      const h0 = document.getElementById('hud');
+      if (h0) {
+        h0.dir = 'rtl'; h0.style.textAlign = 'right';
+        /* the page title inside the HUD is static markup, so each page carries its own Arabic
+           title in data-ar: one language per page, never a French title over Arabic steps */
+        h0.style.fontFamily = '"Noto Sans Arabic", system-ui, -apple-system, sans-serif';
+        const b0 = h0.querySelector('b');
+        if (b0 && b0.dataset && b0.dataset.ar) b0.textContent = b0.dataset.ar;
+      }
+    }
+
+    /* every label drawn into a scene texture uses the same family and weight as the HUD,
+       so Arabic inside the frame is the same face as the Arabic in the HUD line */
+    const AR_FAMILY = '"Noto Sans Arabic", system-ui, -apple-system, sans-serif';
+    const labelFont = (px, w) => (w || 600) + ' ' + px + 'px ' + (LANG === 'ar' ? AR_FAMILY : 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif');
+
     /* ------------------------------------------------------------ bench api */
     const api = {
       B, engine, scene, camera, shadows, M, casters,
       pbr, glassMat, tex, lathe, group, cast, contact,
       EASE, seg, clamp01, flag: FLAG, setStep: function (s) { setStep(s); },
-      liquidMat, liquidProfile
+      liquidMat, liquidProfile, T, lang: LANG, labelFont
     };
 
     if (opts.build) opts.build(api);
@@ -404,7 +426,7 @@ function liquidProfile(r, top, bottomY) {
 
     function apply(t) {
       if (opts.apply) opts.apply(t, api);
-      if (opts.steps) setStep(opts.steps(t));
+      if (opts.steps) setStep(opts.steps(t, api));
     }
     api.apply = apply;
 

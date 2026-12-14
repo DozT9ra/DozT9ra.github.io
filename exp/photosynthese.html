@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Photosynthèse de l'élodée</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,480px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="التركيب الضوئي عند الإيلوديا">Photosynthèse de l’élodée</b> · <span id="hudstep">élodée dans l’eau, lampe à 0,18 m</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* the model: the light that reaches the plant sets the rate of bubbles. One number, RATE,
+   draws every bubble, fills the counter, lowers the water in the collecting tube and prints
+   itself in the HUD. Lamp distance on the bench rail is the variable; ?off=1 is the dark control. */
+const D = Math.min(0.30, Math.max(0.10, parseFloat(Q.get('d') || '0.18') || 0.18));   /* m, lamp to plant */
+const OFF = Q.get('off') === '1';
+const RATE = OFF ? 0 : Math.max(2, Math.round(90 * Math.pow(0.15 / D, 2)));          /* bubbles per minute */
+const T0 = 0.75;                    /* the lamp is switched on, then the first bubble */
+const VOL = 0.05;                   /* mL of gas in one bubble */
+const TUBE_R = 0.0042;              /* inner radius of the collecting tube, m */
+const MM_PER_BUBBLE = (VOL * 1000) / (Math.PI * Math.pow(TUBE_R * 100, 2)) / 100;     /* mm of tube per bubble */
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+const dB = d => fmt(d, 2) + ' m';
+
+Bench.create({
+  duration: 8.6,
+  build: function (b) {
+    const { B, scene, pbr, group, cast, tex, glassMat, liquidMat, liquidProfile, lathe, T, contact, labelFont } = b;
+
+    const steel = pbr('steel', '#8a95a3', 0.82, 0.30);
+    const steelD = pbr('steeld', '#5a646f', 0.78, 0.38);
+    const green = pbr('green', '#2f7a3c', 0.02, 0.62);
+    const greenD = pbr('greend', '#1f5a2c', 0.02, 0.64);
+    const rubber = pbr('rub', '#20262e', 0.05, 0.60);
+
+    /* ---------------------------------------------------------- the beaker of water */
+    const BX = 0.000, BZ = 0.020;
+    const beaker = lathe('beak', [
+      [0.0006, 0.000], [0.0330, 0.000], [0.0365, 0.004], [0.0370, 0.010],
+      [0.0370, 0.100], [0.0375, 0.104], [0.0380, 0.107], [0.0360, 0.107]
+    ], glassMat('glass-beak', '#eef6ff', 0.055, 0.10), 96, false);
+    beaker.position.set(BX, 0, BZ); cast(beaker);
+    contact(BX, BZ, 0.100);
+
+    const water = lathe('water', liquidProfile(0.0358, 0.082, 0.001), liquidMat('liq-w', '#a6cee3'), 96, true);
+    water.position.set(BX, 0, BZ);
+    water.material.setFloat('surfaceY', 0.082);
+    water.material.setFloat('absorbK', 15.0);
+    water.material.setFloat('aMin', 0.30);
+    water.material.setFloat('aMax', 0.62);
+
+    /* --------------------------------------------------------------------- the elodea */
+    const plant = group('plant', BX, 0, BZ);
+    const stem = B.MeshBuilder.CreateCylinder('stem', { diameter: 0.0018, height: 0.046, tessellation: 12 }, scene);
+    stem.material = greenD; stem.parent = plant; stem.position.y = 0.025; cast(stem);
+    const leafAngles = [];
+    for (let i = 0; i < 18; i++) {
+      const a = i * 2.39996;
+      const y = 0.008 + (i / 18) * 0.040;
+      const rr = 0.0045 + (i % 3) * 0.0012;
+      const leaf = B.MeshBuilder.CreateSphere('leaf' + i, { diameter: 1, segments: 8 }, scene);
+      leaf.scaling.set(0.0055, 0.0016, 0.0090);
+      leaf.material = (i % 2) ? green : greenD;
+      leaf.parent = plant;
+      leaf.position.set(Math.cos(a) * rr, y, Math.sin(a) * rr);
+      leaf.rotation.y = -a;
+      leaf.rotation.z = 0.32;
+      cast(leaf);
+      leafAngles.push(a);
+    }
+
+    /* ------------------------------- the funnel over the plant, mouth resting on the bottom */
+    const funnel = lathe('funnel', [
+      [0.0275, 0.002], [0.0270, 0.006], [0.0250, 0.014], [0.0210, 0.024],
+      [0.0150, 0.036], [0.0090, 0.048], [0.0050, 0.056], [0.0032, 0.062], [0.0032, 0.090]
+    ], glassMat('glass-fun', '#f4faff', 0.055, 0.11), 64, false);
+    funnel.position.set(BX, 0, BZ); cast(funnel);
+
+    /* ------------------------- the collecting tube, upside down over the funnel's stem */
+    const tube = lathe('tube', [
+      [0.0055, 0.086], [0.0055, 0.144], [0.0052, 0.148], [0.0040, 0.150], [0.0020, 0.151], [0.0006, 0.151]
+    ], glassMat('glass-tube', '#f6fbff', 0.060, 0.17), 64, false);
+    tube.position.set(BX, 0, BZ); cast(tube);
+
+    /* the water in the collecting tube is the same liquid as everywhere else on the bench: the
+       column shortens from the top as the gas arrives, and the gap above it is the gas pocket */
+    const twMat = liquidMat('liq-tube', '#4f9dbf');
+    const tubeWater = lathe('tubew', liquidProfile(TUBE_R - 0.0002, 0.061, 0.0006), twMat, 48, true);
+    tubeWater.position.set(BX, 0.087, BZ);
+    twMat.setFloat('surfaceY', 0.061);
+    twMat.setFloat('absorbK', 30.0);
+    twMat.setFloat('aMin', 0.66);
+    twMat.setFloat('aMax', 0.96);
+
+    /* ------------------------- the lamp on its bench rail, to the right of the beaker.
+       The rail is the scale: the bulb stands exactly d from the plant's axis, so the distance
+       printed in the HUD, on the card and on screen is one and the same number. */
+    const RAILZ = BZ;
+    const BULBX = BX + D;
+    const rail = B.MeshBuilder.CreateBox('rail', { width: 0.358, height: 0.005, depth: 0.011 }, scene);
+    rail.material = steelD; rail.position.set(BX + 0.241, 0.0025, RAILZ); cast(rail);
+    for (let i = 0; i < 9; i++) {
+      const tick = B.MeshBuilder.CreateBox('tick' + i, { width: 0.0012, height: 0.0075, depth: 0.019 }, scene);
+      tick.material = steel; tick.position.set(BX + 0.070 + i * 0.045, 0.0030, RAILZ); cast(tick);
+    }
+    const CARX = BULBX + 0.030;
+    const carriage = B.MeshBuilder.CreateBox('carr', { width: 0.026, height: 0.014, depth: 0.024 }, scene);
+    carriage.material = rubber; carriage.position.set(CARX, 0.013, RAILZ); cast(carriage);
+    contact(CARX, RAILZ, 0.055);
+    const post = B.MeshBuilder.CreateCylinder('post', { diameter: 0.0060, height: 0.072, tessellation: 20 }, scene);
+    post.material = steel; post.position.set(CARX, 0.056, RAILZ); cast(post);
+    const arm = B.MeshBuilder.CreateBox('arm', { width: 0.040, height: 0.006, depth: 0.008 }, scene);
+    arm.material = steel; arm.position.set(CARX - 0.014, 0.088, RAILZ); cast(arm);
+    const shade = B.MeshBuilder.CreateCylinder('shade', { diameterTop: 0.030, diameterBottom: 0.011, height: 0.020, tessellation: 32 }, scene);
+    shade.material = pbr('shade-m', '#c9d2dc', 0.55, 0.34);
+    shade.rotation.z = Math.PI / 2;
+    shade.position.set(BULBX + 0.011, 0.088, RAILZ); cast(shade);
+    const bulb = B.MeshBuilder.CreateSphere('bulb', { diameter: 0.016, segments: 18 }, scene);
+    const bulbMat = pbr('bulb-m', '#fff3d6', 0, 0.30);
+    bulbMat.emissiveColor = OFF ? new B.Color3(0.10, 0.10, 0.09) : new B.Color3(1.0, 0.94, 0.72);
+    bulb.material = bulbMat;
+    bulb.position.set(BULBX, 0.088, RAILZ); cast(bulb);
+
+    /* the lamp's own light, from the same distance that sets the rate */
+    const lampLight = new B.PointLight('lampL', new B.Vector3(BULBX, 0.088, RAILZ), scene);
+    lampLight.diffuse = new B.Color3(1.0, 0.96, 0.86);
+    lampLight.intensity = OFF ? 0 : 1.30 * Math.pow(0.15 / D, 2);
+    lampLight.range = 1.4;
+
+    /* --------------------------------------------------------------- the label card */
+    const cardMat = new B.StandardMaterial('cardm', scene);
+    const cardTex = tex('cardt', 1152, 336, (c, w, h) => {
+      c.fillStyle = '#f6f4ee'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = 'rgba(40,52,68,0.30)'; c.lineWidth = 4;
+      c.strokeRect(3, 3, w - 6, h - 6);
+      c.fillStyle = '#1b2430'; c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.font = labelFont(62);
+      c.fillText(T('élodée + eau', 'إيلوديا + ماء'), 40, 84);
+      c.fillText(T('lampe à ' + dB(D), 'مصباح على ' + dB(D)), 40, 176);
+      c.font = labelFont(48);
+      c.fillStyle = '#4a5766';
+      c.fillText(T('bulles d’oxygène', 'فقاعات الأكسجين'), 40, 268);
+    });
+    cardMat.diffuseTexture = cardTex; cardMat.emissiveTexture = cardTex;
+    cardMat.emissiveColor = new B.Color3(0.10, 0.10, 0.10);
+    cardMat.disableLighting = true;
+    const card = B.MeshBuilder.CreatePlane('card', { width: 0.086, height: 0.0251 }, scene);
+    card.material = cardMat;
+    card.position.set(BX + 0.086, 0.0215, BZ - 0.062);
+    card.rotation.y = -0.55;
+    for (const dx of [-0.036, 0.036]) {
+      const foot = B.MeshBuilder.CreateBox('cfoot' + dx, { width: 0.010, height: 0.007, depth: 0.016 }, scene);
+      foot.material = steelD; foot.position.set(BX + 0.086 + dx * Math.cos(-0.55), 0.004, BZ - 0.062 - dx * Math.sin(-0.55)); cast(foot);
+    }
+
+    /* ------------------------------------------------------------------ the bubbles */
+    const bubbles = [];
+    const ang = [];
+    for (let i = 0; i < 16; i++) {
+      const s = B.MeshBuilder.CreateSphere('bub' + i, { diameter: 0.0024, segments: 10 }, scene);
+      const bm = pbr('bubm' + i, '#f4fbff', 0, 0.10);
+      bm.alpha = 0.78;
+      bm.emissiveColor = new B.Color3(0.55, 0.62, 0.66);
+      s.material = bm;
+      s.setEnabled(false);
+      bubbles.push(s);
+      ang.push(i * 2.39996);
+    }
+
+    b.refs = { bubbles, ang, tubeWater, bulbMat, lampLight, bx: BX, bz: BZ };
+    b.camera.fov = 0.34;
+  },
+
+  apply: function (t, b) {
+    const R = b.refs;
+    const ease = b.EASE.out, seg = b.seg, clamp01 = b.clamp01;
+    const v = RATE / 60;                     /* bubbles per second of screen time */
+    const TRAVEL = 1.15;                     /* s a bubble takes to reach the collecting tube */
+    const n = (RATE <= 0 || t <= T0) ? 0 : Math.floor((t - T0) * v);
+
+    /* the gas pocket, from the same count */
+    const yW = Math.max(0.096, 0.1440 - MM_PER_BUBBLE * n / 1000);
+    R.tubeWater.scaling.y = Math.max(0.02, (yW - 0.087) / 0.061);
+
+    const top = Math.min(yW, 0.146);
+    for (let i = 0; i < R.bubbles.length; i++) {
+      const s = R.bubbles[i];
+      const t0 = T0 + (i + 1) / (v || 1);
+      const dt = t - t0;
+      if (v <= 0 || dt < 0 || dt > TRAVEL) { s.setEnabled(false); continue; }
+      s.setEnabled(true);
+      const p = dt / TRAVEL;
+      const y = 0.026 + p * (top - 0.026);
+      const rad = 0.0115 * (1 - clamp01(p * 1.7)) + 0.0016;
+      s.position.set(Math.cos(R.ang[i]) * rad, y, Math.sin(R.ang[i]) * rad + 0.020);
+    }
+
+    /* the lamp is switched on at t = 0, and the plant answers a moment later */
+    const on = ease(seg(t, 0.10, T0));
+    R.bulbMat.emissiveColor.set(OFF ? 0.10 : 0.12 + 0.88 * on,
+                                OFF ? 0.10 : 0.11 + 0.83 * on,
+                                OFF ? 0.09 : 0.08 + 0.64 * on);
+
+    const k = ease(seg(t, 0.2, 7.6));
+    b.camera.radius = ((0.205 + D) / 0.549) * (1 - 0.050 * k);
+    b.camera.alpha = -1.600 + 0.025 * k;
+    b.camera.beta = 1.135 - 0.020 * k;
+    b.camera.target.set(R.bx + D * 0.38, 0.076 + 0.003 * k, R.bz);
+  },
+
+  steps: function (t, b) {
+    const T = b.T;
+    const v = RATE / 60;
+    const n = (RATE <= 0 || t <= T0) ? 0 : Math.floor((t - T0) * v);
+    if (OFF) return T('lampe éteinte : aucune bulle ne se dégage · sans lumière, la photosynthèse s’arrête',
+                      'المصباح مطفأ: لا تتصاعد أي فقاعة · بدون ضوء يتوقف التركيب الضوئي');
+    if (t < T0) return T('élodée dans l’eau · lampe allumée à ' + dB(D) + ' de la plante',
+                         'إيلوديا في الماء · المصباح مضاء على ' + dB(D) + ' من النبتة');
+    if (t < 2.0) return T('les premières bulles de dioxygène montent des feuilles vers l’entonnoir',
+                          'أول فقاعات الأكسجين تتصاعد من الأوراق نحو القمع');
+    return T(n + ' bulles en ' + fmt(t - T0, 1) + ' s ≈ ' + RATE + ' bulles/min · le gaz recueilli fait baisser l’eau du tube',
+             n + ' فقاعة في ' + fmt(t - T0, 1) + ' ثانية ≈ ' + RATE + ' فقاعة/دقيقة · الغاز المجموع يُنزل ماء الأنبوب');
+  }
+});
+</script>
+</body>
+</html>

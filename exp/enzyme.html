@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Digestion de l'amidon par l'amylase</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,480px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="هضم النشا بالأميليز">Digestion de l’amidon par l’amylase</b> · <span id="hudstep">trois tubes dans un bain-marie à 37 °C</span></div>
+<script src="../vendor/babylon.js"></script>
+<script>if(!window.BABYLON)document.write('<script src="https://cdn.babylonjs.com/babylon.js"><\/script>');</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* the model: the fraction of starch left in each tube. Only the first tube has an active
+   enzyme, so only the first one falls. That single fraction drives the tint of the liquid,
+   the reading in the HUD and the colour of the drop on the tile. */
+const TAU = 2.4;                       /* s of screen time for the reaction to run */
+const START = 1.0;                     /* when the enzyme is added */
+const frac = t => (t <= START ? 1 : Math.exp(-(t - START) / TAU));
+const BLUE = '#1b2f6b', AMBER = '#c8862a';
+const mix = (a, b, k) => {
+  const p = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const A = p(a), B = p(b);
+  const c = A.map((v, i) => Math.round(v + (B[i] - v) * k));
+  return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+};
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+
+Bench.create({
+  duration: 8.4,
+  build: function (b) {
+    const { B, scene, pbr, group, cast, tex, glassMat, liquidMat, liquidProfile, lathe, T, labelFont } = b;
+
+    const steel = pbr('steel', '#8a95a3', 0.82, 0.30);
+    const steelD = pbr('steeld', '#5a646f', 0.78, 0.38);
+    const wood = pbr('wood', '#a9793f', 0.02, 0.60);
+    const red = pbr('red', '#b6362c', 0.10, 0.44);
+    const white = pbr('white', '#f2f5f8', 0, 0.50);
+
+    /* ---------------------------------------------------- the water bath, 37 C */
+    const BX = 0.000, BZ = 0.010;
+    const beaker = lathe('bath', [
+      [0.0006, 0.000], [0.040, 0.000], [0.046, 0.004], [0.047, 0.010],
+      [0.047, 0.088], [0.0475, 0.092], [0.0480, 0.096], [0.046, 0.096]
+    ], glassMat('glass-bath', '#eef6ff', 0.048, 0.07), 96, false);
+    beaker.position.set(BX, 0, BZ); cast(beaker);
+
+    const bathWater = lathe('bathw', liquidProfile(0.0455, 0.062, 0.001), liquidMat('liq-bath', '#a6cee3'), 96, true);
+    bathWater.position.set(BX, 0, BZ);
+    bathWater.material.setFloat('surfaceY', 0.062);
+    bathWater.material.setFloat('absorbK', 15.0);
+    bathWater.material.setFloat('aMin', 0.30);
+    bathWater.material.setFloat('aMax', 0.62);
+
+    /* the rack that holds the three tubes over the bath, resting on its rim */
+    const rack = B.MeshBuilder.CreateBox('rack', { width: 0.112, height: 0.006, depth: 0.046 }, scene);
+    rack.material = steel; rack.position.set(BX, 0.099, BZ); cast(rack);
+    for (const dx of [-0.053, 0.053]) {
+      const lip = B.MeshBuilder.CreateBox('lip' + dx, { width: 0.010, height: 0.010, depth: 0.046 }, scene);
+      lip.material = steelD; lip.position.set(BX + dx, 0.093, BZ); cast(lip);
+    }
+
+    /* ------------------------------------------------------------- three tubes */
+    const TX = [-0.036, 0.000, 0.036];
+    const tubes = [];
+    for (let i = 0; i < 3; i++) {
+      const x = TX[i], z = BZ;
+      const g = group('tube' + i, x, 0, z);
+      const glass = lathe('tg' + i, [
+        [0.0006, 0.040], [0.0060, 0.040], [0.0078, 0.044], [0.0080, 0.050],
+        [0.0080, 0.146], [0.0082, 0.150], [0.0078, 0.152], [0.0068, 0.152]
+      ], glassMat('glass-t' + i, '#f4faff', 0.040, 0.06), 64, false);
+      glass.parent = g; cast(glass);
+      const liq = lathe('tl' + i, liquidProfile(0.0072, 0.130, 0.042), liquidMat('liq-t' + i, BLUE), 64, true);
+      liq.parent = g;
+      liq.material.setFloat('surfaceY', 0.130);
+      liq.material.setFloat('absorbK', 26.0);
+      liq.material.setFloat('aMin', 0.55);
+      liq.material.setFloat('aMax', 0.94);
+      tubes.push({ g, liq });
+    }
+
+    /* no thermometer in the frame: the bath is a thermostat bath at 37 C, and the card and the
+       HUD both say so. A white rod standing in front of the tubes only got in the way. */
+
+    /* the label card behind the bath, standing in two feet */
+    const cardMat = new B.StandardMaterial('cardm', scene);
+    const cardTex = tex('cardt', 1152, 384, (c, w, h) => {
+      c.fillStyle = '#f6f4ee'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = 'rgba(40,52,68,0.30)'; c.lineWidth = 4;
+      c.strokeRect(3, 3, w - 6, h - 6);
+      c.fillStyle = '#1b2430'; c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.font = labelFont(62);
+      c.fillText(T('1 · amylase à 37 °C', '1 · أميليز عند 37 °C'), 40, 100);
+      c.fillText(T('2 · amylase bouillie', '2 · أميليز مغلي'), 40, 200);
+      c.fillText(T('3 · eau (témoin)', '3 · ماء (شاهد)'), 40, 300);
+    });
+    cardMat.diffuseTexture = cardTex; cardMat.emissiveTexture = cardTex;
+    cardMat.emissiveColor = new B.Color3(0.10, 0.10, 0.10);
+    cardMat.disableLighting = true;
+    const card = B.MeshBuilder.CreatePlane('card', { width: 0.130, height: 0.043 }, scene);
+    card.material = cardMat;
+    card.position.set(BX - 0.118, 0.026, BZ - 0.010);
+    for (const dx of [-0.058, 0.058]) {
+      const foot = B.MeshBuilder.CreateBox('cfoot' + dx, { width: 0.012, height: 0.008, depth: 0.018 }, scene);
+      foot.material = steelD; foot.position.set(BX - 0.118 + dx, 0.004, BZ - 0.010); cast(foot);
+    }
+
+    b.refs = { tubes };
+  },
+
+  steps: function (t, b) {
+    const T = b.T;
+    if (t < START) return T('trois tubes de solution d’amidon iodée, plongés dans l’eau à 37 °C', 'ثلاثة أنابيب من محلول النشا المعالج باليود، مغمورة في ماء عند 37 °C');
+    if (t < START + 1.6) return T('l’amylase du tube 1 dégrade l’amidon : la teinte bleue s’éclaircit', 'أميليز الأنبوب 1 يحلل النشا: اللون الأزرق يخف');
+    return T('tube 1 : amidon digéré · tube 2 : amidon intact, l’enzyme bouillie est inactive · tube 3 : témoin sans enzyme',
+             'الأنبوب 1: النشا محلَّل · الأنبوب 2: النشا سليم، الأنزيم المغلي غير نشط · الأنبوب 3: شاهد بدون أنزيم');
+  },
+
+  apply: function (t, b) {
+    const B = b.B, T = b.T;
+    const R = b.refs;
+    const ease = b.EASE.out, seg = b.seg;
+
+    const f = frac(t);
+    /* one fraction: the tube's tint and the HUD reading come from it */
+    R.tubes[0].liq.material.setColor3('tint', B.Color3.FromHexString(mix(BLUE, AMBER, 1 - f)));
+    R.tubes[1].liq.material.setColor3('tint', B.Color3.FromHexString(BLUE));
+    R.tubes[2].liq.material.setColor3('tint', B.Color3.FromHexString(BLUE));
+
+    const hud = document.getElementById('hudstep');
+    if (hud && t > START + 0.3) {
+      hud.textContent = T('amidon restant · tube 1 : ', 'النشا المتبقي · الأنبوب 1: ')
+        + fmt(f * 100, 0) + T(' % · tubes 2 et 3 : 100 %', ' % · الأنبوبان 2 و3: 100 %');
+    }
+
+    const c = ease(seg(t, 0.2, 7.8));
+    b.camera.radius = 0.470 - 0.030 * c;
+    b.camera.alpha = -1.545 + 0.030 * c;
+    b.camera.beta = 1.160 - 0.030 * c;
+    b.camera.target.set(-0.040, 0.080 + 0.004 * c, 0.020 + 0.004 * c);
+  }
+});
+</script>
+</body>
+</html>

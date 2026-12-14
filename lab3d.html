@@ -100,7 +100,7 @@ summary{font-weight:600;font-size:13px;cursor:pointer;color:#334155;user-select:
   #status{bottom:58px}
 }
 </style>
-<link rel="stylesheet" href="fonts/site-fonts.css?v=2"></head>
+</head>
 <body>
 <div id="app">
   <header>
@@ -1722,9 +1722,12 @@ function syncPorted() {
     const el = document.querySelector(sel);
     if (el) el.style.display = on ? 'none' : '';
   }
-  if (on && wrap.dataset.exp !== e.id) {
+  /* the frame carries the site's language: the ported pages render every label inside the
+     scene in that language, so the panel and the experiment never disagree */
+  if (on && (wrap.dataset.exp !== e.id || wrap.dataset.lang !== lang)) {
     wrap.dataset.exp = e.id;
-    $('expframe').src = 'exp/' + e.id + '.html';
+    wrap.dataset.lang = lang;
+    $('expframe').src = 'exp/' + e.id + '.html' + (lang === 'ar' ? '?lang=ar' : '');
   }
 }
 const refreshScene = refresh;
