@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • La mole et la masse molaire</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="المول والكتلة المولية">La mole</b> · <span id="hudstep">la coupelle sur la balance</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* One sample, four substances. M is the molar mass in g/mol, RHO the volume a mole takes
+   up in mL, so the height of the sample in the beaker is drawn from the same m and M that
+   the display prints: the pile you see is the number you read. */
+const SUB = [
+  { fr: 'Eau', ar: 'الماء', sym: 'H₂O', M: 18.0, ml: 18.0, hex: '#5fb0d0', liquid: true },
+  { fr: 'Sel', ar: 'الملح', sym: 'NaCl', M: 58.5, ml: 27.0, hex: '#f2f4f6', liquid: false },
+  { fr: 'Sucre', ar: 'السكر', sym: 'C₁₂H₂₂O₁₁', M: 342.0, ml: 210.0, hex: '#fbf7ee', liquid: false },
+  { fr: 'Cuivre', ar: 'النحاس', sym: 'Cu', M: 63.5, ml: 7.1, hex: '#c07a4a', liquid: false }
+];
+const S = Math.max(0, Math.min(3, parseInt(Q.get('s') || '0', 10) || 0));
+const MASS = Math.max(1, Math.min(200, parseFloat(Q.get('m') || '18') || 18));
+const MOL = SUB[S].M;
+const N_MOL = MASS / MOL;                  /* the quantity of matter */
+const N_ENT = N_MOL * 6.02e23;             /* the number of entities */
+const BEAKER_R = 0.0180;                   /* bore, metres */
+const VOL_ML = N_MOL * SUB[S].ml;          /* mL the sample takes up */
+const H_RAW = (VOL_ML * 1e-6) / (Math.PI * BEAKER_R * BEAKER_R);
+const H_MAX = 0.0330;
+const H = Math.min(H_MAX, Math.max(0.0016, H_RAW));
+const num = v => v.toFixed(v < 10 ? 2 : 1).replace('.', ',');
+const sci = v => {
+  const e = Math.floor(Math.log10(v));
+  const m = v / Math.pow(10, e);
+  return m.toFixed(2).replace('.', ',') + ' × 10' + String(e).replace(/[0-9]/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
+};
+
+Bench.create({
+  duration: 6.0,
+  build: function (b) {
+    const { B, scene, pbr, glassMat, lathe, group, cast, contact, tex, liquidMat } = b;
+
+    /* ---------------------------------------------------------------- the balance */
+    const bodyMat = pbr('bal-body', '#39434f', 0.25, 0.45);
+    const steel = pbr('bal-steel', '#6d7783', 0.85, 0.30);
+    const body = B.MeshBuilder.CreateBox('bal', { width: 0.130, height: 0.038, depth: 0.108 }, scene);
+    body.material = bodyMat;
+    body.position.set(0, 0.019, 0.014);
+    cast(body);
+    contact(0, 0.014, 0.150);
+
+    /* the plate the sample stands on, on four short posts */
+    const plate = B.MeshBuilder.CreateBox('pan', { width: 0.104, height: 0.005, depth: 0.084 }, scene);
+    plate.material = steel;
+    plate.position.set(0, 0.0455, 0.014);
+    cast(plate);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      const post = B.MeshBuilder.CreateCylinder('post' + sx + sz, { diameter: 0.006, height: 0.006, tessellation: 14 }, scene);
+      post.material = steel;
+      post.position.set(sx * 0.044, 0.041, 0.014 + sz * 0.034);
+      cast(post);
+    }
+
+    /* the display: mass, quantity of matter and number of entities, all from MASS and MOL */
+    const dt = new B.DynamicTexture('bal-lcd', { width: 640, height: 320 }, scene, true);
+    { const c0 = dt.getContext(); c0.fillStyle = '#08130e'; c0.fillRect(0, 0, 640, 320); dt.update(); }
+    const lcd = new B.StandardMaterial('bal-lcdm', scene);
+    lcd.diffuseTexture = dt; lcd.emissiveTexture = dt; lcd.disableLighting = true;
+    const face = B.MeshBuilder.CreatePlane('bal-face', { width: 0.092, height: 0.046 }, scene);
+    face.material = lcd;
+    face.position.set(0, 0.020, 0.014 - 0.0542);
+    face.rotation.y = Math.PI;
+    /* the plane faces the camera on the -z side, so its texture is mirrored back */
+    dt.uScale = -1; dt.uOffset = 1;
+
+    /* --------------------------------------------------------------- the beaker */
+    const BEAK = [
+      [0.0008, 0.0006], [0.0150, 0.0002], [0.0190, 0.0012], [0.0196, 0.0034],
+      [0.0196, 0.0380], [0.0202, 0.0396], [0.0198, 0.0400], [0.0184, 0.0384],
+      [0.0184, 0.0034], [0.0170, 0.0028], [0.0008, 0.0030]
+    ];
+    const beakerG = group('beaker', 0, 0.0480, 0.014);
+    const beaker = lathe('beaker-glass', BEAK, glassMat('bk-g', '#f5fbff', 0.018, 0.14), 96);
+    beaker.parent = beakerG; cast(beaker);
+
+    /* the sample: water is a liquid that finds its level, the solids are a heap */
+    let sample, sampleMat;
+    if (SUB[S].liquid) {
+      sampleMat = liquidMat('sample-liq', SUB[S].hex);
+      sampleMat.setFloat('absorbK', 5.0);
+      sampleMat.setFloat('aMin', 0.46);
+      sampleMat.setFloat('aMax', 0.74);
+      sample = lathe('sample', b.liquidProfile(BEAKER_R, H, 0.0030), sampleMat, 80, true);
+      /* the liquid shader works in world space: the beaker stands at y = 0.048, so the fill
+         level has to be given in world height or every fragment is cut away */
+      sampleMat.setFloat('surfaceY', 0.0480 + H);
+      sampleMat.setFloat('cutY', 0.0480 + H);
+    } else {
+      sampleMat = pbr('sample-solid', SUB[S].hex, 0.02, 0.85);
+      sample = B.MeshBuilder.CreateCylinder('sample', { diameterTop: BEAKER_R * 1.86, diameterBottom: BEAKER_R * 1.80, height: 1, tessellation: 40 }, scene);
+      sample.material = sampleMat;
+      sample.position.y = 0.0030 + H / 2;
+      sample.scaling.y = H;
+    }
+    sample.parent = beakerG;
+    sample.isPickable = false;
+
+
+    const cardDt = new B.DynamicTexture('bal-card', { width: 640, height: 400 }, scene, true);
+    { const c0 = cardDt.getContext(); c0.fillStyle = '#0d1522'; c0.fillRect(0, 0, 640, 400); cardDt.update(); }
+    cardDt.uScale = -1; cardDt.uOffset = 1;
+    const cardMat = new B.StandardMaterial('bal-cardm', scene);
+    cardMat.diffuseTexture = cardDt; cardMat.emissiveTexture = cardDt;
+    cardMat.opacityTexture = cardDt; cardMat.disableLighting = true; cardMat.backFaceCulling = false;
+    const card = B.MeshBuilder.CreatePlane('bal-cardp', { width: 0.070, height: 0.043 }, scene);
+    card.material = cardMat;
+    card.position.set(0.004, 0.026, -0.080);
+    card.rotation.y = Math.PI;
+
+    b.refs = { dt, cardDt, beakerG, face, lcd };
+  },
+
+  apply: function (t, b) {
+    const R = b.refs, ease = b.EASE.out, seg = b.seg;
+
+    /* the beaker is set down on the plate and the reading settles */
+    const down = ease(seg(t, 0.30, 1.30));
+    const settle = ease(seg(t, 1.30, 2.30));
+    R.beakerG.position.y = 0.0480 + 0.030 * (1 - down);
+
+    const T_NAME = b.T(SUB[S].fr + ' · ' + SUB[S].sym, SUB[S].ar + ' · ' + SUB[S].sym);
+    const shown = MASS * (0.55 + 0.45 * settle);
+    const nShown = N_MOL * (0.55 + 0.45 * settle);
+
+    const ctx = R.dt.getContext();
+    ctx.fillStyle = '#08130e'; ctx.fillRect(0, 0, 640, 320);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#86f7c0';
+    ctx.font = 'bold 96px "Courier New", monospace';
+    ctx.fillText('m = ' + num(shown) + ' g', 320, 96);
+    ctx.font = 'bold 74px "Courier New", monospace';
+    ctx.fillText('n = ' + num(nShown) + ' mol', 320, 190);
+    ctx.fillStyle = '#9fd8ff';
+    ctx.font = 'bold 58px "Courier New", monospace';
+    ctx.fillText('N = ' + sci(nShown * 6.02e23), 320, 272);
+    R.dt.update();
+    /* the same three numbers, on the card the student reads */
+    const c2 = R.cardDt.getContext();
+    c2.fillStyle = '#0d1522'; c2.fillRect(0, 0, 640, 400);
+    c2.textAlign = 'center';
+    c2.fillStyle = '#8fd3ff'; c2.font = 'bold 52px system-ui, sans-serif';
+    c2.fillText(T_NAME, 320, 72);
+    c2.fillStyle = '#e8eefc';
+    /* one language per card: in Arabic the units are written in Arabic words, so the card
+       never mixes a French unit into an Arabic sentence */
+    if (b.lang === 'ar') {
+      c2.font = 'bold 50px "Noto Sans Arabic", system-ui, sans-serif';
+      c2.fillText('الكتلة: ' + num(shown) + ' غرام', 320, 162);
+      c2.font = 'bold 38px "Noto Sans Arabic", system-ui, sans-serif';
+      c2.fillText('الكتلة المولية: ' + num(MOL) + ' غرام/مول', 320, 244);
+      c2.fillStyle = '#86f7c0';
+      c2.font = 'bold 50px "Noto Sans Arabic", system-ui, sans-serif';
+      c2.fillText('المقدار: ' + num(nShown) + ' مول', 320, 330);
+    } else {
+      c2.font = 'bold 60px "Courier New", monospace';
+      c2.fillText('m = ' + num(shown) + ' g', 320, 168);
+      c2.fillText('M = ' + num(MOL) + ' g/mol', 320, 250);
+      c2.fillStyle = '#86f7c0';
+      c2.fillText('n = ' + num(nShown) + ' mol', 320, 332);
+    }
+    R.cardDt.update();
+
+    /* camera: on the balance, then a slow rise so the beaker and the display are both read */
+    const aspect = b.engine.getRenderWidth() / Math.max(1, b.engine.getRenderHeight());
+    const fitF = aspect < 1.5 ? Math.min(2.0, 1.5 / Math.max(0.35, aspect)) : 1;
+    const k = ease(seg(t, 0.20, 5.60));
+    b.camera.radius = (0.430 - 0.030 * k) / fitF;
+    b.camera.alpha = -1.545 + 0.030 * k;
+    b.camera.beta = 1.430 - 0.030 * k;
+    b.camera.target.set(0, 0.038 + 0.004 * k, 0.010);
+  },
+
+  steps: function (t, b) {
+    const T = b.T;
+    const name = T(SUB[S].fr, SUB[S].ar);
+    /* the Arabic sentence carries the substance and the masses in words; the formula and the
+       powers of ten stay in the display, where they read left to right as they should */
+    if (t < 1.30) return T('on pose la coupelle de ' + name + ' sur la balance',
+                           'نضع كأس ' + name + ' على الميزان');
+    if (t < 2.40) return T('la balance affiche la masse m = ' + num(MASS) + ' g',
+                           'الميزان يعطي الكتلة ' + num(MASS) + ' غرام');
+    if (t < 4.00) return T('M(' + SUB[S].sym + ') = ' + num(MOL) + ' g/mol  →  n = m / M = ' + num(N_MOL) + ' mol',
+                           'الكتلة المولية ' + num(MOL) + ' غرام لكل مول، إذن المقدار ' + num(N_MOL) + ' مول');
+    return T('N = n × N_A = ' + num(N_MOL) + ' × 6,02 × 10²³ = ' + sci(N_ENT) + ' entités',
+             'عدد الكريات يساوي المقدار مضروباً في عدد أفوكادرو، أي ' + sci(N_ENT) + ' كرية');
+  }
+});
+</script>
+</body>
+</html>

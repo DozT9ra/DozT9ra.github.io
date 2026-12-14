@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Distillation</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="التقطير">Distillation</b> · <span id="hudstep">le mélange chauffe dans le ballon</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+
+/* The run of the apparatus is one number: RUN, how far the distillation has got. The heat,
+   the bubbles, the vapour, the drops, the level in the receiver and the two readouts (the
+   thermometer on the still head and the counter on the hotplate) all come from it, so the
+   volume printed on screen is the volume standing in the receiver. */
+const T_START = 20;          /* °C, the cold mixture */
+const T_BOIL = 100;          /* °C, water at the pressure of the bench */
+const V_MAX = 100;           /* mL the receiver holds when the run is over */
+const HEAD_Y = 0.0880;       /* the vapour outlet, above the receiver */
+
+Bench.create({
+  duration: 9.0,
+  build: function (b) {
+    const { B, scene, pbr, glassMat, lathe, group, cast, contact, tex, liquidMat } = b;
+
+    const steel = pbr('steel', '#4a5460', 0.85, 0.34);
+    const darkMetal = pbr('darkmetal', '#2b323b', 0.55, 0.45);
+
+    /* ------------------------------------------------------------- the hotplate */
+    const PLATE = { x: -0.108, z: 0.012 };
+    const plate = group('plate', PLATE.x, 0, PLATE.z);
+    const body = B.MeshBuilder.CreateCylinder('plate-body', { diameter: 0.082, height: 0.030, tessellation: 48 }, scene);
+    body.material = darkMetal; body.parent = plate; body.position.y = 0.015; cast(body);
+    const top = B.MeshBuilder.CreateCylinder('plate-top', { diameter: 0.070, height: 0.006, tessellation: 48 }, scene);
+    top.material = steel; top.parent = plate; top.position.y = 0.031; cast(top);
+    contact(PLATE.x, PLATE.z, 0.115);
+
+    /* the counter on the front of the hotplate: it prints the temperature of the vapour and
+       the volume collected, both read from the same numbers the scene is drawn with */
+    const dt = new B.DynamicTexture('plate-lcd', { width: 512, height: 256 }, scene, true);
+    { const c0 = dt.getContext(); c0.fillStyle = '#0a1016'; c0.fillRect(0, 0, 512, 256); dt.update(); }
+    const lcd = new B.StandardMaterial('plate-lcdm', scene);
+    lcd.diffuseTexture = dt; lcd.emissiveTexture = dt; lcd.disableLighting = true;
+    const face = B.MeshBuilder.CreatePlane('plate-face', { width: 0.046, height: 0.023 }, scene);
+    face.material = lcd; face.parent = plate;
+    face.position.set(0, 0.018, -0.0412);
+    face.rotation.y = Math.PI;
+
+    /* --------------------------------------------------------------- the flask */
+    /* a round-bottom flask: the bulb, then the neck, with the wall carried back down inside
+       so the glass has a thickness and the liquid reads through it */
+    const FLASK = [
+      [0.0006, 0.0020], [0.0090, 0.0008], [0.0165, 0.0022], [0.0215, 0.0060],
+      [0.0248, 0.0125], [0.0258, 0.0205], [0.0248, 0.0290], [0.0212, 0.0360],
+      [0.0155, 0.0415], [0.0100, 0.0450], [0.0084, 0.0490], [0.0082, 0.0760],
+      [0.0096, 0.0800], [0.0096, 0.0828], [0.0080, 0.0828], [0.0070, 0.0800],
+      [0.0070, 0.0490], [0.0082, 0.0450], [0.0130, 0.0408], [0.0190, 0.0352],
+      [0.0226, 0.0278], [0.0236, 0.0205], [0.0226, 0.0132], [0.0196, 0.0074],
+      [0.0140, 0.0042], [0.0060, 0.0034]
+    ];
+    const flaskG = group('flask', PLATE.x, 0.034, PLATE.z);
+    const flask = lathe('flask-glass', FLASK, glassMat('flask-g', '#f5fbff', 0.022, 0.14), 112);
+    flask.parent = flaskG; cast(flask);
+
+    /* the salt water in the bulb: it does not disappear, it boils */
+    const saltM = liquidMat('salt', '#cfe4ef');
+    saltM.setFloat('absorbK', 8.0);
+    saltM.setFloat('aMin', 0.28);
+    saltM.setFloat('aMax', 0.62);
+    const saltTop = 0.0320;
+    const salt = lathe('salt-water', b.liquidProfile(0.0222, saltTop, 0.0040), saltM, 80, true);
+    salt.parent = flaskG;
+    saltM.setFloat('surfaceY', saltTop);
+    saltM.setFloat('cutY', saltTop);
+
+    /* bubbles: the only thing that says the liquid is at the boil */
+    const bubbleMat = new B.StandardMaterial('bubble', scene);
+    bubbleMat.diffuseColor = new B.Color3(0.90, 0.95, 0.99);
+    bubbleMat.emissiveColor = new B.Color3(0.30, 0.34, 0.38);
+    bubbleMat.specularColor = new B.Color3(0.9, 0.9, 0.9);
+    bubbleMat.alpha = 0.55;
+    const bubbles = [];
+    for (let i = 0; i < 10; i++) {
+      const s = B.MeshBuilder.CreateSphere('bub' + i, { diameter: 0.0022, segments: 8 }, scene);
+      s.material = bubbleMat; s.parent = flaskG; s.isPickable = false;
+      bubbles.push({ m: s, ph: i / 10, dx: (Math.random() - 0.5) * 0.016, dz: (Math.random() - 0.5) * 0.016 });
+    }
+
+    /* ------------------------------------------------------------ the still head */
+    /* a bent tube out of the neck: the vapour leaves the flask here and turns down into the
+       condenser. Drawn as a tube along a curve so the bend is round, not two cylinders */
+    const vapour = new B.Vector3(PLATE.x, 0.034 + 0.0800, PLATE.z);
+    const elbow = new B.Vector3(PLATE.x + 0.030, 0.034 + 0.0835, PLATE.z);
+    const out = new B.Vector3(PLATE.x + 0.062, HEAD_Y, PLATE.z);
+    const path = B.Curve3.CreateQuadraticBezier(vapour, elbow, out, 26).getPoints();
+    const head = B.MeshBuilder.CreateTube('head', { path, radius: 0.0042, tessellation: 20, cap: B.Mesh.CAP_ALL }, scene);
+    head.material = glassMat('head-g', '#f5fbff', 0.018, 0.20);
+    cast(head);
+
+    /* ------------------------------------------------------------- the condenser */
+    /* Liebig: the vapour runs through a narrow tube inside a wide glass jacket, and the water
+       in the jacket takes the heat away. The jacket is drawn as glass with a pale water body */
+    const COND = { x0: PLATE.x + 0.062, x1: PLATE.x + 0.062 + 0.088, y: HEAD_Y, z: PLATE.z };
+    const jacket = B.MeshBuilder.CreateCylinder('jacket', { diameter: 0.0230, height: 0.088, tessellation: 48 }, scene);
+    jacket.material = glassMat('jacket-g', '#eef8ff', 0.009, 0.045);
+    jacket.rotation.z = Math.PI / 2;
+    jacket.position.set((COND.x0 + COND.x1) / 2, COND.y, COND.z);
+    cast(jacket);
+    const waterM = liquidMat('coolant', '#cfe8f4');
+    waterM.setFloat('absorbK', 6.0);
+    waterM.setFloat('aMin', 0.07);
+    waterM.setFloat('aMax', 0.17);
+    const coolant = B.MeshBuilder.CreateCylinder('coolant', { diameter: 0.0196, height: 0.086, tessellation: 44 }, scene);
+    coolant.material = waterM;
+    coolant.rotation.z = Math.PI / 2;
+    coolant.position.copyFrom(jacket.position);
+    /* the vapour tube through the jacket, and the two hose ports */
+    const inner = B.MeshBuilder.CreateCylinder('inner', { diameter: 0.0072, height: 0.108, tessellation: 24 }, scene);
+    inner.material = glassMat('inner-g', '#f7fcff', 0.024, 0.26);
+    inner.rotation.z = Math.PI / 2;
+    inner.position.set((COND.x0 + COND.x1) / 2 - 0.006, COND.y, COND.z);
+    cast(inner);
+    for (const dx of [-0.032, 0.032]) {
+      const port = B.MeshBuilder.CreateCylinder('port' + dx, { diameter: 0.0075, height: 0.014, tessellation: 18 }, scene);
+      port.material = glassMat('port-g' + dx, '#f2fbff', 0.02, 0.2);
+      port.position.set(jacket.position.x + dx, COND.y + 0.014, COND.z);
+      port.rotation.x = 0.0;
+    }
+    /* the outlet turns down over the receiver */
+    const OUT = { x: COND.x1 - 0.002, y: HEAD_Y, z: PLATE.z };
+    const downPath = B.Curve3.CreateQuadraticBezier(
+      new B.Vector3(OUT.x, OUT.y, OUT.z),
+      new B.Vector3(OUT.x + 0.012, OUT.y - 0.004, OUT.z),
+      new B.Vector3(OUT.x + 0.020, OUT.y - 0.026, OUT.z), 20).getPoints();
+    const down = B.MeshBuilder.CreateTube('down', { path: downPath, radius: 0.0034, tessellation: 18, cap: B.Mesh.CAP_ALL }, scene);
+    down.material = glassMat('down-g', '#f5fbff', 0.018, 0.20);
+    cast(down);
+
+    /* ------------------------------------------------------------- the retort stand */
+    /* the condenser cannot float: a rod at the back carries an arm that clamps the jacket */
+    const standG = group('stand', 0.104, 0, 0.052);
+    const base = B.MeshBuilder.CreateCylinder('stand-base', { diameter: 0.052, height: 0.006, tessellation: 40 }, scene);
+    base.material = steel; base.parent = standG; base.position.y = 0.003; cast(base);
+    contact(0.104, 0.052, 0.075);
+    const rodStand = B.MeshBuilder.CreateCylinder('stand-rod', { diameter: 0.0075, height: 0.150, tessellation: 20 }, scene);
+    rodStand.material = steel; rodStand.parent = standG; rodStand.position.y = 0.078; cast(rodStand);
+    const arm = B.MeshBuilder.CreateCylinder('stand-arm', { diameter: 0.0055, height: 0.040, tessellation: 18 }, scene);
+    arm.material = steel; arm.parent = standG; arm.rotation.x = Math.PI / 2;
+    arm.position.set(0, COND.y, -0.020); cast(arm);
+    const clamp = B.MeshBuilder.CreateBox('stand-clamp', { width: 0.014, height: 0.020, depth: 0.026 }, scene);
+    clamp.material = pbr('clamp', '#39424d', 0.5, 0.5);
+    clamp.parent = standG; clamp.position.set(0, COND.y, -0.040); cast(clamp);
+
+    /* --------------------------------------------------------------- the receiver */
+    /* an Erlenmeyer under the outlet: the distillate stands in it, and its height is the
+       volume the readout prints */
+    const REC = { x: OUT.x + 0.020, z: PLATE.z };
+    const ERLEN = [
+      [0.0006, 0.0012], [0.0165, 0.0006], [0.0215, 0.0022], [0.0230, 0.0050],
+      [0.0205, 0.0110], [0.0140, 0.0225], [0.0092, 0.0330], [0.0082, 0.0420],
+      [0.0092, 0.0470], [0.0090, 0.0482], [0.0076, 0.0482], [0.0072, 0.0470],
+      [0.0066, 0.0420], [0.0076, 0.0330], [0.0124, 0.0225], [0.0189, 0.0110],
+      [0.0214, 0.0048], [0.0200, 0.0026], [0.0150, 0.0018], [0.0060, 0.0022]
+    ];
+    const recG = group('receiver', REC.x, 0, REC.z);
+    const erlen = lathe('erlen', ERLEN, glassMat('erlen-g', '#f5fbff', 0.020, 0.14), 96);
+    erlen.parent = recG; cast(erlen);
+    contact(REC.x, REC.z, 0.070);
+    const distM = liquidMat('distillate', '#e8f4f9');
+    distM.setFloat('absorbK', 5.0);
+    distM.setFloat('aMin', 0.12);
+    distM.setFloat('aMax', 0.34);
+    const DIST_TOP = 0.0250;         /* full receiver */
+    const dist = lathe('distillate', b.liquidProfile(0.0180, DIST_TOP, 0.0022), distM, 72, true);
+    dist.parent = recG;
+    distM.setFloat('surfaceY', 0.0022);
+    distM.setFloat('cutY', 0.0022);
+
+    /* the drops: three beads on the same fall, spaced along it */
+    const dropMat = new B.StandardMaterial('drop', scene);
+    dropMat.diffuseColor = new B.Color3(0.88, 0.94, 0.98);
+    dropMat.emissiveColor = new B.Color3(0.34, 0.40, 0.44);
+    dropMat.specularColor = new B.Color3(1, 1, 1);
+    const drops = [];
+    for (let i = 0; i < 3; i++) {
+      const s = B.MeshBuilder.CreateSphere('drop' + i, { diameter: 0.0026, segments: 8 }, scene);
+      s.material = dropMat; s.isPickable = false;
+      drops.push({ m: s, ph: i / 3 });
+    }
+
+    b.refs = { dt, flaskG, salt, saltM, saltTop, bubbles, drops, dist, distM, DIST_TOP, face, lcd,
+               dropX: OUT.x + 0.012, dropZ: PLATE.z };
+  },
+
+  apply: function (t, b) {
+    const R = b.refs, ease = b.EASE.out, seg = b.seg;
+
+    /* the run: heat comes on, the mixture boils, vapour crosses, the distillate collects */
+    const heat = ease(seg(t, 0.40, 2.30));
+    const boiling = ease(seg(t, 2.10, 2.90));
+    const collect = ease(seg(t, 3.20, 8.20));
+    const T = T_START + (T_BOIL - T_START) * heat;
+    const VOL = V_MAX * collect;
+
+    /* the counter on the hotplate: the same T and VOL the rest of the page is built from */
+    const ctx = R.dt.getContext();
+    ctx.fillStyle = '#0a1016'; ctx.fillRect(0, 0, 512, 256);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ff9b52';
+    ctx.font = 'bold 92px "Courier New", monospace';
+    ctx.fillText(fmt(T, 0) + ' °C', 256, 104);
+    ctx.fillStyle = '#86f7c0';
+    ctx.font = 'bold 74px "Courier New", monospace';
+    ctx.fillText(fmt(VOL, 0) + ' mL', 256, 196);
+    R.dt.update();
+
+    /* bubbles: only while the liquid is at the boil, and they stop at the surface */
+    for (const s of R.bubbles) {
+      const p = (t * 0.55 + s.ph) % 1;
+      const live = boiling * (1 - p * 0.15);
+      s.m.setEnabled(live > 0.05);
+      s.m.position.set(s.dx * (1 - p * 0.5), 0.006 + (R.saltTop - 0.010) * p, s.dz * (1 - p * 0.5));
+      s.m.scaling.setAll(0.6 + 0.9 * p);
+      s.m.visibility = Math.max(0, Math.min(1, live));
+    }
+
+    /* drops: they only fall once there is vapour to condense, and the receiver fills by the
+       same progress that sends them down */
+    const falling = collect > 0.001 && collect < 0.999;
+    for (const d of R.drops) {
+      const p = (t * 0.9 + d.ph) % 1;
+      d.m.setEnabled(falling);
+      const y = HEAD_Y - 0.026 - 0.020 * p;
+      d.m.position.set(R.dropX, Math.max(0.040, y), R.dropZ);
+      d.m.scaling.setAll(1 - 0.35 * p);
+    }
+
+    /* the level in the receiver follows the volume exactly */
+    const top = 0.0022 + (R.DIST_TOP - 0.0022) * (VOL / V_MAX);
+    R.dist.scaling.y = Math.max(0.0001, (top - 0.0022) / (R.DIST_TOP - 0.0022));
+    R.distM.setFloat('surfaceY', top);
+    R.distM.setFloat('cutY', top);
+
+    /* the salt water in the flask drops a little as its water leaves */
+    const left = 1 - 0.16 * collect;
+    R.salt.scaling.y = Math.max(0.05, left);
+    R.saltM.setFloat('surfaceY', R.saltTop * left);
+    R.saltM.setFloat('cutY', R.saltTop * left);
+
+    /* camera: the whole apparatus, then a slow push toward the condenser and the receiver */
+    const aspect = b.engine.getRenderWidth() / Math.max(1, b.engine.getRenderHeight());
+    const fitF = aspect < 1.5 ? Math.min(2.0, 1.5 / Math.max(0.35, aspect)) : 1;
+    const k = ease(seg(t, 0.30, 8.60));
+    b.camera.radius = (0.730 - 0.080 * k) / fitF;
+    b.camera.alpha = -1.585 + 0.070 * k;
+    b.camera.beta = 1.205 - 0.045 * k;
+    b.camera.target.set(-0.016 + 0.014 * k, 0.052 + 0.004 * k, 0.012);
+  },
+
+  steps: function (t, b) {
+    const T = b.T;
+    const heat = b.clamp01((t - 0.40) / 1.90);
+    const temp = Math.round(T_START + (T_BOIL - T_START) * heat);
+    const vol = Math.round(V_MAX * b.EASE.out(b.seg(t, 3.20, 8.20)));
+    /* the Arabic caption keeps the numbers and drops the symbols: a degree sign and a unit
+       written in Latin letters reorder inside a right-to-left sentence */
+    if (t < 2.10) return T('on chauffe : le mélange monte en température, T = ' + temp + ' °C',
+                           'نسخّن: درجة حرارة المزيج ترتفع إلى ' + temp + ' درجة');
+    if (t < 3.30) return T('l’eau salée bout à 100 °C : la vapeur part vers le réfrigérant',
+                           'الماء المملح يغلي عند 100 درجة: البخار ينتقل نحو المبرد');
+    if (t < 5.20) return T('la vapeur se condense dans le réfrigérant et tombe goutte à goutte',
+                           'البخار يتكاثف في المبرد ويسقط قطرة قطرة');
+    return T('distillat : ' + vol + ' mL d’eau pure · le sel est resté dans le ballon',
+             'المقطر: ' + vol + ' ملليلتر من الماء النقي · الملح بقي في الدورق');
+  }
+});
+</script>
+</body>
+</html>
