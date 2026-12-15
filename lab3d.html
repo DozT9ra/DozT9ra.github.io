@@ -1471,6 +1471,38 @@ const experiments = [
       }
     ],
     action: P('Ajouter le réactif', 'أضف الكاشف')
+  },
+  {
+    id: 'mendel',
+    title: P('31. Croisement monohybride (Mendel)', '31. التزاوج أحادي الصفة (مندل)'),
+    subject: P('SVT · 2e bac (2BAC)', 'علوم الحياة والأرض · الثانية باك (2BAC)'),
+    level: '2bac',
+    goal: P('Croiser deux parents hétérozygotes pour un seul gène, compter les phénotypes sur les quatre combinaisons obtenues et retrouver la proportion 3 : 1.', 'إجراء تزاوج بين أبوين هجينين لصفة واحدة، وحساب الأنماط الظاهرية في التوليفات الأربع، والحصول على النسبة \u{2066}3 : 1\u{2069}.'),
+    items: [['Graines de la F2', 'بذور الجيل الثاني']],
+    value: () => '—',
+    obs: () => P('Les quatre combinaisons donnent trois grains jaunes et un grain vert, soit 3 : 1, mais seulement si les deux parents sont hétérozygotes pour ce gène.', 'تعطي التوليفات الأربع ثلاثة بذور صفراء وبذرة خضراء واحدة، أي \u{2066}3 : 1\u{2069}، ولكن فقط إذا كان الأبوان هجينين لهذه الصفة.'),
+    qs: [
+      { q: P('Les génotypes obtenus dans le croisement Aa × Aa sont :', 'الأنماط الوراثية الناتجة عن التزاوج Aa × Aa هي:'), a: [P('AA, Aa, Aa et aa', 'AA و Aa و Aa و aa'), P('AA et aa seulement', 'AA و aa فقط'), P('Aa seulement', 'Aa فقط')], correct: 0 },
+      { q: P('La proportion phénotypique attendue est :', 'النسبة الظاهرية المتوقعة هي:'), a: [P('3 dominants pour 1 récessif', 'ثلاثة سائدة مقابل واحد متنحٍ'), P('1 dominant pour 3 récessifs', 'واحد سائد مقابل ثلاثة متنحية'), P('2 pour 2', 'اثنان مقابل اثنين')], correct: 0 },
+      { q: P('Cette proportion 3 : 1 n’est vraie que si :', 'هذه النسبة لا تصح إلا إذا:'), a: [P('les deux parents sont hétérozygotes pour ce gène', 'كان الأبوان هجينين لهذه الصفة'), P('un seul parent est hétérozygote', 'كان أحد الأبوين هجيناً فقط'), P('les deux parents sont homozygotes', 'كان الأبوان متماثلي الزيجوت')], correct: 0 }
+    ],
+    action: P('Croiser les deux parents', 'أجرِ التزاوج')
+  },
+  {
+    id: 'reflex',
+    title: P('32. L’arc réflexe', '32. القوس الانعكاسي'),
+    subject: P('SVT · Collège & Tronc commun', 'علوم الحياة والأرض · الإعدادي والجذع المشترك'),
+    level: 'tc',
+    goal: P('Suivre le message nerveux de la peau jusqu’au muscle et voir que le muscle se contracte avant que le cerveau ne perçoive la douleur.', 'تتبع الرسالة العصبية من الجلد إلى العضلة، وملاحظة أن العضلة تنقبض قبل أن يحس الدماغ بالألم.'),
+    items: [['Doigt au-dessus de la flamme', 'إصبع فوق اللهب']],
+    value: () => '—',
+    obs: () => P('Le muscle se contracte avant que le cerveau ne perçoive la douleur : le trajet de la peau à la moelle épinière puis au muscle est plus court que celui qui monte au cerveau.', 'تنقبض العضلة قبل أن يحس الدماغ بالألم، لأن الطريق من الجلد إلى النخاع الشوكي ثم إلى العضلة أقصر من الطريق الصاعد إلى الدماغ.'),
+    qs: [
+      { q: P('Le récepteur de l’arc réflexe se trouve :', 'يوجد مستقبل القوس الانعكاسي في:'), a: [P('dans la peau', 'الجلد'), P('dans le muscle', 'العضلة'), P('dans le cerveau', 'الدماغ')], correct: 0 },
+      { q: P('Le centre nerveux de l’arc réflexe est :', 'المركز العصبي للقوس الانعكاسي هو:'), a: [P('la moelle épinière', 'النخاع الشوكي'), P('le cerveau', 'الدماغ'), P('le muscle', 'العضلة')], correct: 0 },
+      { q: P('Dans un réflexe, le muscle se contracte :', 'في المنعكس، تنقبض العضلة:'), a: [P('avant que le cerveau ne perçoive la douleur', 'قبل أن يحس الدماغ بالألم'), P('après que le cerveau a perçu la douleur', 'بعد أن يحس الدماغ بالألم'), P('au moment même où le cerveau perçoit la douleur', 'في نفس لحظة إحساس الدماغ بالألم')], correct: 0 }
+    ],
+    action: P('Approcher la flamme', 'قرّب اللهب')
   }
 ];
 
@@ -1719,7 +1751,7 @@ document.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => world?.na
 
 /* ---- experiments rebuilt as their own page (batch 1). Each of these opens exp/<id>.html
    in place of the built-in scene; every other experiment keeps the scene it always had. */
-const PORTED = { ph: 1, ions: 1, filtration: 1, concentration: 1, especes: 1, transformation: 1, eq2: 1, eq3: 1, synthese: 1 };
+const PORTED = { ph: 1, ions: 1, filtration: 1, concentration: 1, especes: 1, transformation: 1, eq2: 1, eq3: 1, synthese: 1, mendel: 1, reflex: 1 };
 function syncPorted() {
   const e = experiments[active];
   const on = !!PORTED[e.id];
