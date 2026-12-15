@@ -192,7 +192,7 @@ const iso = s => String(s).replace(ISO_RE, (all, num, unit) => unit
    token is one LTR chunk, spaces included, so "N = n x N_A" stays whole and stays in its
    place in the sentence. Plain Latin words never match, so a label like the language
    button's own is left alone, and a sentence-final full stop stays outside the chunk. */
-const LATIN_TOK = '[A-Za-z0-9\u00b9\u00b2\u00b3\u2070-\u207f\u2080-\u2089_%°()]+(?:[.,]\\d+)?';
+const LATIN_TOK = '[A-Za-z0-9\u00b9\u00b2\u00b3\u2070-\u207f\u2080-\u2089\u2090-\u209c_%°()]+(?:[.,]\\d+)?';
 const LATIN_RUN = new RegExp(LATIN_TOK + '(?:\\s*[=+×·/÷\\-]\\s*' + LATIN_TOK + ')+', 'g');
 const isoLtr = s => lang === 'ar'
   ? String(s).replace(LATIN_RUN, m => '\u2066' + m.replace(/\s+/g, '\u00a0') + '\u2069')

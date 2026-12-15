@@ -192,7 +192,7 @@ const iso = s => String(s).replace(ISO_RE, (all, num, unit) => unit
    token is one LTR chunk, spaces included, so "N = n x N_A" stays whole and stays in its
    place in the sentence. Plain Latin words never match, so a label like the language
    button's own is left alone, and a sentence-final full stop stays outside the chunk. */
-const LATIN_TOK = '[A-Za-z0-9\u00b9\u00b2\u00b3\u2070-\u207f\u2080-\u2089_%°()]+(?:[.,]\\d+)?';
+const LATIN_TOK = '[A-Za-z0-9\u00b9\u00b2\u00b3\u2070-\u207f\u2080-\u2089\u2090-\u209c_%°()]+(?:[.,]\\d+)?';
 const LATIN_RUN = new RegExp(LATIN_TOK + '(?:\\s*[=+×·/÷\\-]\\s*' + LATIN_TOK + ')+', 'g');
 const isoLtr = s => lang === 'ar'
   ? String(s).replace(LATIN_RUN, m => '\u2066' + m.replace(/\s+/g, '\u00a0') + '\u2069')
@@ -378,7 +378,7 @@ const experiments = [
     title: P('4. Masse volumique & Flottabilité', '4. الكتلة الحجمية والطفو'),
     subject: P('Physique · 1re Collège (1AC)', 'الفيزياء · الأولى إعدادي'),
     level: '1ac',
-    goal: P('Comparer la flottabilité de différents matériaux dans l’eau (ρ = 1,0 g/cm³).', 'مقارنة طفو مواد مختلفة في الماء (ρ = 1,0 g/cm³).'),
+    goal: P('Comparer la flottabilité de différents matériaux dans l’eau (ρ = 1,0 g/cm³).', 'مقارنة طفو مواد مختلفة في الماء (ρ = 1,0 g/cm³)'),
     items: [
       ['Liège (0,24 g/cm³)', 'فلين (0,24 g/cm³)', '0.24', '#c99b63'],
       ['Chêne (0,75 g/cm³)', 'خشب البلوط (0,75 g/cm³)', '0.75', '#8b5a2b'],
@@ -416,7 +416,7 @@ const experiments = [
     title: P('5. Loi d’Ohm (U = R × I)', '5. قانون أوم (U = R × I)'),
     subject: P('Physique · 3e Collège (3AC)', 'الفيزياء · الثالثة إعدادي'),
     level: '3ac',
-    goal: P('Faire varier la tension U du générateur et la résistance R pour vérifier U = R × I.', 'تغيير التوتر الكهربائي U والمقاومة R للتحقق من العلاقة U = R × I.'),
+    goal: P('Faire varier la tension U du générateur et la résistance R pour vérifier U = R × I.', 'تغيير التوتر الكهربائي U والمقاومة R للتحقق من العلاقة: U = R × I'),
     hasSlider: true,
     sliderLabel: P('Tension U (Générateur)', 'التوتر U (المولد)'),
     sliderMin: 1, sliderMax: 12, sliderStep: 0.5, sliderDefault: 6, sliderUnit: ' V',
@@ -494,7 +494,7 @@ const experiments = [
     title: P('Gravitation universelle', 'التجاذب الكوني'),
     subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
     level: 'tc',
-    goal: P('Mesurer la force d’attraction entre deux corps avec F = G × m₁ × m₂ / d², puis voir ce qui se passe quand la distance change.', 'قياس قوة التجاذب بين جسمين بالعلاقة F = G × m₁ × m₂ / d² ثم ملاحظة ما يحدث عندما تتغير المسافة.'),
+    goal: P('Mesurer la force d’attraction entre deux corps avec F = G × m₁ × m₂ / d², puis voir ce qui se passe quand la distance change.', 'قياس قوة التجاذب بين جسمين بالعلاقة F = G × m₁ × m₂ / d² ثم ملاحظة ما يحدث عندما تتغير المسافة.'),
     hasSlider: true,
     sliderLabel: P('Distance d entre les deux corps', 'المسافة d بين الجسمين'),
     sliderMin: 1, sliderMax: 3, sliderStep: 0.1, sliderDefault: 1, sliderUnit: ' m',
@@ -581,7 +581,7 @@ const experiments = [
     title: P('La mole et la masse molaire', 'المول والكتلة المولية'),
     subject: P('Chimie · Tronc commun (TC)', 'الكيمياء · الجذع المشترك'),
     level: 'tc',
-    goal: P('Relier la masse d’un échantillon, la quantité de matière n = m / M et le nombre d’entités N = n × N_A.', 'الربط بين كتلة عينة والمقدار n = m / M وعدد الكريات N = n × N_A.'),
+    goal: P('Relier la masse d’un échantillon, la quantité de matière n = m / M et le nombre d’entités N = n × N_A.', 'الربط بين كتلة عينة والمقدار n = m / M وعدد الكريات: N = n × Nₐ'),
     hasSlider: true,
     sliderLabel: P('Masse m de substance pesée', 'الكتلة m من المادة'),
     sliderMin: 1, sliderMax: 200, sliderStep: 1, sliderDefault: 18, sliderUnit: ' g',
@@ -625,7 +625,7 @@ const experiments = [
     title: P('Concentration molaire', 'التركيز المولي'),
     subject: P('Chimie · Tronc commun (TC)', 'الكيمياء · الجذع المشترك'),
     level: 'tc',
-    goal: P('Préparer une solution de volume fixé et calculer sa concentration molaire C = n / V.', 'تحضير محلول بحجم محدد وحساب تركيزه المولي C = n / V.'),
+    goal: P('Préparer une solution de volume fixé et calculer sa concentration molaire C = n / V.', 'تحضير محلول بحجم محدد وحساب تركيزه المولي: C = n / V'),
     hasSlider: true,
     sliderLabel: P('Masse de solide dissoute', 'كتلة الجسم الصلب المذابة'),
     sliderMin: 1, sliderMax: 50, sliderStep: 0.5, sliderDefault: 5, sliderUnit: ' g',
@@ -668,7 +668,7 @@ const experiments = [
     title: P('Équilibre autour d’un axe fixe', 'التوازن حول محور ثابت'),
     subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
     level: 'tc',
-    goal: P('Équilibrer un solide mobile autour d’un axe fixe en comparant les moments des deux poids : m₁·d₁ = m₂·d₂.', 'موازنة جسم قابل للدوران حول محور ثابت بمقارنة عزمي الوزنين: m₁·d₁ = m₂·d₂.'),
+    goal: P('Équilibrer un solide mobile autour d’un axe fixe en comparant les moments des deux poids : m₁·d₁ = m₂·d₂.', 'موازنة جسم قابل للدوران حول محور ثابت بمقارنة عزمي الوزنين: m₁·d₁ = m₂·d₂'),
     hasSlider: true,
     sliderLabel: P('Distance d₂ de la masse m₂', 'المسافة d₂ للكتلة m₂'),
     sliderMin: 0.05, sliderMax: 0.60, sliderStep: 0.01, sliderDefault: 0.10, sliderUnit: ' m',
@@ -766,7 +766,7 @@ const experiments = [
     title: P('Caractéristique d’un dipôle actif', 'مميزة ثنائي قطب نشيط'),
     subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
     level: 'tc',
-    goal: P('Mesurer la tension aux bornes d’une pile qui débite et retrouver sa caractéristique U = E − r·I.', 'قياس التوتر بين مربطي بطارية تُفرِّغ، واستخراج مميزتها U = E − r·I.'),
+    goal: P('Mesurer la tension aux bornes d’une pile qui débite et retrouver sa caractéristique U = E − r·I.', 'قياس التوتر بين مربطي بطارية تُفرِّغ، واستخراج مميزتها: U = E − r·I'),
     hasSlider: true,
     sliderLabel: P('Résistance R du rhéostat', 'مقاومة الريوستات R'),
     sliderMin: 1, sliderMax: 30, sliderStep: 0.5, sliderDefault: 10, sliderUnit: ' Ω',
@@ -1311,7 +1311,7 @@ const experiments = [
     title: P('Conducteurs ohmiques', 'الموصلات الأومية'),
     subject: P('Physique · Tronc commun (TC)', 'الفيزياء · الجذع المشترك'),
     level: 'tc',
-    goal: P('Vérifier la loi d’Ohm sur deux conducteurs ohmiques en série : mesurer U et I, puis calculer le rapport U / I.', 'التحقق من قانون أوم على موصلين أوميين على التوالي: قياس U و I ثم حساب النسبة U / I.'),
+    goal: P('Vérifier la loi d’Ohm sur deux conducteurs ohmiques en série : mesurer U et I, puis calculer le rapport U / I.', 'التحقق من قانون أوم على موصلين أوميين على التوالي: قياس U و I ثم حساب النسبة: U / I'),
     hasSlider: true,
     sliderLabel: P('Tension du générateur U', 'توتر المولد U'),
     sliderMin: 1.0, sliderMax: 6.0, sliderStep: 0.5, sliderDefault: 4.5, sliderUnit: ' V',
