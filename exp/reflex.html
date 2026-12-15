@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • L'arc réflexe</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="القوس الانعكاسي">L'arc réflexe</b> · <span id="hudstep">la flamme touche la peau</span></div>
+<!-- Babylon as an ordinary script: a parser-blocking cross-site script injected with document.write
+     is refused by Chrome on a slow connection, BABYLON is then never defined and the page stays blank. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* One reflex arc, driven by one state number t. The bead of light leaves the receptor, runs up the
+   sensory nerve, crosses the spinal cord, comes back down the motor nerve and contracts the muscle;
+   a second bead then climbs to the brain, more slowly, which is why the muscle has already contracted
+   before the pain is felt. The stage lit on the card is the stage the bead has actually reached, so no
+   line on the card is a typed-in fact. */
+const STAGES = [
+  { a: 0.80, b: 1.30 },
+  { a: 1.30, b: 2.40 },
+  { a: 2.40, b: 3.10 },
+  { a: 3.10, b: 4.10 },
+  { a: 4.10, b: 5.00 }
+];
+const BRAIN_A = 6.00, BRAIN_B = 7.20;
+/* the stage numbers are Arabic-Indic on the Arabic card and on the model, Latin otherwise */
+const AR_DIGITS = ['١', '٢', '٣', '٤', '٥', '٦'];
+
+Bench.create({
+  duration: 8.0,
+  build: function (b) {
+    const { B, scene, pbr, cast, contact, labelFont, T } = b;
+    const V = B.Vector3;
+
+    /* pbr(name, hex, metal, rough): these parts are matte, so metal stays near zero */
+    const baseMat = pbr('r-base', '#2b3440', 0.05, 0.65);
+    const legMat = pbr('r-leg', '#4b5563', 0.10, 0.55);
+    const skinMat = pbr('r-skin', '#cd8f63', 0.00, 0.62);
+    const cordMat = pbr('r-cord', '#f4efe6', 0.00, 0.55);
+    const vertMat = pbr('r-vert', '#d3c8b4', 0.00, 0.55);
+    const nerveMat = pbr('r-nerve', '#e9d8a6', 0.00, 0.60);
+    const muscleMat = pbr('r-muscle', '#b8412f', 0.00, 0.52);
+    const brainMat = pbr('r-brain', '#c98d9c', 0.00, 0.80);
+
+    /* ------------------------------------------------------------------- the base */
+    const plate = B.MeshBuilder.CreateBox('r-plate', { width: 0.118, height: 0.008, depth: 0.064 }, scene);
+    plate.material = baseMat; plate.position.set(0, 0.004, 0.010); cast(plate);
+
+    /* ------------------------------------------------------------------- the flame */
+    const candle = B.MeshBuilder.CreateCylinder('r-candle', { diameter: 0.012, height: 0.024, tessellation: 24 }, scene);
+    candle.material = pbr('r-wax', '#f2ece0', 0.00, 0.55);
+    candle.position.set(-0.054, 0.020, 0.010); cast(candle); contact(-0.054, 0.010, 0.022);
+    const flameMat = new B.StandardMaterial('r-flamem', scene);
+    flameMat.diffuseColor = new B.Color3(1.0, 0.72, 0.25);
+    flameMat.emissiveColor = new B.Color3(1.0, 0.62, 0.18);
+    flameMat.disableLighting = true;
+    const flame = B.MeshBuilder.CreateCylinder('r-flame', { diameterTop: 0, diameterBottom: 0.0075, height: 0.014, tessellation: 20 }, scene);
+    flame.material = flameMat; flame.position.set(-0.054, 0.039, 0.010);
+
+    /* --------------------------------------------------------------- the receptor */
+    /* a fingertip held out over the flame, gripped at its far end by a pale socket. Skin reads
+       as skin: a rounded finger with a nail, not a disc balanced on a stem, and clearly smaller
+       than the brain it must not be mistaken for */
+    const pad = B.MeshBuilder.CreateCylinder('r-finger', { diameter: 0.011, height: 0.026, tessellation: 24 }, scene);
+    pad.material = skinMat; pad.rotation.z = Math.PI / 2; pad.position.set(-0.038, 0.0520, 0.010); cast(pad);
+    const tip = B.MeshBuilder.CreateSphere('r-fingertip', { diameter: 0.011, segments: 20 }, scene);
+    tip.material = skinMat; tip.position.set(-0.051, 0.0520, 0.010); cast(tip);
+    const nail = B.MeshBuilder.CreateSphere('r-nail', { diameter: 0.0072, segments: 16 }, scene);
+    nail.material = pbr('r-nailm', '#f0dccd', 0.00, 0.45);
+    nail.scaling.set(1.0, 0.22, 0.78); nail.position.set(-0.0495, 0.0570, 0.010); cast(nail);
+    /* the socket and its post hold the finger; nothing stands under the skin itself */
+    const socket = B.MeshBuilder.CreateTorus('r-socket', { diameter: 0.0135, thickness: 0.0045, tessellation: 20 }, scene);
+    socket.material = cordMat; socket.rotation.z = Math.PI / 2;
+    socket.position.set(-0.0245, 0.0520, 0.010); cast(socket);
+    const padPost = B.MeshBuilder.CreateCylinder('r-socketpost', { diameter: 0.0050, height: 0.044, tessellation: 18 }, scene);
+    padPost.material = cordMat; padPost.position.set(-0.0245, 0.0300, 0.010); cast(padPost);
+    const beadMat = new B.StandardMaterial('r-beadm', scene);
+    beadMat.diffuseColor = new B.Color3(1.0, 0.82, 0.40);
+    beadMat.emissiveColor = new B.Color3(1.0, 0.82, 0.40);
+    beadMat.disableLighting = true;
+    const receptor = B.MeshBuilder.CreateSphere('r-receptor', { diameter: 0.0045, segments: 18 }, scene);
+    receptor.material = beadMat; receptor.position.set(-0.0465, 0.0555, 0.0100);
+
+    /* ------------------------------------------------------------- the spinal cord */
+    /* the cord runs inside the vertebrae; the four segments touch, with the cord showing
+       between them, so it reads as a column and not as a stack of rings */
+    const cord = B.MeshBuilder.CreateCylinder('r-cord', { diameter: 0.0115, height: 0.058, tessellation: 24 }, scene);
+    cord.material = cordMat; cord.position.set(-0.004, 0.037, 0.004); cast(cord);
+    for (let k = 0; k < 4; k++) {
+      const seg = B.MeshBuilder.CreateCylinder('r-vert' + k, { diameter: 0.0225, height: 0.0125, tessellation: 28 }, scene);
+      seg.material = vertMat; seg.position.set(-0.004, 0.0155 + k * 0.0130, 0.004); cast(seg);
+    }
+
+    /* -------------------------------------------------------------- the two nerves */
+    const tube = function (name, pts, r) {
+      const m = B.MeshBuilder.CreateTube(name, { path: pts, radius: r, tessellation: 14, cap: B.Mesh.CAP_ALL }, scene);
+      m.material = nerveMat; cast(m); return m;
+    };
+    const P_REC = new V(-0.0340, 0.0470, 0.006);
+    const P_S1 = new V(-0.0270, 0.0360, 0.006);
+    const P_S2 = new V(-0.0180, 0.0300, 0.006);
+    const P_CORD_IN = new V(-0.012, 0.0355, 0.006);
+    const P_CORD = new V(-0.004, 0.0355, 0.004);
+    const P_CORD_OUT = new V(0.004, 0.0355, 0.006);
+    const P_M1 = new V(0.012, 0.0300, 0.010);
+    const P_TEND = new V(0.0175, 0.0300, 0.010);
+    const P_MUS = new V(0.026, 0.0300, 0.010);
+    const sensoryPts = [P_REC, P_S1, P_S2, P_CORD_IN, P_CORD];
+    const motorPts = [P_CORD_OUT, P_M1, P_TEND, P_MUS];
+    tube('r-sens', sensoryPts, 0.0028);
+    tube('r-mot', motorPts, 0.0028);
+
+    /* ----------------------------------------------------------------- the muscle */
+    const muscle = B.MeshBuilder.CreateSphere('r-muscle', { diameter: 0.020, segments: 22 }, scene);
+    muscle.material = muscleMat; muscle.scaling.set(1.55, 0.85, 0.85);
+    muscle.position.set(0.034, 0.030, 0.010); cast(muscle);
+    /* the tendon meets the muscle belly at one end and the motor nerve at the other */
+    const tendon = B.MeshBuilder.CreateCylinder('r-tend', { diameter: 0.0058, height: 0.011, tessellation: 14 }, scene);
+    tendon.material = cordMat; tendon.rotation.z = Math.PI / 2;
+    tendon.position.set(0.0175, 0.030, 0.010); cast(tendon);
+    const mount = B.MeshBuilder.CreateCylinder('r-mount', { diameter: 0.0095, height: 0.015, tessellation: 18 }, scene);
+    mount.material = cordMat; mount.position.set(0.034, 0.0155, 0.010); cast(mount);
+
+    /* ------------------------------------------------------------------ the brain */
+    /* two hemispheres with a fissure between them, a cerebellum behind and a short brainstem
+       down to the cord: a shape that reads as a brain at phone width */
+    const brainGroup = b.group('r-braing', -0.004, 0.086, -0.006);
+    const lobeL = B.MeshBuilder.CreateSphere('r-lobeL', { diameter: 0.018, segments: 22 }, scene);
+    lobeL.material = brainMat; lobeL.scaling.set(0.95, 0.90, 1.05); lobeL.position.set(-0.0050, 0, 0);
+    lobeL.parent = brainGroup; cast(lobeL);
+    const lobeR = B.MeshBuilder.CreateSphere('r-lobeR', { diameter: 0.018, segments: 22 }, scene);
+    lobeR.material = brainMat; lobeR.scaling.set(0.95, 0.90, 1.05); lobeR.position.set(0.0050, 0, 0);
+    lobeR.parent = brainGroup; cast(lobeR);
+    const stem = B.MeshBuilder.CreateCylinder('r-stem', { diameter: 0.005, height: 0.014, tessellation: 14 }, scene);
+    stem.material = cordMat; stem.position.set(-0.004, 0.0725, -0.006); cast(stem);
+    const P_BR1 = new V(-0.004, 0.0625, 0.004);
+    const P_BR2 = new V(-0.004, 0.0700, -0.002);
+    const P_BR3 = new V(-0.004, 0.0790, -0.006);
+    tube('r-up', [P_BR1, P_BR2, P_BR3], 0.0022);
+    const brainGlow = new B.StandardMaterial('r-brainglow', scene);
+    brainGlow.diffuseColor = new B.Color3(0.85, 0.64, 0.70);
+    brainGlow.emissiveColor = new B.Color3(0, 0, 0);
+    lobeL.material = brainGlow; lobeR.material = brainGlow;
+
+    /* ------------------------------------------------------------------ the beads */
+    const bead = function (name) {
+      const m = new B.StandardMaterial(name + 'm', scene);
+      m.diffuseColor = new B.Color3(1.0, 0.84, 0.42);
+      m.emissiveColor = new B.Color3(1.0, 0.84, 0.42);
+      m.disableLighting = true;
+      const s = B.MeshBuilder.CreateSphere(name, { diameter: 0.0062, segments: 16 }, scene);
+      s.material = m; s.setEnabled(false);
+      return s;
+    };
+    const beadA = bead('r-beadA');
+    const beadB = bead('r-beadB');
+
+    /* ------------------------------------------------------ the numbered tags on pins */
+    /* each tag stands in front of the part it names, on a thin pin that touches the part,
+       so nothing is floating and no label points at the wrong structure */
+    const numTex = function (n) {
+      const dt = new B.DynamicTexture('r-num' + n, { width: 96, height: 96 }, scene, true);
+      const c = dt.getContext();
+      c.fillStyle = '#f2f6fb'; c.fillRect(0, 0, 96, 96);
+      c.fillStyle = '#0d1522';
+      c.font = 'bold 64px "Courier New", monospace';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(n, 48, 54);
+      dt.update();
+      return dt;
+    };
+    const markMat = function (n) {
+      const m = new B.StandardMaterial('r-markm' + n, scene);
+      m.diffuseTexture = numTex(n); m.emissiveTexture = m.diffuseTexture;
+      m.opacityTexture = m.diffuseTexture; m.disableLighting = true;
+      return m;
+    };
+    /* each number is a small badge sitting on the front face of the part it names: it cannot
+       float, and it cannot end up pointing at a different structure */
+    const TAGS = [
+      new V(-0.0330, 0.0645, 0.0080),  /* 1 receptor, on the fingertip */
+      new V(-0.032, 0.0375, 0.0140),  /* 2 sensory nerve */
+      new V(-0.004, 0.0330, 0.0172),  /* 3 spinal cord */
+      new V(0.012, 0.0375, 0.0140),   /* 4 motor nerve */
+      new V(0.034, 0.0300, 0.0196),   /* 5 muscle */
+      new V(-0.004, 0.0875, 0.0042)   /* 6 brain */
+    ];
+    for (let i = 0; i < TAGS.length; i++) {
+      const chip = B.MeshBuilder.CreatePlane('r-tag' + i, { width: 0.0085, height: 0.0085 }, scene);
+      chip.material = markMat(b.lang === 'ar' ? AR_DIGITS[i] : String(i + 1));
+      chip.position.copyFrom(TAGS[i]);
+      /* badges are read like labels on a diagram, so they are never buried inside a part */
+      chip.renderingGroupId = 2;
+    }
+
+    /* ------------------------------------------------------------------- the card */
+    const cardDt = new B.DynamicTexture('r-card', { width: 700, height: 366 }, scene, true);
+    { const c0 = cardDt.getContext(); c0.fillStyle = '#0d1522'; c0.fillRect(0, 0, 700, 366); cardDt.update(); }
+    cardDt.uScale = -1; cardDt.uOffset = 1;
+    const cardMat = new B.StandardMaterial('r-cardm', scene);
+    cardMat.diffuseTexture = cardDt; cardMat.emissiveTexture = cardDt;
+    cardMat.opacityTexture = cardDt; cardMat.disableLighting = true; cardMat.backFaceCulling = false;
+    for (const sx of [-1, 1]) {
+      const p = B.MeshBuilder.CreateCylinder('r-cpost' + sx, { diameter: 0.0032, height: 0.106, tessellation: 12 }, scene);
+      p.material = legMat; p.position.set(sx * 0.048, 0.053, 0.062); cast(p);
+    }
+    const card = B.MeshBuilder.CreatePlane('r-cardp', { width: 0.132, height: 0.0690 }, scene);
+    card.material = cardMat;
+    card.position.set(0, 0.130, 0.062);
+    card.rotation.y = Math.PI;
+    card.rotation.x = -0.16;
+
+    b.refs = {
+      flame: flame, receptor: receptor, receptorMat: beadMat, muscle: muscle, brainMat: brainGlow,
+      beadA: beadA, beadB: beadB, sensoryPts: sensoryPts, motorPts: motorPts,
+      upPts: [P_BR1, P_BR2, P_BR3], cardDt: cardDt, labelFont: labelFont, T: T, pad: pad, V: V
+    };
+  },
+
+  apply: function (t, b) {
+    const R = b.refs, ease = b.EASE.out, seg = b.seg, V = R.V;
+
+    /* the flame is alive the whole time */
+    const fl = 1 + 0.10 * Math.sin(t * 13.0);
+    R.flame.scaling.set(1 - 0.05 * Math.sin(t * 9.0), fl, 1);
+    R.flame.position.y = 0.039 + 0.0012 * Math.sin(t * 11.0);
+
+    /* the receptor lights when the flame touches the skin */
+    const touch = ease(seg(t, 0.55, 1.10));
+    R.receptorMat.emissiveColor.set(0.35 + 0.65 * touch, 0.28 + 0.56 * touch, 0.10 + 0.30 * touch);
+    R.receptor.scaling.setAll(1 + 0.15 * touch);
+
+    /* bead A: receptor -> sensory nerve -> cord -> motor nerve -> muscle */
+    const pathAt = function (pts, u) {
+      if (u <= 0) return pts[0];
+      if (u >= 1) return pts[pts.length - 1];
+      let total = 0; const d = [];
+      for (let i = 0; i < pts.length - 1; i++) { const s = V.Distance(pts[i], pts[i + 1]); d.push(s); total += s; }
+      let x = u * total;
+      for (let i = 0; i < d.length; i++) {
+        if (x <= d[i] || i === d.length - 1) return V.Lerp(pts[i], pts[i + 1], Math.min(1, x / d[i]));
+        x -= d[i];
+      }
+      return pts[pts.length - 1];
+    };
+    const uSens = seg(t, 1.30, 2.40), uMot = seg(t, 3.10, 4.10);
+    const inCord = t >= 2.40 && t < 3.10;
+    if (t >= 1.25 && t < 2.40) {
+      R.beadA.setEnabled(true);
+      R.beadA.position.copyFrom(pathAt(R.sensoryPts, ease(uSens)));
+    } else if (inCord) {
+      R.beadA.setEnabled(true);
+      const f = (t - 2.40) / 0.70;
+      R.beadA.position.copyFrom(V.Lerp(R.sensoryPts[R.sensoryPts.length - 1], R.motorPts[0], Math.min(1, f)));
+      R.beadA.scaling.setAll(1 + 0.5 * Math.sin(Math.PI * f));
+    } else if (t >= 3.10 && t < 4.15) {
+      R.beadA.setEnabled(true);
+      R.beadA.scaling.setAll(1);
+      R.beadA.position.copyFrom(pathAt(R.motorPts, ease(uMot)));
+    } else {
+      R.beadA.setEnabled(false);
+    }
+
+    /* the muscle contracts once the order reaches it */
+    const c = ease(seg(t, 4.10, 4.95));
+    R.muscle.scaling.set(1.55 - 0.46 * c, 0.85 + 0.18 * c, 0.85 + 0.18 * c);
+    /* the belly shortens about its own centre, so the mount under it stays under it */
+
+    /* bead B: the same cord, but up to the brain, and slower */
+    if (t >= BRAIN_A) {
+      R.beadB.setEnabled(true);
+      R.beadB.position.copyFrom(pathAt(R.upPts, ease(seg(t, BRAIN_A, BRAIN_B))));
+      const g = Math.max(0, seg(t, BRAIN_B, BRAIN_B + 0.55));
+      R.brainMat.emissiveColor.set(0.55 * g, 0.18 * g, 0.24 * g);
+    } else {
+      R.beadB.setEnabled(false);
+      R.brainMat.emissiveColor.set(0, 0, 0);
+    }
+
+    /* ------------------------------------------------------------------- the card */
+    const c2 = R.cardDt.getContext();
+    const ar = b.lang === 'ar';
+    let active = -1;
+    for (let i = 0; i < STAGES.length; i++) if (t >= STAGES[i].a && t < STAGES[i].b) active = i;
+    c2.fillStyle = '#0d1522'; c2.fillRect(0, 0, 700, 366);
+    c2.direction = ar ? 'rtl' : 'ltr';
+    c2.textAlign = ar ? 'right' : 'left';
+    c2.fillStyle = '#8fd3ff';
+    c2.font = R.labelFont(30, 700);
+    c2.fillText(R.T("L'arc réflexe", 'القوس الانعكاسي'), ar ? 674 : 26, 44);
+
+    const NAMES = [
+      ["récepteur (peau)", 'مستقبِل (الجلد)'],
+      ['neurone sensitif', 'عصبون حسي'],
+      ['moelle épinière', 'النخاع الشوكي'],
+      ['neurone moteur', 'عصبون حركي'],
+      ['muscle (effecteur)', 'العضلة (مُنفِّذ)']
+    ];
+    const DIG = ar ? AR_DIGITS : ['1', '2', '3', '4', '5', '6'];
+    const numFont = 'bold 26px "Courier New", monospace';
+    const txtFont = R.labelFont(24, 600);
+    for (let i = 0; i < 5; i++) {
+      const y = 92 + i * 38;
+      const on = i === active;
+      c2.font = numFont;
+      const wn = c2.measureText(DIG[i]).width;
+      c2.font = txtFont;
+      const label = ar ? NAMES[i][1] : NAMES[i][0];
+      if (ar) {
+        c2.direction = 'ltr'; c2.textAlign = 'right';
+        c2.fillStyle = on ? '#ffd166' : '#7d97b8';
+        c2.fillText(DIG[i], 674, y);
+        c2.direction = 'rtl'; c2.fillStyle = on ? '#ffd166' : '#dbe4f2';
+        c2.fillText(label, 674 - wn - 10, y);
+      } else {
+        c2.textAlign = 'left'; c2.fillStyle = on ? '#ffd166' : '#7d97b8';
+        c2.fillText(DIG[i], 26, y);
+        c2.fillStyle = on ? '#ffd166' : '#dbe4f2';
+        c2.fillText(label, 26 + wn + 10, y);
+      }
+    }
+
+    /* the brain has its own line, and the page's point is stated in full */
+    const showEnd = seg(t, BRAIN_B - 0.20, BRAIN_B + 0.30);
+    if (showEnd > 0.02) {
+      c2.globalAlpha = Math.min(1, showEnd);
+      c2.font = R.labelFont(21, 600);
+      c2.fillStyle = '#ffd166';
+      if (ar) {
+        c2.direction = 'rtl'; c2.textAlign = 'right';
+        c2.fillText('٦ الدماغ: يحس بالألم بعد انقباض العضلة', 674, 320);
+      } else {
+        c2.direction = 'ltr'; c2.textAlign = 'left';
+        c2.fillText('6 cerveau : il perçoit la douleur après', 26, 302);
+        c2.fillText('la contraction du muscle', 26, 330);
+      }
+      c2.globalAlpha = 1;
+    }
+    R.cardDt.update();
+
+    /* camera */
+    const aspect = b.engine.getRenderWidth() / Math.max(1, b.engine.getRenderHeight());
+    const fitF = aspect < 1.5 ? Math.min(2.0, 1.5 / Math.max(0.35, aspect)) : 1;
+    b.camera.radius = 0.472 / fitF;
+    b.camera.alpha = -1.556;
+    b.camera.beta = 0.800;
+    b.camera.target.set(0, 0.072, 0.016);
+  },
+
+  steps: function (t, b) {
+    const Tt = b.T;
+    if (t < 1.25) return Tt('la flamme touche la peau', 'اللهب يلمس الجلد');
+    if (t < 2.40) return Tt('le message remonte le neurone sensitif', 'الرسالة تصعد في العصبون الحسي');
+    if (t < 3.10) return Tt('la moelle épinière reçoit et renvoie', 'النخاع الشوكي يستقبل ويرسل');
+    if (t < 4.10) return Tt('l’ordre descend le neurone moteur', 'الأمر ينزل في العصبون الحركي');
+    if (t < 5.60) return Tt('le muscle se contracte', 'تنقبض العضلة');
+    return Tt('le cerveau ne perçoit la douleur qu’après la contraction du muscle',
+              'الدماغ لا يحس بالألم إلا بعد انقباض العضلة');
+  }
+});
+
+/* A paused frame (?t=…&loop=0) never runs the render loop, so the first render - the one that
+   compiles the shaders and lets the scene report itself ready - can be missed. One forced frame. */
+setTimeout(function () {
+  if (window.__ready === false && typeof window.__seek === 'function') {
+    try { window.__seek(window.__t || 0); } catch (e) {}
+  }
+}, 1200);
+</script>
+</body>
+</html>
