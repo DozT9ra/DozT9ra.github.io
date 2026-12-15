@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Gravitation universelle</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="التجاذب الكوني">Gravitation universelle</b> · <span id="hudstep">deux corps de 60 kg à 3 m l’un de l’autre</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* One pair of bodies, one distance: every number on the page - the spacing on the rail, the
+   two arrows, the printed force - is computed from d and these constants. */
+const G = 6.67e-11, M1 = 60, M2 = 60;
+const D0 = 3.0, D1 = 1.0;             /* metres, the range the bench sweeps */
+const PER_M = 0.030;                   /* scene metres per metre of the lesson: the ruler
+                                          printed on the bench is drawn at this same scale */
+const FR = function (v, d) { return v.toFixed(d).replace('.', ','); };
+const force = function (d) { return G * M1 * M2 / (d * d); };
+const SUPS = { '-': '\u207B', '0': '\u2070', '1': '\u00B9', '2': '\u00B2', '3': '\u00B3', '4': '\u2074',
+  '5': '\u2075', '6': '\u2076', '7': '\u2077', '8': '\u2078', '9': '\u2079' };
+const sci = function (v) {
+  if (v <= 0) return '0';
+  const e = Math.floor(Math.log10(v));
+  const m = v / Math.pow(10, e);
+  return FR(m, 2) + ' × 10' + String(e).split('').map(function (ch) { return SUPS[ch]; }).join('');
+};
+
+Bench.create({
+  duration: 7.0,
+  build: function (b) {
+    const { B, scene, pbr, cast, contact, labelFont, T } = b;
+
+    const railMat = pbr('g-rail', '#8d99a8', 0.55, 0.35);
+    const baseMat = pbr('g-base', '#3b4654', 0.35, 0.45);
+    const legMat = pbr('g-leg', '#4b5563', 0.50, 0.45);
+    const aMat = pbr('g-a', '#2f6fa8', 0.30, 0.35);
+    const bMat = pbr('g-b', '#a83a3a', 0.30, 0.35);
+    const arrMat = pbr('g-arr', '#e0b13f', 0.30, 0.35);
+
+    /* ------------------------------------------------------------- the rail */
+    const rail = B.MeshBuilder.CreateBox('g-railb', { width: 0.190, height: 0.006, depth: 0.024 }, scene);
+    rail.material = baseMat; rail.position.set(0, 0.003, 0.010); cast(rail);
+    const strip = B.MeshBuilder.CreateBox('g-strip', { width: 0.186, height: 0.0035, depth: 0.010 }, scene);
+    strip.material = railMat; strip.position.set(0, 0.0075, 0.010); cast(strip);
+    /* the ruler lies in front of the rail, not under the bodies: a scale the bodies cover is
+       no scale at all */
+    const ruler = B.MeshBuilder.CreateBox('g-ruler', { width: 0.190, height: 0.0040, depth: 0.014 }, scene);
+    ruler.material = railMat; ruler.position.set(0, 0.0060, -0.016); cast(ruler);
+    /* the scale is printed on the rail: 1 m, 2 m, 3 m read from the same spacing as the bodies */
+    const scaleTex = b.tex('g-scale', 760, 56, function (c, w, h) {
+      c.fillStyle = '#e8eefc'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = '#2b3440'; c.fillStyle = '#2b3440';
+      c.font = 'bold 22px "Courier New", monospace'; c.textAlign = 'center';
+      /* one metre of the lesson is RAIL/D0 of scene: the ticks are that same spacing, so the
+         scale printed on the rail is the scale the two bodies actually ride */
+      const pxm = w * (PER_M / 0.190);
+      for (let k = -6; k <= 6; k++) {
+        const x = w / 2 + k * pxm / 2;
+        c.lineWidth = k % 2 === 0 ? 3 : 1.6;
+        c.beginPath(); c.moveTo(x, 0); c.lineTo(x, k % 2 === 0 ? 26 : 15); c.stroke();
+      }
+      for (const m of [1, 2, 3]) c.fillText(m + ' m', w / 2 + m * pxm, 50);
+    });
+    const scaleMat = new B.StandardMaterial('g-scalem', scene);
+    scaleMat.diffuseTexture = scaleTex; scaleMat.emissiveTexture = scaleTex;
+    scaleMat.disableLighting = true; scaleMat.backFaceCulling = false;
+    const scalePlane = B.MeshBuilder.CreatePlane('g-scalep', { width: 0.190, height: 0.0140 }, scene);
+    scalePlane.material = scaleMat;
+    scalePlane.rotation.x = Math.PI / 2;
+    scalePlane.position.set(0, 0.0082, -0.016);
+    contact(0, 0.010, 0.150);
+
+    /* --------------------------------------------------------- the two bodies */
+    const ball = function (name, r, m) {
+      const s = B.MeshBuilder.CreateSphere(name, { diameter: r * 2, segments: 24 }, scene);
+      s.material = m; cast(s); return s;
+    };
+    const A = ball('g-a', 0.0095, aMat);
+    const Bb = ball('g-b', 0.0085, bMat);
+    A.position.set(-PER_M / 2, 0.0095, 0.010);
+    Bb.position.set(PER_M / 2, 0.0085, 0.010);
+
+    /* the two force arrows: equal and opposite, and their length is the same function of F */
+    const arrow = function (name, sgn) {
+      const g = new B.TransformNode(name, scene);
+      const shaft = B.MeshBuilder.CreateCylinder(name + '-s', { diameter: 0.0032, height: 1, tessellation: 10 }, scene);
+      shaft.material = arrMat; shaft.parent = g; cast(shaft);
+      shaft.rotation.z = sgn > 0 ? -Math.PI / 2 : Math.PI / 2;
+      const head = B.MeshBuilder.CreateCylinder(name + '-h', { diameterTop: 0, diameterBottom: 0.0060, height: 0.006, tessellation: 12 }, scene);
+      head.material = arrMat; head.parent = g; cast(head);
+      head.rotation.z = sgn > 0 ? -Math.PI / 2 : Math.PI / 2;
+      return { g: g, shaft: shaft, head: head, sgn: sgn };
+    };
+    const arrA = arrow('g-arrA', 1), arrB = arrow('g-arrB', -1);
+
+    /* ----------------------------------------------------------------- the card */
+    const cardDt = new B.DynamicTexture('g-card', { width: 700, height: 366 }, scene, true);
+    { const c0 = cardDt.getContext(); c0.fillStyle = '#0d1522'; c0.fillRect(0, 0, 700, 366); cardDt.update(); }
+    cardDt.uScale = -1; cardDt.uOffset = 1;
+    const cardMat = new B.StandardMaterial('g-cardm', scene);
+    cardMat.diffuseTexture = cardDt; cardMat.emissiveTexture = cardDt;
+    cardMat.opacityTexture = cardDt; cardMat.disableLighting = true; cardMat.backFaceCulling = false;
+    for (const sx of [-1, 1]) {
+      const p = B.MeshBuilder.CreateCylinder('g-cpost' + sx, { diameter: 0.0030, height: 0.030, tessellation: 12 }, scene);
+      p.material = legMat; p.position.set(sx * 0.044, 0.015, 0.105); cast(p);
+    }
+    const card = B.MeshBuilder.CreatePlane('g-cardp', { width: 0.130, height: 0.0680 }, scene);
+    card.material = cardMat;
+    card.position.set(0, 0.0640, 0.105);
+    card.rotation.y = Math.PI;
+    card.rotation.x = -0.16;
+
+    b.refs = { A: A, Bb: Bb, arrA: arrA, arrB: arrB, cardDt: cardDt, labelFont: labelFont, T: T };
+  },
+
+  apply: function (t, b) {
+    const B = b.B, R = b.refs, ease = b.EASE.out, seg = b.seg;
+
+    /* ------------------------------------------------------- the one number: d */
+    const k = ease(seg(t, 1.20, 5.00));
+    const d = D0 + (D1 - D0) * k;
+    const F = force(d);
+
+    /* the bodies ride the rail: their centres are exactly d apart, on the scale printed on it */
+    const s = PER_M * d / 2;
+    R.A.position.x = -s;
+    R.Bb.position.x = s;
+
+    /* the arrows: same length for both, and that length is the force itself, in one fixed scale */
+    /* the two forces are equal and opposite by construction, so the arrows are drawn equal and
+       opposite too: a length that shrank with d would be a second scale the page never states.
+       What changes with d is the value, and that is printed on the card. */
+    const L = 0.008;
+    R.arrA.g.position.set(-s + L / 2, 0.030, 0.010);
+    R.arrA.shaft.scaling.y = L; R.arrA.shaft.position.set(0, 0, 0);
+    R.arrA.head.position.set(L / 2 + 0.0035, 0, 0);
+    R.arrB.g.position.set(s - L / 2, 0.030, 0.010);
+    R.arrB.shaft.scaling.y = L; R.arrB.shaft.position.set(0, 0, 0);
+    R.arrB.head.position.set(-L / 2 - 0.0035, 0, 0);
+
+    /* ----------------------------------------------------------------- the card */
+    const c = R.cardDt.getContext();
+    const ar = b.lang === 'ar';
+    c.fillStyle = '#0d1522'; c.fillRect(0, 0, 700, 366);
+    c.textAlign = 'center';
+    c.fillStyle = '#8fd3ff';
+    c.font = 'bold 34px "Courier New", monospace';
+    c.fillText('F = G × m₁ × m₂ / d²', 350, 52);
+    c.fillStyle = '#e8eefc';
+    c.font = 'bold 30px "Courier New", monospace';
+    c.fillText('m₁ = m₂ = 60 kg', 350, 108);
+    c.fillStyle = '#ffd166';
+    c.font = 'bold 40px "Courier New", monospace';
+    c.fillText('d = ' + FR(d, 1) + ' m', 350, 168);
+    c.fillStyle = '#8fd3ff';
+    c.font = 'bold 40px "Courier New", monospace';
+    c.fillText('F = ' + sci(F) + ' N', 350, 232);
+    /* these two lines carry the point of the experiment, so they sit at the weight of the
+       m₁ = m₂ line, not below it */
+    c.fillStyle = '#e8eefc';
+    c.font = R.labelFont(28, 600);
+    c.fillText(R.T('à comparer au poids d’un élève : 590 N', 'مقارنة بوزن التلميذ: 590 نيوتن'), 350, 296);
+    c.fillStyle = '#c8d4e4';
+    c.font = R.labelFont(28, 600);
+    c.fillText(R.T('trois fois plus près : neuf fois plus fort', 'ثلاث مرات أقرب: تسع مرات أقوى'), 350, 338);
+    R.cardDt.update();
+
+    /* camera: the rail across the frame, a slow settle as the bodies come together */
+    const aspect = b.engine.getRenderWidth() / Math.max(1, b.engine.getRenderHeight());
+    const fitF = aspect < 1.5 ? Math.min(2.0, 1.5 / Math.max(0.35, aspect)) : 1;
+    b.camera.radius = (0.470 - 0.020 * k) / fitF;
+    b.camera.alpha = -1.556 + 0.012 * k;
+    b.camera.beta = 0.800 - 0.040 * k;
+    b.camera.target.set(0, 0.0380 + 0.006 * k, 0.0250);
+  },
+
+  steps: function (t, b) {
+    const Tt = b.T;
+    if (t < 1.20) return Tt('deux corps de 60 kg, à 3 m l’un de l’autre', 'جسمان كتلة كل واحد 60 كغ، تفصلهما مسافة 3 أمتار');
+    if (t < 4.20) return Tt('on les rapproche : la distance diminue', 'نقربهما: المسافة تنقص');
+    if (t < 5.40) return Tt('la force d’attraction augmente', 'قوة التجاذب تزداد');
+    if (b.lang === 'ar') return Tt('', 'المسافة ثلاث مرات أصغر: القوة تسع مرات أكبر');
+    return Tt('distance divisée par 3, force multipliée par 9', '');
+  }
+});
+</script>
+</body>
+</html>
