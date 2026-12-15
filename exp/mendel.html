@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9raSmart • Croisement monohybride</title>
+<style>
+html,body{margin:0;height:100%;background:#eef1f4;overflow:hidden}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#hud{position:absolute;left:14px;bottom:12px;font:600 12px/1.45 system-ui,-apple-system,sans-serif;
+  color:#e8eefc;background:#0d1522cc;border:1px solid #24334a;border-radius:10px;padding:8px 11px;
+  backdrop-filter:blur(6px);max-width:min(92vw,470px)}
+#hud b{color:#8fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b data-ar="التزاوج أحادي الصفة">Croisement monohybride</b> · <span id="hudstep">deux parents hétérozygotes Aa × Aa</span></div>
+<!-- Babylon loaded as an ordinary script, not through document.write: Chrome refuses a
+     parser-blocking cross-site script injected that way when the connection is slow or the
+     file is not cached, and then BABYLON is never defined, Bench.create throws, and the page
+     is a blank canvas with a painted caption bar. The site has no /vendor/babylon.js. -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+if (!window.BABYLON) {
+  var h = document.getElementById('hud');
+  if (h) h.innerHTML = '<b>Babylon.js indisponible · vérifiez la connexion puis rechargez la page</b>';
+}
+</script>
+<script src="../bench.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+
+/* One gene, two alleles, both parents heterozygous. The four combinations are built here, and
+   the phenotype of each is read off its own genotype: the 3 : 1 is then COUNTED from those
+   four, never typed in beside them, so a pupil can count the grains on the bench and find the
+   same numbers. */
+const GAMETES = ['A', 'a'];
+const CELLS = [];
+for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+  /* the dominant allele is written first, the way the lesson writes it: Aa, never aA */
+  const g = [GAMETES[i], GAMETES[j]].sort().join('');
+  CELLS.push({ g: g, dom: g.indexOf('A') >= 0 });
+}
+const N_DOM = CELLS.filter(function (c) { return c.dom; }).length;
+const N_REC = CELLS.length - N_DOM;
+
+Bench.create({
+  duration: 8.0,
+  build: function (b) {
+    const { B, scene, pbr, cast, contact, labelFont, T } = b;
+
+    const dishMat = pbr('m-dish', '#d7dde5', 0.25, 0.30);
+    const benchMat = pbr('m-board', '#2b3440', 0.55, 0.20);
+    const legMat = pbr('m-leg', '#4b5563', 0.50, 0.45);
+    const domMat = pbr('m-dom', '#d8b64a', 0.05, 0.35);
+    const recMat = pbr('m-rec', '#5f9e4a', 0.05, 0.35);
+
+    /* ------------------------------------------------------------------ the dishes */
+    const dish = function (x, z) {
+      const g = b.group('m-dishg' + x, x, 0, z);
+      const d = B.MeshBuilder.CreateCylinder('m-dishb' + x, { diameter: 0.046, height: 0.010, tessellation: 40 }, scene);
+      d.material = dishMat; d.position.set(0, 0.005, 0); d.parent = g; cast(d);
+      const inr = B.MeshBuilder.CreateCylinder('m-dishi' + x, { diameter: 0.040, height: 0.002, tessellation: 40 }, scene);
+      inr.material = benchMat; inr.position.set(0, 0.0098, 0); inr.parent = g;
+      contact(x, z, 0.070);
+      return g;
+    };
+    dish(-0.042, 0.012);
+    dish(0.042, 0.012);
+
+    /* -------------------------------------------------------------------- the grains */
+    /* four grains, one per combination, coloured by the phenotype their own genotype gives */
+    const seeds = [];
+    for (let k = 0; k < 4; k++) {
+      const s = B.MeshBuilder.CreateSphere('m-seed' + k, { diameter: 0.0135, segments: 20 }, scene);
+      s.material = CELLS[k].dom ? domMat : recMat;
+      s.position.set(-0.048 + k * 0.032, 0.0075, -0.020);
+      cast(s);
+      contact(-0.048 + k * 0.032, -0.020, 0.032);
+      seeds.push(s);
+    }
+
+    /* ----------------------------------------------------------------- the card */
+    const cardDt = new B.DynamicTexture('m-card', { width: 700, height: 366 }, scene, true);
+    { const c0 = cardDt.getContext(); c0.fillStyle = '#0d1522'; c0.fillRect(0, 0, 700, 366); cardDt.update(); }
+    cardDt.uScale = -1; cardDt.uOffset = 1;
+    const cardMat = new B.StandardMaterial('m-cardm', scene);
+    cardMat.diffuseTexture = cardDt; cardMat.emissiveTexture = cardDt;
+    cardMat.opacityTexture = cardDt; cardMat.disableLighting = true; cardMat.backFaceCulling = false;
+    for (const sx of [-1, 1]) {
+      const p = B.MeshBuilder.CreateCylinder('m-cpost' + sx, { diameter: 0.0030, height: 0.030, tessellation: 12 }, scene);
+      p.material = legMat; p.position.set(sx * 0.044, 0.015, 0.105); cast(p);
+    }
+    const card = B.MeshBuilder.CreatePlane('m-cardp', { width: 0.130, height: 0.0680 }, scene);
+    card.material = cardMat;
+    card.position.set(0, 0.0640, 0.105);
+    card.rotation.y = Math.PI;
+    card.rotation.x = -0.16;
+
+    b.refs = { seeds: seeds, cardDt: cardDt, labelFont: labelFont, T: T };
+  },
+
+  apply: function (t, b) {
+    const B = b.B, R = b.refs, ease = b.EASE.out, seg = b.seg;
+
+    /* ------------------------------------------------- the grains take their place */
+    /* the four combinations are laid out one after the other, then the grains are sorted into
+       the two dishes by their own phenotype: the counts on the card are those grains */
+    const placed = [];
+    for (let k = 0; k < 4; k++) {
+      const a = 1.20 + 0.42 * k, e = a + 0.34;
+      const kk = ease(seg(t, a, e));
+      placed.push(kk);
+      const home = -0.048 + k * 0.032;
+      const sort = ease(seg(t, 4.60 + 0.10 * k, 5.90 + 0.10 * k));
+      let tx, tz;
+      if (CELLS[k].dom) {
+        const idx = CELLS.slice(0, k).filter(function (c) { return c.dom; }).length;
+        tx = -0.042 + (idx - 1) * 0.010; tz = 0.012;
+      } else {
+        tx = 0.042; tz = 0.012;
+      }
+      const x = home + (tx - home) * sort;
+      const z = -0.020 + (tz + 0.020) * sort;
+      R.seeds[k].position.set(x, 0.0075 + 0.016 * Math.sin(Math.PI * sort) + 0.012 * (1 - kk), z);
+    }
+
+    /* ----------------------------------------------------------------- the card */
+    const c = R.cardDt.getContext();
+    const ar = b.lang === 'ar';
+    /* Arabic lines are laid out as one right-to-left paragraph; without this the
+       canvas keeps a left-to-right base and splits the sentence around the numbers */
+    c.direction = ar ? 'rtl' : 'ltr';
+    c.fillStyle = '#0d1522'; c.fillRect(0, 0, 700, 366);
+    c.textAlign = ar ? 'right' : 'left';
+    c.fillStyle = '#8fd3ff';
+    c.font = 'bold 34px "Courier New", monospace';
+    c.fillText('Aa × Aa', ar ? 674 : 26, 44);
+    c.textAlign = ar ? 'left' : 'right';
+    c.fillStyle = '#c8d4e4';
+    c.font = R.labelFont(22, 600);
+    c.fillText(R.T('un seul gène, deux allèles', 'مورثة واحدة وأليلان'), ar ? 26 : 674, 40);
+
+    /* the four combinations, drawn as the square a pupil draws himself, with the gametes
+       on the edges so each cell is visibly the product of the two gametes that meet there */
+    const cx0 = 300, cy0 = 86, cell = 72;
+    c.font = 'bold 26px "Courier New", monospace';
+    c.fillStyle = '#8fd3ff';
+    c.textAlign = 'center';
+    c.fillText(GAMETES[0], cx0 + cell / 2, cy0 - 12);
+    c.fillText(GAMETES[1], cx0 + cell + cell / 2, cy0 - 12);
+    c.fillText(GAMETES[0], cx0 - 26, cy0 + cell / 2 + 9);
+    c.fillText(GAMETES[1], cx0 - 26, cy0 + cell + cell / 2 + 9);
+    c.strokeStyle = '#3d4d63'; c.lineWidth = 2;
+    for (let i = 0; i <= 2; i++) {
+      c.beginPath(); c.moveTo(cx0, cy0 + i * cell); c.lineTo(cx0 + 2 * cell, cy0 + i * cell); c.stroke();
+      c.beginPath(); c.moveTo(cx0 + i * cell, cy0); c.lineTo(cx0 + i * cell, cy0 + 2 * cell); c.stroke();
+    }
+    c.textAlign = 'center';
+    for (let k = 0; k < 4; k++) {
+      const i = k % 2, j = Math.floor(k / 2);
+      const x = cx0 + i * cell + cell / 2, y = cy0 + j * cell + cell / 2;
+      const show = placed[k];
+      if (show <= 0.02) continue;
+      c.globalAlpha = Math.min(1, show);
+      c.fillStyle = CELLS[k].dom ? '#d8b64a' : '#6fbf55';
+      c.beginPath(); c.arc(x - 26, y + 3, 9, 0, 6.3); c.fill();
+      c.fillStyle = '#e8eefc';
+      c.font = 'bold 26px "Courier New", monospace';
+      c.fillText(CELLS[k].g, x + 2, y + 9);
+      c.globalAlpha = 1;
+    }
+
+    /* the count, taken from the four above: three and one, never typed in */
+    const cnt = ease(seg(t, 5.40, 6.40));
+    if (cnt > 0.02) {
+      c.globalAlpha = Math.min(1, cnt);
+      c.textAlign = 'center';
+      c.fillStyle = '#e8eefc';
+      c.font = R.labelFont(28, 600);
+      c.fillText(R.T('jaunes ' + N_DOM + ' · verts ' + N_REC, 'صفراء ' + N_DOM + ' · خضراء ' + N_REC), 350, 256);
+      /* the ratio is a left-to-right figure even on the Arabic card, or the
+         right-to-left base would show it as 1 : 3 */
+      c.direction = 'ltr';
+      c.fillStyle = '#ffd166';
+      c.font = 'bold 32px "Courier New", monospace';
+      c.fillText(N_DOM + ' : ' + N_REC, 350, 292);
+      c.direction = ar ? 'rtl' : 'ltr';
+      c.globalAlpha = 1;
+    }
+    /* the caveat stays on the card for the whole animation, not only at the end */
+    c.textAlign = 'center';
+    c.fillStyle = '#c8d4e4';
+    c.font = R.labelFont(20, 600);
+    /* The caveat carries the limit of the whole page, so it gets its own chip and the
+       weight of the count line instead of sitting under it as a footnote. Every piece is
+       placed by hand: no bidi reordering can split it or flip the ratio to 1 : 3. */
+    const numStr = N_DOM + ' : ' + N_REC;
+    const pA = ar ? 'النسبة' : '';
+    const pC = ar ? 'فقط إذا كان الأبوان هجينين' : 'seulement si les deux parents sont hétérozygotes';
+    const gap = 10, pad = 14, baseY = 346;
+    c.font = 'bold 26px "Courier New", monospace';
+    const wNum = c.measureText(numStr).width;
+    c.font = R.labelFont(24, 600);
+    let wA = ar ? c.measureText(pA).width : 0, wC = c.measureText(pC).width;
+    /* the phrase shrinks until the chip fits inside the card, so no language can overflow it */
+    let fsC = 24;
+    const avail = 700 - pad * 2 - gap * (ar ? 2 : 1) - wNum - wA;
+    if (wC > avail) {
+      fsC = Math.max(15, Math.floor(fsC * avail / wC));
+      c.font = R.labelFont(fsC, 600);
+      wC = c.measureText(pC).width;
+    }
+    const total = wA + wNum + wC + gap * 2;
+    const chipX = 350 - total / 2 - pad;
+    c.fillStyle = '#101a29'; c.strokeStyle = '#3d4d63'; c.lineWidth = 2;
+    const r = 9, chipW = total + pad * 2, chipY = 318, chipH = 38;
+    c.beginPath();
+    c.moveTo(chipX + r, chipY);
+    c.arcTo(chipX + chipW, chipY, chipX + chipW, chipY + chipH, r);
+    c.arcTo(chipX + chipW, chipY + chipH, chipX, chipY + chipH, r);
+    c.arcTo(chipX, chipY + chipH, chipX, chipY, r);
+    c.arcTo(chipX, chipY, chipX + chipW, chipY, r);
+    c.closePath(); c.fill(); c.stroke();
+    if (ar) {
+      let cx = chipX + pad + total;
+      c.textAlign = 'right'; c.fillStyle = '#e8eefc';
+      c.font = R.labelFont(fsC, 600); c.fillText(pA, cx, baseY); cx -= wA + gap;
+      c.direction = 'ltr'; c.textAlign = 'left'; c.fillStyle = '#ffd166';
+      c.font = 'bold 26px "Courier New", monospace'; c.fillText(numStr, cx - wNum, baseY);
+      cx -= wNum + gap;
+      c.direction = 'rtl'; c.textAlign = 'right'; c.fillStyle = '#e8eefc';
+      c.font = R.labelFont(fsC, 600); c.fillText(pC, cx, baseY);
+    } else {
+      let cx = chipX + pad;
+      c.textAlign = 'left'; c.fillStyle = '#ffd166';
+      c.font = 'bold 26px "Courier New", monospace'; c.fillText(numStr, cx, baseY);
+      cx += wNum + gap;
+      c.fillStyle = '#e8eefc'; c.font = R.labelFont(fsC, 600);
+      c.fillText(pC, cx, baseY);
+    }
+    R.cardDt.update();
+
+    /* camera: the grains in front, the square behind them */
+    const aspect = b.engine.getRenderWidth() / Math.max(1, b.engine.getRenderHeight());
+    const fitF = aspect < 1.5 ? Math.min(2.0, 1.5 / Math.max(0.35, aspect)) : 1;
+    const k2 = ease(seg(t, 0.20, 6.40));
+    b.camera.radius = (0.470 - 0.020 * k2) / fitF;
+    b.camera.alpha = -1.556 + 0.012 * k2;
+    b.camera.beta = 0.790 - 0.040 * k2;
+    b.camera.target.set(0, 0.0400 + 0.006 * k2, 0.0220);
+  },
+
+  steps: function (t, b) {
+    const Tt = b.T;
+    if (t < 1.20) return Tt('deux parents hétérozygotes, un seul gène', 'أبوان هجينان، ومورثة واحدة');
+    if (t < 3.10) return Tt('chaque parent donne un allèle : A ou a', 'كل أب يعطي أحد الأليلين');
+    if (t < 4.60) return Tt('quatre combinaisons possibles, une par grain', 'أربع تشكيلات ممكنة، واحدة لكل حبة');
+    if (t < 6.20) return Tt('on trie les grains selon ce qu’ils montrent', 'نصنف الحبوب حسب ما يظهر عليها');
+    if (b.lang === 'ar') return Tt('', 'نعد الحبوب: ثلاث صفراء وواحدة خضراء');
+    return Tt('trois grains jaunes, un grain vert : 3 pour 1', '');
+  }
+});
+
+/* A paused frame (?t=…&loop=0) never runs the render loop, so the first render - the one that
+   compiles the shaders and lets the scene report itself ready - can be missed and the page
+   sits on a blank canvas. One forced frame after load fixes that and does nothing when the
+   loop is already running. */
+setTimeout(function () {
+  if (window.__ready === false && typeof window.__seek === 'function') {
+    try { window.__seek(window.__t || 0); } catch (e) {}
+  }
+}, 1200);
+</script>
+</body>
+</html>

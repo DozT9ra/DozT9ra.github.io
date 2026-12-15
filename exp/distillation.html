@@ -34,9 +34,11 @@ const Q = new URLSearchParams(location.search);
 const fmt = (v, d) => v.toFixed(d).replace('.', ',');
 
 /* The run of the apparatus is one number: RUN, how far the distillation has got. The heat,
-   the bubbles, the vapour, the drops, the level in the receiver and the two readouts (the
-   thermometer on the still head and the counter on the hotplate) all come from it, so the
-   volume printed on screen is the volume standing in the receiver. */
+   the bubbles, the vapour, the drops, the level in the receiver and the counter on the
+   hotplate all come from it, so the volume printed on screen is the volume standing in the
+   receiver. The rig on screen is the flask on the hotplate, the still head with its two
+   ground-glass joints, the Liebig condenser in its clamp, and the Erlenmeyer under the
+   delivery tube; there is no thermometer. */
 const T_START = 20;          /* °C, the cold mixture */
 const T_BOIL = 100;          /* °C, water at the pressure of the bench */
 const V_MAX = 100;           /* mL the receiver holds when the run is over */
@@ -117,14 +119,26 @@ Bench.create({
     const elbow = new B.Vector3(PLATE.x + 0.030, 0.034 + 0.0835, PLATE.z);
     const out = new B.Vector3(PLATE.x + 0.062, HEAD_Y, PLATE.z);
     const path = B.Curve3.CreateQuadraticBezier(vapour, elbow, out, 26).getPoints();
-    const head = B.MeshBuilder.CreateTube('head', { path, radius: 0.0042, tessellation: 20, cap: B.Mesh.CAP_ALL }, scene);
-    head.material = glassMat('head-g', '#f5fbff', 0.018, 0.20);
+    const head = B.MeshBuilder.CreateTube('head', { path, radius: 0.0066, tessellation: 22, cap: B.Mesh.CAP_ALL }, scene);
+    /* the head must read as glass against a pale bench: a deeper tint and a higher base
+       alpha than the jacket, or the bend from neck to condenser disappears and the vapour
+       looks as if it crosses open air */
+    head.material = glassMat('head-g', '#bcd8ec', 0.050, 0.60);
     cast(head);
+    /* ground-glass joints at both ends of the head: without them the tube is a faint line on a
+       pale bench, with them it is a jointed still head that a pupil can follow from neck to
+       condenser. Frosted, so it reads as ground glass and not as a second kind of tube */
+    const jointMat = pbr('joint-g', '#dfeef7', 0.00, 0.55, 0.62);
+    const jointA = B.MeshBuilder.CreateCylinder('joint-a', { diameter: 0.0122, height: 0.0085, tessellation: 32 }, scene);
+    jointA.material = jointMat; jointA.position.set(PLATE.x, 0.1162, PLATE.z); cast(jointA);
 
     /* ------------------------------------------------------------- the condenser */
     /* Liebig: the vapour runs through a narrow tube inside a wide glass jacket, and the water
        in the jacket takes the heat away. The jacket is drawn as glass with a pale water body */
     const COND = { x0: PLATE.x + 0.062, x1: PLATE.x + 0.062 + 0.088, y: HEAD_Y, z: PLATE.z };
+    const jointB = B.MeshBuilder.CreateCylinder('joint-b', { diameter: 0.0122, height: 0.0075, tessellation: 32 }, scene);
+    jointB.material = jointMat; jointB.rotation.z = Math.PI / 2;
+    jointB.position.set(COND.x0 + 0.0040, COND.y, COND.z); cast(jointB);
     const jacket = B.MeshBuilder.CreateCylinder('jacket', { diameter: 0.0230, height: 0.088, tessellation: 48 }, scene);
     jacket.material = glassMat('jacket-g', '#eef8ff', 0.009, 0.045);
     jacket.rotation.z = Math.PI / 2;
@@ -150,14 +164,18 @@ Bench.create({
       port.position.set(jacket.position.x + dx, COND.y + 0.014, COND.z);
       port.rotation.x = 0.0;
     }
-    /* the outlet turns down over the receiver */
+    /* the delivery adaptor: the outlet turns down and reaches the mouth of the receiver,
+       ending just inside the rim, so the distillate leaves a tube and not the open air */
     const OUT = { x: COND.x1 - 0.002, y: HEAD_Y, z: PLATE.z };
+    const TIP = { x: OUT.x + 0.020, y: 0.0455, z: PLATE.z };
     const downPath = B.Curve3.CreateQuadraticBezier(
       new B.Vector3(OUT.x, OUT.y, OUT.z),
-      new B.Vector3(OUT.x + 0.012, OUT.y - 0.004, OUT.z),
-      new B.Vector3(OUT.x + 0.020, OUT.y - 0.026, OUT.z), 20).getPoints();
+      new B.Vector3(OUT.x + 0.014, OUT.y - 0.003, OUT.z),
+      new B.Vector3(TIP.x, TIP.y, TIP.z), 26).getPoints();
     const down = B.MeshBuilder.CreateTube('down', { path: downPath, radius: 0.0034, tessellation: 18, cap: B.Mesh.CAP_ALL }, scene);
-    down.material = glassMat('down-g', '#f5fbff', 0.018, 0.20);
+    /* drawn with the same deeper glass as the still head: a pale tube here read as vapour
+       crossing air, which is the fault this adaptor exists to remove */
+    down.material = glassMat('down-g', '#bcd8ec', 0.050, 0.55);
     cast(down);
 
     /* ------------------------------------------------------------- the retort stand */
@@ -168,12 +186,23 @@ Bench.create({
     contact(0.104, 0.052, 0.075);
     const rodStand = B.MeshBuilder.CreateCylinder('stand-rod', { diameter: 0.0075, height: 0.150, tessellation: 20 }, scene);
     rodStand.material = steel; rodStand.parent = standG; rodStand.position.y = 0.078; cast(rodStand);
-    const arm = B.MeshBuilder.CreateCylinder('stand-arm', { diameter: 0.0055, height: 0.040, tessellation: 18 }, scene);
-    arm.material = steel; arm.parent = standG; arm.rotation.x = Math.PI / 2;
-    arm.position.set(0, COND.y, -0.020); cast(arm);
-    const clamp = B.MeshBuilder.CreateBox('stand-clamp', { width: 0.014, height: 0.020, depth: 0.026 }, scene);
-    clamp.material = pbr('clamp', '#39424d', 0.5, 0.5);
-    clamp.parent = standG; clamp.position.set(0, COND.y, -0.040); cast(clamp);
+    /* the collar closes on the jacket itself: the clamp grips the glass instead of standing
+       beside it, and the arm is drawn from the rod to the collar so nothing is left holding air */
+    const clampX = 0.0300;
+    const collar = B.MeshBuilder.CreateTorus('stand-collar', { diameter: 0.0255, thickness: 0.0055, tessellation: 30 }, scene);
+    collar.material = steel; collar.rotation.z = Math.PI / 2;
+    collar.position.set(clampX, COND.y, PLATE.z); cast(collar);
+    const screw = B.MeshBuilder.CreateCylinder('stand-screw', { diameter: 0.0045, height: 0.0075, tessellation: 14 }, scene);
+    screw.material = steel; screw.position.set(clampX, COND.y + 0.0135, PLATE.z); cast(screw);
+    const knob = B.MeshBuilder.CreateCylinder('stand-knob', { diameter: 0.0080, height: 0.0035, tessellation: 16 }, scene);
+    knob.material = darkMetal; knob.position.set(clampX, COND.y + 0.0188, PLATE.z); cast(knob);
+    const armPath = [
+      new B.Vector3(0.104, COND.y, 0.0520),
+      new B.Vector3(0.070, COND.y, 0.0400),
+      new B.Vector3(clampX + 0.0020, COND.y, PLATE.z + 0.0150)
+    ];
+    const arm = B.MeshBuilder.CreateTube('stand-arm', { path: armPath, radius: 0.0028, tessellation: 14, cap: B.Mesh.CAP_ALL }, scene);
+    arm.material = steel; cast(arm);
 
     /* --------------------------------------------------------------- the receiver */
     /* an Erlenmeyer under the outlet: the distillate stands in it, and its height is the
@@ -213,7 +242,7 @@ Bench.create({
     }
 
     b.refs = { dt, flaskG, salt, saltM, saltTop, bubbles, drops, dist, distM, DIST_TOP, face, lcd,
-               dropX: OUT.x + 0.012, dropZ: PLATE.z };
+               dropX: TIP.x, dropY: TIP.y, dropZ: PLATE.z };
   },
 
   apply: function (t, b) {
@@ -254,8 +283,9 @@ Bench.create({
     for (const d of R.drops) {
       const p = (t * 0.9 + d.ph) % 1;
       d.m.setEnabled(falling);
-      const y = HEAD_Y - 0.026 - 0.020 * p;
-      d.m.position.set(R.dropX, Math.max(0.040, y), R.dropZ);
+      /* the drop starts at the tip of the delivery tube, not above it */
+      const y = R.dropY - 0.0055 * p;
+      d.m.position.set(R.dropX, Math.max(0.0395, y), R.dropZ);
       d.m.scaling.setAll(1 - 0.35 * p);
     }
 
